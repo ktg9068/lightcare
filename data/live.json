@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T17:24:23+09:00",
-  "generatedAtKst": "2026-12-29 17:24 KST",
-  "generatedAtUtc": "2026-12-29T08:24:23Z",
+  "generatedAt": "2026-12-29T17:57:38+09:00",
+  "generatedAtKst": "2026-12-29 17:57 KST",
+  "generatedAtUtc": "2026-12-29T08:57:38Z",
   "source": {
     "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (station: 동춘)",
     "lightning": "KMA getLgt (lgtType=1, ground strikes)"
@@ -172,6 +172,7 @@
     "statusText": "안전",
     "message": "반경 50km 내 지면 낙뢰 없음",
     "strikes": [],
-    "totalCount": null
+    "totalCount": null,
+    "stale": true
   }
 }
