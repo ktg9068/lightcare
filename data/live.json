@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-29T17:24:23+09:00",
+  "generatedAtKst": "2026-12-29 17:24 KST",
+  "generatedAtUtc": "2026-12-29T08:24:23Z",
+  "source": {
+    "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (station: 동춘)",
+    "lightning": "KMA getLgt (lgtType=1, ground strikes)"
+  },
+  "station": {
+    "name": "동춘",
+    "label": "인천 연수구(동춘 권역)",
+    "lat": 37.4105,
+    "lon": 126.678
+  },
+  "dust": {
+    "station": "동춘",
+    "stationLabel": "인천 연수구(동춘 권역)",
+    "dataTime": "2026-12-29 17:00",
+    "timeLabel": "17:00",
+    "pm10": 11,
+    "pm25": 6,
+    "pm10Grade": 1,
+    "pm25Grade": 1,
+    "pm10GradeText": "좋음",
+    "pm25GradeText": "좋음",
+    "pm10Value24": 13,
+    "pm25Value24": 8,
+    "o3": 0.04,
+    "o3Text": "0.040",
+    "no2": 0.008,
+    "no2Text": "0.008",
+    "co": 0.3,
+    "coText": "0.3",
+    "so2": 0.003,
+    "so2Text": "0.003",
+    "khai": 59,
+    "khaiGrade": 2,
+    "khaiGradeText": "보통",
+    "gradeKey": "good",
+    "grade": "좋음",
+    "hourly": [
+      {
+        "dataTime": "2026-12-28 19:00",
+        "pm10": 22,
+        "pm25": 7
+      },
+      {
+        "dataTime": "2026-12-28 20:00",
+        "pm10": 25,
+        "pm25": 9
+      },
+      {
+        "dataTime": "2026-12-28 21:00",
+        "pm10": 25,
+        "pm25": 8
+      },
+      {
+        "dataTime": "2026-12-28 22:00",
+        "pm10": 24,
+        "pm25": 10
+      },
+      {
+        "dataTime": "2026-12-28 23:00",
+        "pm10": 24,
+        "pm25": 14
+      },
+      {
+        "dataTime": "2026-12-28 24:00",
+        "pm10": 30,
+        "pm25": 16
+      },
+      {
+        "dataTime": "2026-12-29 01:00",
+        "pm10": 32,
+        "pm25": 18
+      },
+      {
+        "dataTime": "2026-12-29 02:00",
+        "pm10": 27,
+        "pm25": 15
+      },
+      {
+        "dataTime": "2026-12-29 03:00",
+        "pm10": 17,
+        "pm25": 9
+      },
+      {
+        "dataTime": "2026-12-29 04:00",
+        "pm10": 11,
+        "pm25": 6
+      },
+      {
+        "dataTime": "2026-12-29 05:00",
+        "pm10": 12,
+        "pm25": 8
+      },
+      {
+        "dataTime": "2026-12-29 06:00",
+        "pm10": 11,
+        "pm25": 9
+      },
+      {
+        "dataTime": "2026-12-29 07:00",
+        "pm10": 16,
+        "pm25": 9
+      },
+      {
+        "dataTime": "2026-12-29 08:00",
+        "pm10": 19,
+        "pm25": 12
+      },
+      {
+        "dataTime": "2026-12-29 09:00",
+        "pm10": 18,
+        "pm25": 12
+      },
+      {
+        "dataTime": "2026-12-29 10:00",
+        "pm10": 22,
+        "pm25": 17
+      },
+      {
+        "dataTime": "2026-12-29 11:00",
+        "pm10": 24,
+        "pm25": 17
+      },
+      {
+        "dataTime": "2026-12-29 12:00",
+        "pm10": 20,
+        "pm25": 13
+      },
+      {
+        "dataTime": "2026-12-29 13:00",
+        "pm10": 14,
+        "pm25": 9
+      },
+      {
+        "dataTime": "2026-12-29 14:00",
+        "pm10": 10,
+        "pm25": 8
+      },
+      {
+        "dataTime": "2026-12-29 15:00",
+        "pm10": 9,
+        "pm25": 5
+      },
+      {
+        "dataTime": "2026-12-29 16:00",
+        "pm10": 11,
+        "pm25": 7
+      },
+      {
+        "dataTime": "2026-12-29 17:00",
+        "pm10": 11,
+        "pm25": 6
+      }
+    ]
+  },
+  "lightning": {
+    "queryTime": "2026-12-29 17:04",
+    "timeLabel": "17:04",
+    "lgtType": 1,
+    "resultCode": "03",
+    "noData": true,
+    "count": 0,
+    "within50kmCount": 0,
+    "within30kmCount": 0,
+    "within10kmCount": 0,
+    "nearestKm": null,
+    "status": "safe",
+    "statusText": "안전",
+    "message": "반경 50km 내 지면 낙뢰 없음",
+    "strikes": [],
+    "totalCount": null
+  }
+}

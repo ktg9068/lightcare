@@ -1719,6 +1719,24 @@
     #viewDust > .foot { grid-column: 1 / -1; }
   }
 
+  /* ---------- v4: LIVE 실측 연동 배지 · 복귀 필 ---------- */
+  .live-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 7px; border-radius: 999px; background: rgba(16, 185, 129, .14); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .5), 0 0 14px -3px rgba(52, 211, 153, .65); color: #A7F3D0; font-size: 10.5px; font-weight: 800; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; vertical-align: middle; }
+  .live-badge i { width: 6px; height: 6px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .2), 0 0 9px rgba(52, 211, 153, .95); animation: liveGreenPulse 2.2s ease-in-out infinite; flex-shrink: 0; }
+  @keyframes liveGreenPulse { 0%, 100% { opacity: 1; box-shadow: 0 0 0 3px rgba(52, 211, 153, .22), 0 0 9px rgba(52, 211, 153, .95); } 50% { opacity: .65; box-shadow: 0 0 0 5px rgba(52, 211, 153, .06), 0 0 13px rgba(52, 211, 153, .5); } }
+  .live-return { appearance: none; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; padding: 2px 9px; min-height: 24px; border-radius: 999px; border: 0; background: rgba(52, 211, 153, .16); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .55); color: #A7F3D0; font-size: 10.5px; font-weight: 800; line-height: 1.25; white-space: nowrap; vertical-align: middle; }
+  .live-return:hover { background: rgba(52, 211, 153, .28); }
+  .live-return:active { transform: scale(.96); }
+  .live-return-note { font-size: 10.5px; font-weight: 700; color: var(--amber); }
+  .live-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .live-slot { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .live-sub-note { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+  .demo-badge.live { box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .55), 0 0 20px -8px rgba(52, 211, 153, .8); }
+  .demo-badge.live i { background: #34D399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .22), 0 0 10px rgba(52, 211, 153, .9); animation-name: liveGreenPulse; }
+  .ds-poll-grid.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 560px) { .ds-poll-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .lt-scn-head { flex-wrap: wrap; row-gap: 4px; }
+  @media (prefers-reduced-motion: reduce) { .live-badge i, .demo-badge.live i { animation: none; } }
+
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -1730,7 +1748,7 @@
   <header class="head" id="appHead">
     <div class="head-main">
       <div class="head-top">
-        <span class="demo-badge"><i></i>시연용 가상 데이터 (실물 연결 전)</span>
+        <span class="demo-badge" id="demoBadge"><i></i>시연용 가상 데이터 (실물 연결 전)</span>
         <span class="head-view" id="headView">통합 관제</span>
       </div>
       <h1>스마트 조명 통합 모니터링</h1>
@@ -1853,7 +1871,7 @@
         <div class="sec-head">
           <div>
             <h2 id="weatherTitle">기상청 낙뢰 경보 · SPD</h2>
-            <p class="sec-sub">낙뢰 레이더 반경 50km (5분 주기) · 국내 KS 2P SPD 원격 접점</p>
+            <p class="sec-sub" id="wxSub">낙뢰 레이더 반경 50km (5분 주기) · 국내 KS 2P SPD 원격 접점</p>
           </div>
         </div>
         <div id="weatherBody"></div>
@@ -1863,7 +1881,7 @@
         <div class="sec-head">
           <div>
             <h2 id="dustTitle">에어코리아 미세먼지 신호등</h2>
-            <p class="sec-sub">동춘 측정소 · 4단계 색상 신호 · 시연용 가상 데이터</p>
+            <p class="sec-sub" id="dustSub">동춘 측정소 · 4단계 색상 신호 · 시연용 가상 데이터</p>
           </div>
           <span class="tag info" id="dustTag"><i class="dot"></i>좋음</span>
         </div>
@@ -1940,7 +1958,7 @@
     </div>
   </div>
 
-  <footer class="foot">
+  <footer class="foot" id="mainFoot">
     <b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>
     모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)
   </footer>
@@ -2017,7 +2035,7 @@
       <div class="aq-line">
         <span class="aq-val" id="aqVal"></span>
         <span class="tag info" id="aqTag">좋음</span>
-        <span class="aq-src">에어코리아 · 동춘 측정소 (시연 예시값)</span>
+        <span class="aq-src" id="aqSrc">에어코리아 · 동춘 측정소 (시연 예시값)</span>
       </div>
       <div class="aq-pm" id="aqPm"></div>
     </div>
@@ -2127,6 +2145,7 @@
   <section class="lt-scn" aria-labelledby="ltScnTitle">
     <div class="lt-scn-head">
       <h2 id="ltScnTitle">영업 시연 시나리오</h2>
+      <span class="live-slot" id="ltLiveSlot"></span>
       <span class="lt-scn-now" id="ltScnNow">현재 시나리오: 맑음(정상)</span>
     </div>
     <div class="lt-scn-opts" id="ltScenarios" role="group" aria-label="낙뢰 시연 시나리오 전환">
@@ -2247,7 +2266,7 @@
     </ol>
   </section>
 
-  <footer class="foot">
+  <footer class="foot" id="ltFoot">
     <b>기상청_낙뢰관측자료 조회서비스</b> 규격 기반 시연 · 실제 기상청 API 직접 호출 없음<br>
     101~104동 KS 2P SPD 원격 접점 · 모든 수치는 시연용 가상 데이터입니다
   </footer>
@@ -2258,6 +2277,7 @@
   <section class="lt-scn ds-scn" id="dsStageSec" aria-labelledby="dsScnTitle">
     <div class="lt-scn-head">
       <h2 id="dsScnTitle">미세먼지 4단계 시나리오·시연</h2>
+      <span class="live-slot" id="dsLiveSlot"></span>
       <span class="lt-scn-now" id="dsScnNow">현재: 좋음 (파랑) · PM10 11 · PM2.5 6 ㎍/㎥</span>
     </div>
     <div class="ds-stages" id="dsStages" role="group" aria-label="미세먼지 등급 시나리오 — 변경 즉시 메인 카드·DMX 색상 연동">
@@ -2284,7 +2304,7 @@
     <div class="sec-head">
       <div>
         <h2 id="dsGaugeTitle">PM10 · PM2.5 실시간 수치</h2>
-        <p class="sec-sub">에어코리아 동춘 측정소 · 매시간 정시 갱신 · 시연용 가상 데이터</p>
+        <p class="sec-sub" id="dsGaugeSub">에어코리아 동춘 측정소 · 매시간 정시 갱신 · 시연용 가상 데이터</p>
       </div>
       <span class="tag info" id="dsGradeTag"><i class="dot"></i>좋음 · 1/4</span>
     </div>
@@ -2298,7 +2318,7 @@
         <h2 id="dsTrendTitle">24시간 미세먼지 추이</h2>
         <p class="sec-sub">최근 24시간 · PM10 막대 · PM2.5 선 · 현재 등급 색상</p>
       </div>
-      <span class="tag warn">시연용 가상 데이터</span>
+      <span class="tag warn" id="dsTrendTag">시연용 가상 데이터</span>
     </div>
     <div id="dsTrend"></div>
   </section>
@@ -2324,7 +2344,7 @@
     <div id="dsGuide"></div>
   </section>
 
-  <footer class="foot">
+  <footer class="foot" id="dustFoot">
     <b>에어코리아 미세먼지 신호등</b> · 동춘 측정소 · 4단계(좋음·보통·나쁨·매우 나쁨) · DMX512 색상 자동 연동<br>
     모든 수치는 시연용 가상 데이터입니다 (실물 연동 전)
   </footer>
@@ -2838,6 +2858,204 @@
     }
   })();
 
+  /* ---------- v4: live public data (AirKorea dust · KMA lightning) ---------- */
+  var live = null;         // parsed ./data/live.json (null when unavailable: file:// or single-file mini-app)
+  var liveActive = true;   // true = real measurements, false = demo preview while live data exists
+
+  function liveMode() {
+    if (!live || !live.dust) return 'none';
+    return liveActive ? 'live' : 'demo';
+  }
+  function liveDust() {
+    return (liveActive && live && live.dust) ? live.dust : null;
+  }
+  function curDustKey() {
+    var ld = liveDust();
+    if (ld && DUST[ld.gradeKey]) return ld.gradeKey;
+    return DUST[state.dust] ? state.dust : 'good';
+  }
+  function curDust() {
+    var key = curDustKey();
+    var base = DUST[key] || DUST.good;
+    var out = { key: key, label: base.label, colorName: base.colorName, hex: base.hex, rgb: base.rgb, tag: base.tag, pm10: base.pm10, pm25: base.pm25, live: false };
+    var ld = liveDust();
+    if (ld) {
+      out.live = true;
+      if (typeof ld.pm10 === 'number') out.pm10 = ld.pm10;
+      if (typeof ld.pm25 === 'number') out.pm25 = ld.pm25;
+    }
+    return out;
+  }
+  function liveLtScenario() {
+    var L = (live && live.lightning) ? live.lightning : {};
+    var strikes = [];
+    var src = L.strikes || [];
+    for (var i = 0; i < src.length; i++) {
+      var s = src[i] || {};
+      strikes.push({
+        km: typeof s.km === 'number' ? s.km : 0,
+        brg: typeof s.brg === 'number' ? s.brg : 0,
+        type: s.type === 'ic' ? 'ic' : 'cg',
+        ka: typeof s.ka === 'number' ? s.ka : 0,
+        ago: typeof s.ago === 'number' ? s.ago : 0
+      });
+    }
+    strikes.sort(function (a, b) { return a.km - b.km; });
+    var buckets = [0, 0, 0, 0, 0, 0];
+    for (var j = 0; j < strikes.length; j++) {
+      var ago = strikes[j].ago || 0;
+      var idx = 5 - Math.min(5, Math.floor(ago / 10));
+      if (idx < 0) idx = 0;
+      buckets[idx]++;
+    }
+    return { id: 'live', label: '실측 (KMA ' + (L.timeLabel || '-') + ')', cloud: null, move: null, buckets: buckets, strikes: strikes, live: true };
+  }
+  function curLtKey() {
+    return (liveActive && live && live.lightning) ? 'live' : state.lightning;
+  }
+  function curLt() {
+    if (liveActive && live && live.lightning) return liveLtScenario();
+    return LIGHTNING[state.lightning] || LIGHTNING.calm;
+  }
+
+  var DUST_SUB_DEMO = '동춘 측정소 · 4단계 색상 신호 · 시연용 가상 데이터';
+  var WX_SUB_DEMO = '낙뢰 레이더 반경 50km (5분 주기) · 국내 KS 2P SPD 원격 접점';
+  var DS_GAUGE_SUB_DEMO = '에어코리아 동춘 측정소 · 매시간 정시 갱신 · 시연용 가상 데이터';
+  var KMA_NOTE_DEMO = '가로축: 분 전(10분 구간 6개) · 세로축: 낙뢰 건수 — 실제 기상청 API를 직접 호출하지 않은 시연 예시값입니다';
+  var LT_RADAR_SUB_DEMO = '아파트 단지 중심 · 반경 50km · 10km 간격 동심원';
+  var HEAD_BADGE_DEMO = '시연용 가상 데이터 (실물 연결 전)';
+  var DUST_FOOT_DEMO = '<b>에어코리아 미세먼지 신호등</b> · 동춘 측정소 · 4단계(좋음·보통·나쁨·매우 나쁨) · DMX512 색상 자동 연동<br>모든 수치는 시연용 가상 데이터입니다 (실물 연동 전)';
+  var LT_FOOT_DEMO = '<b>기상청_낙뢰관측자료 조회서비스</b> 규격 기반 시연 · 실제 기상청 API 직접 호출 없음<br>101~104동 KS 2P SPD 원격 접점 · 모든 수치는 시연용 가상 데이터입니다';
+  var MAIN_FOOT_DEMO = '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)';
+
+  function liveBadgeHtml() {
+    var st = (live && live.station && live.station.name) || '동춘';
+    var tl = (live && live.dust && live.dust.timeLabel) || '-';
+    return '<span class="live-badge"><i></i>LIVE · 실측 연동 (' + esc(st) + ' ' + esc(tl) + ')</span>';
+  }
+  function liveReturnHtml() {
+    return '<span class="live-return-note">시연 미리보기 중</span><button type="button" class="live-return" data-act="live-return">↩ LIVE 복귀</button>';
+  }
+
+  function updateLiveChrome() {
+    var mode = liveMode();
+    var L = (live && live.lightning) ? live.lightning : null;
+    var badge = mode === 'live' ? liveBadgeHtml() : '';
+    var ret = mode === 'demo' ? liveReturnHtml() : '';
+
+    var dustSub = document.getElementById('dustSub');
+    if (dustSub) {
+      if (mode === 'live') dustSub.innerHTML = liveBadgeHtml();
+      else if (mode === 'demo') dustSub.innerHTML = '<span class="live-row">' + liveReturnHtml() + '</span>';
+      else dustSub.textContent = DUST_SUB_DEMO;
+    }
+    var wxSub = document.getElementById('wxSub');
+    if (wxSub) {
+      if (mode === 'live') {
+        wxSub.innerHTML = liveBadgeHtml() + ' <span class="live-sub-note">· KMA 낙뢰 ' + (L ? (L.within50kmCount || 0) : 0) + '건 · ' + esc((L && L.timeLabel) || '-') + ' 기준</span>';
+      } else if (mode === 'demo') {
+        wxSub.innerHTML = '<span class="live-row">' + liveReturnHtml() + '</span>';
+      } else wxSub.textContent = WX_SUB_DEMO;
+    }
+    var dsSlot = document.getElementById('dsLiveSlot');
+    if (dsSlot) dsSlot.innerHTML = badge || ret;
+    var ltSlot = document.getElementById('ltLiveSlot');
+    if (ltSlot) ltSlot.innerHTML = badge || ret;
+    var aqSrc = document.getElementById('aqSrc');
+    if (aqSrc) {
+      if (mode === 'live') aqSrc.innerHTML = liveBadgeHtml();
+      else if (mode === 'demo') aqSrc.innerHTML = '<button type="button" class="live-return" data-act="live-return">↩ LIVE 복귀</button>';
+      else aqSrc.textContent = '에어코리아 · 동춘 측정소 (시연 예시값)';
+    }
+
+    var dsGaugeSub = document.getElementById('dsGaugeSub');
+    if (dsGaugeSub) dsGaugeSub.textContent = mode === 'live'
+      ? ('에어코리아 동춘 측정소 · 매시간 정시 갱신 · 실측 ' + live.dust.dataTime + ' 기준 (LIVE)')
+      : DS_GAUGE_SUB_DEMO;
+    var dsTrendTag = document.getElementById('dsTrendTag');
+    if (dsTrendTag) {
+      if (mode === 'live') { dsTrendTag.className = 'tag ok'; dsTrendTag.innerHTML = '<i class="dot"></i>LIVE 실측 24시간'; }
+      else { dsTrendTag.className = 'tag warn'; dsTrendTag.textContent = '시연용 가상 데이터'; }
+    }
+    var ltKmaTag = document.getElementById('ltKmaTag');
+    if (ltKmaTag) {
+      if (mode === 'live') { ltKmaTag.className = 'tag ok'; ltKmaTag.innerHTML = '<i class="dot"></i>LIVE 실측 · ' + esc((L && L.timeLabel) || '-') + ' 기준'; }
+      else { ltKmaTag.className = 'tag warn'; ltKmaTag.textContent = '시연용 가상 데이터'; }
+    }
+    var kmaNote = document.getElementById('kmaNote');
+    if (kmaNote) {
+      kmaNote.textContent = mode === 'live'
+        ? ('가로축: 분 전(10분 구간 6개) · 세로축: 낙뢰 건수 — 기상청 낙뢰관측자료(getLgt) 실측 조회 결과 · 기준 ' + ((L && L.queryTime) || '-') + ' KST · 반경 50km 내 ' + ((L && L.within50kmCount) || 0) + '건')
+        : KMA_NOTE_DEMO;
+    }
+    var ltRadarSub = document.getElementById('ltRadarSub');
+    if (ltRadarSub) ltRadarSub.textContent = mode === 'live' ? '동춘 관측 기준점(인천 연수구) · 반경 50km · 10km 간격 동심원 · 실측' : LT_RADAR_SUB_DEMO;
+    var dustFoot = document.getElementById('dustFoot');
+    if (dustFoot) {
+      dustFoot.innerHTML = mode === 'live'
+        ? ('<b>에어코리아 미세먼지 신호등</b> · 동춘 측정소 실측 연동 (기준 ' + esc(live.dust.dataTime) + ', 매시간 자동 갱신) · 4단계(좋음·보통·나쁨·매우 나쁨) · DMX512 색상 자동 연동<br>PM10 · PM2.5 · O₃ · NO₂ · CO · SO₂ · KHAI 실측값 · 24시간 추이 실측 데이터')
+        : DUST_FOOT_DEMO;
+    }
+    var ltFoot = document.getElementById('ltFoot');
+    if (ltFoot) {
+      ltFoot.innerHTML = mode === 'live'
+        ? ('<b>기상청_낙뢰관측자료 조회서비스(getLgt)</b> 실측 연동 · 기준 ' + esc((L && L.queryTime) || '-') + ' KST · 지면낙뢰(lgtType=1) · 반경 50km 내 ' + ((L && L.within50kmCount) || 0) + '건<br>101~104동 KS 2P SPD 원격 접점 · 미세먼지·낙뢰 데이터는 매시간 자동 갱신됩니다')
+        : LT_FOOT_DEMO;
+    }
+    var mainFoot = document.getElementById('mainFoot');
+    if (mainFoot) {
+      mainFoot.innerHTML = mode === 'live'
+        ? '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>미세먼지 · 낙뢰는 공공데이터 실측 연동(LIVE), 설비 수치는 시연용 가상 데이터입니다'
+        : MAIN_FOOT_DEMO;
+    }
+    var db = document.getElementById('demoBadge');
+    if (db) {
+      if (mode === 'live') { db.className = 'demo-badge live'; db.innerHTML = '<i></i>실측 연동 중 · ' + esc(live.dust.dataTime) + ' 기준'; }
+      else { db.className = 'demo-badge'; db.innerHTML = '<i></i>' + HEAD_BADGE_DEMO; }
+    }
+    VIEW_META.dust.sub = mode === 'live'
+      ? ('에어코리아 동춘 측정소 실측 연동 · 기준 ' + live.dust.dataTime + ' · DMX512 색상 자동 연동')
+      : '에어코리아 동춘 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터';
+    VIEW_META.lightning.sub = mode === 'live'
+      ? ('기상청 낙뢰관측자료 실측 연동 · 기준 ' + ((L && L.queryTime) || '-') + ' KST · 101~104동 KS 2P SPD 원격 접점')
+      : '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점';
+    applyView();
+  }
+
+  function applyLive() {
+    updateLiveChrome();
+    renderKpis();
+    renderWeather();
+    renderLightning();
+    renderDustCard();
+    renderDmx();
+    renderHistory();
+  }
+  function liveReturn() {
+    if (!live) return;
+    liveActive = true;
+    applyLive();
+    toast('LIVE 실측 데이터로 복귀 — 동춘 ' + (live.dust.timeLabel || '') + ' 기준');
+  }
+  function loadLive() {
+    if (typeof fetch !== 'function') return;
+    var url = './data/live.json?t=' + Date.now();
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r || !r.ok) return null;
+      return r.json();
+    }).then(function (data) {
+      if (!data || typeof data !== 'object' || !data.dust || typeof data.dust.pm10 !== 'number' || typeof data.dust.pm25 !== 'number') return;
+      if (!data.dust.gradeKey || !DUST[data.dust.gradeKey]) {
+        var g = data.dust.pm10 <= 30 ? 'good' : data.dust.pm10 <= 80 ? 'moderate' : data.dust.pm10 <= 150 ? 'bad' : 'verybad';
+        data.dust.gradeKey = g;
+      }
+      if (!data.dust.timeLabel) data.dust.timeLabel = String(data.dust.dataTime || '').split(' ').pop() || '-';
+      live = data;
+      liveActive = true;
+      applyLive();
+    }).catch(function () { /* offline / file:// / single-file mini-app: demo data fallback */ });
+  }
+
   function countSmps() {
     var ok = 0, fault = 0, list = [];
     BUILDINGS.forEach(function (b) {
@@ -2941,17 +3159,19 @@
       else setKpi('kpiSpd', '정상', '4대 모두 정상 · KS 2P SPD', 'ok', true, 'ok');
     }
 
+    var liveNow = liveMode() === 'live';
     if (state.pkg === 'basic') {
       setKpi('kpiWx', '미연동', '낙뢰: 스탠다드 · 미세먼지: 프리미엄', '', true, '');
     } else if (state.pkg === 'standard') {
       var w1 = kpiWxInfo();
-      setKpi('kpiWx', w1.label, w1.sub + ' · KMA 낙뢰 시연', w1.tone, true, w1.dot);
+      setKpi('kpiWx', w1.label, w1.sub + (liveNow ? ' · KMA 실측' : ' · KMA 낙뢰 시연'), w1.tone, true, w1.dot);
     } else {
-      var d = DUST[state.dust];
+      var d = curDust();
+      var dk = curDustKey();
       var w2 = kpiWxInfo();
-      var dustBad = (state.dust === 'bad' || state.dust === 'verybad');
+      var dustBad = (dk === 'bad' || dk === 'verybad');
       var tone = w2.tone, dot = w2.dot;
-      if (dustBad) { tone = 'bad'; dot = state.dust === 'verybad' ? 'bad' : 'warn'; }
+      if (dustBad) { tone = 'bad'; dot = dk === 'verybad' ? 'bad' : 'warn'; }
       setKpi('kpiWx', w2.label + ' · ' + d.label, w2.sub + ' · PM10 ' + d.pm10 + ' (' + d.label + ')', tone, true, dot);
     }
   }
@@ -3971,6 +4191,13 @@
   function lightningStage() {
     var sp = spdStats();
     if (sp.tripped) return { label: 'SPD 트립', tone: 'bad', badge: 'SPD 트립' };
+    if (liveActive && live && live.lightning) {
+      var lst = live.lightning.status;
+      if (lst === 'alarm') return { label: '경보', tone: 'bad', badge: '경보 · 실측' };
+      if (lst === 'warn') return { label: '주의', tone: 'warn', badge: '주의 · 실측' };
+      if (lst === 'unknown') return { label: '확인 중', tone: '', badge: '확인 중' };
+      return { label: '안전', tone: 'ok', badge: '안전' };
+    }
     if (state.lightning === 'warn') return { label: '주의', tone: 'warn', badge: '주의 · 30km 접근' };
     if (state.lightning === 'alarm') return { label: '경보', tone: 'bad', badge: '경보 · 10km' };
     if (state.lightning === 'trip') return { label: '경보', tone: 'bad', badge: '경보 · 근접 낙뢰' };
@@ -3978,19 +4205,36 @@
   }
 
   function kpiWxInfo() {
-    var scn = LIGHTNING[state.lightning] || LIGHTNING.calm;
     var sp = spdStats();
+    var lk = curLtKey();
+    var scn = curLt();
     var nearest = scnNearest(scn);
+    if (liveActive && live && live.lightning) {
+      var L = live.lightning;
+      if (sp.tripped) {
+        return { label: 'SPD 트립', sub: '반경 50km 낙뢰 ' + (L.within50kmCount || 0) + '건 · ' + sp.rep.join('·') + ' 교체 필요', tone: 'bad', dot: 'bad' };
+      }
+      if (L.status === 'alarm') {
+        return { label: '낙뢰 경보', sub: '10km 내 낙뢰 ' + (L.within10kmCount || 0) + '건 · 최근접 ' + L.nearestKm + 'km', tone: 'bad', dot: 'bad' };
+      }
+      if (L.status === 'warn') {
+        return { label: '낙뢰 주의', sub: '반경 50km 낙뢰 ' + (L.within50kmCount || 0) + '건 · 최근접 ' + L.nearestKm + 'km', tone: 'warn', dot: 'warn' };
+      }
+      if (L.status === 'unknown') {
+        return { label: '안전', sub: '기상청 낙뢰 자료 일시 조회 불가', tone: 'ok', dot: 'ok' };
+      }
+      return { label: '안전', sub: '반경 50km 낙뢰 0건 · KS SPD 4동 정상', tone: 'ok', dot: 'ok' };
+    }
     if (sp.tripped) {
       return { label: 'SPD 트립', sub: '반경 50km 낙뢰 ' + scn.strikes.length + '건 · ' + sp.rep.join('·') + ' 교체 필요', tone: 'bad', dot: 'bad' };
     }
-    if (state.lightning === 'warn') {
+    if (lk === 'warn') {
       return { label: '낙뢰 주의', sub: '뇌운 30km 접근 · 낙뢰 ' + scn.strikes.length + '건', tone: 'warn', dot: 'warn' };
     }
-    if (state.lightning === 'alarm') {
+    if (lk === 'alarm') {
       return { label: '낙뢰 경보', sub: '10km 내 낙뢰 ' + scn.buckets[5] + '건 · 최근접 ' + nearest + 'km', tone: 'bad', dot: 'bad' };
     }
-    if (state.lightning === 'trip') {
+    if (lk === 'trip') {
       return { label: '낙뢰 경보', sub: '근접 낙뢰 ' + scn.buckets[5] + '건 · 최근접 ' + nearest + 'km', tone: 'bad', dot: 'bad' };
     }
     return { label: '안전', sub: '반경 50km 낙뢰 없음 · KS SPD 4동 정상', tone: 'ok', dot: 'ok' };
@@ -4045,7 +4289,7 @@
 
   function miniRadarSvg(scn) {
     var g = MINI_RADAR;
-    var scnName = (LIGHTNING[state.lightning] || LIGHTNING.calm).label;
+    var scnName = curLt().label;
     return '<svg class="lt-mini-svg" id="miniRadar" viewBox="0 0 120 120" role="img" aria-label="낙뢰 레이더 미니 표시 — 현재 ' + esc(scnName) + '">' +
       '<defs>' +
         '<radialGradient id="mrBg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#132B52"/><stop offset=".7" stop-color="#0B1A33"/><stop offset="1" stop-color="#060C18"/></radialGradient>' +
@@ -4069,19 +4313,19 @@
   }
 
   function summarizeLightning() {
-    var scn = LIGHTNING[state.lightning] || LIGHTNING.calm;
+    var scn = curLt();
     var sp = spdStats();
     var nearest = scnNearest(scn);
     var spdPart = sp.tripped
       ? ('KS SPD ' + sp.ok + '동 정상 · ' + sp.rep.join('·') + ' 교체 필요')
       : 'KS SPD 4동 정상';
-    return '반경 50km 낙뢰 ' + scn.strikes.length + '건' + (nearest != null ? ' (최근접 ' + nearest + 'km)' : '') + ' · ' + spdPart + ' · KMA 연동 시연';
+    return '반경 50km 낙뢰 ' + scn.strikes.length + '건' + (nearest != null ? ' (최근접 ' + nearest + 'km)' : '') + ' · ' + spdPart + (scn.live ? ' · KMA 실측' : ' · KMA 연동 시연');
   }
 
   function renderWeather() {
     var el = document.getElementById('weatherBody');
     if (!el) return;
-    var scn = LIGHTNING[state.lightning] || LIGHTNING.calm;
+    var scn = curLt();
     var stage = lightningStage();
     var dots = '';
     BUILDINGS.forEach(function (b) {
@@ -4174,26 +4418,39 @@
   }
 
   function stageSubText(scn, stage) {
-    if (state.lightning === 'calm') {
+    if (liveActive && live && live.lightning) {
+      var L = live.lightning;
+      var repL = spdReplaceList();
+      if (L.status === 'alarm') return '10km 내 낙뢰 ' + (L.within10kmCount || 0) + '건 · 최근접 ' + L.nearestKm + 'km';
+      if (L.status === 'warn') return '반경 50km 낙뢰 ' + (L.within50kmCount || 0) + '건 · 최근접 ' + L.nearestKm + 'km';
+      if (L.status === 'unknown') return '기상청 낙뢰 자료 일시 조회 불가';
+      return repL.length ? (repL.join('·') + ' 교체 필요') : '반경 50km 낙뢰 0건';
+    }
+    var lk = curLtKey();
+    if (lk === 'calm') {
       var repC = spdReplaceList();
       return repC.length ? (repC.join('·') + ' 교체 필요') : '반경 50km 낙뢰 없음';
     }
-    if (state.lightning === 'warn') return '뇌운 ' + scn.cloud.km + 'km 접근';
-    if (state.lightning === 'alarm') return '10km 내 낙뢰 ' + scn.buckets[5] + '건';
+    if (lk === 'warn') return '뇌운 ' + scn.cloud.km + 'km 접근';
+    if (lk === 'alarm') return '10km 내 낙뢰 ' + scn.buckets[5] + '건';
     var rep = spdReplaceList();
     var nearest = scnNearest(scn);
     return rep.length ? ('근접 낙뢰 ' + nearest + 'km · ' + rep.join('·') + ' 교체 필요') : ('근접 낙뢰 ' + nearest + 'km · SPD 4동 정상');
   }
 
   function renderLightning() {
-    var scn = LIGHTNING[state.lightning] || LIGHTNING.calm;
+    var scn = curLt();
+    var lk = curLtKey();
+    var liveNow = !!(liveActive && live && live.lightning);
     var stage = lightningStage();
     var btns = document.querySelectorAll('#ltScenarios [data-scn]');
     for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-scn') === state.lightning ? 'true' : 'false');
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-scn') === lk ? 'true' : 'false');
     }
     var nowEl = document.getElementById('ltScnNow');
-    if (nowEl) nowEl.textContent = '현재 시나리오: ' + scn.label;
+    if (nowEl) nowEl.textContent = liveNow
+      ? ('현재: 실측 연동 · KMA 낙뢰 ' + (live.lightning.within50kmCount || 0) + '건 (' + (live.lightning.timeLabel || '-') + ' 기준)')
+      : '현재 시나리오: ' + scn.label;
     var rt = document.getElementById('ltRadarTag');
     if (rt) { rt.className = 'tag ' + stage.tone; rt.textContent = stage.label; }
     var cl = document.getElementById('lrClouds');
@@ -4217,9 +4474,13 @@
     if (ssEl) ssEl.textContent = stageSubText(scn, stage);
     var mv = document.getElementById('ltMove');
     if (mv) {
-      mv.textContent = scn.cloud
-        ? ('뇌운 ' + brgName(scn.cloud.brg) + ' ' + scn.cloud.km + 'km 지점 · 이동 ' + scn.move.text + ' ' + scn.move.speed + 'km/h (' + scn.move.state + ')')
-        : '반경 50km 내 뇌운 없음 — 낙뢰 관측 0건';
+      if (scn.live) {
+        mv.textContent = (live.lightning.message || '반경 50km 내 지면 낙뢰 없음') + ' · 기준 ' + (live.lightning.queryTime || '-') + ' KST';
+      } else {
+        mv.textContent = scn.cloud
+          ? ('뇌운 ' + brgName(scn.cloud.brg) + ' ' + scn.cloud.km + 'km 지점 · 이동 ' + scn.move.text + ' ' + scn.move.speed + 'km/h (' + scn.move.state + ')')
+          : '반경 50km 내 뇌운 없음 — 낙뢰 관측 0건';
+      }
     }
     renderKma(scn);
     renderSpdCards();
@@ -4228,6 +4489,8 @@
   function setScenario(id) {
     if (!LIGHTNING[id]) return;
     var scn = LIGHTNING[id];
+    var wasLive = !!(liveActive && live);
+    if (wasLive) { liveActive = false; updateLiveChrome(); }
     var changed = state.lightning !== id;
     if (changed) {
       state.lightning = id;
@@ -4245,8 +4508,8 @@
       addLog({ b: '단지 전체', dev: '기상청 낙뢰 API', msg: '근접 낙뢰 감지 — 최근접 ' + scnNearest(scn) + 'km · 10분 ' + scn.buckets[5] + '건 (경보)', status: '경보' });
     }
     renderWeather(); renderLightning(); renderKpis(); renderHistory(); renderBuildings(); renderPanel();
-    if (state.spd[SPD_TRIP_TARGET] !== 'ok') toast('시나리오: 근접 낙뢰 + SPD 트립 — ' + byId(SPD_TRIP_TARGET).name + ' SPD 교체 필요');
-    else toast('시나리오: ' + scn.label);
+    if (state.spd[SPD_TRIP_TARGET] !== 'ok') toast((wasLive ? '시연 미리보기: ' : '시나리오: ') + '근접 낙뢰 + SPD 트립 — ' + byId(SPD_TRIP_TARGET).name + ' SPD 교체 필요');
+    else toast((wasLive ? '시연 미리보기: ' : '시나리오: ') + scn.label);
   }
 
   function recoverSpd(id) {
@@ -4265,8 +4528,9 @@
   function renderDustCard() {
     var el = document.getElementById('dustBody');
     if (!el) return;
-    var d = DUST[state.dust] || DUST.good;
-    var idx = DUST_KEYS.indexOf(state.dust);
+    var d = curDust();
+    var dKey = d.key;
+    var idx = DUST_KEYS.indexOf(dKey);
     if (idx < 0) idx = 0;
     var frac = Math.min(1, Math.max(0, d.pm10 / 160));
     var arcLen = Math.max(4, frac * 100);
@@ -4291,7 +4555,7 @@
       labels += '<span class="' + (i === idx ? 'on' : '') + '" style="--c:' + DUST_TEXT[k] + '">' + DUST[k].label + '</span>';
     });
     var pct = 12.5 + idx * 25;
-    el.innerHTML = '<div class="dust-card" data-grade="' + state.dust + '">' +
+    el.innerHTML = '<div class="dust-card" data-grade="' + dKey + '">' +
       '<div class="dust-top">' +
         '<div class="dust-gauge">' +
           '<svg class="dust-gauge-svg" viewBox="0 0 140 92" role="img" aria-label="PM10 ' + d.pm10 + ' 마이크로그램 세제곱미터, ' + d.label + ' — 4단계 중 ' + (idx + 1) + '단계">' +
@@ -4304,7 +4568,7 @@
           '</svg>' +
         '</div>' +
         '<div class="dust-info">' +
-          '<div class="dust-grade-row"><i class="dust-grade-dot" style="--c:' + d.hex + '"></i><b style="color:' + DUST_TEXT[state.dust] + '">' + d.label + '</b><span>' + (idx + 1) + '/4 단계</span></div>' +
+          '<div class="dust-grade-row"><i class="dust-grade-dot" style="--c:' + d.hex + '"></i><b style="color:' + DUST_TEXT[dKey] + '">' + d.label + '</b><span>' + (idx + 1) + '/4 단계</span></div>' +
           '<div class="dust-pm25"><span class="dust-pm25-k">PM2.5</span><b>' + d.pm25 + '</b><em>㎍/㎥</em></div>' +
           syncHtml +
         '</div>' +
@@ -4382,16 +4646,38 @@
     '</div>';
   }
 
-  function dsTrendHtml(d, key) {
+  function dsTrendHtml(d, key, hourly) {
     var L = 44, R = 588, T = 16, B = 188;
-    var pm10 = [], pm25 = [];
-    for (var i = 0; i < 24; i++) {
-      var k = i === 23 ? 1 : DS_TREND_SHAPE[i];
-      pm10.push(Math.max(1, Math.round(d.pm10 * k)));
-      pm25.push(Math.max(1, Math.round(d.pm25 * k)));
+    var pm10 = [], pm25 = [], xlabels = [];
+    var hasReal = !!(hourly && hourly.length);
+    if (hasReal) {
+      var src = hourly.slice(-24);
+      var pad = 24 - src.length;
+      var i0;
+      for (i0 = 0; i0 < pad; i0++) { pm10.push(null); pm25.push(null); xlabels.push(''); }
+      for (i0 = 0; i0 < src.length; i0++) {
+        var rec = src[i0] || {};
+        pm10.push(typeof rec.pm10 === 'number' ? rec.pm10 : null);
+        pm25.push(typeof rec.pm25 === 'number' ? rec.pm25 : null);
+        var hh = String(rec.dataTime || '').split(' ')[1] || '';
+        hh = hh.split(':')[0];
+        if (hh === '24') hh = '00';
+        xlabels.push(hh ? (hh + '시') : '');
+      }
+    } else {
+      for (var i = 0; i < 24; i++) {
+        var k = i === 23 ? 1 : DS_TREND_SHAPE[i];
+        pm10.push(Math.max(1, Math.round(d.pm10 * k)));
+        pm25.push(Math.max(1, Math.round(d.pm25 * k)));
+      }
+      pm10[23] = d.pm10; pm25[23] = d.pm25;
     }
-    pm10[23] = d.pm10; pm25[23] = d.pm25;
-    var mx = Math.max.apply(null, pm10.concat(pm25));
+    var vals = [];
+    for (var n = 0; n < 24; n++) {
+      if (pm10[n] != null) vals.push(pm10[n]);
+      if (pm25[n] != null) vals.push(pm25[n]);
+    }
+    var mx = vals.length ? Math.max.apply(null, vals) : 10;
     var step = mx <= 20 ? 5 : (mx <= 60 ? 10 : (mx <= 120 ? 25 : 50));
     var top = Math.ceil((mx * 1.1) / step) * step;
     var slot = (R - L) / 24;
@@ -4402,33 +4688,59 @@
       s += '<line class="ds-tr-grid" x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + R + '" y2="' + gy.toFixed(1) + '"/>' +
         '<text class="ds-tr-tick" x="' + (L - 6) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' + v + '</text>';
     }
-    var pts = [];
+    var seg = [];
+    var segLines = [];
     for (var b = 0; b < 24; b++) {
       var cx = L + slot * (b + 0.5);
       var bw = slot * 0.5;
-      var by = yv(pm10[b]);
-      s += '<rect class="ds-tr-bar' + (b === 23 ? ' now' : '') + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (B - by).toFixed(1) + '" rx="2.5"/>';
-      pts.push(cx.toFixed(1) + ',' + yv(pm25[b]).toFixed(1));
+      if (pm10[b] != null) {
+        var by = yv(pm10[b]);
+        s += '<rect class="ds-tr-bar' + (b === 23 ? ' now' : '') + '" x="' + (cx - bw / 2).toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0, B - by).toFixed(1) + '" rx="2.5"/>';
+      }
+      if (pm25[b] != null) {
+        seg.push(cx.toFixed(1) + ',' + yv(pm25[b]).toFixed(1));
+      } else if (seg.length) {
+        if (seg.length > 1) segLines.push(seg.join(' '));
+        seg = [];
+      }
     }
-    s += '<polyline class="ds-tr-line" points="' + pts.join(' ') + '"/>';
+    if (seg.length > 1) segLines.push(seg.join(' '));
+    for (var sl = 0; sl < segLines.length; sl++) s += '<polyline class="ds-tr-line" points="' + segLines[sl] + '"/>';
     for (var c = 0; c < 24; c++) {
+      if (pm25[c] == null) continue;
       var ccx = L + slot * (c + 0.5);
       s += '<circle class="ds-tr-dot' + (c === 23 ? ' now' : '') + '" cx="' + ccx.toFixed(1) + '" cy="' + yv(pm25[c]).toFixed(1) + '" r="' + (c === 23 ? 4 : 2.2) + '"/>';
     }
-    [[0, '23h 전'], [6, '18h 전'], [12, '12h 전'], [18, '6h 전'], [23, '지금']].forEach(function (lb) {
-      s += '<text class="ds-tr-x" x="' + (L + slot * (lb[0] + 0.5)).toFixed(1) + '" y="' + (B + 20) + '" text-anchor="middle">' + lb[1] + '</text>';
-    });
+    if (hasReal) {
+      var firstValid = 0;
+      while (firstValid < 23 && pm10[firstValid] == null && pm25[firstValid] == null) firstValid++;
+      var used = {};
+      for (var q = 0; q < 5; q++) {
+        var idx = Math.round(firstValid + (23 - firstValid) * q / 4);
+        if (used[idx]) continue;
+        used[idx] = true;
+        var lb = xlabels[idx] || (idx === 23 ? '지금' : '');
+        if (!lb) continue;
+        s += '<text class="ds-tr-x" x="' + (L + slot * (idx + 0.5)).toFixed(1) + '" y="' + (B + 20) + '" text-anchor="middle">' + lb + '</text>';
+      }
+    } else {
+      [[0, '23h 전'], [6, '18h 전'], [12, '12h 전'], [18, '6h 전'], [23, '지금']].forEach(function (lb) {
+        s += '<text class="ds-tr-x" x="' + (L + slot * (lb[0] + 0.5)).toFixed(1) + '" y="' + (B + 20) + '" text-anchor="middle">' + lb[1] + '</text>';
+      });
+    }
     s += '</svg>';
-    s += '<div class="ds-tr-legend"><span><i class="bar" style="background:' + d.hex + '"></i>PM10 막대</span><span><i class="line" style="background:' + DUST_TEXT[key] + '"></i>PM2.5 선</span><span class="ds-tr-now">지금 <b>' + d.pm10 + '</b> · <b>' + d.pm25 + '</b> ㎍/㎥</span></div>';
-    s += '<p class="ds-tr-note">가로축: 최근 24시간(매시간 정시) · 세로축: 농도 ㎍/㎥ · 시연용 가상 데이터</p>';
+    s += '<div class="ds-tr-legend"><span><i class="bar" style="background:' + d.hex + '"></i>PM10 막대</span><span><i class="line" style="background:' + DUST_TEXT[key] + '"></i>PM2.5 선</span><span class="ds-tr-now">' + (hasReal ? ('실측 <b>' + d.pm10 + '</b> · <b>' + d.pm25 + '</b> ㎍/㎥') : ('지금 <b>' + d.pm10 + '</b> · <b>' + d.pm25 + '</b> ㎍/㎥')) + '</span></div>';
+    s += '<p class="ds-tr-note">가로축: 최근 24시간(매시간 정시) · 세로축: 농도 ㎍/㎥ · ' + (hasReal ? ('에어코리아 동춘 측정소 실측 (' + d.dataTime + ' 기준)') : '시연용 가상 데이터') + '</p>';
     return s;
   }
 
   function renderDustView() {
     var root = document.getElementById('viewDust');
     if (!root) return;
-    var key = DUST[state.dust] ? state.dust : 'good';
-    var d = DUST[key];
+    var key = curDustKey();
+    var d = curDust();
+    var ldNow = liveDust();
+    if (ldNow && ldNow.dataTime) d.dataTime = ldNow.dataTime;
     var idx = DUST_KEYS.indexOf(key);
     var manual = state.dmxMode === 'manual';
     var tc = DUST_TEXT[key];
@@ -4436,7 +4748,9 @@
     var gu = DS_GUIDE[key];
 
     var now = document.getElementById('dsScnNow');
-    if (now) now.textContent = '현재: ' + d.label + ' (' + d.colorName + ') · PM10 ' + d.pm10 + ' · PM2.5 ' + d.pm25 + ' ㎍/㎥';
+    if (now) now.textContent = ldNow
+      ? ('현재: 실측 ' + d.label + ' (' + d.colorName + ') · PM10 ' + d.pm10 + ' · PM2.5 ' + d.pm25 + ' ㎍/㎥ · 동춘 ' + (ldNow.timeLabel || '-') + ' 기준')
+      : ('현재: ' + d.label + ' (' + d.colorName + ') · PM10 ' + d.pm10 + ' · PM2.5 ' + d.pm25 + ' ㎍/㎥');
     var stBtns = document.querySelectorAll('#dsStages [data-grade]');
     for (var i = 0; i < stBtns.length; i++) stBtns[i].setAttribute('aria-pressed', stBtns[i].getAttribute('data-grade') === key ? 'true' : 'false');
 
@@ -4450,16 +4764,25 @@
     }
     var pEl = document.getElementById('dsPoll');
     if (pEl) {
-      var pv = DS_POLL_VAL[key];
       var ph = '';
-      DS_POLL_META.forEach(function (m, j) {
-        ph += '<div class="ds-poll-item"><span class="ds-poll-k">' + m.k + ' <small>' + m.name + '</small></span><b class="ds-poll-v">' + pv[j] + '<small> ' + m.u + '</small></b></div>';
-      });
-      pEl.innerHTML = '<div class="ds-poll-head"><h3>대기오염물질 4종</h3><span>동춘 측정소 · 매시간 정시 갱신 · 시연용 가상 데이터</span></div><div class="ds-poll-grid">' + ph + '</div>';
+      if (ldNow) {
+        var lv = [ldNow.o3Text || '-', ldNow.no2Text || '-', ldNow.coText || '-', ldNow.so2Text || '-'];
+        DS_POLL_META.forEach(function (m, j) {
+          ph += '<div class="ds-poll-item"><span class="ds-poll-k">' + m.k + ' <small>' + m.name + '</small></span><b class="ds-poll-v">' + esc(lv[j]) + '<small> ' + m.u + '</small></b></div>';
+        });
+        ph += '<div class="ds-poll-item"><span class="ds-poll-k">KHAI <small>통합대기환경지수</small></span><b class="ds-poll-v">' + (ldNow.khai != null ? ldNow.khai : '-') + '<small> ' + esc(ldNow.khaiGradeText || '-') + '</small></b></div>';
+        pEl.innerHTML = '<div class="ds-poll-head"><h3>대기오염물질 4종 · KHAI</h3><span>동춘 측정소 실측 · ' + esc(ldNow.dataTime || '-') + ' 기준 · 매시간 정시 갱신</span></div><div class="ds-poll-grid five">' + ph + '</div>';
+      } else {
+        var pv = DS_POLL_VAL[key];
+        DS_POLL_META.forEach(function (m, j) {
+          ph += '<div class="ds-poll-item"><span class="ds-poll-k">' + m.k + ' <small>' + m.name + '</small></span><b class="ds-poll-v">' + pv[j] + '<small> ' + m.u + '</small></b></div>';
+        });
+        pEl.innerHTML = '<div class="ds-poll-head"><h3>대기오염물질 4종</h3><span>동춘 측정소 · 매시간 정시 갱신 · 시연용 가상 데이터</span></div><div class="ds-poll-grid">' + ph + '</div>';
+      }
     }
 
     var tEl = document.getElementById('dsTrend');
-    if (tEl) tEl.innerHTML = dsTrendHtml(d, key);
+    if (tEl) tEl.innerHTML = dsTrendHtml(d, key, (ldNow && ldNow.hourly && ldNow.hourly.length) ? ldNow.hourly : null);
 
     var mTag = document.getElementById('dsDmxTag');
     if (mTag) { mTag.className = 'tag ' + (manual ? 'warn' : 'info'); mTag.textContent = manual ? '수동 제어 중' : '자동 연동 중'; }
@@ -4572,7 +4895,7 @@
     var dim = state.dim / 100;
     var fx = state.dmxFx;
     var manual = state.dmxMode === 'manual';
-    var dust = DUST[state.dust].rgb;
+    var dust = curDust().rgb;
     var pal = paletteRgb();
     var m = pal.length;
     var cols, i, c, r, g, b;
@@ -4790,7 +5113,8 @@
   }
 
   function renderDmx() {
-    var d = DUST[state.dust];
+    var d = curDust();
+    var dKey = d.key;
     var manual = state.dmxMode === 'manual';
 
     var aqTag = document.getElementById('aqTag');
@@ -4801,7 +5125,7 @@
 
     var dustBtns = document.querySelectorAll('#dustOpts [data-grade]');
     for (var i = 0; i < dustBtns.length; i++) {
-      dustBtns[i].setAttribute('aria-pressed', dustBtns[i].getAttribute('data-grade') === state.dust ? 'true' : 'false');
+      dustBtns[i].setAttribute('aria-pressed', dustBtns[i].getAttribute('data-grade') === dKey ? 'true' : 'false');
     }
     var modeBtns = document.querySelectorAll('#dmxMode [data-mode]');
     for (var j = 0; j < modeBtns.length; j++) {
@@ -4883,11 +5207,11 @@
   }
   function statusBriefText() {
     if (state.dmxMode === 'manual') return '수동 · ' + fxBriefText();
-    var d = DUST[state.dust];
+    var d = curDust();
     return '자동 · 미세먼지 ' + d.label + ' (' + d.colorName + ') · ' + fxBriefText();
   }
   function renderDmxBrief() {
-    var d = DUST[state.dust];
+    var d = curDust();
     var manual = state.dmxMode === 'manual';
     var dotCol = manual ? (normHex(state.palette[0]) || '#FFC98A') : d.hex;
     var brief = statusBriefText();
@@ -4909,7 +5233,9 @@
   function setDust(g) {
     if (!DUST[g]) return;
     var wasAuto = state.dmxMode === 'auto';
-    if (state.dust === g && wasAuto) return;
+    var wasLive = !!(liveActive && live);
+    if (wasLive) { liveActive = false; updateLiveChrome(); }
+    if (state.dust === g && wasAuto && !wasLive) return;
     state.dust = g;
     sSet('rooftop.dust', g);
     if (!wasAuto) {
@@ -4917,7 +5243,7 @@
       sSet('rooftop.dmx.mode', 'auto');
     }
     renderDmx(); renderKpis(); renderDustCard();
-    toast('에어코리아 ' + DUST[g].label + ' (' + DUST[g].colorName + ') — 101~104동 조명 색상 전환');
+    toast((wasLive ? '시연 미리보기: ' : '') + '에어코리아 ' + DUST[g].label + ' (' + DUST[g].colorName + ') — 101~104동 조명 색상 전환');
   }
 
   function setMode(m) {
@@ -5501,6 +5827,7 @@
     else if (act === 'smps') openSheet(t.getAttribute('data-id'));
     else if (act === 'closeSheet') closeSheet();
     else if (act === 'scenario') setScenario(t.getAttribute('data-scn'));
+    else if (act === 'live-return') liveReturn();
     else if (act === 'spd-recover') recoverSpd(t.getAttribute('data-id'));
     else if (act === 'dust') setDust(t.getAttribute('data-grade'));
     else if (act === 'dust-copy') copyDustBroadcast();
@@ -5629,6 +5956,7 @@
     renderDustCard();
     renderHistory();
     window.setInterval(tickHeartbeat, 5000);
+    loadLive();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
