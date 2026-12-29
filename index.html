@@ -1473,7 +1473,8 @@
   .ble-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .ble-tag { appearance: none; border: 0; cursor: pointer; background: var(--fill); border-radius: 12px; min-height: 54px; padding: 6px 4px; color: var(--text); font-size: 12.5px; font-weight: 800; line-height: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: inset 0 0 0 1px var(--hair-soft); transition: transform 120ms ease-out, background-color 150ms ease-out; }
   .ble-tag:active { transform: scale(.97); }
-  .ble-tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .ble-tag-top { display: inline-flex; align-items: center; gap: 5px; }
+  .ble-tag-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); flex-shrink: 0; }
   .ble-tag small { font-size: 10.5px; font-weight: 600; color: var(--quiet); }
   .ble-tag[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
   .ble-tag[aria-pressed="true"] small { color: var(--on-key); opacity: .76; }
@@ -3546,7 +3547,7 @@
     BLE_TAGS.forEach(function (t) {
       var on = bleTag && bleTag.id === t.id;
       tags += '<button type="button" class="ble-tag" data-act="ble-tag" data-tag="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<i class="ble-tag-dot" style="--c:' + t.color + '"></i><b>' + esc(t.label) + '</b>' + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</button>';
+        '<span class="ble-tag-top"><i class="ble-tag-dot" style="--c:' + t.color + '"></i><b>' + esc(t.label) + '</b></span>' + (t.sub ? '<small>' + esc(t.sub) + '</small>' : '') + '</button>';
     });
     var html = '<div class="ble-tags" role="group" aria-label="시연용 보호자·분실 조회 태그">' + tags + '</div>';
     if (!bleTag) {
@@ -3578,7 +3579,7 @@
           '<div class="m-sub">' + motionSub + '</div></div>' +
       '</div>' +
       '<button type="button" class="btn secondary block ble-alert-btn" data-act="ble-alert" aria-pressed="' + (bleAlert ? 'true' : 'false') + '">' + (bleAlert ? '구역 이탈 경보 시연 해제' : '구역 이탈 경보 시연') + '</button>' +
-      (bleAlert ? '<div class="ble-alert" role="status"><span class="ble-alert-ico" aria-hidden="true">⚠</span><span>구역 이탈 경보 — 설정 구역 ' + hz.id + ' ' + esc(hz.name) + '을(를) 벗어나 ' + z.id + ' ' + esc(z.name) + '에서 감지됨 · 보호자 앱 알림 발송(시연)</span></div>' : '') +
+      (bleAlert ? '<div class="ble-alert" role="status"><span class="ble-alert-ico" aria-hidden="true">⚠</span><span>구역 이탈 경보 — 설정 구역(' + hz.id + ' ' + esc(hz.name) + ')을 벗어나 ' + z.id + ' ' + esc(z.name) + '에서 감지됨 · 보호자 앱 알림 발송(시연)</span></div>' : '') +
       '<p class="ble-note">' + (bleAlert ? '이탈 판정은 시연용 가상 시나리오입니다. 실제 운영에서는 보호자가 설정한 구역을 벗어날 때만 경보가 발송됩니다.' : '태그 조회는 보호자 본인 또는 관리소장 승인 후에만 열립니다.') + '</p>' +
     '</div>';
     return html;
