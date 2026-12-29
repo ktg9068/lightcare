@@ -6574,14 +6574,19 @@
     paper.style.zoom = '';
     var bar = document.querySelector('#reportModal .report-bar');
     var bh = bar ? bar.offsetHeight : 56;
-    var availH = window.innerHeight - bh - 40;
+    var availH = window.innerHeight - bh - 44;
     var availW = window.innerWidth - 40;
     var pw = paper.offsetWidth || 794;
     var ph = paper.offsetHeight || 1123;
     var s = Math.min(1, availH / ph, availW / pw);
     if (!isFinite(s) || s <= 0) s = 1;
-    s = Math.round(s * 1000) / 1000;
+    s = Math.floor(s * 1000) / 1000;
     paper.style.zoom = String(s);
+    var rh = paper.getBoundingClientRect().height;
+    if (rh > availH) {
+      s = Math.floor((s * availH / rh) * 1000) / 1000;
+      paper.style.zoom = String(s);
+    }
   }
   function openReport() {
     if (!reportModal) reportModal = document.getElementById('reportModal');
@@ -6594,6 +6599,7 @@
     document.documentElement.classList.add('report-open');
     reportOpen = true;
     fitReport();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(fitReport);
     var pb = reportModal.querySelector('[data-act="report-print"]');
     if (pb && pb.focus) pb.focus();
   }
