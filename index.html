@@ -1543,6 +1543,59 @@
     .sec-dust .sec-head { margin-bottom: 4px; }
   }
 
+  /* ---------- v3.3: main dashboard — BLE beacon count pill, jump link & zone chips ---------- */
+  .land-badges { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+  #viewMain .sec-head > div.land-badges { flex-direction: column; align-items: flex-end; flex-wrap: nowrap; column-gap: 4px; row-gap: 4px; }
+  .beacon-pill {
+    appearance: none; border: 0; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    min-height: 22px; padding: 3px 8px 3px 6px; border-radius: 999px;
+    background: rgba(8, 47, 73, .92); color: #BAE6FD;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .6), 0 0 16px -6px rgba(56, 189, 248, .8);
+    font-size: 12px; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  .beacon-pill:hover { background: rgba(12, 74, 110, .96); color: #E0F2FE; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .85), 0 0 20px -5px rgba(56, 189, 248, .95); }
+  .beacon-pill:active { transform: scale(.96); }
+  .beacon-pill:focus-visible { outline: 2px solid #38BDF8; outline-offset: 1px; }
+  .beacon-pill b { color: #F0F9FF; font-weight: 800; }
+  .beacon-pill-ico { width: 14px; height: 14px; flex-shrink: 0; overflow: visible; }
+  .bp-dot { fill: #A5F3FC; }
+  .bp-ring { fill: none; stroke: #38BDF8; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: bpPulse 2s ease-out infinite; }
+  .bp-wave { fill: none; stroke: #7DD3FC; stroke-width: 2; stroke-linecap: round; }
+  @keyframes bpPulse { 0% { transform: scale(.35); opacity: .95; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+
+  /* main mini landscape: per-zone beacon chips + legend */
+  .ld-beacon-chip { cursor: pointer; }
+  .ld-beacon-chip:active { opacity: .8; }
+  .ld-beacon-chip-bg { fill: #082941; stroke: #38BDF8; stroke-width: .9; filter: drop-shadow(0 0 2.5px rgba(56, 189, 248, .55)); }
+  .ld-beacon-ring { fill: none; stroke: #38BDF8; stroke-width: 1.1; transform-box: fill-box; transform-origin: center; animation: ldBeaconPulse 2.2s ease-out infinite; }
+  .ld-beacon-dot { fill: #A5F3FC; }
+  .ld-beacon-wave { fill: none; stroke: #7DD3FC; stroke-width: 1.35; stroke-linecap: round; }
+  .ld-beacon-t { fill: #E0F2FE; font-size: 8.5px; font-weight: 800; }
+  @keyframes ldBeaconPulse { 0% { transform: scale(.4); opacity: .9; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+  .ld-legend i.lamps { background: linear-gradient(135deg, #FBBF24 0 50%, #34D399 50% 100%); }
+  .ld-legend .lg-beacon { gap: 3px; color: #7DD3FC; }
+  .ld-legend .lg-beacon svg { width: 12px; height: 12px; flex-shrink: 0; overflow: visible; }
+  .ld-legend .lg-beacon b { color: #F0F9FF; font-weight: 800; }
+
+  /* beacon section jump: clear the sticky nav, flash on landing */
+  #ldBeaconSec { scroll-margin-top: calc(var(--nav-h) + 12px); }
+  #ldBeaconTitle:focus { outline: none; }
+  #ldBeaconSec.ld-beacon-focus { animation: ldBeaconFocus 1.8s ease-out 1; }
+  @keyframes ldBeaconFocus {
+    0% { box-shadow: 0 0 0 2px rgba(56, 189, 248, .9), 0 0 36px -4px rgba(56, 189, 248, .7); }
+    100% { box-shadow: var(--card-shadow); }
+  }
+  @media (max-width: 1023px) {
+    .sec-landscape .sec-head { flex-wrap: wrap; row-gap: 6px; }
+    .sec-landscape .sec-head > div:first-child { flex: 1 1 220px; }
+    .sec-landscape .land-badges { margin-left: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bp-ring, .ld-beacon-ring, #ldBeaconSec.ld-beacon-focus { animation: none !important; }
+  }
+
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -1636,7 +1689,13 @@
             <h2 id="landTitle">단지내 조경부 판넬 현황</h2>
             <p class="sec-sub">L-1~L-4 통합 판넬 · 보안등 · 볼라드 · 수목투사등 3회로 · 판넬을 누르면 상세 관제로 이동</p>
           </div>
-          <span class="tag ok" id="landTag"><i class="dot"></i>정상</span>
+          <div class="land-badges">
+            <button type="button" class="beacon-pill" id="landBeaconJump" data-act="land-beacon-jump" aria-label="BLE 비콘 24개 — 조경부 판넬의 BLE 비콘 실시간 시연으로 이동">
+              <svg class="beacon-pill-ico" viewBox="-10 -7 20 15" aria-hidden="true"><circle class="bp-ring" cx="0" cy="4.4" r="2.3"/><circle class="bp-dot" cx="0" cy="4.4" r="1.6"/><path class="bp-wave" d="M-4.2 0.7 A6.1 6.1 0 0 1 4.2 0.7 M-7.5 -2 A10.6 10.6 0 0 1 7.5 -2"/></svg>
+              <span>비콘 <b id="landBeaconCount">24</b>개</span>
+            </button>
+            <span class="tag ok" id="landTag"><i class="dot"></i>정상</span>
+          </div>
         </div>
         <div id="landGrid"></div>
       </section>
@@ -2299,10 +2358,10 @@
   ];
   var DEFAULT_FAULT = { '103-3': true };
   var LANDSCAPE = [
-    { id: 'L-1', name: '중앙광장', tab: '중앙광장', count: { pole: 8, bollard: 18, uplight: 12 }, beacon: 6, cam: 2, camZone: '광장 동측 화단 · 중앙 보행로', rssi: -68 },
-    { id: 'L-2', name: '놀이터·보행로', tab: '놀이터·보행로', count: { pole: 6, bollard: 16, uplight: 6 }, beacon: 8, cam: 3, camZone: '놀이터 입구 · 보행로', rssi: -74 },
+    { id: 'L-1', name: '중앙광장', tab: '중앙광장', count: { pole: 8, bollard: 18, uplight: 12 }, beacon: 8, cam: 2, camZone: '광장 동측 화단 · 중앙 보행로', rssi: -68 },
+    { id: 'L-2', name: '놀이터·보행로', tab: '놀이터·보행로', count: { pole: 6, bollard: 16, uplight: 6 }, beacon: 9, cam: 3, camZone: '놀이터 입구 · 보행로', rssi: -74 },
     { id: 'L-3', name: '주출입구·진입로', tab: '주출입구', count: { pole: 10, bollard: 14, uplight: 10 }, beacon: 4, cam: 3, camZone: '정문 · 차량 진입로', rssi: -71 },
-    { id: 'L-4', name: '외곽 산책로', tab: '외곽 산책로', count: { pole: 12, bollard: 22, uplight: 8 }, beacon: 6, cam: 2, camZone: '산책로 입구 · 둘레길', rssi: -79 }
+    { id: 'L-4', name: '외곽 산책로', tab: '외곽 산책로', count: { pole: 12, bollard: 22, uplight: 8 }, beacon: 3, cam: 2, camZone: '산책로 입구 · 둘레길', rssi: -79 }
   ];
   var LAND_ORDER = ['pole', 'bollard', 'uplight'];
   var LAND_LABEL = { pole: '보안등', bollard: '볼라드', uplight: '수목투사등' };
@@ -3151,11 +3210,32 @@
       '<circle class="ld-bollard-head" cx="' + b[0] + '" cy="' + b[1] + '" r="1.9"/>' +
       '</g>';
   }
+  function bleZoneCount(id) {
+    for (var i = 0; i < BLE_ZONES.length; i++) if (BLE_ZONES[i].id === id) return BLE_ZONES[i].count;
+    var lp = landById(id);
+    return lp ? lp.beacon : 0;
+  }
+  function bleTotalCount() {
+    var t = 0;
+    for (var i = 0; i < BLE_ZONES.length; i++) t += BLE_ZONES[i].count;
+    return t;
+  }
+  function ldBeaconChip(cx, cy, count, delay) {
+    var w = 50, h = 14, x = cx - w / 2, y = cy - h / 2;
+    var ix = x + 10.5, iy = cy - 0.5;
+    return '<g class="ld-beacon-chip" data-act="land-beacon-jump" aria-hidden="true">' +
+      '<rect class="ld-beacon-chip-bg" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (h / 2) + '"/>' +
+      '<circle class="ld-beacon-ring" cx="' + ix + '" cy="' + (iy + 4.4) + '" r="2.4" style="animation-delay:' + delay + 's"/>' +
+      '<circle class="ld-beacon-dot" cx="' + ix + '" cy="' + (iy + 4.4) + '" r="1.6"/>' +
+      '<path class="ld-beacon-wave" d="M' + (ix - 4.2) + ' ' + (iy + 0.7) + ' A6.1 6.1 0 0 1 ' + (ix + 4.2) + ' ' + (iy + 0.7) + ' M' + (ix - 7.5) + ' ' + (iy - 2) + ' A10.6 10.6 0 0 1 ' + (ix + 7.5) + ' ' + (iy - 2) + '"/>' +
+      '<text class="ld-beacon-t" x="' + (x + 21) + '" y="' + (cy + 3) + '">비콘 ' + count + '</text>' +
+      '</g>';
+  }
   function miniLandscapeSvg() {
     var trees = [[108,52,3.2],[112,70,2.6],[210,50,3.2],[214,70,2.6],[126,126,3.0],[194,126,3.0],[113,38,2.8],[207,38,2.8],[117,102,2.6],[203,102,2.6]];
     var bollards = [[100,31],[220,31],[160,53],[160,89],[100,123],[220,123]];
     var pathD = 'M86 31 H126 M234 31 H194 M86 123 H128 M234 123 H192 M160 48 V58 M160 84 V94';
-    var s = '<svg class="ld-svg" id="miniLandscape" viewBox="0 0 320 154" role="img" aria-label="단지 조경부 통합 판넬 L-1부터 L-4까지 배치도 — 각 판넬의 보안등, 볼라드, 수목투사등 3개 회로 상태 LED와 합산 전력">' +
+    var s = '<svg class="ld-svg" id="miniLandscape" viewBox="0 0 320 154" role="img" aria-label="단지 조경부 통합 판넬 L-1부터 L-4까지 배치도 — 각 판넬의 보안등, 볼라드, 수목투사등 3개 회로 상태 LED와 합산 전력, 구역별 BLE 비콘 수">' +
       '<defs>' +
         '<linearGradient id="ldSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060E1C"/><stop offset=".6" stop-color="#0A1A30"/><stop offset="1" stop-color="#0C1F2E"/></linearGradient>' +
         '<radialGradient id="ldParkGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#10B981" stop-opacity=".15"/><stop offset=".7" stop-color="#10B981" stop-opacity=".05"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/></radialGradient>' +
@@ -3185,7 +3265,7 @@
       '<text class="ld-zone-t" x="160" y="106" text-anchor="middle">주출입구</text>' +
       '<text class="ld-zone-t ld-zone-s" x="160" y="127" text-anchor="middle">외곽 산책로</text>';
     bollards.forEach(function (b) { s += ldBollardSvg(b); });
-    LAND_GEO.forEach(function (g) {
+    LAND_GEO.forEach(function (g, zIdx) {
       var pi = landPanelInfo(g.id);
       var cx = g.x + LAND_NODE_W / 2;
       var leds = '', halos = '';
@@ -3206,6 +3286,7 @@
         '<text class="ld-node-st" x="' + (g.x + 69) + '" y="' + (g.y + 14) + '" text-anchor="end">' + (pi.faultN ? ('이상 ' + pi.faultN) : '정상') + '</text>' +
         '<text class="ld-node-w" x="' + cx + '" y="' + (g.y + 41) + '" text-anchor="middle">' + fmtW(pi.w) + 'W</text>' +
         '</g>';
+      s += ldBeaconChip(cx, g.y < 50 ? (g.y + LAND_NODE_H + 10) : (g.y - 10), bleZoneCount(g.id), (-0.5 * zIdx).toFixed(1));
     });
     s += '</svg>';
     return s;
@@ -3228,8 +3309,9 @@
     var s = landSiteInfo();
     var sum = '4개 통합 판넬 · 보안등 ' + s.poles + ' · 볼라드 ' + s.bollards + ' · 수목투사등 ' + s.uplights +
       ' (' + (s.fault ? (s.ok + '개 회로 정상 · 이상 ' + s.fault) : (s.ok + '개 회로 정상')) + ')';
+    var bt = bleTotalCount();
     el.innerHTML = '<div class="ld-wrap">' + miniLandscapeSvg() +
-      '<div class="ld-legend" aria-hidden="true"><span><i class="ok"></i>정상</span><span><i class="bad"></i>고장</span><span>노드 LED 3칸 = 보안등 · 볼라드 · 수목투사등</span></div>' +
+      '<div class="ld-legend" aria-hidden="true"><span><i class="ok"></i>정상</span><span><i class="bad"></i>고장</span><span><i class="lamps"></i>볼라드·수목등</span><span class="lg-beacon"><svg viewBox="-10 -7 20 15"><circle class="bp-ring" cx="0" cy="4.4" r="2.3"/><circle class="bp-dot" cx="0" cy="4.4" r="1.6"/><path class="bp-wave" d="M-4.2 0.7 A6.1 6.1 0 0 1 4.2 0.7 M-7.5 -2 A10.6 10.6 0 0 1 7.5 -2"/></svg>BLE 비콘 <b>' + bt + '</b>개</span></div>' +
       '<div class="ld-panels" id="landBtns" role="group" aria-label="조경부 판넬 선택 — 상세 관제">' + landButtonsHtml() + '</div>' +
       '<div class="ld-sumrow"><p class="ld-summary" id="landSummary">' + esc(sum) + '</p><span class="ld-demo"><i></i>시연용 가상 데이터</span></div>' +
       '<button type="button" class="btn primary block ld-cta" data-act="view" data-view="landscape">단지 조경부 판넬 관제 <span class="dmx-cta-arrow" aria-hidden="true">→</span></button>' +
@@ -3239,6 +3321,10 @@
       tag.className = 'tag ' + (s.fault ? 'bad' : 'ok');
       tag.innerHTML = '<i class="dot"></i>' + (s.fault ? ('이상 ' + s.fault + '회로') : '정상');
     }
+    var bc = document.getElementById('landBeaconCount');
+    if (bc) bc.textContent = bt;
+    var bj = document.getElementById('landBeaconJump');
+    if (bj) bj.setAttribute('aria-label', 'BLE 비콘 ' + bt + '개 — 조경부 판넬의 BLE 비콘 실시간 시연으로 이동');
   }
 
   /* landscape detail: integrated panel board SVG */
@@ -4931,6 +5017,28 @@
     }
     if (window.scrollTo) window.scrollTo(0, 0);
   }
+  var beaconFlashT = 0;
+  function jumpToBeacon() {
+    if (view !== 'landscape') setView('landscape');
+    var target = document.getElementById('ldBeaconSec');
+    if (!target) return;
+    var run = function () {
+      target.classList.remove('ld-beacon-focus');
+      void target.offsetWidth;
+      target.classList.add('ld-beacon-focus');
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (e) { target.scrollIntoView(true); }
+      var h = document.getElementById('ldBeaconTitle');
+      if (h) {
+        if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+        try { h.focus({ preventScroll: true }); } catch (e2) {}
+      }
+      window.clearTimeout(beaconFlashT);
+      beaconFlashT = window.setTimeout(function () { target.classList.remove('ld-beacon-focus'); }, 2000);
+    };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(run); });
+    else window.setTimeout(run, 0);
+  }
   function applyTab() {
     var btns = document.querySelectorAll('#dmxTabs [data-tab]');
     for (var i = 0; i < btns.length; i++) {
@@ -4958,6 +5066,7 @@
     var act = t.getAttribute('data-act');
     if (act === 'pkg') setPkg(t.getAttribute('data-pkg'));
     else if (act === 'view') setView(t.getAttribute('data-view'));
+    else if (act === 'land-beacon-jump') jumpToBeacon();
     else if (act === 'panel-dong') panelGo(t.getAttribute('data-dong'));
     else if (act === 'panel-smps') selectPanelSmps(parseInt(t.getAttribute('data-n'), 10));
     else if (act === 'land-panel' || act === 'land-go') landGo(t.getAttribute('data-land'));
