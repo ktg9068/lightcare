@@ -1,0 +1,38 @@
+name: Update live AirKorea / KMA data
+
+on:
+  schedule:
+    # Hourly at :12 (UTC cron — minute 12 is also :12 KST)
+    - cron: '12 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-live-data
+  cancel-in-progress: false
+
+jobs:
+  update-live-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch AirKorea dust + KMA lightning data
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python3 scripts/fetch_live_data.py
+
+      - name: Commit data/live.json only when changed
+        run: |
+          git add data/live.json
+          if git diff --cached --quiet -- data/live.json; then
+            echo "data/live.json unchanged — nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh live AirKorea/KMA data"
+          git push
