@@ -41,7 +41,7 @@
     --card-shadow: inset 0 0 0 1px rgba(148, 163, 184, .11), 0 16px 36px -20px rgba(0, 0, 0, .7);
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+  html { -webkit-text-size-adjust: 100%; background: var(--ground); scrollbar-gutter: stable; overflow-y: scroll; }
   body {
     margin: 0;
     min-height: 100vh;
@@ -83,11 +83,20 @@
   .tag.warn { background: var(--amber-bg); color: var(--amber); }
   .tag.info { background: var(--blue-bg); color: var(--blue); }
 
-  /* ---------- layout ---------- */
-  .wrap {
-    max-width: 640px;
+  /* ---------- layout: v2 unified app shell ---------- */
+  :root { --nav-h: 56px; }
+  .app {
+    max-width: 1320px;
     margin: 0 auto;
     padding: 12px 12px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .wrap {
+    width: 100%;
+    padding: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -101,27 +110,37 @@
   .sec-dmx { order: 4; }
   .sec-history { order: 5; }
 
+  .wrap:not([hidden]) { animation: viewIn 180ms ease-out; }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
   @media (min-width: 600px) {
-    .wrap { padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); gap: 14px; }
+    .app { padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); gap: 12px; }
+    .wrap { gap: 14px; }
   }
   @media (min-width: 1024px) {
-    .wrap {
-      max-width: 1340px;
-      padding: 20px 24px calc(34px + env(safe-area-inset-bottom));
-      gap: 14px;
-    }
-    .board { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-    .col-main, .col-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-    body[data-pkg="basic"] .board { grid-template-columns: minmax(0, 1fr); }
+    .app { max-width: 1320px; padding: 10px 24px calc(14px + env(safe-area-inset-bottom)); gap: 8px; }
+    .wrap { gap: 10px; }
+    .board { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.08fr) minmax(0, 1fr); gap: 8px; align-items: stretch; }
+    .col-main, .col-side { display: contents; }
+    .sec-buildings { grid-column: 1; grid-row: 1; }
+    .sec-landscape { grid-column: 2; grid-row: 1; }
+    .sec-weather { grid-column: 3; grid-row: 1; }
+    .sec-history { grid-column: 1 / span 2; grid-row: 2; }
+    .sec-dmx { grid-column: 3; grid-row: 2; }
+    body[data-pkg="standard"] .sec-history { grid-column: 1 / -1; }
+    body[data-pkg="basic"] .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body[data-pkg="basic"] .col-side { display: none; }
+    body[data-pkg="basic"] .sec-history { grid-column: 1 / -1; }
+    body[data-pkg="basic"] .rt-wrap,
+    body[data-pkg="basic"] .ld-wrap { width: 100%; max-width: 520px; margin: 0 auto; }
   }
 
   /* ---------- header: night skyline hero ---------- */
   .head {
     position: relative; overflow: hidden;
     border-radius: 22px;
-    padding: 18px 16px 17px;
-    min-height: 150px;
+    padding: 15px 16px 14px;
+    min-height: 136px;
     color: #FFFFFF;
     background-color: #0B1220;
     background-image:
@@ -159,12 +178,27 @@
     text-shadow: 0 2px 14px rgba(2, 6, 14, .6);
   }
   .head-sub { margin-top: 6px; font-size: 13px; line-height: 1.45; color: rgba(226, 232, 240, .84); text-shadow: 0 1px 8px rgba(2, 6, 14, .55); }
+  .head-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .head-view {
+    margin-left: auto; display: inline-flex; align-items: center;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(56, 189, 248, .16); color: #BAE6FD;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .34);
+    font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap;
+  }
   @media (min-width: 720px) {
-    .head { padding: 24px 26px 22px; min-height: 172px; }
-    .head h1 { font-size: 26px; }
+    .head { padding: 16px 26px 15px; min-height: 118px; }
+    .head h1 { font-size: 24px; }
   }
   @media (min-width: 1024px) {
-    .head { min-height: 184px; padding: 26px 30px 24px; }
+    .head {
+      min-height: 84px; padding: 10px 26px 10px; border-radius: 18px;
+      background-position: center, right 22%;
+    }
+    .head .demo-badge { padding: 3px 9px; font-size: 11px; }
+    .head h1 { margin-top: 4px; font-size: 20px; }
+    .head-sub { margin-top: 2px; font-size: 12px; }
+    .head-view { font-size: 11.5px; padding: 3px 9px; }
   }
 
   /* ---------- KPI ---------- */
@@ -617,7 +651,6 @@
   .dmx-cta-arrow { font-size: 17px; line-height: 1; }
 
   /* ---------- 2-view: DMX studio screen ---------- */
-  .wrap.studio { max-width: 760px; }
   .head.studio-head { background-position: center, right 6%; }
   .studio-head .head-main { flex: 1; min-width: 0; }
   .studio-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
@@ -633,7 +666,7 @@
   }
   .studio-back:active { transform: scale(.97); background: rgba(30, 41, 59, .8); }
   .studio-sticky {
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    position: sticky; top: calc(var(--nav-h) + env(safe-area-inset-top, 0px)); z-index: 20;
     margin: 0 -12px; padding: 6px 12px 8px;
     background: rgba(9, 14, 24, .92);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
@@ -779,7 +812,7 @@
 
   .lt-radar-box { background: linear-gradient(#0B1830, #070D1A); border-radius: 16px; padding: 6px 6px 4px; }
   .lt-radar { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
-  .lr-ring-t { font-size: 10.5px; font-weight: 700; fill: rgb(186 230 253 / .76); }
+  .lr-ring-t { font-size: 10px; font-weight: 700; fill: rgb(186 230 253 / .82); paint-order: stroke; stroke: rgba(6, 12, 24, .9); stroke-width: 3px; stroke-linejoin: round; }
   .lr-dir-t { font-size: 13px; font-weight: 800; fill: rgb(226 232 240 / .92); }
   .lr-track-t { font-size: 12px; font-weight: 800; fill: #FDE68A; }
   .lr-sweep { transform-box: view-box; transform-origin: 160px 160px; animation: ltSpin 7s linear infinite; }
@@ -1153,6 +1186,146 @@
   .pn-tab[aria-selected="true"], .pn-sbtn[aria-pressed="true"], .dmx-tab[aria-selected="true"] {
     box-shadow: 0 8px 22px -10px rgba(56, 189, 248, .7);
   }
+
+  /* ---------- v2: unified app shell, persistent nav & compact NOC dashboard ---------- */
+  .head-main { flex: 1; min-width: 0; }
+  .app-bar { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .app-nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30;
+    display: flex; align-items: center; gap: 4px;
+    padding: 5px; border-radius: 16px;
+    background: rgba(13, 21, 36, .92);
+    box-shadow: var(--card-shadow), inset 0 0 0 1px var(--hair);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; min-width: 0;
+  }
+  .app-nav::-webkit-scrollbar { display: none; }
+  .app-tab {
+    appearance: none; border: 0; background: transparent; color: var(--quiet);
+    flex: 0 0 auto; min-height: 44px; padding: 0 13px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    font-size: 13px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+    white-space: nowrap; cursor: pointer;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  .app-tab:hover { color: var(--text); background: var(--fill); }
+  .app-tab:active { transform: scale(.97); }
+  .app-tab[aria-current="page"] {
+    background: var(--key); color: var(--on-key);
+    box-shadow: 0 8px 22px -10px rgba(56, 189, 248, .75), 0 0 0 1px rgba(56, 189, 248, .32);
+  }
+  .app-tab:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 1px; }
+  .app-tab.locked { color: var(--faint); }
+  .app-tab.locked::after { content: '🔒'; font-size: 10px; line-height: 1; opacity: .85; }
+  .app-tab[aria-current="page"]::after { filter: grayscale(1) brightness(.25); }
+
+  .pkg-bar {
+    display: flex; flex-direction: column; gap: 6px;
+    background: var(--card); border-radius: 16px; padding: 5px;
+    box-shadow: var(--card-shadow); min-width: 0;
+  }
+  .pkg-kicker {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .pkg-bar .pkg-opts { background: var(--fill); border-radius: 12px; padding: 4px; gap: 4px; }
+  .pkg-bar .pkg-opt { min-height: 48px; padding: 6px 4px; }
+  .pkg-bar .pkg-included { margin-top: 0; padding: 0 4px 2px; font-size: 11.5px; }
+
+  @media (min-width: 640px) {
+    .app-tab { flex: 1 1 0; padding: 0 8px; }
+  }
+  @media (min-width: 1024px) {
+    .app-bar { flex-direction: row; align-items: stretch; gap: 8px; }
+    .app-nav { flex: 1 1 auto; }
+    .app-tab { font-size: 13.5px; }
+    .pkg-bar { flex: 0 0 auto; flex-direction: row; align-items: center; justify-content: center; padding: 5px; }
+    .pkg-bar .pkg-opts { display: flex; gap: 4px; background: transparent; padding: 0; }
+    .pkg-bar .pkg-opt { min-height: 44px; padding: 0 12px; flex-direction: row; gap: 0; border-radius: 12px; }
+    .pkg-bar .pkg-name { font-size: 13px; white-space: nowrap; }
+    .pkg-bar .pkg-desc { display: none; }
+    .pkg-bar .pkg-included { display: none; }
+
+    /* compact section chrome */
+    .sec { padding: 11px 12px; border-radius: 16px; }
+    .sec-head { margin-bottom: 6px; align-items: center; }
+    #viewMain .sec-head > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 1px; }
+    #viewMain .sec h2 { font-size: 15px; }
+    #viewMain .sec-sub { margin-top: 0; font-size: 11.5px; }
+    #viewMain .sec-history .sec-head { margin-bottom: 4px; }
+    #viewMain .btn.block[data-act="view"] { display: none; }
+    #viewMain .sec-head .btn.small { min-height: 36px; font-size: 12px; padding: 0 10px; }
+
+    /* KPI strip: sleek single row */
+    .kpis { gap: 8px; }
+    .kpi { min-height: 64px; padding: 7px 13px; border-radius: 16px; }
+    .kpi-label { font-size: 11.5px; }
+    .kpi-val { margin-top: 1px; font-size: 22px; }
+    .kpi-val.txt { font-size: 16px; line-height: 1.15; }
+    .kpi-sub { padding-top: 1px; font-size: 10.5px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #viewMain .foot { padding: 0 8px; font-size: 11px; line-height: 1.4; }
+
+    /* buildings / landscape maps stay tight inside bento cells */
+    .rt-wrap, .ld-wrap { gap: 6px; }
+    .rt-svg, .ld-svg { border-radius: 12px; }
+    .rt-legend, .ld-legend { font-size: 11px; gap: 2px 8px; }
+    .rt-dongs, .ld-panels { gap: 5px; }
+    .rt-dong, .ld-pbtn { min-height: 42px; }
+    .rt-summary, .ld-summary { font-size: 12px; }
+    .lt-card { padding: 8px 10px; }
+    .lt-top { gap: 10px; }
+    .mini-scene .scene-svg { max-height: 92px; }
+    #viewMain .dmx-brief { margin-top: 6px; font-size: 11.5px; line-height: 1.4; }
+    #viewMain .hist td { padding: 6px 10px 6px 0; font-size: 12px; }
+    #viewMain .hist th { padding-bottom: 4px; font-size: 11px; }
+    #viewMain .hist td.msg { min-width: 0; }
+    #viewMain .table-wrap { overflow: hidden; }
+    #viewMain .scroll-hint { display: none; }
+
+    /* subview: rooftop panel detail — 2-column workbench */
+    #viewPanel { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+    #viewPanel > .pn-tabs { grid-column: 1 / -1; }
+    #viewPanel > #pnBoardSec { grid-column: 1; grid-row: 2 / span 2; }
+    #viewPanel > #pnDiagSec { grid-column: 2; grid-row: 2; }
+    #viewPanel > #pnChartSec { grid-column: 2; grid-row: 3; }
+    #viewPanel > .foot { grid-column: 1 / -1; }
+
+    /* subview: landscape detail — 2-column workbench */
+    #viewLandscape { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+    #viewLandscape > .pn-tabs { grid-column: 1 / -1; }
+    #viewLandscape > #ldBoardSec { grid-column: 1; grid-row: 2 / span 2; }
+    #viewLandscape > #ldDiagSec { grid-column: 2; grid-row: 2; }
+    #viewLandscape > #ldBollardSec { grid-column: 2; grid-row: 3; }
+    #viewLandscape > #ldChartSec { grid-column: 1 / -1; grid-row: 4; }
+    #viewLandscape > .foot { grid-column: 1 / -1; }
+
+    /* subview: lightning/SPD — 2-column workbench */
+    #viewLightning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 10px; align-items: start; }
+    #viewLightning > .lt-scn { grid-column: 1 / -1; }
+    #viewLightning > #ltRadarSec { grid-column: 1; grid-row: 2; }
+    #viewLightning > #ltKmaSec { grid-column: 2; grid-row: 2; }
+    #viewLightning > #ltSpdSec { grid-column: 1; grid-row: 3; }
+    #viewLightning > #ltGuideSec { grid-column: 2; grid-row: 3; }
+    #viewLightning > .foot { grid-column: 1 / -1; }
+    #viewLightning .lt-radar { max-width: 440px; }
+
+    /* subview: DMX studio — preview left, controls right */
+    #viewDmx { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 10px; align-items: start; }
+    #viewDmx > .studio-sticky {
+      grid-column: 1; grid-row: 1 / span 2;
+      margin: 0; padding: 0; background: transparent; border-bottom: 0;
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+      top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 8px);
+    }
+    #viewDmx > .dmx-tabs { grid-column: 2; grid-row: 1; }
+    #viewDmx > .dmx-panel { grid-column: 2; grid-row: 2; }
+    #viewDmx > .foot { grid-column: 1 / -1; grid-row: 3; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wrap:not([hidden]) { animation: none !important; }
+  }
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -1160,15 +1333,48 @@
   <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="glyph-download" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
-<div class="wrap" id="viewMain">
-
-  <header class="head">
+<div class="app" id="appShell">
+  <header class="head" id="appHead">
     <div class="head-main">
-      <span class="demo-badge"><i></i>시연용 가상 데이터 (실물 연결 전)</span>
+      <div class="head-top">
+        <span class="demo-badge"><i></i>시연용 가상 데이터 (실물 연결 전)</span>
+        <span class="head-view" id="headView">통합 관제</span>
+      </div>
       <h1>스마트 조명 통합 모니터링</h1>
-      <p class="head-sub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
+      <p class="head-sub" id="headSub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
     </div>
   </header>
+
+  <div class="app-bar">
+    <nav class="app-nav" id="appNav" aria-label="통합 관제 화면 전환">
+      <button type="button" class="app-tab" data-act="view" data-view="main" aria-current="page">📊 통합 관제</button>
+      <button type="button" class="app-tab" data-act="view" data-view="panel">🏢 옥탑 판넬</button>
+      <button type="button" class="app-tab" data-act="view" data-view="landscape">🌳 조경부 판넬</button>
+      <button type="button" class="app-tab" data-act="view" data-view="dmx">🎨 DMX 스튜디오</button>
+      <button type="button" class="app-tab" data-act="view" data-view="lightning">⚡ 낙뢰·SPD</button>
+    </nav>
+    <section class="pkg-bar" aria-labelledby="pkgTitle">
+      <h2 id="pkgTitle" class="pkg-kicker">패키지 구성 선택</h2>
+      <div class="pkg-opts" id="pkgOpts" role="radiogroup" aria-label="패키지 선택">
+        <button type="button" class="pkg-opt" role="radio" aria-checked="false" data-act="pkg" data-pkg="basic" title="SMPS 4대 감시 · LoRa">
+          <span class="pkg-name">베이직</span>
+          <span class="pkg-desc">SMPS 4대 감시 · LoRa</span>
+        </button>
+        <button type="button" class="pkg-opt" role="radio" aria-checked="false" data-act="pkg" data-pkg="standard" title="+ KS SPD 알림 · 낙뢰 경보">
+          <span class="pkg-name">스탠다드</span>
+          <span class="pkg-desc">+ KS SPD 알림 · 낙뢰 경보</span>
+        </button>
+        <button type="button" class="pkg-opt" role="radio" aria-checked="true" data-act="pkg" data-pkg="premium" title="+ DMX512 · 미세먼지 신호등">
+          <span class="pkg-name">프리미엄</span>
+          <span class="pkg-desc">+ DMX512 · 미세먼지 신호등</span>
+        </button>
+      </div>
+      <p class="pkg-included" id="pkgIncluded"></p>
+    </section>
+  </div>
+
+  <main class="app-body">
+    <div class="wrap" id="viewMain">
 
   <section class="kpis" aria-label="요약 지표">
     <div class="kpi" id="kpiOk" data-tone="">
@@ -1191,30 +1397,6 @@
       <div class="kpi-val txt" id="kpiWxVal">안전 · 좋음</div>
       <div class="kpi-sub" id="kpiWxSub">지면 낙뢰 없음 · PM10 11 (좋음)</div>
     </div>
-  </section>
-
-  <section class="sec pkg" aria-labelledby="pkgTitle">
-    <div class="sec-head">
-      <div>
-        <h2 id="pkgTitle">패키지 구성</h2>
-        <p class="sec-sub">3단계 선택 옵션 — 누르면 포함된 관제 섹션만 켜지고 꺼집니다</p>
-      </div>
-    </div>
-    <div class="pkg-opts" id="pkgOpts" role="radiogroup" aria-label="패키지 선택">
-      <button type="button" class="pkg-opt" role="radio" aria-checked="false" data-act="pkg" data-pkg="basic">
-        <span class="pkg-name">베이직</span>
-        <span class="pkg-desc">SMPS 4대 감시 · LoRa</span>
-      </button>
-      <button type="button" class="pkg-opt" role="radio" aria-checked="false" data-act="pkg" data-pkg="standard">
-        <span class="pkg-name">스탠다드</span>
-        <span class="pkg-desc">+ KS SPD 알림 · 낙뢰 경보</span>
-      </button>
-      <button type="button" class="pkg-opt" role="radio" aria-checked="true" data-act="pkg" data-pkg="premium">
-        <span class="pkg-name">프리미엄</span>
-        <span class="pkg-desc">+ DMX512 · 미세먼지 신호등</span>
-      </button>
-    </div>
-    <p class="pkg-included" id="pkgIncluded"></p>
   </section>
 
   <div class="board">
@@ -1246,7 +1428,7 @@
         <div class="sec-head">
           <div>
             <h2 id="historyTitle">고장 이력 · 조치 기록</h2>
-            <p class="sec-sub"><span id="logCount">3건</span> · 최신순</p>
+            <p class="sec-sub"><span id="logCount">3건</span> · 최신 3건 표시 · CSV 전체</p>
           </div>
           <button type="button" class="btn secondary small" data-act="csv">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>CSV 내려받기
@@ -1352,17 +1534,6 @@
 </div>
 
 <div class="wrap studio" id="viewDmx" hidden>
-
-  <header class="head studio-head">
-    <div class="head-main">
-      <div class="studio-top">
-        <button type="button" class="studio-back" data-act="view" data-view="main">← 관제로 돌아가기</button>
-        <span class="demo-badge"><i></i>시연용 가상 데이터</span>
-      </div>
-      <h1>DMX512 조명 연출 제어</h1>
-      <p class="head-sub">101~104동 경관조명 · DMX OUT CH 1–12 · 에어코리아 미세먼지 연동</p>
-    </div>
-  </header>
 
   <div class="studio-sticky" id="studioSticky">
     <div class="scene scene-lg" id="lightScene" aria-label="101~104동 경관조명 시연">
@@ -1540,17 +1711,6 @@
 
 <div class="wrap studio lt-view" id="viewLightning" hidden>
 
-  <header class="head studio-head">
-    <div class="head-main">
-      <div class="studio-top">
-        <button type="button" class="studio-back" data-act="view" data-view="main">← 관제로 돌아가기</button>
-        <span class="demo-badge"><i></i>시연용 가상 데이터</span>
-      </div>
-      <h1>낙뢰·SPD 기상 관제</h1>
-      <p class="head-sub">101~104동 · 기상청 낙뢰관측자료 조회서비스 규격 시연 · KS 2P SPD 원격 접점</p>
-    </div>
-  </header>
-
   <section class="lt-scn" aria-labelledby="ltScnTitle">
     <div class="lt-scn-head">
       <h2 id="ltScnTitle">영업 시연 시나리오</h2>
@@ -1610,10 +1770,10 @@
           <rect x="156" y="156" width="8" height="8" rx="2" fill="#F8FAFC"/>
         </g>
         <g id="lrLabels" aria-hidden="true">
-          <text x="182" y="155" text-anchor="end" class="lr-ring-t">10km</text>
-          <text x="208" y="155" text-anchor="end" class="lr-ring-t">20km</text>
-          <text x="234" y="155" text-anchor="end" class="lr-ring-t">30km</text>
-          <text x="286" y="155" text-anchor="end" class="lr-ring-t">50km</text>
+          <text x="154" y="131" text-anchor="end" class="lr-ring-t">10km</text>
+          <text x="154" y="105" text-anchor="end" class="lr-ring-t">20km</text>
+          <text x="154" y="79" text-anchor="end" class="lr-ring-t">30km</text>
+          <text x="154" y="27" text-anchor="end" class="lr-ring-t">50km</text>
           <text x="160" y="21" text-anchor="middle" class="lr-dir-t">N</text>
           <text x="303" y="164" text-anchor="middle" class="lr-dir-t">E</text>
           <text x="160" y="310" text-anchor="middle" class="lr-dir-t">S</text>
@@ -1682,17 +1842,6 @@
 
 <div class="wrap studio pn-view" id="viewPanel" hidden>
 
-  <header class="head studio-head">
-    <div class="head-main">
-      <div class="studio-top">
-        <button type="button" class="studio-back" data-act="view" data-view="main">← 관제로 돌아가기</button>
-        <span class="demo-badge"><i></i>시연용 가상 데이터</span>
-      </div>
-      <h1>옥탑 판넬 상세 관제</h1>
-      <p class="head-sub">101~104동 · 600W SMPS 1~4 · 2P ELB → TB → MCB → KS SPD → CT → ESP32/LoRa · MAX485</p>
-    </div>
-  </header>
-
   <div class="pn-tabs" id="panelDongTabs" role="tablist" aria-label="동 선택 (101~104동)"></div>
 
   <section class="sec pn-board-sec" id="pnBoardSec" aria-labelledby="pnBoardTitle">
@@ -1748,17 +1897,6 @@
 </div>
 
 <div class="wrap studio ld-view" id="viewLandscape" hidden>
-
-  <header class="head studio-head">
-    <div class="head-main">
-      <div class="studio-top">
-        <button type="button" class="studio-back" data-act="view" data-view="main">← 관제로 돌아가기</button>
-        <span class="demo-badge"><i></i>시연용 가상 데이터</span>
-      </div>
-      <h1>단지 조경부 판넬 관제</h1>
-      <p class="head-sub">L-1~L-4 통합 판넬 · 보안등 · 볼라드 · 수목투사등 3회로 · 스마트 볼라드 비콘·블랙박스</p>
-    </div>
-  </header>
 
   <div class="pn-tabs" id="landTabs" role="tablist" aria-label="조경부 판넬 선택 (L-1~L-4)"></div>
 
@@ -1828,6 +1966,9 @@
   </footer>
 </div>
 
+  </main>
+</div>
+
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div id="sheetBody"></div>
@@ -1848,6 +1989,13 @@
   var TABS = ['color', 'fx', 'preset'];
   var VIEW_KEY = 'rooftop.view', TAB_KEY = 'rooftop.dmxtab', PANEL_KEY = 'rooftop.panelDong', LAND_PANEL_KEY = 'rooftop.landPanel';
   var view = 'main', dmxTab = 'color', panelDong = '101', panelSmps = 1, landPanel = 'L-1', landCircuit = 'pole';
+  var VIEW_META = {
+    main:      { label: '통합 관제',    sub: '101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)' },
+    panel:     { label: '옥탑 판넬',    sub: '101~104동 옥탑 판넬 상세 · 600W SMPS 1~4 · ELB → MCB → KS SPD → CT → LoRa' },
+    landscape: { label: '조경부 판넬',  sub: 'L-1~L-4 통합 조경부 판넬 · 보안등 · 볼라드 · 수목투사등 3회로 · 스마트 볼라드 비콘' },
+    dmx:       { label: 'DMX 스튜디오', sub: '101~104동 경관조명 · DMX OUT CH 1–12 · 에어코리아 미세먼지 연동' },
+    lightning: { label: '낙뢰·SPD',     sub: '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점' }
+  };
 
   function esc(v) {
     return String(v == null ? '' : v)
@@ -2221,7 +2369,7 @@
     var rows = getLogs();
     document.getElementById('logCount').textContent = rows.length + '건';
     var html = '';
-    rows.forEach(function (e) {
+    rows.slice(0, 3).forEach(function (e) {
       html += '<tr>' +
         '<td class="t">' + esc(fmtLogTime(e.t)) + '</td>' +
         '<td class="b">' + esc(e.b) + '</td>' +
@@ -4192,6 +4340,29 @@
     if (vp) vp.hidden = view !== 'panel';
     if (vld) vld.hidden = view !== 'landscape';
     document.body.setAttribute('data-view', view);
+    var meta = VIEW_META[view] || VIEW_META.main;
+    var chip = document.getElementById('headView');
+    if (chip) chip.textContent = meta.label;
+    var hs = document.getElementById('headSub');
+    if (hs) hs.textContent = meta.sub;
+    var tabs = document.querySelectorAll('#appNav [data-view]');
+    for (var i = 0; i < tabs.length; i++) {
+      var tv = tabs[i].getAttribute('data-view');
+      if (tv === view) tabs[i].setAttribute('aria-current', 'page');
+      else tabs[i].removeAttribute('aria-current');
+      var lockMsg = '';
+      if (tv === 'dmx' && state.pkg !== 'premium') lockMsg = '프리미엄 구성에서 사용할 수 있어요';
+      if (tv === 'lightning' && state.pkg === 'basic') lockMsg = '스탠다드 구성부터 사용할 수 있어요';
+      if (lockMsg) {
+        tabs[i].classList.add('locked');
+        tabs[i].setAttribute('title', lockMsg);
+        tabs[i].setAttribute('aria-disabled', 'true');
+      } else {
+        tabs[i].classList.remove('locked');
+        tabs[i].removeAttribute('title');
+        tabs[i].removeAttribute('aria-disabled');
+      }
+    }
   }
   function setView(v) {
     if (v !== 'main' && v !== 'dmx' && v !== 'lightning' && v !== 'panel' && v !== 'landscape') return;
