@@ -1304,14 +1304,15 @@
     #viewLandscape > .foot { grid-column: 1 / -1; }
 
     /* subview: lightning/SPD — 2-column workbench */
-    #viewLightning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 10px; align-items: stretch; }
+    #viewLightning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 10px; align-items: start; }
     #viewLightning > .lt-scn { grid-column: 1 / -1; }
-    #viewLightning > #ltRadarSec { grid-column: 1; grid-row: 2; }
+    #viewLightning > #ltRadarSec { grid-column: 1; grid-row: 2 / span 2; }
     #viewLightning > #ltKmaSec { grid-column: 2; grid-row: 2; }
-    #viewLightning > #ltSpdSec { grid-column: 1; grid-row: 3; }
-    #viewLightning > #ltGuideSec { grid-column: 2; grid-row: 3; }
+    #viewLightning > #ltSpdSec { grid-column: 2; grid-row: 3; }
+    #viewLightning > #ltGuideSec { grid-column: 1 / -1; grid-row: 4; }
     #viewLightning > .foot { grid-column: 1 / -1; }
-    #viewLightning .lt-radar { max-width: 440px; }
+    #viewLightning .lt-radar { max-width: 420px; }
+    #viewLightning .lt-guide-list { max-width: 980px; }
 
     /* subview: DMX studio — preview left, controls right */
     #viewDmx { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 10px; align-items: start; }
