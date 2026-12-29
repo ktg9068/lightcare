@@ -6717,6 +6717,7 @@
   /* ---------- events ---------- */
   document.addEventListener('click', function (ev) {
     if (ev.target === scrim) { closeSheet(); return; }
+    if (ev.target && (ev.target.id === 'reportScroll' || ev.target.id === 'reportStage')) { closeReport(); return; }
     var t = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
     if (!t) return;
     var act = t.getAttribute('data-act');
