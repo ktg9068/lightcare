@@ -84,7 +84,7 @@
   .tag.info { background: var(--blue-bg); color: var(--blue); }
 
   /* ---------- layout: v2 unified app shell ---------- */
-  :root { --nav-h: 56px; }
+  :root { --nav-h: 54px; }
   .app {
     max-width: 1320px;
     margin: 0 auto;
@@ -193,7 +193,7 @@
   @media (min-width: 1024px) {
     .head {
       min-height: 84px; padding: 10px 26px 10px; border-radius: 18px;
-      background-position: center, right 22%;
+      background-position: center, right 30%;
     }
     .head .demo-badge { padding: 3px 9px; font-size: 11px; }
     .head h1 { margin-top: 4px; font-size: 20px; }
@@ -1273,6 +1273,9 @@
     .rt-dongs, .ld-panels { gap: 5px; }
     .rt-dong, .ld-pbtn { min-height: 42px; }
     .rt-summary, .ld-summary { font-size: 12px; }
+    .sec-weather { display: flex; flex-direction: column; }
+    .sec-weather #weatherBody { flex: 1; display: flex; flex-direction: column; }
+    .sec-weather .lt-card { flex: 1; display: flex; flex-direction: column; justify-content: center; }
     .lt-card { padding: 8px 10px; }
     .lt-top { gap: 10px; }
     .mini-scene .scene-svg { max-height: 92px; }
@@ -1301,7 +1304,7 @@
     #viewLandscape > .foot { grid-column: 1 / -1; }
 
     /* subview: lightning/SPD — 2-column workbench */
-    #viewLightning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 10px; align-items: start; }
+    #viewLightning { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 10px; align-items: stretch; }
     #viewLightning > .lt-scn { grid-column: 1 / -1; }
     #viewLightning > #ltRadarSec { grid-column: 1; grid-row: 2; }
     #viewLightning > #ltKmaSec { grid-column: 2; grid-row: 2; }
@@ -4356,11 +4359,9 @@
       if (lockMsg) {
         tabs[i].classList.add('locked');
         tabs[i].setAttribute('title', lockMsg);
-        tabs[i].setAttribute('aria-disabled', 'true');
       } else {
         tabs[i].classList.remove('locked');
         tabs[i].removeAttribute('title');
-        tabs[i].removeAttribute('aria-disabled');
       }
     }
   }
