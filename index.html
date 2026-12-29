@@ -1697,7 +1697,7 @@
   .ds-bc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .ds-bc-head span { font-size: 11.5px; font-weight: 800; color: #BAE6FD; }
   .ds-bc-head .btn.small { min-height: 32px; font-size: 11.5px; padding: 0 10px; }
-  .ds-bc-text { margin-top: 6px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #E0F2FE; }
+  .ds-bc-text { margin-top: 6px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #E0F2FE; -webkit-user-select: text; user-select: text; }
   .ds-ref { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
   .ds-ref-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; background: var(--fill); border-radius: 10px; padding: 6px 10px; font-size: 11.5px; font-weight: 600; color: var(--quiet); }
   .ds-ref-row.on { background: var(--fill-2); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42); }
@@ -4507,7 +4507,7 @@
           '<ul class="ds-tips">' + tips + '</ul>' +
         '</div>' +
         '<div class="ds-bc">' +
-          '<div class="ds-bc-head"><span>관리실 방송 문구</span><button type="button" class="btn secondary small" data-act="dust-copy">문구 복사</button></div>' +
+          '<div class="ds-bc-head"><span>관리실 방송 문구</span><button type="button" class="btn secondary small" data-act="dust-copy" title="방송 문구 전체를 선택합니다 — 길게 눌러 복사해 주세요">문구 선택</button></div>' +
           '<p class="ds-bc-text" id="dsBcText">' + esc(bcast) + '</p>' +
         '</div>' +
         '<div class="ds-ref">' + refs + '</div>';
@@ -4516,23 +4516,19 @@
 
   function copyDustBroadcast() {
     var el = document.getElementById('dsBcText');
-    var txt = el ? (el.textContent || '').trim() : '';
-    if (!txt) return;
-    var fallback = function () {
-      var ta = document.createElement('textarea');
-      ta.value = txt; ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      if (ta.parentNode) ta.parentNode.removeChild(ta);
-      toast(ok ? '관리실 방송 문구를 복사했습니다' : '복사가 막혀 있어요 — 문구를 길게 눌러 선택해 주세요');
-    };
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { toast('관리실 방송 문구를 복사했습니다'); }, fallback);
-      } else fallback();
-    } catch (e) { fallback(); }
+    if (!el) return;
+    var sel = window.getSelection ? window.getSelection() : null;
+    var ok = false;
+    if (sel) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        ok = true;
+      } catch (e) { ok = false; }
+    }
+    toast(ok ? '방송 문구를 선택했습니다 — 길게 눌러 복사해 주세요' : '방송 문구를 길게 눌러 선택해 주세요');
   }
 
   /* ---------- dust & DMX ---------- */
