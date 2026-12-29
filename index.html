@@ -1869,6 +1869,183 @@
     .bk-radar, .ble-layer.locked .ble-layer-k::after { animation: none !important; }
   }
 
+  /* ---------- v4.2: header report button · A4 monthly operations report ---------- */
+  .head-report {
+    appearance: none; flex: 0 0 auto; align-self: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 40px; padding: 0 14px; border: 0; border-radius: 12px;
+    background: rgba(9, 14, 24, .62); color: #E2E8F0;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42), 0 10px 24px -14px rgba(0, 0, 0, .9);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .head-report:hover { background: rgba(56, 189, 248, .2); color: #FFFFFF; }
+  .head-report:active { transform: scale(.96); }
+  .head-report:focus-visible { outline: 2px solid #7DD3FC; outline-offset: 2px; }
+  .head-report-ico { font-size: 14px; line-height: 1; }
+  @media (min-width: 1024px) { .head-report { min-height: 38px; padding: 0 15px; } }
+  @media (max-width: 420px) { .head-report { padding: 0 11px; min-height: 38px; font-size: 12.5px; gap: 4px; } }
+
+  html.report-open, html.report-open body { overflow: hidden; }
+  .report-modal { position: fixed; inset: 0; z-index: 110; display: flex; flex-direction: column; }
+  .report-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 14, .80); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .report-shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+  .report-modal.open .report-shell { animation: reportIn 180ms ease-out; }
+  @keyframes reportIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .report-bar {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    background: rgba(9, 14, 24, .94); box-shadow: inset 0 -1px 0 var(--hair);
+  }
+  .report-bar-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .report-bar-kicker { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .report-bar-title strong { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .report-bar-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .rbtn {
+    appearance: none; border: 0; border-radius: 12px; min-height: 44px; padding: 0 15px;
+    font-size: 13.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+  }
+  .rbtn:active { transform: scale(.97); }
+  .rbtn:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 2px; }
+  .rbtn.primary { background: var(--key); color: var(--on-key); box-shadow: 0 10px 24px -12px rgba(56, 189, 248, .65); }
+  .rbtn.ghost { background: var(--fill); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair); }
+  .report-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px 12px calc(22px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+  .report-paper {
+    width: 794px; min-height: 1123px; margin: 0 auto; padding: 40px 44px 34px;
+    background: #FFFFFF; color: #111827;
+    border-radius: 3px; box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(15, 23, 42, .1);
+    font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+    font-variant-numeric: tabular-nums; word-break: keep-all; overflow-wrap: break-word;
+    text-align: left;
+  }
+  .report-paper h2, .report-paper h3, .report-paper h4, .report-paper p { margin: 0; }
+  .r-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 7px; border-bottom: 2px solid #0F172A; }
+  .r-conf { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #1D4ED8; }
+  .r-docid { font-size: 10px; font-weight: 600; color: #64748B; white-space: nowrap; }
+  .r-title { margin-top: 12px; text-align: center; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; color: #0F172A; }
+  .r-subtitle { margin-top: 4px; text-align: center; font-size: 12px; font-weight: 500; color: #475569; }
+  .r-subtitle b { font-weight: 800; color: #0F172A; }
+  .r-meta { margin-top: 11px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 10px; padding: 7px 10px 8px; border: 1px solid #CBD5E1; border-radius: 4px; background: #F8FAFC; }
+  .r-field { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .r-field > span { font-size: 9.5px; font-weight: 700; color: #64748B; letter-spacing: .02em; }
+  .r-field > b { font-size: 11.5px; font-weight: 700; color: #0F172A; line-height: 1.35; }
+  .r-input {
+    appearance: none; -webkit-appearance: none; width: 100%; min-width: 0;
+    padding: 0 0 1px; border: 0; border-bottom: 1px dashed #94A3B8; border-radius: 0;
+    background: transparent; color: #0F172A; font: inherit; font-size: 11.5px; font-weight: 800; line-height: 1.35;
+  }
+  .r-input:focus { outline: none; border-bottom-color: #2563EB; background: #EFF6FF; }
+  .r-sec { margin-top: 12px; }
+  .r-h3 { margin-bottom: 5px; display: flex; align-items: center; gap: 6px; font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: #0F172A; }
+  .r-num { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 4px; background: #0F172A; color: #FFFFFF; font-size: 10.5px; font-weight: 800; line-height: 1; }
+  .r-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .r-kpi { min-width: 0; padding: 7px 10px 8px; border: 1px solid #CBD5E1; border-radius: 5px; background: #FFFFFF; }
+  .r-kpi-k { font-size: 9.5px; font-weight: 700; color: #64748B; line-height: 1.3; white-space: nowrap; }
+  .r-kpi-v { margin-top: 3px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #0F172A; }
+  .r-kpi-v small { margin-left: 1px; font-size: 11px; font-weight: 700; color: #475569; }
+  .r-kpi-s { margin-top: 3px; font-size: 9.3px; font-weight: 500; line-height: 1.35; color: #475569; }
+  .r-kpi.warn { border-color: #FCA5A5; background: #FEF2F2; }
+  .r-kpi.warn .r-kpi-k, .r-kpi.warn .r-kpi-v, .r-kpi.warn .r-kpi-v small { color: #B91C1C; }
+  .r-h4 { margin-bottom: 3px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: #334155; }
+  .r-h4 span { font-size: 9.5px; font-weight: 600; color: #64748B; }
+  .r-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 10.5px; }
+  .r-table th { padding: 4px 6px; background: #F1F5F9; border-top: 1.5px solid #0F172A; border-bottom: 1px solid #94A3B8; font-size: 9.5px; font-weight: 800; color: #334155; text-align: left; line-height: 1.25; }
+  .r-table td { padding: 4px 6px; border-bottom: 1px solid #E2E8F0; font-weight: 600; color: #0F172A; line-height: 1.3; }
+  .r-table .num { text-align: right; }
+  .r-table tr.r-total td { background: #F8FAFC; font-weight: 800; border-top: 1px solid #94A3B8; border-bottom: 1.5px solid #0F172A; }
+  .r-table + .r-h4 { margin-top: 8px; }
+  .r-pill { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9.3px; font-weight: 800; line-height: 1.45; white-space: nowrap; }
+  .r-pill.ok { background: #DCFCE7; color: #166534; }
+  .r-pill.bad { background: #FEE2E2; color: #B91C1C; }
+  .r-pill.mut { background: #F1F5F9; color: #64748B; }
+  .r-note { margin-top: 5px; font-size: 9.2px; line-height: 1.45; color: #64748B; }
+  .r-wx { border: 1px solid #CBD5E1; border-radius: 5px; overflow: hidden; }
+  .r-wx-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr .95fr 1.2fr; }
+  .r-wx-cell { min-width: 0; padding: 6px 8px; border-right: 1px solid #E2E8F0; }
+  .r-wx-cell:last-child { border-right: 0; }
+  .r-wx-k { font-size: 9.2px; font-weight: 700; color: #64748B; line-height: 1.3; }
+  .r-wx-v { margin-top: 2px; font-size: 13px; font-weight: 800; color: #0F172A; line-height: 1.25; }
+  .r-wx-v small { margin-left: 2px; font-size: 9.2px; font-weight: 600; color: #475569; }
+  .r-wx-note { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; border-top: 1px solid #E2E8F0; background: #F8FAFC; font-size: 9.2px; line-height: 1.4; color: #475569; }
+  .r-dmx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 7px 9px; border: 1px solid #CBD5E1; border-radius: 5px; }
+  .r-kv { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 10.5px; line-height: 1.45; }
+  .r-kv > span { font-size: 9.3px; font-weight: 700; color: #64748B; }
+  .r-kv > b { font-weight: 800; color: #0F172A; }
+  .r-kv > b em { font-style: normal; font-weight: 500; color: #475569; }
+  .r-sw-wrap { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; font-size: 9.5px; font-weight: 700; color: #334155; }
+  .r-sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .18); vertical-align: -1px; }
+  .r-actions { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .r-actions li { display: flex; align-items: flex-start; gap: 7px; padding: 5px 8px; border: 1px solid #E2E8F0; border-radius: 4px; font-size: 10.3px; line-height: 1.4; background: #FFFFFF; }
+  .r-act-no { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; margin-top: 1px; border-radius: 4px; background: #334155; color: #FFFFFF; font-size: 9px; font-weight: 800; line-height: 1; }
+  .r-actions li b { font-weight: 800; color: #0F172A; }
+  .r-actions li .r-act-d { color: #475569; font-weight: 500; }
+  .r-actions li.bad { border-color: #FCA5A5; background: #FEF2F2; }
+  .r-actions li.bad .r-act-no { background: #B91C1C; }
+  .r-actions li.bad b { color: #991B1B; }
+  .r-actions li.warn { border-color: #FCD34D; background: #FFFBEB; }
+  .r-actions li.warn .r-act-no { background: #B45309; }
+  .r-actions li.warn b { color: #92400E; }
+  .r-actions li.ok { border-color: #86EFAC; background: #F0FDF4; }
+  .r-actions li.ok .r-act-no { background: #047857; }
+  .r-actions li.ok b { color: #166534; }
+  .r-foot { margin-top: 13px; }
+  .r-report-line { text-align: center; font-size: 11.5px; font-weight: 600; color: #334155; }
+  .r-date { margin-top: 2px; text-align: center; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; color: #0F172A; }
+  .r-sign { margin-top: 8px; width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .r-sign th { padding: 4px 6px; background: #F1F5F9; border: 1px solid #94A3B8; font-size: 9.5px; font-weight: 800; color: #334155; text-align: center; }
+  .r-sign th span { margin-left: 3px; font-weight: 600; color: #64748B; }
+  .r-sign td { height: 48px; padding: 4px 6px; border: 1px solid #94A3B8; vertical-align: bottom; text-align: center; font-size: 8.8px; color: #64748B; }
+  .r-source { margin-top: 7px; padding-top: 6px; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-between; gap: 10px; font-size: 8.6px; line-height: 1.45; color: #64748B; }
+
+  @media (max-width: 860px) {
+    .report-bar { padding-left: 12px; padding-right: 12px; }
+    .report-bar-title strong { font-size: 13px; }
+    .rbtn { min-height: 42px; padding: 0 11px; font-size: 12.5px; }
+    .report-scroll { padding: 10px 8px calc(20px + env(safe-area-inset-bottom)); }
+    .report-paper { width: 100%; min-height: 0; padding: 18px 14px 16px; }
+    .r-title { font-size: 20px; }
+    .r-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .r-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .r-kpi-v { font-size: 20px; }
+    .r-table { font-size: 9.5px; }
+    .r-table th { font-size: 9px; }
+    .r-table th, .r-table td { padding: 3px 3px; }
+    .r-wx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .r-wx-cell { border-bottom: 1px solid #E2E8F0; }
+    .r-wx-cell:nth-child(2n) { border-right: 0; }
+    .r-wx-cell:last-child { grid-column: 1 / -1; border-bottom: 0; }
+    .r-wx-note { flex-wrap: wrap; }
+    .r-kv { grid-template-columns: 64px minmax(0, 1fr); }
+    .r-sign td { height: 40px; }
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 9mm 10mm; }
+    html.report-open, html.report-open body { overflow: visible !important; height: auto !important; min-height: 0 !important; background: #FFFFFF !important; }
+    html.report-open body > *:not(#reportModal) { display: none !important; }
+    html.report-open #reportModal { display: block !important; position: static !important; inset: auto !important; width: auto !important; height: auto !important; z-index: auto !important; }
+    html.report-open #reportModal .report-backdrop,
+    html.report-open #reportModal .report-bar { display: none !important; }
+    html.report-open #reportModal .report-shell { display: block !important; position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; animation: none !important; }
+    html.report-open #reportModal .report-scroll { display: block !important; overflow: visible !important; height: auto !important; max-height: none !important; padding: 0 !important; }
+    html.report-open #reportModal .report-paper {
+      zoom: 1 !important; width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;
+      border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #FFFFFF !important;
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+    }
+    html.report-open #reportModal .r-sec { margin-top: 8px; }
+    html.report-open #reportModal .r-h3 { margin-bottom: 4px; }
+    html.report-open #reportModal .r-foot { margin-top: 10px; }
+    html.report-open #reportModal .r-sec,
+    html.report-open #reportModal .r-table tr,
+    html.report-open #reportModal .r-actions li,
+    html.report-open #reportModal .r-sign { break-inside: avoid; page-break-inside: avoid; }
+  }
+
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -1886,6 +2063,7 @@
       <h1>스마트 조명 통합 모니터링</h1>
       <p class="head-sub" id="headSub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
     </div>
+    <button type="button" class="head-report" id="reportBtn" data-act="report-open" aria-haspopup="dialog" aria-controls="reportModal" title="월간 운영 리포트 (A4) 미리보기 · PDF 저장"><span class="head-report-ico" aria-hidden="true">📄</span>리포트</button>
   </header>
 
   <div class="app-bar">
@@ -2738,6 +2916,24 @@
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
   <div id="sheetBody"></div>
+</div>
+<div class="report-modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportDocTitle" hidden>
+  <div class="report-backdrop" data-act="report-close" aria-hidden="true"></div>
+  <div class="report-shell">
+    <div class="report-bar">
+      <div class="report-bar-title">
+        <span class="report-bar-kicker">A4 미리보기 · 입주자대표회의 제출용</span>
+        <strong>월간 운영 리포트</strong>
+      </div>
+      <div class="report-bar-actions">
+        <button type="button" class="rbtn primary" data-act="report-print">🖨️ PDF 저장 / 인쇄</button>
+        <button type="button" class="rbtn ghost" data-act="report-close">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="report-scroll" id="reportScroll">
+      <article class="report-paper" id="reportPaper" aria-labelledby="reportDocTitle"></article>
+    </div>
+  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -6114,6 +6310,311 @@
     toast('CSV 내려받기 — 이력 ' + rows.length + '건');
   }
 
+  /* ---------- v4.2: monthly operations report (A4 · 입주자대표회의 제출용) ---------- */
+  var reportModal = null, reportLastFocus = null, reportOpen = false;
+  var REPORT_SITE_KEY = 'rooftop.report.site', REPORT_MONTH_KEY = 'rooftop.report.month', REPORT_WRITER_KEY = 'rooftop.report.writer';
+
+  function reportMonthDefault() {
+    var now = new Date();
+    return now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월';
+  }
+  function reportDefaults() {
+    return {
+      site: sGet(REPORT_SITE_KEY) || 'OO아파트',
+      month: sGet(REPORT_MONTH_KEY) || reportMonthDefault(),
+      writer: sGet(REPORT_WRITER_KEY) || '관리사무소'
+    };
+  }
+  function reportNowStamp() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + fmtHM(d.getTime()) + ' 기준';
+  }
+  function reportMetrics() {
+    var rs = siteInfo();
+    var ls = landSiteInfo();
+    var spd = state.pkg === 'basic' ? [] : spdReplaceList();
+    var faults = rs.fault + ls.fault;
+    var avail = Math.max(0, 100 - faults * 0.6);
+    var totalW = rs.totalW + ls.w;
+    var kwh = Math.round(totalW * 11 * 30 / 1000);
+    var won = kwh * 160;
+    return {
+      rs: rs, ls: ls, spd: spd, faults: faults, faultTotal: faults + spd.length,
+      avail: avail, totalW: totalW, kwh: kwh, won: won, beaconTotal: bleTotalCount()
+    };
+  }
+  function reportWeather() {
+    var d = curDust();
+    var liveOn = !!(liveActive && live && live.dust);
+    var ld = liveOn ? live.dust : null;
+    var L = (liveOn && live && live.lightning) ? live.lightning : null;
+    var station = (live && live.station && live.station.name) || '동춘';
+    if (liveOn) {
+      var ltCount = L ? (typeof L.within50kmCount === 'number' ? L.within50kmCount : (L.strikes ? L.strikes.length : 0)) : 0;
+      var ltStatus = L ? (L.statusText || (L.status === 'alarm' ? '경보' : (L.status === 'warn' ? '주의' : '안전'))) : '안전';
+      return {
+        live: true, station: station, timeText: ld.dataTime || '',
+        pm10: typeof ld.pm10 === 'number' ? ld.pm10 : d.pm10, grade: ld.pm10GradeText || d.label,
+        pm25: typeof ld.pm25 === 'number' ? ld.pm25 : d.pm25, grade25: ld.pm25GradeText || d.label,
+        khai: typeof ld.khai === 'number' ? ld.khai : null, khaiText: ld.khaiGradeText || '',
+        ltCount: ltCount, ltStatus: ltStatus, ltTime: L ? (L.timeLabel || '') : '',
+        note: '에어코리아 ' + station + ' 측정소 실측 (기준 ' + (ld.dataTime || '-') + ') · 기상청 낙뢰관측자료 (기준 ' + ((L && L.queryTime) || '-') + ' KST · ' + ((L && L.message) || '반경 50km 내 지면 낙뢰 정보 없음') + ')'
+      };
+    }
+    var scn = curLt();
+    return {
+      live: false, station: '동춘', timeText: '시연 기준',
+      pm10: d.pm10, grade: d.label, pm25: d.pm25, grade25: d.label,
+      khai: null, khaiText: '', ltCount: scn.strikes.length, ltStatus: scn.strikes.length ? '주의' : '안전', ltTime: '',
+      note: '실측 데이터 미연결 — 에어코리아 동춘 측정소 · 기상청 낙뢰 시연값 기준'
+    };
+  }
+  function reportActionsData() {
+    var items = [];
+    if (state.pkg !== 'basic') {
+      BUILDINGS.forEach(function (b) {
+        if (state.spd[b.id] !== 'ok') {
+          items.push({ tone: 'bad', title: b.name + ' KS SPD 교체 점검 권고', detail: '원격 경보 접점 트립 — 서지 보호 소자 상태 확인 후 KS 2P SPD 교체 필요' });
+        }
+      });
+    }
+    BUILDINGS.forEach(function (b) {
+      var bi = buildingInfo(b.id);
+      for (var i = 0; i < bi.units.length; i++) {
+        var u = bi.units[i];
+        if (!u.ok) {
+          items.push({ tone: 'bad', title: b.name + ' SMPS ' + u.n + ' 점검 권고', detail: '전류 0.0A 감지 — SMPS 입력 단선·고장 및 LED 부하 이상 여부 현장 확인' });
+        }
+      }
+    });
+    LANDSCAPE.forEach(function (lp) {
+      for (var j = 0; j < LAND_ORDER.length; j++) {
+        var c = LAND_ORDER[j];
+        if (state.land[lp.id][c] !== 'ok') {
+          items.push({ tone: 'bad', title: lp.id + ' ' + lp.name + ' ' + LAND_LABEL[c] + ' 회로 점검 권고', detail: 'MCB ' + LAND_MCB[c].label + ' 트립 여부 및 회로 절연 상태 현장 확인' });
+        }
+      }
+    });
+    var spdTrip = state.pkg !== 'basic' && spdReplaceList().length > 0;
+    var wxi = kpiWxInfo();
+    if (!spdTrip && (wxi.tone === 'bad' || wxi.tone === 'warn')) {
+      items.push({ tone: wxi.tone === 'bad' ? 'bad' : 'warn', title: '낙뢰 ' + wxi.label + ' — SPD · 경관조명 상태 확인', detail: wxi.sub });
+    }
+    var dk = curDustKey();
+    if (state.pkg === 'premium' && (dk === 'bad' || dk === 'verybad')) {
+      items.push({ tone: 'bad', title: '미세먼지 ' + curDust().label + ' — DMX 자동 색상 전환 확인', detail: '미세먼지 등급 연동 색상(주황·빨강) 정상 출력 여부 확인' });
+    }
+    if (!items.length) {
+      items.push({ tone: 'ok', title: '전 구역 정상 운영', detail: '이상 설비 · 트립된 SPD 없음 — 별도 긴급 조치 사항 없음' });
+    }
+    items.push({ tone: 'note', title: '월간 정기 점검 유지', detail: '옥탑 판넬 SMPS 발열 · 입력 전압(220V) 및 KS SPD 상태창 월 1회 육안 점검' });
+    return items;
+  }
+  function reportKpisHtml(m) {
+    var zoneSub = '';
+    for (var i = 0; i < BLE_ZONES.length; i++) zoneSub += (i ? ' · ' : '') + BLE_ZONES[i].id + ' ' + BLE_ZONES[i].count;
+    var availSub = m.faults ? ('시연 30일 기준 · 고장 ' + m.faults + '개 반영') : '시연 30일 기준 · 전 구역 정상';
+    var costSub = '월 ' + fmtW(m.kwh) + ' kWh · 약 ' + (m.won / 10000).toFixed(1) + '만원';
+    var faultSub = 'SMPS 이상 ' + m.rs.fault + '대 · SPD 교체 ' + m.spd.length + '대' + (m.ls.fault ? ' · 조경 ' + m.ls.fault + '회로' : '');
+    return '' +
+      '<div class="r-kpi"><div class="r-kpi-k">전체 가동률</div><div class="r-kpi-v">' + m.avail.toFixed(1) + '<small>%</small></div><div class="r-kpi-s">' + esc(availSub) + '</div></div>' +
+      '<div class="r-kpi"><div class="r-kpi-k">총 소비전력 / 월 추정 요금</div><div class="r-kpi-v">' + (m.totalW / 1000).toFixed(1) + '<small>kW</small></div><div class="r-kpi-s">' + esc(costSub) + ' <span style="color:#94A3B8">(일 11h·160원/kWh)</span></div></div>' +
+      '<div class="r-kpi' + (m.faultTotal ? ' warn' : '') + '"><div class="r-kpi-k">SPD · 고장 건수</div><div class="r-kpi-v">' + m.faultTotal + '<small>건</small></div><div class="r-kpi-s">' + esc(faultSub) + '</div></div>' +
+      '<div class="r-kpi"><div class="r-kpi-k">활성 BLE 비콘</div><div class="r-kpi-v">' + m.beaconTotal + '<small>개</small></div><div class="r-kpi-s">' + esc(zoneSub) + '</div></div>';
+  }
+  function reportRoofTableHtml(m) {
+    var rows = '', okSum = 0, spdOk = 0;
+    BUILDINGS.forEach(function (b) {
+      var bi = buildingInfo(b.id);
+      okSum += bi.okN;
+      var spdCell;
+      if (state.pkg === 'basic') spdCell = '<span class="r-pill mut">미포함</span>';
+      else if (bi.spdBad) spdCell = '<span class="r-pill bad">트립 · 교체 필요</span>';
+      else { spdCell = '<span class="r-pill ok">정상</span>'; spdOk++; }
+      rows += '<tr><td><b>' + esc(b.name) + '</b></td>' +
+        '<td>' + bi.okN + ' / 4대' + (bi.faultN ? ' <span class="r-pill bad">이상 ' + bi.faultN + '</span>' : '') + '</td>' +
+        '<td class="num">' + fmtW(bi.w) + ' W</td>' +
+        '<td>' + spdCell + '</td></tr>';
+    });
+    var spdTotal = state.pkg === 'basic'
+      ? '<span class="r-pill mut">미포함</span>'
+      : (m.spd.length ? '<span class="r-pill bad">정상 ' + spdOk + ' · 교체 ' + m.spd.length + '</span>' : '<span class="r-pill ok">4대 정상</span>');
+    return '<table class="r-table" aria-label="옥탑 판넬 101~104동 현황">' +
+      '<colgroup><col style="width:18%"><col style="width:27%"><col style="width:25%"><col style="width:30%"></colgroup>' +
+      '<thead><tr><th>동</th><th>SMPS 정상</th><th class="num">부하 합계 (W)</th><th>KS SPD 상태</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+      '<tfoot><tr class="r-total"><td>합계</td><td>' + okSum + ' / 16대</td><td class="num">' + fmtW(m.rs.totalW) + ' W</td><td>' + spdTotal + '</td></tr></tfoot>' +
+      '</table>';
+  }
+  function reportLandTableHtml(m) {
+    var rows = '';
+    LANDSCAPE.forEach(function (lp) {
+      var pi = landPanelInfo(lp.id);
+      rows += '<tr><td><b>' + esc(lp.id + ' ' + lp.name) + '</b>' + (pi.faultN ? ' <span class="r-pill bad">이상 ' + pi.faultN + '</span>' : '') + '</td>' +
+        '<td class="num">' + lp.count.pole + '</td>' +
+        '<td class="num">' + lp.count.bollard + '</td>' +
+        '<td class="num">' + lp.count.uplight + '</td>' +
+        '<td class="num">' + lp.beacon + '</td>' +
+        '<td class="num">' + fmtW(pi.w) + ' W</td></tr>';
+    });
+    return '<table class="r-table" aria-label="단지내 조경부 L-1~L-4 현황">' +
+      '<colgroup><col style="width:26%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col style="width:10%"><col style="width:27%"></colgroup>' +
+      '<thead><tr><th>구역</th><th class="num">보안등</th><th class="num">볼라드</th><th class="num">수목투사등</th><th class="num">비콘</th><th class="num">부하 합계 (W)</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+      '<tfoot><tr class="r-total"><td>합계 (4개 판넬)</td><td class="num">' + m.ls.poles + '</td><td class="num">' + m.ls.bollards + '</td><td class="num">' + m.ls.uplights + '</td><td class="num">' + m.ls.beacons + '</td><td class="num">' + fmtW(m.ls.w) + ' W</td></tr></tfoot>' +
+      '</table>';
+  }
+  function reportDmxHtml() {
+    var pkg = PKG[state.pkg] || PKG.premium;
+    var out = '<div class="r-kv"><span>현재 패키지</span><b>' + esc(pkg.name) + ' <em>— ' + esc(pkg.included) + '</em></b></div>';
+    if (state.pkg !== 'premium') {
+      out += '<div class="r-kv"><span>DMX512 연출</span><b>— <em>DMX512 · 미세먼지 자동 색상 연동은 프리미엄 구성에 포함됩니다.</em></b></div>';
+      return out;
+    }
+    var d = curDust();
+    var manual = state.dmxMode === 'manual';
+    var act = activeScene();
+    var f = FX[state.dmxFx] || FX.static;
+    var fxTxt = f.label + (fxDirApplies(state.dmxFx) ? (state.dir === 'rev' ? ' · 역방향' : ' · 정방향') : '') + (state.dmxFx !== 'static' ? ' · ' + FX_SPEEDS[state.speed].label : '');
+    var modeTxt = manual
+      ? ('수동 모드' + (act ? ' · ' + SCENES[act].label : ' · 사용자 팔레트 ' + state.palette.length + '색'))
+      : ('자동 모드 · 미세먼지 ' + d.label + '(' + d.colorName + ') 연동');
+    var cols = manual ? state.palette.slice() : [d.hex];
+    var sw = '';
+    for (var i = 0; i < cols.length; i++) {
+      var hx = normHex(cols[i]) || '#FFC98A';
+      sw += '<span class="r-sw-wrap"><i class="r-sw" style="background:' + hx + '"></i>' + hx.toUpperCase() + '</span>';
+    }
+    out += '<div class="r-kv"><span>DMX 연출</span><b>' + esc(modeTxt) + ' <em>· ' + esc(fxTxt) + ' · 밝기 ' + state.dim + '%</em></b></div>';
+    out += '<div class="r-kv"><span>색상 팔레트</span><b>' + sw + '</b></div>';
+    return out;
+  }
+  function reportActionsHtml() {
+    var items = reportActionsData();
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<li class="' + it.tone + '"><span class="r-act-no">' + (it.tone === 'note' ? '·' : (i + 1)) + '</span><div><b>' + esc(it.title) + '</b> <span class="r-act-d">— ' + esc(it.detail) + '</span></div></li>';
+    }
+    return html;
+  }
+  function renderReportPaper() {
+    var paper = document.getElementById('reportPaper');
+    if (!paper) return;
+    var def = reportDefaults();
+    var m = reportMetrics();
+    var wx = reportWeather();
+    var now = new Date();
+    var stamp = reportNowStamp();
+    var docNo = 'LC-MON-' + now.getFullYear() + '-' + pad2(now.getMonth() + 1);
+    var dateLine = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일';
+
+    var wxHtml = '<div class="r-wx">' +
+      '<div class="r-wx-grid">' +
+        '<div class="r-wx-cell"><div class="r-wx-k">측정소 · 기준시각</div><div class="r-wx-v">' + esc(wx.station) + '<small>' + esc(wx.timeText) + '</small></div></div>' +
+        '<div class="r-wx-cell"><div class="r-wx-k">PM10</div><div class="r-wx-v">' + wx.pm10 + '<small>㎍/㎥ · ' + esc(wx.grade) + '</small></div></div>' +
+        '<div class="r-wx-cell"><div class="r-wx-k">PM2.5</div><div class="r-wx-v">' + wx.pm25 + '<small>㎍/㎥ · ' + esc(wx.grade25) + '</small></div></div>' +
+        '<div class="r-wx-cell"><div class="r-wx-k">KHAI (통합대기환경지수)</div><div class="r-wx-v">' + (wx.khai != null ? (wx.khai + '<small>' + esc(wx.khaiText) + '</small>') : '—') + '</div></div>' +
+        '<div class="r-wx-cell"><div class="r-wx-k">KMA 낙뢰 (반경 50km)</div><div class="r-wx-v">' + wx.ltCount + '<small>건 · ' + esc(wx.ltStatus) + (wx.ltTime ? ' · ' + esc(wx.ltTime) : '') + '</small></div></div>' +
+      '</div>' +
+      '<div class="r-wx-note"><span>' + esc(wx.note) + '</span><span class="r-pill ' + (wx.live ? 'ok' : 'mut') + '">' + (wx.live ? 'LIVE 실측 연동' : '시연값 기준') + '</span></div>' +
+      '</div>';
+
+    paper.innerHTML =
+      '<header class="r-topline"><span class="r-conf">입주자대표회의 제출용 · 스마트 조명 월간 운영 보고서</span><span class="r-docid">문서번호 ' + esc(docNo) + '</span></header>' +
+      '<h2 class="r-title" id="reportDocTitle">스마트 조명 월간 운영 보고서</h2>' +
+      '<p class="r-subtitle"><b id="rpTitleSite">' + esc(def.site) + '</b> · <span id="rpTitleMonth">' + esc(def.month) + '</span> · 스마트 조명 통합 모니터링 시스템</p>' +
+      '<div class="r-meta">' +
+        '<label class="r-field"><span>단지명</span><input class="r-input" id="rpSite" type="text" maxlength="24" value="' + esc(def.site) + '" autocomplete="off" spellcheck="false" aria-label="단지명"></label>' +
+        '<label class="r-field"><span>작성월</span><input class="r-input" id="rpMonth" type="text" maxlength="16" value="' + esc(def.month) + '" autocomplete="off" spellcheck="false" aria-label="작성월"></label>' +
+        '<label class="r-field"><span>담당자</span><input class="r-input" id="rpWriter" type="text" maxlength="24" value="' + esc(def.writer) + '" autocomplete="off" spellcheck="false" aria-label="담당자"></label>' +
+        '<div class="r-field"><span>보고 기준</span><b>' + esc(stamp) + '</b></div>' +
+      '</div>' +
+      '<section class="r-sec"><h3 class="r-h3"><span class="r-num">1</span>운영 요약</h3><div class="r-kpis">' + reportKpisHtml(m) + '</div></section>' +
+      '<section class="r-sec"><h3 class="r-h3"><span class="r-num">2</span>설비 운영 현황</h3>' +
+        '<h4 class="r-h4">옥탑 판넬 (101~104동) <span>SMPS 4대 부하 합계 · KS SPD 원격 접점</span></h4>' + reportRoofTableHtml(m) +
+        '<h4 class="r-h4">단지내 조경부 (L-1~L-4) <span>보안등 · 볼라드 · 수목투사등 3회로 · BLE 비콘</span></h4>' + reportLandTableHtml(m) +
+        '<p class="r-note">※ 부하 합계는 정상 회로 기준(이상 회로 0W 집계) · 옥탑 600W SMPS 16대(220V 입력), 조경부 보안등 60W · 볼라드 15W · 수목투사등 35W 모델값 기준</p>' +
+      '</section>' +
+      '<section class="r-sec"><h3 class="r-h3"><span class="r-num">3</span>기상 · 대기질 연동 현황</h3>' + wxHtml + '</section>' +
+      '<section class="r-sec"><h3 class="r-h3"><span class="r-num">4</span>경관조명 연출 및 패키지 구성</h3><div class="r-dmx">' + reportDmxHtml() + '</div></section>' +
+      '<section class="r-sec"><h3 class="r-h3"><span class="r-num">5</span>점검 · 조치 권고사항</h3><ol class="r-actions">' + reportActionsHtml() + '</ol></section>' +
+      '<footer class="r-foot">' +
+        '<p class="r-report-line">위와 같이 <span id="rpFootMonth">' + esc(def.month) + '</span> 스마트 조명 운영 현황을 보고합니다.</p>' +
+        '<p class="r-date">' + esc(dateLine) + '</p>' +
+        '<table class="r-sign" aria-label="결재 서명란"><thead><tr>' +
+          '<th>작성 <span>관리사무소</span></th><th>확인 <span>관리소장</span></th><th>보고 <span>입주자대표회의</span></th>' +
+        '</tr></thead><tbody><tr>' +
+          '<td>(서명 또는 날인)</td><td>(서명 또는 날인)</td><td>(서명 또는 날인)</td>' +
+        '</tr></tbody></table>' +
+        '<p class="r-source"><span>' + esc('자료 출처: ' + (wx.live ? '에어코리아 · 기상청 실측 연동' : '시연 데이터') + ' · 스마트 조명 통합 모니터링 시스템 자동 생성 · 설비 수치는 시연용 가상 데이터') + '</span><span>1 / 1</span></p>' +
+      '</footer>';
+
+    var site = document.getElementById('rpSite'), month = document.getElementById('rpMonth'), writer = document.getElementById('rpWriter');
+    var titleSite = document.getElementById('rpTitleSite'), titleMonth = document.getElementById('rpTitleMonth'), footMonth = document.getElementById('rpFootMonth');
+    if (site) site.addEventListener('input', function () {
+      var v = site.value.trim() || 'OO아파트';
+      if (titleSite) titleSite.textContent = v;
+      sSet(REPORT_SITE_KEY, site.value.slice(0, 24));
+    });
+    if (month) month.addEventListener('input', function () {
+      var v = month.value.trim() || reportMonthDefault();
+      if (titleMonth) titleMonth.textContent = v;
+      if (footMonth) footMonth.textContent = v;
+      sSet(REPORT_MONTH_KEY, month.value.slice(0, 16));
+    });
+    if (writer) writer.addEventListener('input', function () {
+      sSet(REPORT_WRITER_KEY, writer.value.slice(0, 24));
+    });
+  }
+  function fitReport() {
+    var paper = document.getElementById('reportPaper');
+    if (!paper) return;
+    if (window.innerWidth < 861) { paper.style.zoom = ''; return; }
+    paper.style.zoom = '';
+    var bar = document.querySelector('#reportModal .report-bar');
+    var bh = bar ? bar.offsetHeight : 56;
+    var availH = window.innerHeight - bh - 40;
+    var availW = window.innerWidth - 40;
+    var pw = paper.offsetWidth || 794;
+    var ph = paper.offsetHeight || 1123;
+    var s = Math.min(1, availH / ph, availW / pw);
+    if (!isFinite(s) || s <= 0) s = 1;
+    s = Math.round(s * 1000) / 1000;
+    paper.style.zoom = String(s);
+  }
+  function openReport() {
+    if (!reportModal) reportModal = document.getElementById('reportModal');
+    if (!reportModal || reportOpen) return;
+    reportLastFocus = document.activeElement;
+    renderReportPaper();
+    reportModal.hidden = false;
+    void reportModal.offsetHeight;
+    reportModal.classList.add('open');
+    document.documentElement.classList.add('report-open');
+    reportOpen = true;
+    fitReport();
+    var pb = reportModal.querySelector('[data-act="report-print"]');
+    if (pb && pb.focus) pb.focus();
+  }
+  function closeReport() {
+    if (!reportOpen) return;
+    reportOpen = false;
+    if (reportModal) {
+      reportModal.classList.remove('open');
+      reportModal.hidden = true;
+    }
+    document.documentElement.classList.remove('report-open');
+    var paper = document.getElementById('reportPaper');
+    if (paper) paper.style.zoom = '';
+    if (reportLastFocus && reportLastFocus.focus) reportLastFocus.focus();
+    reportLastFocus = null;
+  }
+  function printReport() {
+    if (!reportOpen) return;
+    window.print();
+  }
+
   /* ---------- views & tabs (main <-> DMX studio <-> lightning control <-> rooftop panel <-> landscape panel) ---------- */
   function applyView() {
     var vm = document.getElementById('viewMain');
@@ -6230,6 +6731,9 @@
     else if (act === 'preset-over') overwritePreset(parseInt(t.getAttribute('data-slot'), 10) - 1);
     else if (act === 'preset-over-cancel') closePresetOverwrite();
     else if (act === 'csv') downloadCsv();
+    else if (act === 'report-open') openReport();
+    else if (act === 'report-close') closeReport();
+    else if (act === 'report-print') printReport();
     else if (act === 'simfault') setSmpsState(t.getAttribute('data-id'), 'fault');
     else if (act === 'fix') setSmpsState(t.getAttribute('data-id'), 'ok');
   });
@@ -6267,9 +6771,13 @@
   });
 
   document.addEventListener('visibilitychange', function () { syncFxRun(); });
+  window.addEventListener('resize', function () { if (reportOpen) fitReport(); });
 
   document.addEventListener('keydown', function (ev) {
-    if ((ev.key === 'Escape' || ev.key === 'Esc') && currentSmps) { closeSheet(); return; }
+    if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (reportOpen) { closeReport(); return; }
+      if (currentSmps) { closeSheet(); return; }
+    }
     var sk = ev.target;
     if ((ev.key === 'Enter' || ev.key === ' ') && sk && sk.getAttribute) {
       var sact = sk.getAttribute('data-act');
@@ -6314,6 +6822,7 @@
     scrim = document.getElementById('scrim');
     sheet = document.getElementById('sheet');
     sheetBody = document.getElementById('sheetBody');
+    reportModal = document.getElementById('reportModal');
     sceneGroups = [];
     miniGroups = [];
     for (var i = 0; i < BUILDINGS.length; i++) {
