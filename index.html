@@ -2063,6 +2063,194 @@
     html.report-open #reportModal .r-sign { break-inside: avoid; page-break-inside: avoid; }
   }
 
+  /* ---------- v4.3: header timer button · astronomical timer & energy savings calculator ---------- */
+  .head-actions { flex: 0 0 auto; align-self: center; display: flex; align-items: center; gap: 6px; }
+  .head-timer { color: #D1FAE5; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .48), 0 10px 24px -14px rgba(0, 0, 0, .9); }
+  .head-timer:hover { background: rgba(52, 211, 153, .2); color: #FFFFFF; }
+  @media (max-width: 599px) {
+    .head { flex-wrap: wrap; row-gap: 10px; }
+    .head-actions { width: 100%; justify-content: flex-end; }
+  }
+
+  html.timer-open, html.timer-open body { overflow: hidden; }
+  .timer-modal { position: fixed; inset: 0; z-index: 112; display: flex; flex-direction: column; }
+  .timer-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 14, .84); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .timer-shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+  .timer-modal.open .timer-shell { animation: reportIn 180ms ease-out; }
+  .timer-bar {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    background: rgba(9, 14, 24, .96); box-shadow: inset 0 -1px 0 var(--hair);
+  }
+  .timer-bar-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .timer-bar-kicker { font-size: 11px; font-weight: 700; color: var(--green); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timer-bar-title strong { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .timer-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+  .timer-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr); gap: 12px; align-items: stretch; }
+  .tm-card {
+    min-width: 0; display: flex; flex-direction: column; gap: 10px;
+    padding: 14px 16px 15px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(17, 27, 46, .97) 0%, rgba(11, 18, 32, .98) 100%);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .16), 0 24px 60px -26px rgba(0, 0, 0, .9);
+  }
+  .tm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .tm-head h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+  .tm-head h3 small { margin-left: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .tm-sub { margin-top: 2px; font-size: 11px; line-height: 1.4; color: var(--quiet); }
+  .tm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; line-height: 1.15; }
+  .tm-chip.ok { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .34); }
+  .tm-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--green-dot); box-shadow: 0 0 8px rgba(16, 185, 129, .95); }
+
+  /* astronomical: month slider */
+  .tm-month { display: flex; flex-direction: column; gap: 1px; }
+  .tm-month-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .tm-month-top span { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .tm-month-top b { font-size: 13px; font-weight: 800; color: var(--amber); }
+  .tm-month-top em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--text); }
+  .tm-range { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; margin: 0; background: transparent; cursor: pointer; }
+  .tm-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--track-strong); }
+  .tm-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--key); border: 3px solid #0D1524; box-shadow: 0 0 0 1px rgba(56, 189, 248, .5); }
+  .tm-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--track-strong); }
+  .tm-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #0D1524; background: var(--key); }
+  .tm-range:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 2px; border-radius: 10px; }
+  .tm-range.amber::-webkit-slider-thumb { background: var(--amber); box-shadow: 0 0 0 1px rgba(251, 191, 36, .5); }
+  .tm-range.amber::-moz-range-thumb { background: var(--amber); }
+  .tm-months { display: flex; justify-content: space-between; margin-top: -5px; padding: 0 1px; }
+  .tm-months span { width: 22px; text-align: center; font-size: 9.5px; font-weight: 700; color: var(--faint); line-height: 1.2; }
+  .tm-months span.on { color: var(--amber); }
+
+  /* astronomical: solar elevation curve */
+  .tm-sun-box { border-radius: 14px; overflow: hidden; background: #060E1C; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .14); }
+  .tm-sun { display: block; width: 100%; height: auto; }
+  .tm-sun .ts-axis { font-size: 9px; fill: #64748B; font-weight: 600; }
+  .tm-sun .ts-lbl { font-size: 10px; font-weight: 800; paint-order: stroke; stroke: #060E1C; stroke-width: 3px; stroke-linejoin: round; }
+  .tm-sun .ts-lbl.rise { fill: #7DD3FC; }
+  .tm-sun .ts-lbl.set { fill: #FBBF24; }
+  .tm-sun .ts-lbl.now { fill: #E0F2FE; font-size: 9.5px; }
+  .tm-reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tm-read { min-width: 0; padding: 8px 10px 9px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); display: flex; flex-direction: column; gap: 1px; }
+  .tm-read > span { font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .tm-read b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; }
+  .tm-read.rise b { color: var(--blue); }
+  .tm-read.set b { color: var(--amber); }
+  .tm-read.night b { font-size: 15px; line-height: 1.68; }
+  .tm-read em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tm-read em b { font-size: inherit; color: var(--text); font-weight: 800; }
+
+  /* astronomical: sunset/sunrise offsets */
+  .tm-off-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tm-off { min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 7px 10px 4px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .tm-off-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .tm-off-top span { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .tm-off-top span small { margin-left: 2px; font-size: 10px; font-weight: 600; color: var(--faint); }
+  .tm-off-top b { font-size: 13px; font-weight: 800; color: var(--amber); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tm-off-ctrl { display: flex; align-items: center; gap: 6px; }
+  .tm-step { appearance: none; flex: 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 10px; background: var(--fill-2); color: var(--text); font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; }
+  .tm-step:hover { background: rgba(148, 163, 184, .24); }
+  .tm-step:active { transform: scale(.95); }
+  .tm-step:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 1px; }
+
+  /* astronomical: 3-way panel selector switch + status */
+  .tm-switch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tm-switch { flex: 0 0 auto; display: inline-flex; padding: 4px; gap: 4px; border-radius: 14px; background: #081120; box-shadow: inset 0 0 0 1px var(--hair); }
+  .tm-sw { appearance: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 14px; border-radius: 10px; background: transparent; color: var(--quiet); font-size: 12.5px; font-weight: 800; line-height: 1.1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; white-space: nowrap; transition: background-color 150ms ease-out, color 150ms ease-out, transform 120ms ease-out; }
+  .tm-sw small { font-size: 9.5px; font-weight: 700; opacity: .78; letter-spacing: .02em; }
+  .tm-sw:hover { color: var(--text); }
+  .tm-sw:active { transform: scale(.97); }
+  .tm-sw:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 1px; }
+  .tm-sw[aria-checked="true"][data-mode="auto"] { background: linear-gradient(180deg, #38BDF8, #0284C7); color: #04121F; box-shadow: 0 8px 20px -10px rgba(56, 189, 248, .8); }
+  .tm-sw[aria-checked="true"][data-mode="off"] { background: linear-gradient(180deg, #FB7185, #DC2626); color: #2B0608; box-shadow: 0 8px 20px -10px rgba(248, 113, 113, .7); }
+  .tm-sw[aria-checked="true"][data-mode="manual"] { background: linear-gradient(180deg, #FBBF24, #F59E0B); color: #2A1A00; box-shadow: 0 8px 20px -10px rgba(251, 191, 36, .7); }
+  .tm-panel-status { flex: 1 1 190px; min-width: 0; padding: 8px 10px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
+  .tm-panel-status b { color: var(--text); font-weight: 800; }
+  .tm-panel-status .on { color: var(--amber); }
+  .tm-panel-status .off { color: var(--red); }
+  .tm-panel-status .dim { color: var(--blue); }
+
+  /* savings calculator */
+  .tm-load { display: flex; align-items: baseline; column-gap: 10px; row-gap: 2px; flex-wrap: wrap; padding: 8px 12px 9px; border-radius: 14px; background: linear-gradient(90deg, rgba(56, 189, 248, .14), rgba(52, 211, 153, .08)); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .26); }
+  .tm-load-k { font-size: 11.5px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .tm-load-v { display: flex; align-items: baseline; gap: 2px; }
+  .tm-load-v b { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #FFFFFF; }
+  .tm-load-v span { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .tm-load-s { flex: 1 1 100%; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+  .tm-ctrl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  .tm-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 6px 10px 7px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .tm-field > span { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .tm-field > span b { font-size: 13px; font-weight: 800; color: var(--key); }
+  .tm-field input[type="text"], .tm-field input[type="number"] { appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 0; border-radius: 9px; background: #081120; color: var(--text); font: inherit; font-size: 14px; font-weight: 800; box-shadow: inset 0 0 0 1px var(--hair); font-variant-numeric: tabular-nums; }
+  .tm-field input[type="text"]::placeholder { color: var(--faint); font-weight: 600; }
+  .tm-field input:focus { outline: 2px solid var(--blue-dot); outline-offset: 1px; }
+  .tm-field input[type="number"]::-webkit-outer-spin-button, .tm-field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .tm-field.wide { grid-column: 1 / -1; }
+  .tm-field.wide .tm-range { height: 26px; }
+
+  .tm-bars { display: flex; flex-direction: column; gap: 7px; }
+  .tm-bar-row { display: flex; flex-direction: column; gap: 3px; }
+  .tm-bar-top { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 8px; }
+  .tm-bar-top b { font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; }
+  .tm-bar-top b i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+  .tm-bar-top b i.b-amber { background: var(--amber-dot); }
+  .tm-bar-top b i.b-green { background: var(--green-dot); }
+  .tm-bar-meta { font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .tm-bar-top strong { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+  .tm-bar-track { position: relative; height: 24px; border-radius: 8px; background: #081120; overflow: hidden; box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .tm-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; display: flex; align-items: center; padding: 0 9px; font-size: 11px; font-weight: 800; color: #04121F; white-space: nowrap; overflow: hidden; transition: width 220ms ease-out; }
+  .tm-bar-fill.base { background: linear-gradient(90deg, rgba(251, 191, 36, .92), rgba(245, 158, 11, .78)); }
+  .tm-bar-fill.new { background: linear-gradient(90deg, rgba(52, 211, 153, .94), rgba(56, 189, 248, .88)); }
+  .tm-delta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: linear-gradient(90deg, rgba(52, 211, 153, .20), rgba(56, 189, 248, .10)); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .36); }
+  .tm-delta-main { display: flex; align-items: baseline; gap: 8px; }
+  .tm-delta-main b { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #FFFFFF; white-space: nowrap; }
+  .tm-delta-main span { font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .tm-delta-side { font-size: 11.5px; font-weight: 700; color: #A7F3D0; white-space: nowrap; }
+  .tm-delta-side b { font-weight: 800; color: #FFFFFF; }
+  .tm-delta.zero { background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); }
+  .tm-delta.zero .tm-delta-main b { color: var(--quiet); }
+  .tm-delta.zero .tm-delta-side { color: var(--quiet); }
+  .tm-delta.zero .tm-delta-side b { color: var(--text); }
+
+  .tm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+  .tm-kpi { min-width: 0; padding: 8px 9px 9px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); display: flex; flex-direction: column; gap: 2px; }
+  .tm-kpi > span { font-size: 10px; font-weight: 700; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tm-kpi > b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: #FFFFFF; white-space: nowrap; }
+  .tm-kpi > b .u { margin-left: 1px; font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+  .tm-kpi > em { font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tm-kpi.green > b .v { color: #6EE7B7; }
+  .tm-kpi.blue > b .v { color: #7DD3FC; }
+  .tm-kpi.amber > b .v { color: #FCD34D; }
+  .tm-kpi.cyan > b .v { color: #A5F3FC; }
+
+  .tm-payback { display: flex; align-items: center; column-gap: 10px; row-gap: 2px; flex-wrap: wrap; padding: 8px 12px 9px; border-radius: 14px; background: linear-gradient(90deg, rgba(251, 191, 36, .16), rgba(56, 189, 248, .08)); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .34); }
+  .tm-pb-k { font-size: 11.5px; font-weight: 800; color: var(--amber); white-space: nowrap; }
+  .tm-payback b { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; }
+  .tm-payback em { flex: 1 1 100%; font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+  .tm-today { margin-top: auto; display: flex; flex-direction: column; gap: 5px; padding: 8px 10px 9px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .tm-today-k { font-size: 10.5px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; }
+  .tm-today-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; font-size: 11px; font-weight: 700; color: var(--text); }
+  .tm-today-flow .pill { padding: 3px 8px; border-radius: 999px; background: rgba(148, 163, 184, .12); white-space: nowrap; }
+  .tm-today-flow .pill.on { background: rgba(251, 191, 36, .18); color: #FCD34D; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .32); }
+  .tm-today-flow .pill.dim { background: rgba(56, 189, 248, .20); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .34); }
+  .tm-today-flow .pill.off { background: rgba(148, 163, 184, .14); color: var(--quiet); }
+  .tm-today-flow i { font-style: normal; color: var(--faint); font-weight: 800; }
+  .tm-note { padding: 7px 10px; border-radius: 10px; background: rgba(56, 189, 248, .10); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .22); font-size: 11px; font-weight: 600; line-height: 1.45; color: #BAE6FD; }
+  .tm-note.off { background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); color: var(--quiet); }
+  .tm-foot { margin-top: auto; font-size: 10px; line-height: 1.45; color: var(--faint); }
+
+  @media (max-width: 979px) { .timer-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .timer-scroll { padding-left: 10px; padding-right: 10px; }
+    .tm-card { padding: 12px 12px 13px; }
+    .tm-reads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tm-read.night { grid-column: 1 / -1; }
+    .tm-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tm-switch { width: 100%; }
+    .tm-sw { flex: 1 1 0; padding: 0 6px; }
+    .tm-off-grid { grid-template-columns: minmax(0, 1fr); }
+    .timer-bar { padding-left: 12px; padding-right: 12px; }
+  }
+  .r-kpi-s.r-kpi-dim { color: #047857 !important; font-weight: 800; }
+  @media print { .timer-modal { display: none !important; } }
+
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -2080,7 +2268,10 @@
       <h1>스마트 조명 통합 모니터링</h1>
       <p class="head-sub" id="headSub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
     </div>
-    <button type="button" class="head-report" id="reportBtn" data-act="report-open" aria-haspopup="dialog" aria-controls="reportModal" title="월간 운영 리포트 (A4) 미리보기 · PDF 저장"><span class="head-report-ico" aria-hidden="true">📄</span>리포트</button>
+    <div class="head-actions">
+      <button type="button" class="head-report head-timer" id="timerBtn" data-act="timer-open" aria-haspopup="dialog" aria-controls="timerModal" title="천문 타이머 · 전기요금 절감 계산기"><span class="head-report-ico" aria-hidden="true">⏱️</span>타이머</button>
+      <button type="button" class="head-report" id="reportBtn" data-act="report-open" aria-haspopup="dialog" aria-controls="reportModal" title="월간 운영 리포트 (A4) 미리보기 · PDF 저장"><span class="head-report-ico" aria-hidden="true">📄</span>리포트</button>
+    </div>
   </header>
 
   <div class="app-bar">
@@ -2953,6 +3144,153 @@
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="timer-modal" id="timerModal" role="dialog" aria-modal="true" aria-labelledby="timerTitle" hidden>
+  <div class="timer-backdrop" data-act="timer-close" aria-hidden="true"></div>
+  <div class="timer-shell">
+    <div class="timer-bar">
+      <div class="timer-bar-title">
+        <span class="timer-bar-kicker">v4.3 · 천문 일몰·일출 자동 점등 · 심야 디밍 절감 시뮬레이터</span>
+        <strong id="timerTitle">천문 타이머 · 전기요금 절감 계산기</strong>
+      </div>
+      <div class="timer-bar-actions">
+        <button type="button" class="rbtn ghost" data-act="timer-close">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="timer-scroll" id="timerScroll">
+      <div class="timer-grid">
+
+        <section class="tm-card tm-astro" aria-labelledby="tmAstroH">
+          <div class="tm-head">
+            <div>
+              <h3 id="tmAstroH">🛰️ 천문 타이머 <small>Astronomical Timer</small></h3>
+              <p class="tm-sub">서울·인천 공공 기준 좌표 37.41°N, 126.68°E · 표준 태양위치 계산 (NOAA)</p>
+            </div>
+            <span class="tm-chip ok" id="tmDsChip" title="DS3231 RTC · CR2032 백업 · I²C 0x68 · 정전 시에도 설정 시각 유지"><i></i>DS3231 정전 백업 정상</span>
+          </div>
+
+          <div class="tm-month">
+            <div class="tm-month-top">
+              <span>월 선택 <b id="tmMonthVal">12월</b></span>
+              <em id="tmDateVal">12월 29일 (오늘)</em>
+            </div>
+            <input type="range" class="tm-range amber" id="tMonth" min="1" max="12" step="1" value="12" aria-label="월 선택 (1월~12월)">
+            <div class="tm-months" id="tmMonths" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+          </div>
+
+          <div class="tm-sun-box">
+            <svg class="tm-sun" id="tmSunSvg" viewBox="0 0 560 204" role="img" aria-label="천문 일출·일몰 곡선"></svg>
+          </div>
+
+          <div class="tm-reads">
+            <div class="tm-read rise"><span>☀️ 일출 SUNRISE</span><b id="tmRiseVal">07:47</b><em>소등 <b id="tmOffVal">07:47</b></em></div>
+            <div class="tm-read set"><span>🌙 일몰 SUNSET</span><b id="tmSetVal">17:23</b><em>점등 <b id="tmOnVal">17:23</b></em></div>
+            <div class="tm-read night"><span>🌃 오늘 점등 구간</span><b id="tmNightVal">14시간 24분</b><em id="tmNightHint">일 14.4시간 점등</em></div>
+          </div>
+
+          <div class="tm-off-grid">
+            <div class="tm-off">
+              <div class="tm-off-top"><span>점등 오프셋 <small>일몰 기준</small></span><b id="tmSetOffVal">+0분</b></div>
+              <div class="tm-off-ctrl">
+                <button type="button" class="tm-step" data-act="t-off" data-which="set" data-step="-5" aria-label="점등 오프셋 5분 당기기">−</button>
+                <input type="range" class="tm-range amber" id="tSetOff" min="-30" max="30" step="5" value="0" aria-label="점등 오프셋 일몰 기준 -30분~+30분">
+                <button type="button" class="tm-step" data-act="t-off" data-which="set" data-step="5" aria-label="점등 오프셋 5분 늦추기">+</button>
+              </div>
+            </div>
+            <div class="tm-off">
+              <div class="tm-off-top"><span>소등 오프셋 <small>일출 기준</small></span><b id="tmRiseOffVal">−0분</b></div>
+              <div class="tm-off-ctrl">
+                <button type="button" class="tm-step" data-act="t-off" data-which="rise" data-step="-5" aria-label="소등 오프셋 5분 당기기">−</button>
+                <input type="range" class="tm-range amber" id="tRiseOff" min="-30" max="30" step="5" value="0" aria-label="소등 오프셋 일출 기준 -30분~+30분">
+                <button type="button" class="tm-step" data-act="t-off" data-which="rise" data-step="5" aria-label="소등 오프셋 5분 늦추기">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tm-switch-row">
+            <div class="tm-switch" role="radiogroup" aria-label="판넬 3단 셀렉터 스위치 시연">
+              <button type="button" class="tm-sw" data-act="t-mode" data-mode="auto" role="radio" aria-checked="true">자동<small>천문</small></button>
+              <button type="button" class="tm-sw" data-act="t-mode" data-mode="off" role="radio" aria-checked="false">정지<small>OFF</small></button>
+              <button type="button" class="tm-sw" data-act="t-mode" data-mode="manual" role="radio" aria-checked="false">수동<small>강제 ON</small></button>
+            </div>
+            <div class="tm-panel-status" id="tmPanelStatus" aria-live="polite">자동(천문) · 지금 <b class="on">점등 중</b></div>
+          </div>
+
+          <div class="tm-today">
+            <span class="tm-today-k" id="tmTodayK">오늘(12월 29일) 판넬 자동 스케줄</span>
+            <div class="tm-today-flow" id="tmTodayFlow"></div>
+          </div>
+        </section>
+
+        <section class="tm-card tm-save" aria-labelledby="tmSaveH">
+          <div class="tm-head">
+            <div>
+              <h3 id="tmSaveH">⚡ 심야 디밍 스케줄러 · 전기요금 절감 계산기</h3>
+              <p class="tm-sub">지금 이 단지의 실제 회로 부하를 실시간 합산해 절감액을 계산합니다</p>
+            </div>
+          </div>
+
+          <div class="tm-load">
+            <span class="tm-load-k">현재 단지 총 부하</span>
+            <div class="tm-load-v"><b id="tmLoadKw">11.1</b><span>kW</span></div>
+            <div class="tm-load-s" id="tmLoadSub">옥탑 6,644 W + 조경 4,470 W · 회로 실시간 합산</div>
+          </div>
+
+          <div class="tm-ctrl">
+            <label class="tm-field"><span>심야 디밍 시작 <small style="font-weight:600;color:var(--faint)">HH:MM</small></span><input type="text" id="tDimStart" maxlength="5" value="23:00" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="23:00" aria-label="심야 디밍 시작 시각 (24시간 HH:MM)"></label>
+            <label class="tm-field"><span>심야 디밍 종료 <small style="font-weight:600;color:var(--faint)">HH:MM</small></span><input type="text" id="tDimEnd" maxlength="5" value="05:00" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="05:00" aria-label="심야 디밍 종료 시각 (24시간 HH:MM)"></label>
+            <div class="tm-field wide">
+              <span>디밍 밝기 <b id="tmDimPctVal">50%</b></span>
+              <input type="range" class="tm-range" id="tDimPct" min="30" max="100" step="5" value="50" aria-label="심야 디밍 밝기 30%~100%">
+            </div>
+            <label class="tm-field"><span>전력 단가 (원/kWh)</span><input type="number" id="tRate" min="50" max="400" step="10" value="160" inputmode="numeric" aria-label="전력 단가 원/kWh"></label>
+            <label class="tm-field"><span>추가 도입비 (만원)</span><input type="number" id="tCapex" min="0" max="10000" step="10" value="120" inputmode="numeric" aria-label="추가 도입비 만원"></label>
+          </div>
+
+          <div class="tm-bars">
+            <div class="tm-bar-row">
+              <div class="tm-bar-top">
+                <b><i class="b-amber"></i>기존 상시 점등</b>
+                <span class="tm-bar-meta" id="tmBaseMeta">일몰~일출 100% · 일 14.4h</span>
+                <strong><span id="tmBaseKwh">4,800</span> kWh/월 · <span id="tmBaseWon">76.8만원</span></strong>
+              </div>
+              <div class="tm-bar-track"><div class="tm-bar-fill base" id="tmBarBase" style="width:100%"><span id="tmBarBaseTxt">100%</span></div></div>
+            </div>
+            <div class="tm-bar-row">
+              <div class="tm-bar-top">
+                <b><i class="b-green"></i>천문+심야 디밍 적용</b>
+                <span class="tm-bar-meta" id="tmNewMeta">23:00~05:00 50% 디밍</span>
+                <strong><span id="tmNewKwh">3,799</span> kWh/월 · <span id="tmNewWon">60.8만원</span></strong>
+              </div>
+              <div class="tm-bar-track"><div class="tm-bar-fill new" id="tmBarNew" style="width:79.2%"><span id="tmBarNewTxt">79%</span></div></div>
+            </div>
+            <div class="tm-delta" id="tmDelta">
+              <div class="tm-delta-main"><b id="tmDeltaPct">-20.8%</b><span>기존 상시 점등 대비 절감률</span></div>
+              <div class="tm-delta-side">월 <b id="tmDeltaKwh">1,000 kWh</b> · <b id="tmDeltaWon">16.0만원</b> 절감</div>
+            </div>
+          </div>
+
+          <div class="tm-kpis">
+            <div class="tm-kpi green"><span>월 절감액</span><b><span class="v" id="tmSaveMonthVal">16.0</span><span class="u">만원</span></b><em id="tmSaveMonthSub">160,000원/월</em></div>
+            <div class="tm-kpi amber"><span>연 절감액</span><b><span class="v" id="tmSaveYearVal">194.7</span><span class="u">만원</span></b><em id="tmSaveYearSub">1,946,700원/년</em></div>
+            <div class="tm-kpi blue"><span>연간 절감 전력량</span><b><span class="v" id="tmSaveKwhVal">12,169</span><span class="u">kWh</span></b><em id="tmSaveKwhSub">1,000 kWh/월</em></div>
+            <div class="tm-kpi cyan"><span>CO₂ 저감량</span><b><span class="v" id="tmSaveCo2Val">5,585</span><span class="u">kg</span></b><em>0.459 kg/kWh</em></div>
+          </div>
+
+          <div class="tm-payback">
+            <span class="tm-pb-k">도입비 회수기간 · Payback</span>
+            <b id="tmPayback">약 7.5개월</b>
+            <em id="tmPaybackSub">추가 도입비 120만원 ÷ 월 절감 16.0만원</em>
+          </div>
+
+          <p class="tm-note" id="tmSyncNote">📄 리포트 월 추정 요금(일 11h·160원/kWh) KPI에 이 심야 디밍 절감액이 함께 표시됩니다.</p>
+          <p class="tm-foot">※ 일몰~일출 상시 100% 점등 대비 · 월 30일 · 연 365일 환산 · 디밍 시 소비전력은 밝기에 비례(선형) 가정 · CO₂ 0.459 kg/kWh · 회로 부하 변동 시 자동 재계산</p>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <script>
 (function () {
@@ -6355,9 +6693,10 @@
     var totalW = rs.totalW + ls.w;
     var kwh = Math.round(totalW * 11 * 30 / 1000);
     var won = kwh * 160;
+    var dim = timerActiveCalc();
     return {
       rs: rs, ls: ls, spd: spd, faults: faults, faultTotal: faults + spd.length,
-      avail: avail, totalW: totalW, kwh: kwh, won: won, beaconTotal: bleTotalCount()
+      avail: avail, totalW: totalW, kwh: kwh, won: won, beaconTotal: bleTotalCount(), dim: dim
     };
   }
   function reportWeather() {
@@ -6432,10 +6771,14 @@
     for (var i = 0; i < BLE_ZONES.length; i++) zoneSub += (i ? ' · ' : '') + BLE_ZONES[i].id + ' ' + BLE_ZONES[i].count;
     var availSub = m.faults ? ('시연 30일 기준 · 고장 ' + m.faults + '개 반영') : '시연 30일 기준 · 전 구역 정상';
     var costSub = '월 ' + fmtW(m.kwh) + ' kWh · 약 ' + (m.won / 10000).toFixed(1) + '만원';
+    var dimSub = '';
+    if (m.dim && m.dim.saveMonthWon > 0.5) {
+      dimSub = '<div class="r-kpi-s r-kpi-dim">⏱ 심야 디밍 ' + m.dim.pct + '% (' + esc(timer.dimStart) + '–' + esc(timer.dimEnd) + ') · 월 -' + (m.dim.saveMonthWon / 10000).toFixed(1) + '만원 절감</div>';
+    }
     var faultSub = 'SMPS 이상 ' + m.rs.fault + '대 · SPD 교체 ' + m.spd.length + '대' + (m.ls.fault ? ' · 조경 ' + m.ls.fault + '회로' : '');
     return '' +
       '<div class="r-kpi"><div class="r-kpi-k">전체 가동률</div><div class="r-kpi-v">' + m.avail.toFixed(1) + '<small>%</small></div><div class="r-kpi-s">' + esc(availSub) + '</div></div>' +
-      '<div class="r-kpi"><div class="r-kpi-k">총 소비전력 / 월 추정 요금</div><div class="r-kpi-v">' + (m.totalW / 1000).toFixed(1) + '<small>kW</small></div><div class="r-kpi-s">' + esc(costSub) + ' <span style="color:#94A3B8">(일 11h·160원/kWh)</span></div></div>' +
+      '<div class="r-kpi"><div class="r-kpi-k">총 소비전력 / 월 추정 요금</div><div class="r-kpi-v">' + (m.totalW / 1000).toFixed(1) + '<small>kW</small></div><div class="r-kpi-s">' + esc(costSub) + ' <span style="color:#94A3B8">(일 11h·160원/kWh)</span></div>' + dimSub + '</div>' +
       '<div class="r-kpi' + (m.faultTotal ? ' warn' : '') + '"><div class="r-kpi-k">SPD · 고장 건수</div><div class="r-kpi-v">' + m.faultTotal + '<small>건</small></div><div class="r-kpi-s">' + esc(faultSub) + '</div></div>' +
       '<div class="r-kpi"><div class="r-kpi-k">활성 BLE 비콘</div><div class="r-kpi-v">' + m.beaconTotal + '<small>개</small></div><div class="r-kpi-s">' + esc(zoneSub) + '</div></div>';
   }
@@ -6608,6 +6951,7 @@
   function openReport() {
     if (!reportModal) reportModal = document.getElementById('reportModal');
     if (!reportModal || reportOpen) return;
+    if (timerOpen) closeTimer();
     reportLastFocus = document.activeElement;
     renderReportPaper();
     reportModal.hidden = false;
@@ -6636,6 +6980,428 @@
   function printReport() {
     if (!reportOpen) return;
     window.print();
+  }
+
+  /* ---------- v4.3: astronomical timer (DS3231 RTC backup concept) & energy savings calculator ---------- */
+  var timerModal = null, timerLastFocus = null, timerOpen = false;
+  var TIMER_LAT = 37.41, TIMER_LNG = 126.68, TIMER_CO2 = 0.459;
+  var TM_KEYS = {
+    month: 'rooftop.timer.month', setOff: 'rooftop.timer.sunsetOff', riseOff: 'rooftop.timer.sunriseOff',
+    mode: 'rooftop.timer.mode', dimStart: 'rooftop.timer.dimStart', dimEnd: 'rooftop.timer.dimEnd',
+    dimPct: 'rooftop.timer.dimPct', rate: 'rooftop.timer.rate', capex: 'rooftop.timer.capex'
+  };
+  var timer = { month: null, setOff: 0, riseOff: 0, mode: 'auto', dimStart: '23:00', dimEnd: '05:00', dimPct: 50, rate: 160, capex: 120 };
+
+  function tmInt(v, lo, hi, def) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return def;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function tmOff(v) { return tmInt(v, -30, 30, 0); }
+  function tmHHMM(v, def) {
+    var m = /^(\d{1,2}):(\d{2})/.exec(String(v == null ? '' : v).trim());
+    if (!m) return def;
+    var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+    if (isNaN(h) || isNaN(mi) || h < 0 || h > 23 || mi < 0 || mi > 59) return def;
+    return pad2(h) + ':' + pad2(mi);
+  }
+  function tmTimeMin(s) {
+    var m = /^(\d{2}):(\d{2})/.exec(String(s || ''));
+    if (!m) return null;
+    return (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) % 1440;
+  }
+  function timerLoad() {
+    var now = new Date();
+    timer.month = tmInt(sGet(TM_KEYS.month), 1, 12, now.getMonth() + 1);
+    timer.setOff = tmOff(sGet(TM_KEYS.setOff));
+    timer.riseOff = tmOff(sGet(TM_KEYS.riseOff));
+    var md = sGet(TM_KEYS.mode);
+    timer.mode = (md === 'off' || md === 'manual' || md === 'auto') ? md : 'auto';
+    timer.dimStart = tmHHMM(sGet(TM_KEYS.dimStart), '23:00');
+    timer.dimEnd = tmHHMM(sGet(TM_KEYS.dimEnd), '05:00');
+    timer.dimPct = tmInt(sGet(TM_KEYS.dimPct), 30, 100, 50);
+    timer.rate = tmInt(sGet(TM_KEYS.rate), 10, 1000, 160);
+    timer.capex = tmInt(sGet(TM_KEYS.capex), 0, 100000, 120);
+  }
+
+  /* standard solar position (NOAA equations) for a public-area coordinate — no personal location used */
+  function tmSolarDay(year, month, day) {
+    var rad = Math.PI / 180;
+    var doy = Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(year, 0, 0)) / 86400000);
+    var g = 2 * Math.PI / 365 * (doy - 1);
+    var decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    var eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    var lat = TIMER_LAT * rad;
+    var noon = 720 + 4 * (9 * 15 - TIMER_LNG) - eq;
+    var cosH = (Math.sin(-0.833 * rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
+    cosH = Math.max(-1, Math.min(1, cosH));
+    var H0 = Math.acos(cosH) / rad;
+    return { decl: decl, noon: noon, rise: noon - H0 * 4, set: noon + H0 * 4 };
+  }
+  function tmElevation(t, solar) {
+    var rad = Math.PI / 180;
+    var lat = TIMER_LAT * rad;
+    var H = (t - solar.noon) * 15 / 60 * rad;
+    var e = Math.sin(lat) * Math.sin(solar.decl) + Math.cos(lat) * Math.cos(solar.decl) * Math.cos(H);
+    return Math.asin(Math.max(-1, Math.min(1, e))) / rad;
+  }
+  function tmFmtHM(min) {
+    var m = ((Math.round(min) % 1440) + 1440) % 1440;
+    return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+  }
+  function tmDayInfo() {
+    var now = new Date();
+    var m = tmInt(timer.month, 1, 12, now.getMonth() + 1);
+    var last = new Date(now.getFullYear(), m, 0).getDate();
+    var d = Math.min(now.getDate(), last);
+    return { year: now.getFullYear(), month: m, day: d, isToday: m === (now.getMonth() + 1), solar: tmSolarDay(now.getFullYear(), m, d) };
+  }
+  function tmSegs(start, dur) {
+    start = ((start % 1440) + 1440) % 1440;
+    dur = Math.max(0, Math.min(1440, dur));
+    if (dur <= 0) return [];
+    if (start + dur <= 1440) return [[start, start + dur]];
+    return [[start, 1440], [0, start + dur - 1440]];
+  }
+  function tmIntersectSegs(aStart, aDur, bStart, bDur) {
+    var A = tmSegs(aStart, aDur), B = tmSegs(bStart, bDur), out = [];
+    for (var i = 0; i < A.length; i++) {
+      for (var j = 0; j < B.length; j++) {
+        var lo = Math.max(A[i][0], B[j][0]), hi = Math.min(A[i][1], B[j][1]);
+        if (hi > lo) out.push([lo, hi]);
+      }
+    }
+    out.sort(function (x, y) { return x[0] - y[0]; });
+    return out;
+  }
+  function tmInSegs(t, segs) {
+    t = ((t % 1440) + 1440) % 1440;
+    for (var i = 0; i < segs.length; i++) if (t >= segs[i][0] && t < segs[i][1]) return true;
+    return false;
+  }
+  function tmManwon(w) { return (w / 10000).toFixed(1) + '만원'; }
+  function tmWon(w) { return fmtW(Math.round(w)) + '원'; }
+  function tmOffText(v, negZero) {
+    if (v === 0) return negZero ? '−0분' : '+0분';
+    return (v > 0 ? '+' : '−') + Math.abs(v) + '분';
+  }
+
+  function timerCalc() {
+    var d = tmDayInfo();
+    var s = d.solar;
+    var onStart = s.set + timer.setOff;
+    var offStart = s.rise + timer.riseOff;
+    var onMin = ((offStart - onStart) % 1440 + 1440) % 1440;
+    if (onMin <= 0) onMin = 1440;
+    var dsM = tmTimeMin(timer.dimStart), deM = tmTimeMin(timer.dimEnd);
+    var dimDur = (dsM == null || deM == null) ? 0 : ((deM - dsM + 1440) % 1440);
+    var dimSegs = (dsM == null || dimDur <= 0) ? [] : tmIntersectSegs(onStart, onMin, dsM, dimDur);
+    var dimOverlap = 0;
+    for (var i = 0; i < dimSegs.length; i++) dimOverlap += dimSegs[i][1] - dimSegs[i][0];
+    var pct = tmInt(timer.dimPct, 30, 100, 50);
+    var ratio = onMin > 0 ? (dimOverlap * (1 - pct / 100)) / onMin : 0;
+    var rs = siteInfo(), ls = landSiteInfo();
+    var totalW = rs.totalW + ls.w;
+    var kW = totalW / 1000;
+    var baseDailyKwh = kW * onMin / 60;
+    var saveDailyKwh = baseDailyKwh * ratio;
+    var newDailyKwh = baseDailyKwh - saveDailyKwh;
+    var baseMonthKwh = baseDailyKwh * 30, newMonthKwh = newDailyKwh * 30;
+    var saveMonthKwh = saveDailyKwh * 30, saveYearKwh = saveDailyKwh * 365;
+    var rate = tmInt(timer.rate, 10, 1000, 160);
+    var capexWon = tmInt(timer.capex, 0, 100000, 120) * 10000;
+    var saveMonthWon = saveMonthKwh * rate, saveYearWon = saveYearKwh * rate;
+    var payback = saveMonthWon > 0 ? capexWon / saveMonthWon : null;
+    return {
+      day: d, onStart: ((onStart % 1440) + 1440) % 1440, offStart: ((offStart % 1440) + 1440) % 1440,
+      onMin: onMin, dimStartM: dsM, dimDur: dimDur, dimSegs: dimSegs, dimOverlap: dimOverlap,
+      pct: pct, ratio: ratio, totalW: totalW, roofW: rs.totalW, landW: ls.w, kW: kW,
+      baseDailyKwh: baseDailyKwh, newDailyKwh: newDailyKwh, saveDailyKwh: saveDailyKwh,
+      baseMonthKwh: baseMonthKwh, newMonthKwh: newMonthKwh, saveMonthKwh: saveMonthKwh, saveYearKwh: saveYearKwh,
+      rate: rate, capexWon: capexWon, baseMonthWon: baseMonthKwh * rate, newMonthWon: newMonthKwh * rate,
+      saveMonthWon: saveMonthWon, saveYearWon: saveYearWon, co2: saveYearKwh * TIMER_CO2, payback: payback
+    };
+  }
+  function timerActiveCalc() {
+    if (timer.mode !== 'auto') return null;
+    if (tmInt(timer.dimPct, 30, 100, 50) >= 100) return null;
+    var c = timerCalc();
+    if (!c || c.dimOverlap <= 0 || c.saveMonthWon <= 0) return null;
+    return c;
+  }
+
+  function tmSunSvgHtml(c) {
+    var s = c.day.solar;
+    var x0 = 16, pw = 528, yTop = 12, yBot = 132, degTop = 80, degBot = -60;
+    function X(t) { return x0 + (t / 1440) * pw; }
+    function Y(e) { return yTop + ((degTop - e) / (degTop - degBot)) * (yBot - yTop); }
+    var y0 = Y(0);
+    var now = new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var parts = [];
+    parts.push('<defs>' +
+      '<linearGradient id="tmSunFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A" stop-opacity=".55"/><stop offset=".7" stop-color="#F59E0B" stop-opacity=".18"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".04"/></linearGradient>' +
+      '<linearGradient id="tmStripOn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBBF24" stop-opacity=".46"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".24"/></linearGradient>' +
+      '<linearGradient id="tmStripDim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity=".82"/><stop offset="1" stop-color="#0EA5E9" stop-opacity=".58"/></linearGradient>' +
+      '</defs>');
+    parts.push('<rect x="' + x0 + '" y="' + yTop + '" width="' + pw + '" height="' + (yBot - yTop) + '" rx="8" fill="#081224"/>');
+    for (var h = 0; h <= 24; h += 3) {
+      var gx = X(h * 60);
+      parts.push('<line x1="' + gx.toFixed(1) + '" y1="' + yTop + '" x2="' + gx.toFixed(1) + '" y2="' + yBot + '" stroke="rgba(148,163,184,.10)" stroke-width="1"/>');
+    }
+    parts.push('<rect x="' + x0 + '" y="' + y0.toFixed(1) + '" width="' + pw + '" height="' + (yBot - y0).toFixed(1) + '" fill="rgba(2,6,20,.55)"/>');
+    parts.push('<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + (x0 + pw) + '" y2="' + y0.toFixed(1) + '" stroke="rgba(148,163,184,.35)" stroke-width="1" stroke-dasharray="3 3"/>');
+    var pts = [];
+    for (var t = 0; t <= 1440; t += 10) pts.push(X(t).toFixed(1) + ' ' + Y(tmElevation(t, s)).toFixed(1));
+    var dayPts = [[X(s.rise).toFixed(1), y0.toFixed(1)]];
+    for (var t2 = s.rise; t2 <= s.set; t2 += 10) dayPts.push([X(t2).toFixed(1), Y(tmElevation(t2, s)).toFixed(1)]);
+    dayPts.push([X(s.set).toFixed(1), y0.toFixed(1)]);
+    parts.push('<path d="M' + dayPts.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L') + ' Z" fill="url(#tmSunFill)"/>');
+    parts.push('<path d="M' + pts.join(' L') + '" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>');
+    var riseX = X(s.rise), setX = X(s.set);
+    parts.push('<line x1="' + riseX.toFixed(1) + '" y1="' + yTop + '" x2="' + riseX.toFixed(1) + '" y2="' + yBot + '" stroke="rgba(125,211,252,.55)" stroke-width="1.2" stroke-dasharray="4 3"/>');
+    parts.push('<line x1="' + setX.toFixed(1) + '" y1="' + yTop + '" x2="' + setX.toFixed(1) + '" y2="' + yBot + '" stroke="rgba(251,191,36,.6)" stroke-width="1.2" stroke-dasharray="4 3"/>');
+    parts.push('<circle cx="' + riseX.toFixed(1) + '" cy="' + Y(-0.833).toFixed(1) + '" r="4" fill="#7DD3FC" stroke="#060E1C" stroke-width="1.5"/>');
+    parts.push('<circle cx="' + setX.toFixed(1) + '" cy="' + Y(-0.833).toFixed(1) + '" r="4" fill="#FBBF24" stroke="#060E1C" stroke-width="1.5"/>');
+    parts.push('<text class="ts-lbl rise" x="' + (riseX + (riseX < 70 ? 4 : 0)).toFixed(1) + '" y="' + (yTop + 15) + '" text-anchor="' + (riseX < 70 ? 'start' : 'middle') + '">일출 ' + tmFmtHM(s.rise) + '</text>');
+    parts.push('<text class="ts-lbl set" x="' + (setX + (setX > 490 ? -4 : 0)).toFixed(1) + '" y="' + (yTop + 15) + '" text-anchor="' + (setX > 490 ? 'end' : 'middle') + '">일몰 ' + tmFmtHM(s.set) + '</text>');
+    var noonElev = Math.round(tmElevation(s.noon, s));
+    parts.push('<text class="ts-axis" x="' + X(s.noon).toFixed(1) + '" y="' + Math.max(28, Y(noonElev) - 6).toFixed(1) + '" text-anchor="middle">남중 ' + tmFmtHM(s.noon) + ' · 고도 ' + noonElev + '°</text>');
+
+    var sy = 152, sh = 24;
+    parts.push('<rect x="' + x0 + '" y="' + sy + '" width="' + pw + '" height="' + sh + '" rx="7" fill="#081120" stroke="rgba(148,163,184,.16)" stroke-width="1"/>');
+    parts.push('<rect x="' + X(s.rise).toFixed(1) + '" y="' + sy + '" width="' + (X(s.set) - X(s.rise)).toFixed(1) + '" height="' + sh + '" fill="rgba(148,163,184,.09)"/>');
+    parts.push('<clipPath id="tmStripClip"><rect x="' + x0 + '" y="' + sy + '" width="' + pw + '" height="' + sh + '" rx="7"/></clipPath>');
+    parts.push('<g clip-path="url(#tmStripClip)">');
+    var onSegs = tmSegs(c.onStart, c.onMin);
+    for (var i = 0; i < onSegs.length; i++) {
+      parts.push('<rect x="' + X(onSegs[i][0]).toFixed(1) + '" y="' + sy + '" width="' + (X(onSegs[i][1]) - X(onSegs[i][0])).toFixed(1) + '" height="' + sh + '" fill="url(#tmStripOn)"/>');
+    }
+    for (var j = 0; j < c.dimSegs.length; j++) {
+      parts.push('<rect x="' + X(c.dimSegs[j][0]).toFixed(1) + '" y="' + sy + '" width="' + (X(c.dimSegs[j][1]) - X(c.dimSegs[j][0])).toFixed(1) + '" height="' + sh + '" fill="url(#tmStripDim)"/>');
+    }
+    parts.push('</g>');
+    for (var k = 0; k < c.dimSegs.length; k++) {
+      var seg = c.dimSegs[k];
+      var mid = (X(seg[0]) + X(seg[1])) / 2, wpx = X(seg[1]) - X(seg[0]);
+      if (wpx > 78) parts.push('<text class="ts-axis" x="' + mid.toFixed(1) + '" y="' + (sy + 16) + '" text-anchor="middle" style="fill:#04121F;font-weight:800;font-size:9.5px">디밍 ' + c.pct + '%</text>');
+    }
+    var ticks = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+    for (var ti = 0; ti < ticks.length; ti++) {
+      var tt = ticks[ti];
+      parts.push('<text class="ts-axis" x="' + X(tt * 60).toFixed(1) + '" y="' + (sy + sh + 14) + '" text-anchor="' + (tt === 0 ? 'start' : (tt === 24 ? 'end' : 'middle')) + '">' + tt + '시</text>');
+    }
+    var nx = X(nowMin);
+    parts.push('<line x1="' + nx.toFixed(1) + '" y1="' + (sy - 7) + '" x2="' + nx.toFixed(1) + '" y2="' + (sy + sh + 2) + '" stroke="#38BDF8" stroke-width="1.6"/>');
+    parts.push('<circle cx="' + nx.toFixed(1) + '" cy="' + (sy + sh / 2) + '" r="3.2" fill="#7DD3FC" stroke="#04121F" stroke-width="1.2"/>');
+    parts.push('<text class="ts-lbl now" x="' + (nx + (nx > 470 ? -4 : (nx < 60 ? 4 : 0))).toFixed(1) + '" y="' + (sy + sh + 27) + '" text-anchor="' + (nx > 470 ? 'end' : (nx < 60 ? 'start' : 'middle')) + '">지금 ' + tmFmtHM(nowMin) + '</text>');
+    parts.push('<text class="ts-axis" x="' + (x0 + pw) + '" y="9" text-anchor="end" style="fill:#94A3B8">■ 점등 구간　■ 심야 디밍　│ 지금</text>');
+    return parts.join('');
+  }
+
+  function tmSet(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+  function renderTimer() {
+    if (!timerOpen) return;
+    var c = timerCalc();
+    var d = c.day, s = d.solar;
+    tmSet('tmMonthVal', d.month + '월');
+    tmSet('tmDateVal', d.month + '월 ' + d.day + '일' + (d.isToday ? ' (오늘)' : ''));
+    var ticks = document.querySelectorAll('#tmMonths span');
+    for (var i = 0; i < ticks.length; i++) ticks[i].className = (i + 1 === d.month) ? 'on' : '';
+    var onM = Math.round(c.onMin);
+    var svg = document.getElementById('tmSunSvg');
+    if (svg) {
+      svg.innerHTML = tmSunSvgHtml(c);
+      svg.setAttribute('aria-label', d.month + '월 ' + d.day + '일 천문 일출·일몰 곡선 — 일출 ' + tmFmtHM(s.rise) + ', 일몰 ' + tmFmtHM(s.set) + ', 점등 ' + tmFmtHM(c.onStart) + '부터 ' + tmFmtHM(c.offStart) + '까지 ' + Math.floor(onM / 60) + '시간 ' + (onM % 60) + '분, 심야 디밍 ' + timer.dimStart + '~' + timer.dimEnd + ' ' + c.pct + '%');
+    }
+    tmSet('tmRiseVal', tmFmtHM(s.rise));
+    tmSet('tmSetVal', tmFmtHM(s.set));
+    tmSet('tmOnVal', tmFmtHM(c.onStart));
+    tmSet('tmOffVal', tmFmtHM(c.offStart));
+    tmSet('tmNightVal', Math.floor(onM / 60) + '시간 ' + (onM % 60) + '분');
+    tmSet('tmNightHint', '일 ' + (c.onMin / 60).toFixed(1) + '시간 점등');
+    tmSet('tmSetOffVal', tmOffText(timer.setOff, false));
+    tmSet('tmRiseOffVal', tmOffText(timer.riseOff, true));
+    tmSet('tmDimPctVal', c.pct + '%');
+
+    tmSet('tmLoadKw', c.kW.toFixed(1));
+    tmSet('tmLoadSub', '옥탑 ' + fmtW(c.roofW) + ' W + 조경 ' + fmtW(c.landW) + ' W · 회로 실시간 합산 (합 ' + fmtW(c.totalW) + ' W)');
+    tmSet('tmBaseMeta', '일몰~일출 100% · 일 ' + (c.onMin / 60).toFixed(1) + 'h');
+    if (c.dimOverlap > 0 && c.pct < 100) tmSet('tmNewMeta', timer.dimStart + '~' + timer.dimEnd + ' ' + c.pct + '% · ' + (c.dimOverlap / 60).toFixed(1) + 'h 디밍');
+    else tmSet('tmNewMeta', c.dimOverlap <= 0 ? '디밍 시간대가 점등 구간과 겹치지 않음' : '디밍 100% (절감 없음)');
+    tmSet('tmBaseKwh', fmtW(Math.round(c.baseMonthKwh)));
+    tmSet('tmBaseWon', tmManwon(c.baseMonthWon));
+    tmSet('tmNewKwh', fmtW(Math.round(c.newMonthKwh)));
+    tmSet('tmNewWon', tmManwon(c.newMonthWon));
+    var pctNew = c.baseMonthKwh > 0 ? (c.newMonthKwh / c.baseMonthKwh * 100) : 100;
+    var barBase = document.getElementById('tmBarBase'), barNew = document.getElementById('tmBarNew');
+    if (barBase) barBase.style.width = '100%';
+    if (barNew) barNew.style.width = Math.max(2, pctNew).toFixed(1) + '%';
+    tmSet('tmBarBaseTxt', '100%');
+    tmSet('tmBarNewTxt', Math.round(pctNew) + '%');
+    var dEl = document.getElementById('tmDelta');
+    if (c.saveMonthWon > 0.5) {
+      if (dEl) dEl.className = 'tm-delta';
+      tmSet('tmDeltaPct', '-' + (c.ratio * 100).toFixed(1) + '%');
+      tmSet('tmDeltaKwh', fmtW(Math.round(c.saveMonthKwh)) + ' kWh');
+      tmSet('tmDeltaWon', tmManwon(c.saveMonthWon));
+    } else {
+      if (dEl) dEl.className = 'tm-delta zero';
+      tmSet('tmDeltaPct', '0.0%');
+      tmSet('tmDeltaKwh', '0 kWh');
+      tmSet('tmDeltaWon', '0원');
+    }
+    tmSet('tmSaveMonthVal', (c.saveMonthWon / 10000).toFixed(1));
+    tmSet('tmSaveMonthSub', tmWon(c.saveMonthWon) + '/월');
+    tmSet('tmSaveYearVal', (c.saveYearWon / 10000).toFixed(1));
+    tmSet('tmSaveYearSub', tmWon(c.saveYearWon) + '/년');
+    tmSet('tmSaveKwhVal', fmtW(Math.round(c.saveYearKwh)));
+    tmSet('tmSaveKwhSub', fmtW(Math.round(c.saveMonthKwh)) + ' kWh/월');
+    tmSet('tmSaveCo2Val', fmtW(Math.round(c.co2)));
+    if (c.payback != null) {
+      tmSet('tmPayback', '약 ' + c.payback.toFixed(1) + '개월');
+      tmSet('tmPaybackSub', '추가 도입비 ' + fmtW(tmInt(timer.capex, 0, 100000, 120)) + '만원 ÷ 월 절감 ' + tmManwon(c.saveMonthWon) + ' = ' + c.payback.toFixed(1) + '개월 (' + (c.payback / 12).toFixed(1) + '년)');
+    } else {
+      tmSet('tmPayback', '—');
+      tmSet('tmPaybackSub', '월 절감액이 0원이면 회수기간을 계산할 수 없습니다 — 디밍 밝기나 시간대를 조정해 보세요.');
+    }
+    var sw = document.querySelectorAll('#timerModal .tm-sw');
+    for (var j = 0; j < sw.length; j++) sw[j].setAttribute('aria-checked', sw[j].getAttribute('data-mode') === timer.mode ? 'true' : 'false');
+    var now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+    var st = document.getElementById('tmPanelStatus');
+    if (st) {
+      var inOn = tmInSegs(nowMin, tmSegs(c.onStart, c.onMin));
+      var inDim = tmInSegs(nowMin, c.dimSegs);
+      if (timer.mode === 'off') {
+        st.innerHTML = '<b class="off">정지 OFF</b> · 3회로 모두 소등 (출력 0%) — 천문·디밍 스케줄 일시정지';
+      } else if (timer.mode === 'manual') {
+        st.innerHTML = '<b class="on">수동 강제 ON</b> · 천문 스케줄 무시하고 100% 점등 — 심야 디밍 미적용';
+      } else if (!inOn) {
+        st.innerHTML = '자동(천문) · 지금 ' + tmFmtHM(nowMin) + ' <b class="off">소등 중</b> — ' + tmFmtHM(c.onStart) + ' 일몰 점등 예정';
+      } else if (inDim && c.pct < 100) {
+        st.innerHTML = '자동(천문) · 지금 ' + tmFmtHM(nowMin) + ' <b class="on">점등 중</b> · <b class="dim">심야 디밍 ' + c.pct + '%</b> (' + timer.dimStart + '~' + timer.dimEnd + ')';
+      } else {
+        st.innerHTML = '자동(천문) · 지금 ' + tmFmtHM(nowMin) + ' <b class="on">점등 중</b> · 100%' + (c.dimOverlap > 0 && c.pct < 100 ? ' — ' + timer.dimStart + '부터 ' + c.pct + '% 디밍' : '');
+      }
+    }
+    var tk = document.getElementById('tmTodayK');
+    if (tk) tk.textContent = (d.isToday ? '오늘(' : '') + d.month + '월 ' + d.day + '일' + (d.isToday ? ')' : '') + ' 판넬 자동 스케줄' + (timer.mode === 'auto' ? '' : ' (현재 ' + (timer.mode === 'off' ? '정지 OFF' : '수동 강제 ON') + ' — 자동 모드 기준 시간표)');
+    var tf = document.getElementById('tmTodayFlow');
+    if (tf) {
+      var evs = [{ t: c.onStart, cls: 'on', txt: '일몰 점등 ' + tmFmtHM(c.onStart) }];
+      if (c.pct < 100 && c.dimSegs.length) {
+        var dimRanges = [];
+        if (c.dimSegs.length === 2 && c.dimSegs[0][0] === 0 && c.dimSegs[1][1] === 1440) {
+          dimRanges.push([c.dimSegs[1][0], 1440 + c.dimSegs[0][1]]);
+        } else {
+          for (var q = 0; q < c.dimSegs.length; q++) dimRanges.push([c.dimSegs[q][0], c.dimSegs[q][1]]);
+        }
+        for (var q2 = 0; q2 < dimRanges.length; q2++) {
+          evs.push({ t: dimRanges[q2][0] % 1440, cls: 'dim', txt: tmFmtHM(dimRanges[q2][0]) + ' 디밍 ' + c.pct + '%' });
+          evs.push({ t: dimRanges[q2][1] % 1440, cls: 'dim', txt: tmFmtHM(dimRanges[q2][1]) + ' 디밍 해제 (100%)' });
+        }
+      }
+      evs.push({ t: c.offStart, cls: 'off', txt: '일출 소등 ' + tmFmtHM(c.offStart) });
+      evs.sort(function (a, b) { return (((a.t - c.onStart) % 1440 + 1440) % 1440) - (((b.t - c.onStart) % 1440 + 1440) % 1440); });
+      var fhtml = '';
+      for (var e2 = 0; e2 < evs.length; e2++) {
+        if (e2) fhtml += '<i>→</i>';
+        fhtml += '<span class="pill ' + evs[e2].cls + '">' + esc(evs[e2].txt) + '</span>';
+      }
+      tf.innerHTML = fhtml;
+    }
+    var note = document.getElementById('tmSyncNote');
+    if (note) {
+      var act = timerActiveCalc();
+      if (act) {
+        note.className = 'tm-note';
+        note.textContent = '📄 월간 리포트 KPI에 반영 중 — 심야 디밍 ' + act.pct + '% (' + timer.dimStart + '–' + timer.dimEnd + ') · 월 -' + (act.saveMonthWon / 10000).toFixed(1) + '만원 (리포트 기본 월 추정 요금은 일 11h·160원/kWh 기준)';
+      } else if (timer.mode !== 'auto') {
+        note.className = 'tm-note off';
+        note.textContent = '📄 판넬이 자동(천문) 모드일 때만 리포트 KPI에 심야 디밍 절감액이 반영됩니다. 지금은 ' + (timer.mode === 'off' ? '정지(OFF)' : '수동(강제 ON)') + ' 상태입니다.';
+      } else if (c.pct >= 100) {
+        note.className = 'tm-note off';
+        note.textContent = '📄 디밍 100% — 절감 없음. 리포트는 기본(일 11h·160원/kWh) 월 추정 요금으로 표시됩니다.';
+      } else {
+        note.className = 'tm-note off';
+        note.textContent = '📄 심야 디밍 시간대가 점등 구간과 겹치지 않아 절감액이 0원입니다 — 시간대를 조정해 보세요.';
+      }
+    }
+  }
+
+  function syncTimerInputs() {
+    var d = tmDayInfo();
+    var map = { tMonth: d.month, tSetOff: timer.setOff, tRiseOff: timer.riseOff, tDimPct: timer.dimPct, tRate: timer.rate, tCapex: timer.capex };
+    for (var id in map) { var el = document.getElementById(id); if (el) el.value = String(map[id]); }
+    var ds = document.getElementById('tDimStart'); if (ds) ds.value = timer.dimStart;
+    var de = document.getElementById('tDimEnd'); if (de) de.value = timer.dimEnd;
+  }
+  function openTimer() {
+    if (!timerModal) timerModal = document.getElementById('timerModal');
+    if (!timerModal || timerOpen) return;
+    if (reportOpen) closeReport();
+    timerLastFocus = document.activeElement;
+    syncTimerInputs();
+    timerModal.hidden = false;
+    void timerModal.offsetHeight;
+    timerModal.classList.add('open');
+    document.documentElement.classList.add('timer-open');
+    timerOpen = true;
+    renderTimer();
+    var cb = timerModal.querySelector('.timer-bar [data-act="timer-close"]');
+    if (cb && cb.focus) cb.focus();
+  }
+  function closeTimer() {
+    if (!timerOpen) return;
+    timerOpen = false;
+    if (timerModal) { timerModal.classList.remove('open'); timerModal.hidden = true; }
+    document.documentElement.classList.remove('timer-open');
+    if (timerLastFocus && timerLastFocus.focus) timerLastFocus.focus();
+    timerLastFocus = null;
+  }
+  function setTimerMode(m) {
+    if (m !== 'auto' && m !== 'off' && m !== 'manual') return;
+    timer.mode = m;
+    sSet(TM_KEYS.mode, m);
+    renderTimer();
+  }
+  function stepTimerOff(which, delta) {
+    if (which === 'set') { timer.setOff = tmOff(timer.setOff + delta); sSet(TM_KEYS.setOff, String(timer.setOff)); }
+    else { timer.riseOff = tmOff(timer.riseOff + delta); sSet(TM_KEYS.riseOff, String(timer.riseOff)); }
+    syncTimerInputs();
+    renderTimer();
+  }
+  function timerInput(el) {
+    if (!el || !el.id) return false;
+    var id = el.id;
+    if (id === 'tMonth') {
+      timer.month = tmInt(el.value, 1, 12, new Date().getMonth() + 1);
+      sSet(TM_KEYS.month, String(timer.month));
+      renderTimer(); return true;
+    }
+    if (id === 'tSetOff') { timer.setOff = tmOff(el.value); sSet(TM_KEYS.setOff, String(timer.setOff)); renderTimer(); return true; }
+    if (id === 'tRiseOff') { timer.riseOff = tmOff(el.value); sSet(TM_KEYS.riseOff, String(timer.riseOff)); renderTimer(); return true; }
+    if (id === 'tDimPct') { timer.dimPct = tmInt(el.value, 30, 100, 50); sSet(TM_KEYS.dimPct, String(timer.dimPct)); renderTimer(); return true; }
+    if (id === 'tDimStart' || id === 'tDimEnd') {
+      var v = tmHHMM(el.value, null);
+      if (v) {
+        if (id === 'tDimStart') { timer.dimStart = v; sSet(TM_KEYS.dimStart, v); }
+        else { timer.dimEnd = v; sSet(TM_KEYS.dimEnd, v); }
+        renderTimer();
+      }
+      return true;
+    }
+    if (id === 'tRate') {
+      var rv = parseInt(el.value, 10);
+      if (!isNaN(rv)) { timer.rate = Math.max(10, Math.min(1000, rv)); sSet(TM_KEYS.rate, String(timer.rate)); renderTimer(); }
+      return true;
+    }
+    if (id === 'tCapex') {
+      var cv = parseInt(el.value, 10);
+      if (!isNaN(cv)) { timer.capex = Math.max(0, Math.min(100000, cv)); sSet(TM_KEYS.capex, String(timer.capex)); renderTimer(); }
+      return true;
+    }
+    return false;
   }
 
   /* ---------- views & tabs (main <-> DMX studio <-> lightning control <-> rooftop panel <-> landscape panel) ---------- */
@@ -6718,6 +7484,7 @@
   document.addEventListener('click', function (ev) {
     if (ev.target === scrim) { closeSheet(); return; }
     if (ev.target && (ev.target.id === 'reportScroll' || ev.target.id === 'reportStage')) { closeReport(); return; }
+    if (ev.target && ev.target.id === 'timerScroll') { closeTimer(); return; }
     var t = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
     if (!t) return;
     var act = t.getAttribute('data-act');
@@ -6758,6 +7525,10 @@
     else if (act === 'report-open') openReport();
     else if (act === 'report-close') closeReport();
     else if (act === 'report-print') printReport();
+    else if (act === 'timer-open') openTimer();
+    else if (act === 'timer-close') closeTimer();
+    else if (act === 't-mode') setTimerMode(t.getAttribute('data-mode'));
+    else if (act === 't-off') stepTimerOff(t.getAttribute('data-which'), parseInt(t.getAttribute('data-step'), 10) || 0);
     else if (act === 'simfault') setSmpsState(t.getAttribute('data-id'), 'fault');
     else if (act === 'fix') setSmpsState(t.getAttribute('data-id'), 'ok');
   });
@@ -6773,6 +7544,8 @@
       renderDmx();
     } else if (isPalInput(ev.target)) {
       applyPaletteColorInput(ev.target, false);
+    } else if (timerInput(ev.target)) {
+      /* v4.3 timer controls handled */
     }
   });
 
@@ -6791,6 +7564,9 @@
       renderDmx();
     } else if (isPalInput(ev.target)) {
       applyPaletteColorInput(ev.target, true);
+    } else if (ev.target && ev.target.id && /^t(Month|SetOff|RiseOff|DimPct|DimStart|DimEnd|Rate|Capex)$/.test(ev.target.id)) {
+      syncTimerInputs();
+      if (timerOpen) renderTimer();
     }
   });
 
@@ -6799,6 +7575,7 @@
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (timerOpen) { closeTimer(); return; }
       if (reportOpen) { closeReport(); return; }
       if (currentSmps) { closeSheet(); return; }
     }
@@ -6847,6 +7624,8 @@
     sheet = document.getElementById('sheet');
     sheetBody = document.getElementById('sheetBody');
     reportModal = document.getElementById('reportModal');
+    timerModal = document.getElementById('timerModal');
+    timerLoad();
     sceneGroups = [];
     miniGroups = [];
     for (var i = 0; i < BUILDINGS.length; i++) {
