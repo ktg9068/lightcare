@@ -377,7 +377,7 @@
   .q-rows { display: flex; flex-direction: column; gap: 8px; }
   .q-row {
     display: grid; gap: 6px;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 9px; border-radius: 12px; background: var(--fill);
     border: 1px solid var(--hair-soft);
   }
@@ -385,14 +385,14 @@
   .qf-out { display: flex; flex-direction: column; gap: 4px; justify-content: flex-end; min-width: 0; }
   .qf-out span { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
   .qf-out b { font-size: 13.5px; font-weight: 800; padding: 8px 9px; border-radius: 9px; background: rgba(9, 14, 24, .55); border: 1px solid var(--hair-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .q-row .qf-del { grid-column: 3; grid-row: 1; align-self: end; }
+  .q-row .qf-del { grid-column: 1 / -1; justify-self: end; }
   @media (min-width: 860px) {
     .q-row {
       grid-template-columns: minmax(140px, 2.1fr) minmax(100px, 1.3fr) 68px 98px 74px 102px 102px 34px;
       align-items: end;
     }
     .q-row .qf-name, .q-row .qf-vendor { grid-column: auto; }
-    .q-row .qf-del { grid-column: auto; grid-row: auto; }
+    .q-row .qf-del { grid-column: auto; justify-self: auto; align-self: end; }
   }
   .icon-btn {
     width: 32px; height: 32px; border-radius: 9px; border: 0; cursor: pointer;
