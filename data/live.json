@@ -14,9 +14,9 @@
       "error": null
     }
   },
-  "generatedAt": "2026-12-30T20:46:14+09:00",
-  "generatedAtKst": "2026-12-30 20:46 KST",
-  "generatedAtUtc": "2026-12-30T11:46:14Z",
+  "generatedAt": "2026-12-31T04:26:10+09:00",
+  "generatedAtKst": "2026-12-31 04:26 KST",
+  "generatedAtUtc": "2026-12-30T19:26:10Z",
   "source": {
     "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (station: 동춘)",
     "lightning": "KMA getLgt (lgtType=1, ground strikes)"
@@ -30,70 +30,30 @@
   "dust": {
     "station": "동춘",
     "stationLabel": "인천 연수구(동춘 권역)",
-    "dataTime": "2026-12-30 20:00",
-    "timeLabel": "20:00",
-    "pm10": 32,
-    "pm25": 20,
+    "dataTime": "2026-12-31 04:00",
+    "timeLabel": "04:00",
+    "pm10": 30,
+    "pm25": 18,
     "pm10Grade": 1,
     "pm25Grade": 2,
     "pm10GradeText": "좋음",
     "pm25GradeText": "보통",
-    "pm10Value24": 27,
-    "pm25Value24": 16,
-    "o3": 0.004,
-    "o3Text": "0.004",
-    "no2": 0.051,
-    "no2Text": "0.051",
-    "co": 0.7,
-    "coText": "0.7",
+    "pm10Value24": 28,
+    "pm25Value24": 19,
+    "o3": 0.002,
+    "o3Text": "0.002",
+    "no2": 0.047,
+    "no2Text": "0.047",
+    "co": 0.8,
+    "coText": "0.8",
     "so2": 0.003,
     "so2Text": "0.003",
-    "khai": 84,
+    "khai": 79,
     "khaiGrade": 2,
     "khaiGradeText": "보통",
     "gradeKey": "moderate",
     "grade": "보통",
     "hourly": [
-      {
-        "dataTime": "2026-12-29 22:00",
-        "pm10": 19,
-        "pm25": 15
-      },
-      {
-        "dataTime": "2026-12-29 23:00",
-        "pm10": 23,
-        "pm25": 16
-      },
-      {
-        "dataTime": "2026-12-29 24:00",
-        "pm10": 25,
-        "pm25": 17
-      },
-      {
-        "dataTime": "2026-12-30 01:00",
-        "pm10": 22,
-        "pm25": 17
-      },
-      {
-        "dataTime": "2026-12-30 02:00",
-        "pm10": 22,
-        "pm25": 17
-      },
-      {
-        "dataTime": "2026-12-30 03:00",
-        "pm10": 24,
-        "pm25": 17
-      },
-      {
-        "dataTime": "2026-12-30 04:00",
-        "pm10": 21,
-        "pm25": 17
-      },
-      {
-        "dataTime": "2026-12-30 05:00",
-        "pm10": 17,
-        "pm25": 11
-      },
       {
         "dataTime": "2026-12-30 06:00",
         "pm10": 15,
@@ -168,12 +128,52 @@
         "dataTime": "2026-12-30 20:00",
         "pm10": 32,
         "pm25": 20
+      },
+      {
+        "dataTime": "2026-12-30 21:00",
+        "pm10": 35,
+        "pm25": 22
+      },
+      {
+        "dataTime": "2026-12-30 22:00",
+        "pm10": 31,
+        "pm25": 20
+      },
+      {
+        "dataTime": "2026-12-30 23:00",
+        "pm10": 28,
+        "pm25": 21
+      },
+      {
+        "dataTime": "2026-12-30 24:00",
+        "pm10": 32,
+        "pm25": 20
+      },
+      {
+        "dataTime": "2026-12-31 01:00",
+        "pm10": 27,
+        "pm25": 19
+      },
+      {
+        "dataTime": "2026-12-31 02:00",
+        "pm10": 26,
+        "pm25": 17
+      },
+      {
+        "dataTime": "2026-12-31 03:00",
+        "pm10": 28,
+        "pm25": 20
+      },
+      {
+        "dataTime": "2026-12-31 04:00",
+        "pm10": 30,
+        "pm25": 18
       }
     ]
   },
   "lightning": {
-    "queryTime": "2026-12-30 20:26",
-    "timeLabel": "20:26",
+    "queryTime": "2026-12-31 04:06",
+    "timeLabel": "04:06",
     "lgtType": 1,
     "resultCode": "03",
     "noData": true,
