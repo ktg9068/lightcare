@@ -571,7 +571,7 @@
       <button type="button" class="btn primary" data-act="toggle-newsite">＋ 새 단지 추가</button>
     </div>
 
-    <form id="newSiteForm" class="card add-form" hidden>
+    <form id="newSiteForm" class="card add-form" hidden novalidate>
       <div class="form-head"><h3>＋ 새 단지 추가</h3><button type="button" class="btn xs ghost" data-act="toggle-newsite">닫기</button></div>
       <div class="fgrid fgrid-4">
         <label class="fld span2"><span>단지명 *</span><input name="name" type="text" maxlength="40" required placeholder="예: ○○아파트(시연)"></label>
@@ -613,7 +613,7 @@
       <button type="button" class="btn primary" id="crmAddToggle" data-act="crm-add-toggle">＋ 영업 건 추가</button>
     </div>
 
-    <form id="crmAddForm" class="card add-form" hidden>
+    <form id="crmAddForm" class="card add-form" hidden novalidate>
       <div class="fgrid fgrid-4">
         <label class="fld span2"><span>현장 · 건명 *</span><input id="cfTitle" type="text" maxlength="80" placeholder="예: ○○아파트 조경부 조명 교체(시연)"></label>
         <label class="fld"><span>지역</span><input id="cfRegion" type="text" maxlength="30" placeholder="예: 인천 서구"></label>
@@ -1179,7 +1179,7 @@
       h += '</div></li>';
     }
     h += '</ul>';
-    h += '<form class="add-form" data-form="contact" data-id="' + esc(s.id) + '">' +
+    h += '<form class="add-form" data-form="contact" data-id="' + esc(s.id) + '" novalidate>' +
       '<div class="fgrid fgrid-4">' +
       '<label class="fld"><span>역할</span><input name="role" type="text" maxlength="20" placeholder="예: 관리소장"></label>' +
       '<label class="fld"><span>이름 *</span><input name="name" type="text" maxlength="30" required placeholder="예: 김○○ (시연)"></label>' +
@@ -1202,7 +1202,7 @@
       h += '</div></li>';
     }
     h += '</ul>';
-    h += '<form class="add-form" data-form="doc" data-id="' + esc(s.id) + '">' +
+    h += '<form class="add-form" data-form="doc" data-id="' + esc(s.id) + '" novalidate>' +
       '<div class="fgrid fgrid-4">' +
       '<label class="fld"><span>분류</span><select name="cat">' + optHtml(DOC_CATS, '견적서') + '</select></label>' +
       '<label class="fld span2"><span>문서명 *</span><input name="title" type="text" maxlength="60" required placeholder="예: 조경부 LED 모듈 교체 견적서"></label>' +
@@ -1241,7 +1241,7 @@
       h += '</li>';
     }
     h += '</ul>';
-    h += '<form class="add-form" data-form="fixture" data-id="' + esc(s.id) + '">' +
+    h += '<form class="add-form" data-form="fixture" data-id="' + esc(s.id) + '" novalidate>' +
       '<div class="fgrid fgrid-4">' +
       '<label class="fld"><span>분류</span><select name="cat">' + optHtml(CATS, '볼라드') + '</select></label>' +
       '<label class="fld span2"><span>모델명 *</span><input name="model" type="text" maxlength="40" required placeholder="예: LB-120 스마트 볼라드"></label>' +
