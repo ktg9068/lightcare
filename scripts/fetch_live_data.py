@@ -5,6 +5,12 @@
   variable only. The key is never printed, logged, or written to a file.
 - Zero third-party dependencies (Python 3 standard library only).
 - Writes data/live.json next to the repository root.
+- Each source (AirKorea dust / KMA lightning) is fetched independently. If one
+  side fails after retries, the previous valid block from data/live.json is
+  kept (marked stale=true) while the other side refreshes normally; the result
+  records status="partial" and warnings=[...] and still exits 0 so the workflow
+  commits the good half. Exit code 1 only when both sources fail, or when a
+  failed side has no valid cached block to preserve.
 """
 
 import datetime
@@ -37,8 +43,13 @@ LGT_URL = "https://apis.data.go.kr/1360000/LgtInfoService/getLgt"
 GRADE_TEXT = {1: "좋음", 2: "보통", 3: "나쁨", 4: "매우나쁨"}
 GRADE_KEY = {1: "good", 2: "moderate", 3: "bad", 4: "verybad"}
 
-HTTP_TIMEOUT = 15
-HTTP_RETRIES = 2
+HTTP_TIMEOUT = 28
+HTTP_RETRIES = 4
+# Exponential backoff between retries: base * 2**attempt, capped at RETRY_MAX_SEC.
+RETRY_BASE_SEC = 1.5
+RETRY_MAX_SEC = 20.0
+# Soft time budget for one whole data section (dust or lightning), including retries.
+SECTION_BUDGET_SEC = 180.0
 
 
 # ---------------------------------------------------------------------------
@@ -69,25 +80,45 @@ def warn(msg):
 # ---------------------------------------------------------------------------
 # HTTP
 # ---------------------------------------------------------------------------
-def http_get_json(url, params, timeout=HTTP_TIMEOUT, retries=HTTP_RETRIES):
+def http_get_json(url, params, timeout=HTTP_TIMEOUT, retries=HTTP_RETRIES, deadline=None):
     query = urllib.parse.urlencode(params, safe="")
     full = url + "?" + query
     last_exc = None
-    for attempt in range(retries + 1):
+    attempts = max(1, retries + 1)
+    for attempt in range(attempts):
+        eff_timeout = timeout
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.05:
+                last_exc = last_exc or "time budget exhausted"
+                break
+            eff_timeout = max(1.0, min(timeout, remaining))
+        non_retryable = False
         try:
             req = urllib.request.Request(
                 full,
                 headers={"User-Agent": "lightcare-live-fetch/1.0", "Accept": "application/json"},
             )
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=eff_timeout) as resp:
                 raw = resp.read().decode("utf-8", "replace")
             return json.loads(raw)
         except urllib.error.HTTPError as e:
             last_exc = "HTTP %s" % e.code
-        except Exception as e:  # timeout, DNS, JSON decode, etc.
+            # Bad key / bad parameter: retrying will not help.
+            if 400 <= e.code < 500 and e.code != 429:
+                non_retryable = True
+        except Exception as e:  # timeout, DNS, connection reset, JSON decode, etc.
             last_exc = "%s: %s" % (type(e).__name__, str(e)[:160])
-        if attempt < retries:
-            time.sleep(1.5 * (attempt + 1))
+        if non_retryable or attempt >= attempts - 1:
+            break
+        delay = min(RETRY_MAX_SEC, RETRY_BASE_SEC * (2 ** attempt))
+        if deadline is not None:
+            remain = deadline - time.monotonic()
+            if remain <= 0.2:
+                break
+            delay = min(delay, max(0.0, remain - 0.1))
+        log("retry %d/%d in %.1fs (%s)" % (attempt + 1, retries, delay, last_exc))
+        time.sleep(delay)
     raise RuntimeError("request failed (%s)" % _mask(last_exc))
 
 
@@ -161,7 +192,7 @@ def parse_air_item(it):
     return rec
 
 
-def fetch_dust(service_key):
+def fetch_dust(service_key, deadline=None):
     data = http_get_json(
         AIR_URL,
         {
@@ -173,6 +204,7 @@ def fetch_dust(service_key):
             "dataTerm": "DAILY",
             "ver": "1.3",
         },
+        deadline=deadline,
     )
     resp = (data or {}).get("response") or {}
     header = resp.get("header") or {}
@@ -324,7 +356,7 @@ def enumerate_strikes(items, ref_dt):
     return out
 
 
-def fetch_lightning(service_key, now_kst):
+def fetch_lightning(service_key, now_kst, deadline=None):
     # The KMA getLgt feed is published with a short lag; try a few recent
     # observation timestamps (20 min ago first) and take the newest with data.
     offsets = (20, 15, 25, 10, 30, 5)
@@ -352,7 +384,7 @@ def fetch_lightning(service_key, now_kst):
             "lgtType": 1,
             "dateTime": t.strftime("%Y%m%d%H%M"),
         }
-        data = http_get_json(LGT_URL, params)
+        data = http_get_json(LGT_URL, params, deadline=deadline)
         resp = (data or {}).get("response") or {}
         header = resp.get("header") or {}
         code = str(header.get("resultCode", ""))
@@ -436,6 +468,19 @@ def write_atomic(path, payload):
     os.replace(tmp, path)
 
 
+def _valid_dust(d):
+    return (
+        isinstance(d, dict)
+        and isinstance(d.get("pm10"), (int, float))
+        and not isinstance(d.get("pm10"), bool)
+        and isinstance(d.get("pm25"), (int, float))
+    )
+
+
+def _valid_lightning(l):
+    return isinstance(l, dict) and str(l.get("queryTime") or "") not in ("", "-")
+
+
 def main():
     key = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
     if not key:
@@ -444,24 +489,39 @@ def main():
 
     now_kst = datetime.datetime.now(KST)
     prev = read_existing()
+    prev_dust = prev.get("dust") if isinstance(prev, dict) else None
+    prev_lgt = prev.get("lightning") if isinstance(prev, dict) else None
 
-    dust = fetch_dust(key)
-    log(
-        "AirKorea %s — PM10 %s / PM2.5 %s (%s), KHAI %s (%s), hourly=%d"
-        % (
-            dust["dataTime"],
-            dust["pm10"],
-            dust["pm25"],
-            dust["grade"],
-            dust["khai"],
-            dust["khaiGradeText"],
-            len(dust["hourly"]),
+    # Each source is fetched independently: one upstream timeout must never
+    # prevent the other source from being refreshed.
+    dust = None
+    dust_ok = False
+    dust_err = None
+    try:
+        dust = fetch_dust(key, deadline=time.monotonic() + SECTION_BUDGET_SEC)
+        dust_ok = True
+        log(
+            "AirKorea %s — PM10 %s / PM2.5 %s (%s), KHAI %s (%s), hourly=%d"
+            % (
+                dust["dataTime"],
+                dust["pm10"],
+                dust["pm25"],
+                dust["grade"],
+                dust["khai"],
+                dust["khaiGradeText"],
+                len(dust["hourly"]),
+            )
         )
-    )
+    except Exception as e:
+        dust_err = _mask(str(e))
+        warn("AirKorea dust fetch failed (%s)" % dust_err)
 
     lightning = None
+    lgt_ok = False
+    lgt_err = None
     try:
-        lightning = fetch_lightning(key, now_kst)
+        lightning = fetch_lightning(key, now_kst, deadline=time.monotonic() + SECTION_BUDGET_SEC)
+        lgt_ok = True
         log(
             "KMA lightning %s — within50km=%d nearest=%s status=%s (%s)"
             % (
@@ -473,33 +533,56 @@ def main():
             )
         )
     except Exception as e:
-        warn("KMA lightning fetch failed (%s)" % str(e))
-        if prev and isinstance(prev.get("lightning"), dict):
-            lightning = dict(prev["lightning"])
-            lightning["stale"] = True
-            warn("reusing previous lightning block from existing live.json")
+        lgt_err = _mask(str(e))
+        warn("KMA lightning fetch failed (%s)" % lgt_err)
 
-    if lightning is None:
-        lightning = {
-            "queryTime": "-",
-            "timeLabel": "-",
-            "lgtType": 1,
-            "resultCode": "",
-            "noData": True,
-            "count": 0,
-            "within50kmCount": 0,
-            "within30kmCount": 0,
-            "within10kmCount": 0,
-            "nearestKm": None,
-            "status": "unknown",
-            "statusText": "확인 중",
-            "message": "기상청 낙뢰 자료 일시 조회 불가",
-            "strikes": [],
-            "totalCount": None,
-        }
+    warnings = []
+    if not dust_ok:
+        warnings.append("dust: " + (dust_err or "fetch failed"))
+    if not lgt_ok:
+        warnings.append("lightning: " + (lgt_err or "fetch failed"))
+
+    # Preserve the last valid block from data/live.json for whichever side failed.
+    dust_stale = False
+    if not dust_ok and _valid_dust(prev_dust):
+        dust = dict(prev_dust)
+        dust["stale"] = True
+        dust_stale = True
+        warn("preserving previous dust block from existing live.json (stale=true)")
+    lgt_stale = False
+    if not lgt_ok and _valid_lightning(prev_lgt):
+        lightning = dict(prev_lgt)
+        lightning["stale"] = True
+        lgt_stale = True
+        warn("preserving previous lightning block from existing live.json (stale=true)")
+
+    fresh = int(dust_ok) + int(lgt_ok)
+    if fresh == 0:
+        warn("both sources failed — existing data/live.json left untouched")
+        return 1
+
+    if dust is None or lightning is None:
+        missing = []
+        if dust is None:
+            missing.append("dust")
+        if lightning is None:
+            missing.append("lightning")
+        warn(
+            "no usable %s data (fresh fetch failed and no valid cached block) — "
+            "existing data/live.json left untouched" % "/".join(missing)
+        )
+        return 1
+
+    status = "ok" if fresh == 2 else "partial"
 
     payload = {
         "schema": 1,
+        "status": status,
+        "warnings": warnings,
+        "sections": {
+            "dust": {"ok": dust_ok, "stale": dust_stale, "error": dust_err},
+            "lightning": {"ok": lgt_ok, "stale": lgt_stale, "error": lgt_err},
+        },
         "generatedAt": now_kst.isoformat(timespec="seconds"),
         "generatedAtKst": now_kst.strftime("%Y-%m-%d %H:%M KST"),
         "generatedAtUtc": now_kst.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -518,7 +601,17 @@ def main():
     }
 
     write_atomic(OUT_PATH, payload)
-    log("wrote %s (dust=%s, lightning=%s)" % (OUT_PATH, dust["gradeKey"], lightning["status"]))
+    log(
+        "wrote %s (status=%s, dust=%s, lightning=%s)"
+        % (
+            OUT_PATH,
+            status,
+            ("fresh:" + dust["gradeKey"]) if dust_ok else "stale",
+            ("fresh:" + lightning["status"]) if lgt_ok else "stale",
+        )
+    )
+    if warnings:
+        warn("partial refresh — warnings: " + " | ".join(warnings))
     return 0
 
 

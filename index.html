@@ -2469,6 +2469,145 @@
     html.report-open #reportModal .r-as .r-note { margin-top: 2px; line-height: 1.3; }
     html.report-open #reportModal .r-as { break-inside: avoid; page-break-inside: avoid; }
   }
+
+  /* ---------- v4.5: 🏢 master admin console (multi-tenant · 시연 데이터) ---------- */
+  .head-actions .head-admin:hover { background: rgba(167, 139, 250, .32); }
+  .head-admin { color: #DDD6FE; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .5), 0 10px 24px -14px rgba(0, 0, 0, .9); }
+  .head-admin:hover { background: rgba(167, 139, 250, .24); color: #FFFFFF; }
+  .head-site-row { margin-top: 7px; display: flex; min-width: 0; }
+  .head-site {
+    display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+    padding: 4px 11px; border-radius: 999px;
+    background: rgba(9, 14, 24, .58); color: #D1FAE5;
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .42), 0 0 20px -9px rgba(52, 211, 153, .55);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    font-size: 12px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  @media (min-width: 1024px) {
+    .head-site-row { margin-top: 3px; }
+    .head-site { padding: 2px 9px; font-size: 11.5px; }
+  }
+  @media (max-width: 420px) {
+    .head-actions { gap: 4px; flex-wrap: wrap; row-gap: 6px; }
+    .head-actions .head-report { padding: 0 9px; font-size: 12px; gap: 3px; }
+  }
+
+  html.admin-open, html.admin-open body { overflow: hidden; }
+  .admin-modal { position: fixed; inset: 0; z-index: 116; display: flex; flex-direction: column; }
+  .admin-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 14, .84); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .admin-shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+  .admin-modal.open .admin-shell { animation: reportIn 180ms ease-out; }
+  .admin-bar {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    background: rgba(9, 14, 24, .96); box-shadow: inset 0 -1px 0 var(--hair);
+  }
+  .admin-bar-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .admin-bar-kicker { font-size: 11px; font-weight: 700; color: #C4B5FD; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .admin-bar-title strong { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .admin-bar-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .admin-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+  .admin-wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+  .ad-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 860px) { .ad-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ad-kpi {
+    min-width: 0; padding: 10px 13px 11px; border-radius: 16px; display: flex; flex-direction: column; gap: 2px;
+    background: linear-gradient(180deg, rgba(17, 27, 46, .97) 0%, rgba(11, 18, 32, .98) 100%);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .16), 0 24px 60px -26px rgba(0, 0, 0, .9);
+  }
+  .ad-kpi > span { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-kpi > b { display: flex; align-items: baseline; gap: 2px; font-size: 25px; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; color: #FFFFFF; white-space: nowrap; }
+  .ad-kpi > b .u { font-size: 11px; font-weight: 700; color: var(--quiet); }
+  .ad-kpi > b .sep { font-size: 15px; font-weight: 700; color: var(--faint); margin: 0 1px; }
+  .ad-kpi > em { font-style: normal; font-size: 10px; font-weight: 600; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-kpi.blue > b .v { color: #7DD3FC; }
+  .ad-kpi.amber > b .v { color: #FCD34D; }
+  .ad-kpi.green > b .v { color: #6EE7B7; }
+  .ad-kpi.cyan > b .v { color: #A5F3FC; }
+  .ad-kpi.cyan > b { font-size: 21px; }
+  .ad-kpi.green > b { font-size: 23px; }
+
+  .ad-form {
+    display: flex; flex-direction: column; gap: 9px; padding: 12px 14px 13px; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(13, 24, 43, .98), rgba(10, 17, 31, .98));
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .36), 0 24px 60px -26px rgba(0, 0, 0, .9);
+  }
+  .ad-form-head { display: flex; flex-direction: column; gap: 2px; }
+  .ad-form-head strong { font-size: 13.5px; font-weight: 800; color: #EDE9FE; }
+  .ad-form-head span { font-size: 10.8px; font-weight: 600; line-height: 1.4; color: var(--quiet); }
+  .ad-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+  @media (min-width: 1000px) { .ad-form-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 519px) { .ad-form-grid { grid-template-columns: minmax(0, 1fr); } }
+  .ad-field { min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 6px 10px 7px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .ad-field > span { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .ad-field > span b { font-size: 9.5px; font-weight: 800; color: var(--blue); }
+  .ad-field > span em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--faint); }
+  .ad-field input[type="text"], .ad-field input[type="number"], .ad-field select {
+    appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 36px; padding: 0 9px; border: 0; border-radius: 9px;
+    background: #081120; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--hair);
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-field input[type="number"]::-webkit-inner-spin-button, .ad-field input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .ad-field input[type="number"] { -moz-appearance: textfield; text-align: left; }
+  .ad-field input[type="text"]::placeholder { color: var(--faint); font-weight: 600; }
+  .ad-field select { padding-right: 26px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2394A3B8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 9px center; }
+  .ad-field input[type="text"]:focus, .ad-field input[type="number"]:focus, .ad-field select:focus { outline: 2px solid #A78BFA; outline-offset: 1px; }
+  .ad-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ad-form-hint { font-size: 10.5px; font-weight: 600; color: var(--faint); }
+  .ad-note { font-size: 11px; font-weight: 600; line-height: 1.45; color: var(--quiet); padding: 0 2px; }
+  .ad-note b { font-weight: 800; color: var(--amber); }
+  .ad-note code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px; color: var(--blue); }
+  .ad-foot { font-size: 10.5px; line-height: 1.45; color: var(--faint); padding: 0 2px; }
+
+  .ad-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 760px) { .ad-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ad-card {
+    min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: 13px 14px 13px; border-radius: 16px;
+    background: linear-gradient(180deg, rgba(17, 27, 46, .97) 0%, rgba(11, 18, 32, .98) 100%);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .16), 0 20px 48px -28px rgba(0, 0, 0, .9);
+  }
+  .ad-card.current {
+    background: linear-gradient(180deg, rgba(13, 33, 40, .97) 0%, rgba(10, 20, 28, .98) 100%);
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .5), 0 24px 56px -28px rgba(0, 0, 0, .95);
+  }
+  .ad-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ad-card-title { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+  .ad-card-title h3 { font-size: 15.5px; font-weight: 800; line-height: 1.3; color: var(--text); letter-spacing: -.01em; }
+  .ad-cur { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--green-bg); color: #A7F3D0; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .4); font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .ad-status { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .ad-status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ad-status.ok { background: var(--green-bg); color: #A7F3D0; }
+  .ad-status.warn { background: var(--amber-bg); color: #FDE68A; }
+  .ad-status.bad { background: var(--red-bg); color: #FECDD3; }
+  .ad-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ad-tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 8px; background: var(--fill); color: var(--quiet); box-shadow: inset 0 0 0 1px var(--hair-soft); font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .ad-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ad-facts > div { min-width: 0; padding: 7px 9px 8px; border-radius: 10px; background: rgba(8, 17, 32, .72); box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .12); display: flex; flex-direction: column; gap: 2px; }
+  .ad-facts span { font-size: 9.8px; font-weight: 700; color: var(--faint); white-space: nowrap; }
+  .ad-facts b { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+  .ad-facts b.ad-exp-warn { color: #FCD34D; }
+  .ad-card-actions { margin-top: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ad-btn { appearance: none; border: 0; cursor: pointer; min-height: 42px; padding: 0 14px; border-radius: 11px; font-size: 12.5px; font-weight: 800; line-height: 1.15; white-space: nowrap; transition: transform 120ms ease-out, background-color 150ms ease-out; }
+  .ad-btn:active { transform: scale(.97); }
+  .ad-btn:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 2px; }
+  .ad-btn.primary { background: var(--key); color: var(--on-key); box-shadow: 0 10px 24px -12px rgba(56, 189, 248, .65); }
+  .ad-btn.primary:hover { background: #7DD3FC; }
+  .ad-btn.primary:disabled { background: rgba(148, 163, 184, .16); color: var(--quiet); box-shadow: none; cursor: default; }
+  .ad-btn.ghost { background: var(--fill); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair); }
+  .ad-btn.ghost:hover { background: var(--fill-2); }
+  .ad-empty { padding: 26px 14px; border-radius: 16px; text-align: center; font-size: 12px; font-weight: 600; color: var(--quiet); background: var(--card); box-shadow: var(--card-shadow); }
+  .ad-empty b { color: var(--text); font-weight: 800; }
+
+  @media (max-width: 560px) {
+    .admin-scroll { padding-left: 10px; padding-right: 10px; }
+    .admin-bar { padding-left: 12px; padding-right: 12px; }
+    .admin-bar-kicker { display: none; }
+    .ad-facts { grid-template-columns: minmax(0, 1fr); }
+    .ad-facts > div { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; }
+  }
+  @media print { .admin-modal { display: none !important; } }
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -2484,9 +2623,11 @@
         <span class="head-view" id="headView">통합 관제</span>
       </div>
       <h1>스마트 조명 통합 모니터링</h1>
+      <div class="head-site-row"><span class="head-site" id="headSite" title="현재 관제 단지 — 헤더 🏢 관리자에서 전환할 수 있습니다">🏢 시연 단지</span></div>
       <p class="head-sub" id="headSub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
     </div>
     <div class="head-actions">
+      <button type="button" class="head-report head-admin" id="adminBtn" data-act="admin-open" aria-haspopup="dialog" aria-controls="adminModal" title="🏢 마스터 관리자 — 관리 단지 현황·KPI·새 단지 생성·단지 전환 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🏢</span>관리자</button>
       <button type="button" class="head-report head-as" id="asBtn" data-act="as-open" aria-haspopup="dialog" aria-controls="asModal" title="A/S 타임라인 — 접수·점검·완료 이력 관리 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🛠️</span>A/S</button>
       <button type="button" class="head-report head-timer" id="timerBtn" data-act="timer-open" aria-haspopup="dialog" aria-controls="timerModal" title="천문 타이머 · 전기요금 절감 계산기"><span class="head-report-ico" aria-hidden="true">⏱️</span>타이머</button>
       <button type="button" class="head-report" id="reportBtn" data-act="report-open" aria-haspopup="dialog" aria-controls="reportModal" title="월간 운영 리포트 (A4) 미리보기 · PDF 저장"><span class="head-report-ico" aria-hidden="true">📄</span>리포트</button>
@@ -3556,6 +3697,50 @@
         <p class="as-demo-note" id="asDemoNote">※ 위 A/S 이력은 <b>시연용 샘플 데이터</b>입니다 — 실제 현장 설비·개인 정보 없음. 새 접수·상태 변경·메모는 이 브라우저(localStorage)에 저장되어 새로고침 후에도 유지됩니다.</p>
         <div class="as-list" id="asList" aria-live="polite"></div>
         <p class="as-foot" id="asFoot">A/S 접수 → 현장 점검 → 부품 교체/조치 → 완료 · 평균 처리시간은 완료된 건의 접수~완료 시간 평균입니다. · 시연용 가상 데이터</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+  <div class="admin-backdrop" data-act="admin-close" aria-hidden="true"></div>
+  <div class="admin-shell">
+    <div class="admin-bar">
+      <div class="admin-bar-title">
+        <span class="admin-bar-kicker">v4.5 · 멀티 테넌트 콘솔 — 관리 단지 현황 · 계약 · 새 단지 생성 · 단지 전환 · 시연 데이터</span>
+        <strong id="adminTitle">🏢 마스터 관리자</strong>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" class="rbtn primary" id="adminNewBtn" data-act="admin-form-toggle" aria-expanded="false" aria-controls="adminForm">＋ 새 단지 생성</button>
+        <button type="button" class="rbtn ghost" data-act="admin-close">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="admin-scroll" id="adminScroll">
+      <div class="admin-wrap">
+        <section class="ad-kpis" id="adminKpis" aria-label="관리 단지 요약 지표"></section>
+        <form class="ad-form" id="adminForm" hidden novalidate>
+          <div class="ad-form-head">
+            <strong>＋ 새 단지 생성</strong>
+            <span>단지 정보를 입력하면 목록과 상단 KPI에 즉시 반영되고 이 브라우저에 저장됩니다.</span>
+          </div>
+          <div class="ad-form-grid">
+            <label class="ad-field"><span>단지명 <b>필수</b></span><input type="text" id="adFName" maxlength="30" placeholder="예: 송도 더샵 센트럴(시연)" autocomplete="off"></label>
+            <label class="ad-field"><span>지역</span><input type="text" id="adFRegion" maxlength="20" placeholder="예: 인천 연수구" autocomplete="off"></label>
+            <label class="ad-field"><span>유형</span><select id="adFType"><option>아파트 옥탑</option><option>단지 조경</option><option>공원</option></select></label>
+            <label class="ad-field"><span>동 수</span><input type="number" id="adFDongs" min="1" max="99" step="1" value="4" inputmode="numeric"></label>
+            <label class="ad-field"><span>SMPS 수</span><input type="number" id="adFSmps" min="0" max="999" step="1" value="16" inputmode="numeric"></label>
+            <label class="ad-field"><span>월 유지보수비 <em>원</em></span><input type="number" id="adFFee" min="0" max="100000000" step="10000" value="1500000" inputmode="numeric"></label>
+            <label class="ad-field"><span>담당 기사</span><input type="text" id="adFEngineer" maxlength="20" placeholder="예: 조명팀 김반장" autocomplete="off"></label>
+            <label class="ad-field"><span>통신 방식</span><select id="adFComm"><option>LoRa KR920</option><option>LTE</option></select></label>
+          </div>
+          <div class="ad-form-actions">
+            <button type="submit" class="rbtn primary" id="adminSubmitBtn">등록</button>
+            <button type="button" class="rbtn ghost" data-act="admin-form-cancel">취소</button>
+            <span class="ad-form-hint">저장은 이 브라우저(localStorage)에만 보관됩니다.</span>
+          </div>
+        </form>
+        <p class="ad-note" id="adminNote">※ 아래 단지는 <b>시연용 샘플 데이터</b>입니다 — 실제 단지·개인 정보 없음. 새 단지 생성·전환 상태는 이 브라우저(localStorage · <code>rooftop.admin.*</code>)에 저장됩니다.</p>
+        <div class="ad-list" id="adminList" aria-live="polite"></div>
+        <p class="ad-foot">현재 브라우저 시연 저장(로컬) — 실전 배포 시 중앙 DB(Supabase 등)로 통합 관리</p>
       </div>
     </div>
   </div>
@@ -8108,6 +8293,297 @@
     '</div>';
   }
 
+  /* ---------- v4.5: 🏢 master admin console (multi-tenant · 시연 데이터) ---------- */
+  var ADMIN_CURRENT_KEY = 'rooftop.admin.current';
+  var ADMIN_SITE_PREFIX = 'rooftop.admin.site.';
+  var ADMIN_TYPES = ['아파트 옥탑', '단지 조경', '공원'];
+  var ADMIN_COMMS = ['LoRa KR920', 'LTE'];
+  var ADMIN_STATUSES = ['정상', '주의', '점검필요'];
+  var ADMIN_SEED = [
+    { id: 'ad-seed-songdo', name: '송도 더샵 센트럴(시연)', region: '인천 연수구', type: '아파트 옥탑', dongs: 4, smps: 16, fee: 1800000,
+      engineer: '조명팀 김반장', comm: 'LoRa KR920', status: '정상', expiry: '2027-06-30' },
+    { id: 'ad-seed-cheonghak', name: '청학 롯데캐슬(시연)', region: '인천 연수구', type: '아파트 옥탑', dongs: 5, smps: 20, fee: 2100000,
+      engineer: '조명팀 이기사', comm: 'LoRa KR920', status: '주의', expiry: '2027-03-31' },
+    { id: 'ad-seed-hwaseong', name: '화성 별솔공원(시연)', region: '경기 화성시', type: '공원', dongs: 2, smps: 6, fee: 850000,
+      engineer: '조명팀 김반장', comm: 'LTE', status: '점검필요', expiry: '2026-12-31' },
+    { id: 'ad-seed-geomdan', name: '검단 호반써밋(시연)', region: '인천 서구', type: '단지 조경', dongs: 6, smps: 12, fee: 1450000,
+      engineer: '협력사 박기사', comm: 'LTE', status: '정상', expiry: '2027-09-30' }
+  ];
+  var adminModal = null, adminLastFocus = null, adminOpen = false;
+  var adminState = { sites: [], formOpen: false };
+
+  function adInt(v, lo, hi, dflt) {
+    var n = parseInt(v, 10);
+    if (isNaN(n)) return dflt;
+    return Math.max(lo, Math.min(hi, n));
+  }
+  function adNum(n) {
+    return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function adManWon(n) {
+    n = Number(n) || 0;
+    if (n >= 10000) {
+      var man = Math.round(n / 1000) / 10;
+      return (man === Math.floor(man) ? String(Math.floor(man)) : man.toFixed(1)) + '만원';
+    }
+    return adNum(n) + '원';
+  }
+  function adPad(n) { return (n < 10 ? '0' : '') + n; }
+  function adDateStr(d) { return d.getFullYear() + '-' + adPad(d.getMonth() + 1) + '-' + adPad(d.getDate()); }
+  function adPlusYears(years) {
+    var d = new Date();
+    d.setFullYear(d.getFullYear() + years);
+    return adDateStr(d);
+  }
+  function adDDay(expiry) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(expiry || ''))) return null;
+    var p = expiry.split('-');
+    var exp = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((exp.getTime() - today.getTime()) / 86400000);
+  }
+  function adNormalize(o, custom) {
+    o = o || {};
+    var s = {};
+    s.id = String(o.id || ('ad-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6)));
+    s.name = String(o.name || '이름 없는 단지').slice(0, 40);
+    s.region = String(o.region || '미지정').slice(0, 24);
+    s.type = ADMIN_TYPES.indexOf(o.type) >= 0 ? o.type : ADMIN_TYPES[0];
+    s.dongs = adInt(o.dongs, 1, 99, 4);
+    s.smps = adInt(o.smps, 0, 999, 0);
+    s.fee = adInt(o.fee, 0, 100000000, 0);
+    s.engineer = String(o.engineer || '미지정').slice(0, 24);
+    s.comm = ADMIN_COMMS.indexOf(o.comm) >= 0 ? o.comm : ADMIN_COMMS[0];
+    s.status = ADMIN_STATUSES.indexOf(o.status) >= 0 ? o.status : '정상';
+    s.expiry = /^\d{4}-\d{2}-\d{2}$/.test(String(o.expiry || '')) ? o.expiry : adPlusYears(1);
+    s.custom = !!custom;
+    return s;
+  }
+  function adminLoad() {
+    var list = [];
+    for (var i = 0; i < ADMIN_SEED.length; i++) list.push(adNormalize(ADMIN_SEED[i], false));
+    try {
+      var keys = [];
+      for (var j = 0; j < localStorage.length; j++) {
+        var k = localStorage.key(j);
+        if (k && k.indexOf(ADMIN_SITE_PREFIX) === 0) keys.push(k);
+      }
+      keys.sort();
+      for (var m = 0; m < keys.length; m++) {
+        var raw = null;
+        try { raw = localStorage.getItem(keys[m]); } catch (e0) { raw = null; }
+        if (!raw) continue;
+        var o = null;
+        try { o = JSON.parse(raw); } catch (e1) { o = null; }
+        if (!o || !o.name) continue;
+        var site = adNormalize(o, true);
+        var found = -1;
+        for (var n = 0; n < list.length; n++) if (list[n].id === site.id) { found = n; break; }
+        if (found >= 0) list[found] = site; else list.push(site);
+      }
+    } catch (e) {}
+    adminState.sites = list;
+  }
+  function adminFind(id) {
+    for (var i = 0; i < adminState.sites.length; i++) if (adminState.sites[i].id === id) return adminState.sites[i];
+    return null;
+  }
+  function adminSaveSite(site) { try { sSet(ADMIN_SITE_PREFIX + site.id, JSON.stringify(site)); } catch (e) {} }
+  function adminRemoveStored(id) { sRemove(ADMIN_SITE_PREFIX + id); }
+  function adminCurrentId() {
+    var id = sGet(ADMIN_CURRENT_KEY);
+    if (id && adminFind(id)) return id;
+    return adminState.sites.length ? adminState.sites[0].id : '';
+  }
+  function adminCurrentSite() {
+    var id = adminCurrentId();
+    return id ? adminFind(id) : null;
+  }
+  function adCommLabel(c) { return c === 'LoRa KR920' ? 'LoRa 920MHz (KR920)' : String(c || ''); }
+  function adSiteSummary(site) {
+    if (!site) return '';
+    var c = adCommLabel(site.comm);
+    if (site.type === '아파트 옥탑') {
+      return (site.dongs > 1 ? ('101~' + (100 + site.dongs) + '동') : '101동') + ' 옥탑 판넬 · 600W SMPS ' + site.smps + '대 · ' + c;
+    }
+    if (site.type === '단지 조경') return site.dongs + '개동 단지 조경부 판넬 · SMPS ' + site.smps + '대 · ' + c;
+    return '공원 조경등 ' + site.dongs + '개 구역 · SMPS ' + site.smps + '대 · ' + c;
+  }
+  function adminSyncHeader() {
+    var site = adminCurrentSite();
+    var hs = document.getElementById('headSite');
+    if (hs) {
+      hs.textContent = site ? ('🏢 ' + site.name) : '🏢 시연 단지';
+      hs.title = site ? ('현재 관제 단지 — ' + site.region + ' · ' + site.type + ' · ' + adCommLabel(site.comm) + ' (헤더 🏢 관리자에서 전환)') : '현재 관제 단지';
+    }
+  }
+  function adminSetCurrent(id) {
+    var site = adminFind(id);
+    if (!site) return;
+    try { sSet(ADMIN_CURRENT_KEY, id); } catch (e) {}
+    adminSyncHeader();
+    applyView();
+  }
+  function adStatusCls(st) { return st === '정상' ? 'ok' : (st === '주의' ? 'warn' : 'bad'); }
+  function adCardHtml(s, curId) {
+    var cur = s.id === curId;
+    var dday = adDDay(s.expiry);
+    var expTxt = s.expiry + (dday == null ? '' : (dday > 0 ? ' · D-' + dday : (dday === 0 ? ' · D-DAY' : ' · ' + (-dday) + '일 경과')));
+    var expWarn = dday != null && dday <= 30;
+    var ico = s.type === '아파트 옥탑' ? '🏢' : (s.type === '공원' ? '🌳' : '🌿');
+    return '<article class="ad-card' + (cur ? ' current' : '') + '" data-id="' + esc(s.id) + '">' +
+      '<div class="ad-card-top">' +
+        '<div class="ad-card-title"><h3>' + esc(s.name) + '</h3>' + (cur ? '<span class="ad-cur">현재 단지</span>' : '') + '</div>' +
+        '<span class="ad-status ' + adStatusCls(s.status) + '"><i></i>' + esc(s.status) + '</span>' +
+      '</div>' +
+      '<div class="ad-tags">' +
+        '<span class="ad-tag">📍 ' + esc(s.region) + '</span>' +
+        '<span class="ad-tag">' + ico + ' ' + esc(s.type) + '</span>' +
+        '<span class="ad-tag">' + (s.type === '공원' ? '🗺️ ' + s.dongs + '구역' : '🏬 ' + s.dongs + '동') + '</span>' +
+        '<span class="ad-tag">🔌 SMPS ' + s.smps + '대</span>' +
+        '<span class="ad-tag">📡 ' + esc(s.comm) + '</span>' +
+      '</div>' +
+      '<div class="ad-facts">' +
+        '<div><span>월 유지보수비</span><b>' + adNum(s.fee) + '원</b></div>' +
+        '<div><span>계약 만료일</span><b' + (expWarn ? ' class="ad-exp-warn"' : '') + '>' + esc(expTxt) + '</b></div>' +
+        '<div><span>담당 기사</span><b>' + esc(s.engineer) + '</b></div>' +
+      '</div>' +
+      '<div class="ad-card-actions">' +
+        (cur ? '<button type="button" class="ad-btn primary" disabled>✓ 현재 단지</button>' : '<button type="button" class="ad-btn primary" data-act="admin-switch" data-id="' + esc(s.id) + '">이 단지로 전환 →</button>') +
+        (s.custom ? '<button type="button" class="ad-btn ghost" data-act="admin-delete" data-id="' + esc(s.id) + '">삭제</button>' : '') +
+      '</div>' +
+    '</article>';
+  }
+  function renderAdmin() {
+    var sites = adminState.sites;
+    var curId = adminCurrentId();
+    var st = { '정상': 0, '주의': 0, '점검필요': 0 };
+    var totalDongs = 0, totalSmps = 0, feeSum = 0;
+    for (var i = 0; i < sites.length; i++) {
+      if (st[sites[i].status] != null) st[sites[i].status]++;
+      totalDongs += sites[i].dongs;
+      totalSmps += sites[i].smps;
+      feeSum += sites[i].fee;
+    }
+    var asC = asCounts(asState.items || []);
+    var attention = st['주의'] + st['점검필요'];
+    var ongoing = asC.active + attention;
+    var kpi = document.getElementById('adminKpis');
+    if (kpi) {
+      kpi.innerHTML =
+        '<div class="ad-kpi blue"><span>관리 단지 수</span><b><span class="v">' + sites.length + '</span><span class="u">곳</span></b><em>정상 ' + st['정상'] + ' · 주의 ' + st['주의'] + ' · 점검필요 ' + st['점검필요'] + '</em></div>' +
+        '<div class="ad-kpi cyan"><span>총 제어기 / SMPS 수</span><b><span class="v">' + totalDongs + '</span><span class="u">대</span><span class="sep">/</span><span class="v">' + totalSmps + '</span><span class="u">대</span></b><em>동별 옥탑 판넬 제어기 ' + totalDongs + '대 · SMPS ' + totalSmps + '대</em></div>' +
+        '<div class="ad-kpi amber"><span>진행 중 장애 · A/S 건수</span><b><span class="v">' + ongoing + '</span><span class="u">건</span></b><em>A/S 진행 ' + asC.active + '건 · 주의·점검필요 ' + attention + '곳</em></div>' +
+        '<div class="ad-kpi green"><span>예상 월 유지보수 구독 매출</span><b><span class="v">' + adManWon(feeSum) + '</span></b><em>월 ' + adNum(feeSum) + '원 · 연 ' + adManWon(feeSum * 12) + '</em></div>';
+    }
+    var form = document.getElementById('adminForm');
+    if (form) form.hidden = !adminState.formOpen;
+    var nb = document.getElementById('adminNewBtn');
+    if (nb) nb.setAttribute('aria-expanded', adminState.formOpen ? 'true' : 'false');
+    var listEl = document.getElementById('adminList');
+    if (listEl) {
+      if (!sites.length) listEl.innerHTML = '<div class="ad-empty">관리 중인 단지가 없습니다 — <b>＋ 새 단지 생성</b>으로 추가해 보세요.</div>';
+      else {
+        var html = '';
+        for (var j = 0; j < sites.length; j++) html += adCardHtml(sites[j], curId);
+        listEl.innerHTML = html;
+      }
+    }
+  }
+  function openAdmin() {
+    if (!adminModal) adminModal = document.getElementById('adminModal');
+    if (!adminModal || adminOpen) return;
+    if (reportOpen) closeReport();
+    if (timerOpen) closeTimer();
+    if (asOpen) closeAs();
+    adminLastFocus = document.activeElement;
+    renderAdmin();
+    adminModal.hidden = false;
+    void adminModal.offsetHeight;
+    adminModal.classList.add('open');
+    document.documentElement.classList.add('admin-open');
+    adminOpen = true;
+    var cb = adminModal.querySelector('.admin-bar [data-act="admin-close"]');
+    if (cb && cb.focus) cb.focus();
+  }
+  function closeAdmin() {
+    if (!adminOpen) return;
+    adminOpen = false;
+    if (adminModal) { adminModal.classList.remove('open'); adminModal.hidden = true; }
+    document.documentElement.classList.remove('admin-open');
+    if (adminLastFocus && adminLastFocus.focus) adminLastFocus.focus();
+    adminLastFocus = null;
+  }
+  function adminOpenForm(open) {
+    adminState.formOpen = !!open;
+    renderAdmin();
+    if (open) {
+      var t = document.getElementById('adFName');
+      if (t && t.focus) t.focus();
+    }
+  }
+  function adminSwitchSite(id) {
+    var site = adminFind(id);
+    if (!site) return;
+    adminSetCurrent(id);
+    closeAdmin();
+    toast('🏢 ' + site.name + ' 단지로 전환 — 상단 현재 단지·관제 맥락이 변경되었습니다');
+  }
+  function adminDeleteSite(id) {
+    var site = adminFind(id);
+    if (!site || !site.custom) return;
+    adminRemoveStored(id);
+    var next = [];
+    for (var i = 0; i < adminState.sites.length; i++) if (adminState.sites[i].id !== id) next.push(adminState.sites[i]);
+    adminState.sites = next;
+    try { if (sGet(ADMIN_CURRENT_KEY) === id) sRemove(ADMIN_CURRENT_KEY); } catch (e) {}
+    adminSyncHeader();
+    applyView();
+    renderAdmin();
+    toast('단지 삭제 — ' + site.name);
+  }
+  function adVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function adminSubmitForm() {
+    var nameEl = document.getElementById('adFName');
+    var name = nameEl ? nameEl.value.trim() : '';
+    if (!name) {
+      toast('단지명을 입력해 주세요');
+      if (nameEl && nameEl.focus) nameEl.focus();
+      return;
+    }
+    for (var i = 0; i < adminState.sites.length; i++) {
+      if (adminState.sites[i].name === name) {
+        toast('같은 이름의 단지가 이미 있습니다');
+        if (nameEl && nameEl.focus) nameEl.focus();
+        return;
+      }
+    }
+    var typeEl = document.getElementById('adFType');
+    var commEl = document.getElementById('adFComm');
+    var site = adNormalize({
+      id: 'ad-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+      name: name,
+      region: adVal('adFRegion') || '미지정',
+      type: typeEl ? typeEl.value : ADMIN_TYPES[0],
+      dongs: adInt(adVal('adFDongs'), 1, 99, 4),
+      smps: adInt(adVal('adFSmps'), 0, 999, 0),
+      fee: adInt(adVal('adFFee'), 0, 100000000, 0),
+      engineer: adVal('adFEngineer') || '미지정',
+      comm: commEl ? commEl.value : ADMIN_COMMS[0],
+      status: '정상',
+      expiry: adPlusYears(1)
+    }, true);
+    adminState.sites.push(site);
+    adminSaveSite(site);
+    adminState.formOpen = false;
+    if (nameEl) nameEl.value = '';
+    var re = document.getElementById('adFRegion'); if (re) re.value = '';
+    var en = document.getElementById('adFEngineer'); if (en) en.value = '';
+    renderAdmin();
+    toast('＋ 새 단지 등록 — ' + site.name + ' (목록·KPI 반영)');
+  }
+
   /* ---------- v4.4: 🔔 lightning alarm sound (Web Audio synthesis · default OFF) ---------- */
   var LT_SOUND_KEY = 'rooftop.lightning.sound';
   var ltSoundOn = false;
@@ -8259,7 +8735,8 @@
     var chip = document.getElementById('headView');
     if (chip) chip.textContent = meta.label;
     var hs = document.getElementById('headSub');
-    if (hs) hs.textContent = meta.sub;
+    var curSite = adminCurrentSite();
+    if (hs) hs.textContent = (view === 'main' && curSite) ? adSiteSummary(curSite) : meta.sub;
     var tabs = document.querySelectorAll('#appNav [data-view]');
     for (var i = 0; i < tabs.length; i++) {
       var tv = tabs[i].getAttribute('data-view');
@@ -8372,6 +8849,12 @@
     else if (act === 'as-form-cancel') asOpenForm(false);
     else if (act === 'as-advance') asAdvance(t.getAttribute('data-id'));
     else if (act === 'as-memo-add') asAddMemo(t.getAttribute('data-id'));
+    else if (act === 'admin-open') openAdmin();
+    else if (act === 'admin-close') closeAdmin();
+    else if (act === 'admin-form-toggle') adminOpenForm(!adminState.formOpen);
+    else if (act === 'admin-form-cancel') adminOpenForm(false);
+    else if (act === 'admin-switch') adminSwitchSite(t.getAttribute('data-id'));
+    else if (act === 'admin-delete') adminDeleteSite(t.getAttribute('data-id'));
     else if (act === 'lt-sound') ltToggleSound();
     else if (act === 'lt-mute') ltStopSound(false);
     else if (act === 'simfault') setSmpsState(t.getAttribute('data-id'), 'fault');
@@ -8382,6 +8865,9 @@
     if (ev.target && ev.target.id === 'asForm') {
       if (ev.preventDefault) ev.preventDefault();
       asSubmitForm();
+    } else if (ev.target && ev.target.id === 'adminForm') {
+      if (ev.preventDefault) ev.preventDefault();
+      adminSubmitForm();
     }
   });
 
@@ -8427,6 +8913,7 @@
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (adminOpen) { closeAdmin(); return; }
       if (asOpen) { closeAs(); return; }
       if (timerOpen) { closeTimer(); return; }
       if (reportOpen) { closeReport(); return; }
@@ -8486,6 +8973,7 @@
     asModal = document.getElementById('asModal');
     timerLoad();
     asLoad();
+    adminLoad();
     ltSoundInit();
     sceneGroups = [];
     miniGroups = [];
@@ -8510,6 +8998,7 @@
     applyPkg();
     applyTab();
     applyView();
+    adminSyncHeader();
     renderBuildings();
     renderPanel();
     renderLandscapeDetail();
