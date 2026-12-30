@@ -2608,6 +2608,190 @@
     .ad-facts > div { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 8px; }
   }
   @media print { .admin-modal { display: none !important; } }
+
+  /* ---------- v4.6: 🗺️ 전국 야간 관제 맵 (초경량 인라인 SVG · 영업 시연) ---------- */
+  .head-actions .head-map:hover { background: rgba(56, 189, 248, .34); }
+  .head-map { color: #E0F2FE; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .62), 0 0 22px -8px rgba(56, 189, 248, .75), 0 10px 24px -14px rgba(0, 0, 0, .9); }
+  .head-map:hover { background: rgba(56, 189, 248, .26); color: #FFFFFF; }
+  .rbtn.ad-map-link { color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42); }
+  .rbtn.ad-map-link:hover { background: rgba(56, 189, 248, .2); color: #FFFFFF; }
+  @media (max-width: 480px) {
+    .head-actions { gap: 3px; flex-wrap: nowrap; row-gap: 0; }
+    .head-actions .head-report { padding: 0 8px; font-size: 11.5px; gap: 2px; min-height: 36px; border-radius: 10px; }
+    .head-actions .head-report-ico { font-size: 12px; }
+  }
+
+  html.nmap-open, html.nmap-open body { overflow: hidden; }
+  .nmap-modal { position: fixed; inset: 0; z-index: 118; display: flex; flex-direction: column; }
+  .nmap-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 14, .9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .nmap-shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; background: #070b14; }
+  .nmap-modal.open .nmap-shell { animation: reportIn 180ms ease-out; }
+  .nmap-bar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); background: rgba(7, 11, 20, .96); box-shadow: inset 0 -1px 0 rgba(56, 189, 248, .22); }
+  .nmap-bar-title { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .nmap-bar-kicker { font-size: 11px; font-weight: 700; color: #7DD3FC; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nmap-bar-title strong { font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nmap-bar-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .nmap-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px 16px calc(20px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; background: radial-gradient(900px 480px at 50% -120px, rgba(16, 40, 70, .55) 0%, rgba(7, 11, 20, 0) 70%), #070b14; }
+  .nmap-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+  .nmap-toggle { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border-radius: 12px; background: rgba(56, 189, 248, .10); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .34); font-size: 12px; font-weight: 800; white-space: nowrap; transition: background-color 140ms ease-out, box-shadow 140ms ease-out; }
+  .nmap-toggle:hover { background: rgba(56, 189, 248, .18); }
+  .nmap-toggle:focus-visible { outline: 2px solid #7DD3FC; outline-offset: 2px; }
+  .nmap-toggle[aria-pressed="true"] { background: rgba(56, 189, 248, .22); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .66), 0 0 20px -10px rgba(56, 189, 248, .8); }
+  .nmap-sw { position: relative; width: 26px; height: 15px; border-radius: 999px; background: rgba(148, 163, 184, .32); transition: background-color 150ms ease-out; flex-shrink: 0; }
+  .nmap-sw i { position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #E2E8F0; transition: transform 150ms ease-out; }
+  .nmap-toggle[aria-pressed="true"] .nmap-sw { background: #38BDF8; }
+  .nmap-toggle[aria-pressed="true"] .nmap-sw i { transform: translateX(11px); background: #06121F; }
+  .nmap-tg-short { display: none; }
+
+  .nmap-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .nmap-chip { min-width: 0; padding: 9px 11px 10px; border-radius: 14px; background: linear-gradient(180deg, rgba(17, 32, 54, .86), rgba(9, 16, 28, .9)); box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .16); display: flex; flex-direction: column; gap: 2px; }
+  .nmap-chip-k { font-size: 10.5px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nmap-chip-v { font-size: 20px; font-weight: 900; line-height: 1.15; color: #F8FAFC; letter-spacing: -.02em; display: flex; align-items: baseline; gap: 3px; flex-wrap: wrap; }
+  .nmap-chip-v small { font-size: 11px; font-weight: 800; color: var(--quiet); }
+  .nmap-chip em { font-style: normal; font-size: 10.5px; font-weight: 600; color: var(--faint); line-height: 1.35; }
+  .nmap-chip .nmap-st-v { font-size: 13.5px; gap: 2px 9px; }
+  .nmap-st-v span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .nmap-st-v i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .nmap-st-v .ok { color: #6EE7B7; } .nmap-st-v .ok i { background: #34D399; box-shadow: 0 0 8px #34D399; }
+  .nmap-st-v .warn { color: #FCD34D; } .nmap-st-v .warn i { background: #FB923C; box-shadow: 0 0 8px #FB923C; }
+  .nmap-st-v .bad { color: #FDA4AF; } .nmap-st-v .bad i { background: #FB7185; box-shadow: 0 0 8px #FB7185; }
+
+  .nmap-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, .82fr); gap: 12px; align-items: start; grid-template-areas: "canvas detail" "sites detail"; }
+  .nmap-canvas-wrap { grid-area: canvas; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .nmap-canvas { position: relative; width: 100%; aspect-ratio: 720 / 672; border-radius: 18px; overflow: hidden; background: radial-gradient(120% 90% at 42% 42%, rgba(24, 58, 96, .5) 0%, rgba(7, 11, 20, 0) 62%), #070b14; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .22), 0 26px 60px -30px rgba(0, 0, 0, .95); isolation: isolate; }
+  .km-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .km-grat { fill: none; stroke: rgba(125, 211, 252, .13); stroke-width: 1; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; }
+  .km-ring { fill: none; stroke: rgba(56, 189, 248, .16); stroke-width: 1; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
+  .km-glow { pointer-events: none; }
+  .km-glow.hi { fill: url(#kmGlowHi); }
+  .km-glow.mid { fill: url(#kmGlowMid); }
+  .km-glow.low { fill: url(#kmGlowLow); }
+  .km-land { fill: url(#kmLandFill); stroke: rgba(125, 211, 252, .62); stroke-width: 1.15; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 7px rgba(56, 189, 248, .38)); }
+  .km-dot { fill: #BAE6FD; }
+  .km-sweep { position: absolute; left: 43.3%; top: 43%; width: 170%; aspect-ratio: 1 / 1; margin: -85% 0 0 -85%; border-radius: 50%; pointer-events: none; z-index: 1; background: conic-gradient(rgba(56, 189, 248, 0) 0deg, rgba(56, 189, 248, 0) 318deg, rgba(56, 189, 248, .15) 359deg, rgba(56, 189, 248, 0) 360deg); animation: kmSweep 16s linear infinite; }
+  @keyframes kmSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .km-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .km-lbl { position: absolute; transform: translate(-50%, -50%); font-size: 10px; font-weight: 700; letter-spacing: .01em; color: rgba(186, 230, 253, .58); text-shadow: 0 1px 3px rgba(2, 6, 14, .95); white-space: nowrap; }
+  .km-lbl.cap { color: #FDE68A; font-weight: 900; font-size: 11.5px; text-shadow: 0 0 10px rgba(253, 224, 71, .65), 0 1px 3px #000; }
+  .km-lbl.isle { color: rgba(186, 230, 253, .5); font-size: 9px; }
+  .km-live { position: absolute; top: 10px; right: 12px; z-index: 4; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; background: rgba(7, 11, 20, .72); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .3); font-size: 10px; font-weight: 800; color: #BAE6FD; letter-spacing: .03em; pointer-events: none; white-space: nowrap; }
+  .km-live i { width: 6px; height: 6px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px #34D399; animation: npBlink 1.8s ease-in-out infinite; }
+
+  .np-pins { position: absolute; inset: 0; z-index: 3; }
+  .np-pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+  .np-pin:focus-visible { outline: 2px solid #7DD3FC; outline-offset: 2px; }
+  .np-core { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFFBEB 0%, #FDE68A 45%, #F59E0B 100%); box-shadow: 0 0 9px 2px rgba(253, 224, 71, .9), 0 0 24px 8px rgba(52, 211, 153, .42); transition: transform 140ms ease-out; }
+  .np-ring { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 1.5px solid rgba(253, 224, 71, .78); animation: npPulse 2.6s cubic-bezier(.2, .6, .3, 1) infinite; pointer-events: none; }
+  .np-ring.r2 { animation-delay: 1.3s; }
+  @keyframes npPulse { 0% { transform: scale(.7); opacity: .85; } 70% { transform: scale(2.6); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
+  @keyframes npBlink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .np-pin.warn .np-core { background: radial-gradient(circle at 35% 35%, #FFF1E0 0%, #FDBA74 45%, #F97316 100%); box-shadow: 0 0 9px 2px rgba(251, 146, 60, .95), 0 0 24px 8px rgba(245, 158, 11, .42); }
+  .np-pin.warn .np-ring { border-color: rgba(251, 146, 60, .85); animation-duration: 2.1s; }
+  .np-pin.bad .np-core { background: radial-gradient(circle at 35% 35%, #FFE4E6 0%, #FB7185 48%, #E11D48 100%); box-shadow: 0 0 10px 3px rgba(251, 113, 133, .98), 0 0 26px 10px rgba(244, 63, 94, .5); animation: npBlink 1.05s ease-in-out infinite; }
+  .np-pin.bad .np-ring { border-color: rgba(251, 113, 133, .92); animation-duration: 1.4s; border-width: 1.8px; }
+  .np-pin.demo::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; border: 1px dashed rgba(186, 230, 253, .55); pointer-events: none; }
+  .np-pin.sel { z-index: 6; }
+  .np-pin.sel .np-core { transform: scale(1.4); }
+  .np-pin.sel::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .85); pointer-events: none; }
+  .np-tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 1px); padding: 2px 7px; border-radius: 999px; background: rgba(5, 10, 18, .92); box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .4), 0 6px 14px -6px #000; color: #E2E8F0; font-size: 10.5px; font-weight: 800; line-height: 1.4; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 120ms ease-out; z-index: 2; }
+  .np-pin:hover .np-tag, .np-pin:focus-visible .np-tag, .np-pin.sel .np-tag { opacity: 1; }
+
+  .km-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 0 2px; font-size: 11px; font-weight: 700; color: var(--quiet); }
+  .km-legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .km-legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .km-legend i.ok { background: #FCD34D; box-shadow: 0 0 8px 2px rgba(253, 224, 71, .8), 0 0 14px 4px rgba(52, 211, 153, .4); }
+  .km-legend i.warn { background: #FB923C; box-shadow: 0 0 8px 2px rgba(251, 146, 60, .8); }
+  .km-legend i.bad { background: #FB7185; box-shadow: 0 0 8px 2px rgba(251, 113, 133, .85); }
+  .km-legend i.demo { background: transparent; box-shadow: inset 0 0 0 1px rgba(186, 230, 253, .7); }
+  .km-legend em { font-style: normal; color: var(--faint); font-weight: 600; margin-left: auto; }
+
+  .np-detail { grid-area: detail; min-width: 0; padding: 14px 14px 15px; border-radius: 18px; background: linear-gradient(180deg, rgba(14, 28, 48, .92), rgba(8, 15, 27, .96)); box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .2), 0 22px 46px -26px #000; display: flex; flex-direction: column; gap: 9px; }
+  .np-d-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .np-kind { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .01em; background: rgba(56, 189, 248, .16); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .35); white-space: nowrap; }
+  .np-kind.demo { background: rgba(167, 139, 250, .14); color: #DDD6FE; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .4); }
+  .np-kind.cur { background: rgba(52, 211, 153, .18); color: #A7F3D0; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .45); }
+  .np-st { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .np-st i { width: 7px; height: 7px; border-radius: 50%; }
+  .np-st.ok { background: rgba(52, 211, 153, .14); color: #6EE7B7; } .np-st.ok i { background: #34D399; box-shadow: 0 0 8px #34D399; }
+  .np-st.warn { background: rgba(251, 146, 60, .15); color: #FDBA74; } .np-st.warn i { background: #FB923C; box-shadow: 0 0 8px #FB923C; }
+  .np-st.bad { background: rgba(244, 63, 94, .16); color: #FDA4AF; } .np-st.bad i { background: #FB7185; box-shadow: 0 0 8px #FB7185; }
+  .np-d-name { font-size: 17px; font-weight: 900; letter-spacing: -.02em; color: #F8FAFC; line-height: 1.3; word-break: keep-all; }
+  .np-d-region { font-size: 12px; font-weight: 700; color: var(--quiet); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .np-d-region .sep { color: var(--faint); }
+  .np-rate-box { padding: 10px 11px 11px; border-radius: 14px; background: rgba(56, 189, 248, .08); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .18); }
+  .np-rate-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .np-rate-k { font-size: 11px; font-weight: 800; color: var(--quiet); }
+  .np-rate-v { font-size: 26px; font-weight: 900; letter-spacing: -.03em; color: #F8FAFC; line-height: 1.1; }
+  .np-rate-v small { font-size: 13px; font-weight: 800; color: var(--quiet); margin-left: 1px; }
+  .np-rate-bar { margin-top: 7px; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, .18); overflow: hidden; }
+  .np-rate-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #FDE68A, #34D399); box-shadow: 0 0 10px rgba(52, 211, 153, .6); }
+  .np-rate-box.warn { background: rgba(251, 146, 60, .08); box-shadow: inset 0 0 0 1px rgba(251, 146, 60, .22); }
+  .np-rate-box.warn .np-rate-bar i { background: linear-gradient(90deg, #FDE68A, #FB923C); box-shadow: 0 0 10px rgba(251, 146, 60, .6); }
+  .np-rate-box.bad { background: rgba(244, 63, 94, .09); box-shadow: inset 0 0 0 1px rgba(244, 63, 94, .24); }
+  .np-rate-box.bad .np-rate-bar i { background: linear-gradient(90deg, #FCA5A5, #FB7185); box-shadow: 0 0 10px rgba(251, 113, 133, .6); }
+  .np-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; margin: 0; }
+  .np-facts > div { min-width: 0; padding: 7px 9px 8px; border-radius: 11px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .np-facts dt { font-size: 10px; font-weight: 800; color: var(--faint); letter-spacing: .01em; }
+  .np-facts dd { margin: 2px 0 0; font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-go { appearance: none; width: 100%; min-height: 44px; padding: 0 14px; border: 0; border-radius: 13px; cursor: pointer; background: linear-gradient(180deg, #38BDF8, #0EA5E9); color: #04121F; font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; box-shadow: 0 14px 28px -14px rgba(56, 189, 248, .75); transition: transform 120ms ease-out, filter 120ms ease-out; }
+  .np-go:hover { filter: brightness(1.08); }
+  .np-go:active { transform: scale(.97); }
+  .np-go:focus-visible { outline: 2px solid #7DD3FC; outline-offset: 2px; }
+  .np-hint { font-size: 10.5px; line-height: 1.45; color: var(--faint); }
+  .np-hint.demo { padding: 8px 10px; border-radius: 10px; background: rgba(167, 139, 250, .10); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .22); color: #DDD6FE; font-weight: 600; }
+  .np-empty { padding: 26px 12px; text-align: center; font-size: 12px; font-weight: 600; color: var(--quiet); }
+
+  .np-sites { grid-area: sites; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .np-sites-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 2px; }
+  .np-sites-head strong { font-size: 12px; font-weight: 800; color: var(--text); }
+  .np-sites-head span { font-size: 10.5px; color: var(--faint); font-weight: 600; }
+  .np-site-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .np-site { appearance: none; border: 0; cursor: pointer; text-align: left; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 13px; background: rgba(14, 26, 44, .78); box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .14); color: var(--text); transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 120ms ease-out; }
+  .np-site:hover { background: rgba(24, 44, 74, .9); }
+  .np-site:active { transform: scale(.985); }
+  .np-site:focus-visible { outline: 2px solid #7DD3FC; outline-offset: 2px; }
+  .np-site.sel { background: rgba(20, 48, 80, .95); box-shadow: inset 0 0 0 1.5px rgba(125, 211, 252, .68), 0 0 22px -12px rgba(56, 189, 248, .9); }
+  .np-site-dot { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; }
+  .np-site-dot.ok { background: #FCD34D; box-shadow: 0 0 7px rgba(253, 224, 71, .9); }
+  .np-site-dot.warn { background: #FB923C; box-shadow: 0 0 7px rgba(251, 146, 60, .9); }
+  .np-site-dot.bad { background: #FB7185; box-shadow: 0 0 7px rgba(251, 113, 133, .95); }
+  .np-site-main { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 1px; }
+  .np-site-name { font-size: 12px; font-weight: 800; color: #F1F5F9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-site-meta { font-size: 10px; font-weight: 600; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-site-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+  .np-site-right b { font-size: 12px; font-weight: 900; color: #E2E8F0; }
+  .np-site-right em { font-style: normal; font-size: 9.5px; font-weight: 800; }
+  .np-site-right em.ok { color: #6EE7B7; } .np-site-right em.warn { color: #FDBA74; } .np-site-right em.bad { color: #FDA4AF; }
+
+  .nmap-note { margin: 0; padding: 9px 12px; border-radius: 12px; background: rgba(56, 189, 248, .08); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .18); font-size: 11.5px; font-weight: 600; line-height: 1.5; color: #BAE6FD; text-align: center; }
+
+  @media (max-width: 979px) {
+    .nmap-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "canvas" "detail" "sites"; }
+  }
+  @media (max-width: 680px) {
+    .nmap-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .np-site-list { grid-template-columns: minmax(0, 1fr); }
+    .km-legend em { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .nmap-scroll { padding-left: 10px; padding-right: 10px; }
+    .nmap-bar { padding-left: 12px; padding-right: 12px; gap: 6px; }
+    .nmap-bar-kicker { display: none; }
+    .nmap-bar-title strong { font-size: 13px; }
+    .nmap-tg-full { display: none; }
+    .nmap-tg-short { display: inline; }
+    .nmap-toggle { padding: 0 10px; gap: 5px; font-size: 11.5px; min-height: 34px; }
+    .km-lbl { font-size: 8.5px; }
+    .km-lbl.cap { font-size: 10px; }
+    .km-lbl.isle { font-size: 8px; }
+    .km-live { top: 7px; right: 8px; font-size: 9px; padding: 2px 7px; }
+    .km-legend { font-size: 10px; gap: 5px 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .km-sweep, .np-ring, .np-core, .km-live i { animation: none !important; }
+  }
+  @media print { .nmap-modal { display: none !important; } }
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -2627,6 +2811,7 @@
       <p class="head-sub" id="headSub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
     </div>
     <div class="head-actions">
+      <button type="button" class="head-report head-map" id="mapBtn" data-act="map-open" aria-haspopup="dialog" aria-controls="nmapModal" title="🗺️ 전국 야간 관제 맵 — 전국 현장 야간 점등 현황을 한눈에 (초경량 SVG · 시연)"><span class="head-report-ico" aria-hidden="true">🗺️</span>전국 맵</button>
       <button type="button" class="head-report head-admin" id="adminBtn" data-act="admin-open" aria-haspopup="dialog" aria-controls="adminModal" title="🏢 마스터 관리자 — 관리 단지 현황·KPI·새 단지 생성·단지 전환 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🏢</span>관리자</button>
       <button type="button" class="head-report head-as" id="asBtn" data-act="as-open" aria-haspopup="dialog" aria-controls="asModal" title="A/S 타임라인 — 접수·점검·완료 이력 관리 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🛠️</span>A/S</button>
       <button type="button" class="head-report head-timer" id="timerBtn" data-act="timer-open" aria-haspopup="dialog" aria-controls="timerModal" title="천문 타이머 · 전기요금 절감 계산기"><span class="head-report-ico" aria-hidden="true">⏱️</span>타이머</button>
@@ -3710,6 +3895,7 @@
         <strong id="adminTitle">🏢 마스터 관리자</strong>
       </div>
       <div class="admin-bar-actions">
+        <button type="button" class="rbtn ad-map-link" data-act="map-open" title="전국 야간 관제 맵 열기 — 전국 현장 점등 현황 시연">🗺️ 전국 맵 열기</button>
         <button type="button" class="rbtn primary" id="adminNewBtn" data-act="admin-form-toggle" aria-expanded="false" aria-controls="adminForm">＋ 새 단지 생성</button>
         <button type="button" class="rbtn ghost" data-act="admin-close">✕ 닫기</button>
       </div>
@@ -3741,6 +3927,113 @@
         <p class="ad-note" id="adminNote">※ 아래 단지는 <b>시연용 샘플 데이터</b>입니다 — 실제 단지·개인 정보 없음. 새 단지 생성·전환 상태는 이 브라우저(localStorage · <code>rooftop.admin.*</code>)에 저장됩니다.</p>
         <div class="ad-list" id="adminList" aria-live="polite"></div>
         <p class="ad-foot">현재 브라우저 시연 저장(로컬) — 실전 배포 시 중앙 DB(Supabase 등)로 통합 관리</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nmap-modal" id="nmapModal" role="dialog" aria-modal="true" aria-labelledby="nmapTitle" hidden>
+  <div class="nmap-backdrop" data-act="map-close" aria-hidden="true"></div>
+  <div class="nmap-shell">
+    <div class="nmap-bar">
+      <div class="nmap-bar-title">
+        <span class="nmap-bar-kicker">v4.6 · 전국 야간 관제 맵 — 초경량 인라인 SVG · 영업 시연용</span>
+        <strong id="nmapTitle">🗺️ 전국 야간 관제 맵</strong>
+      </div>
+      <div class="nmap-bar-actions">
+        <button type="button" class="nmap-toggle" id="nmapDemoToggle" data-act="map-toggle-demo" aria-pressed="true" title="전국 대표 시연 핀(확장 시연 6곳)을 함께 표시하거나 숨깁니다"><span class="nmap-sw" aria-hidden="true"><i></i></span><span class="nmap-tg-full">전국 확장 시연 보기</span><span class="nmap-tg-short">확장 시연</span></button>
+        <button type="button" class="rbtn ghost" data-act="map-close">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="nmap-scroll" id="nmapScroll">
+      <div class="nmap-wrap">
+        <section class="nmap-summary" id="nmapSummary" aria-label="전국 관제 요약"></section>
+        <div class="nmap-grid">
+          <div class="nmap-canvas-wrap">
+            <div class="nmap-canvas" id="nmapCanvas">
+              <svg class="km-svg" viewBox="0 0 720 672" preserveAspectRatio="xMidYMid meet" role="img" aria-label="대한민국 야간 관제 지도 (인라인 SVG)">
+                <defs>
+                  <linearGradient id="kmLandFill" x1="0" y1="0" x2="0.45" y2="1">
+                    <stop offset="0" stop-color="#173d61"/>
+                    <stop offset="0.5" stop-color="#0e2540"/>
+                    <stop offset="1" stop-color="#0a1a2c"/>
+                  </linearGradient>
+                  <radialGradient id="kmGlowHi" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.5"/>
+                    <stop offset="0.55" stop-color="#38BDF8" stop-opacity="0.14"/>
+                    <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="kmGlowMid" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.34"/>
+                    <stop offset="0.6" stop-color="#38BDF8" stop-opacity="0.09"/>
+                    <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="kmGlowLow" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stop-color="#7DD3FC" stop-opacity="0.24"/>
+                    <stop offset="0.6" stop-color="#7DD3FC" stop-opacity="0.06"/>
+                    <stop offset="1" stop-color="#7DD3FC" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <path class="km-grat" d="M58.6 0V672M148.8 0V672M239 0V672M329.2 0V672M419.5 0V672M509.7 0V672M599.9 0V672M0 533H720M0 421.5H720M0 310H720M0 198.5H720M0 87H720"/>
+                <g class="km-rings">
+                  <circle class="km-ring" cx="311.2" cy="287.7" r="130"/>
+            <circle class="km-ring" cx="311.2" cy="287.7" r="230"/>
+            <circle class="km-ring" cx="311.2" cy="287.7" r="330"/>
+                </g>
+                <g class="km-glows">
+                  <ellipse class="km-glow hi" cx="240.8" cy="142.7" rx="74" ry="52"/>
+            <ellipse class="km-glow mid" cx="424" cy="403.6" rx="44" ry="32"/>
+            <ellipse class="km-glow mid" cx="383.4" cy="325.6" rx="30" ry="24"/>
+            <ellipse class="km-glow mid" cx="275.1" cy="270.9" rx="28" ry="22"/>
+            <ellipse class="km-glow mid" cx="227.3" cy="404.7" rx="28" ry="22"/>
+            <ellipse class="km-glow low" cx="448.3" cy="361.3" rx="24" ry="18"/>
+            <ellipse class="km-glow low" cx="196.6" cy="591" rx="26" ry="18"/>
+            <ellipse class="km-glow low" cx="408.6" cy="114.8" rx="20" ry="26"/>
+            <ellipse class="km-glow low" cx="252.6" cy="330" rx="20" ry="18"/>
+            <ellipse class="km-glow low" cx="283.2" cy="238.6" rx="22" ry="18"/>
+            <ellipse class="km-glow low" cx="451.9" cy="307.7" rx="20" ry="18"/>
+            <ellipse class="km-glow low" cx="390.6" cy="395.8" rx="22" ry="18"/>
+                </g>
+                <path class="km-land" d="M362.2 17.4L386.2 70.8L412.6 109L425.2 122.8L426.1 130.1L429.3 131.9L432.8 142.1L449.3 167L453.6 184L458.3 190.3L456.7 196.5L462.2 228.5L457.6 241.2L459.8 255L459.2 264.5L454.3 274L453.9 287.5L458.3 299.1L453.8 305.3L460.3 310.7L469.5 300.8L472.4 308.1L467.8 316.8L464.3 338.1L459.4 350.5L461.6 354.6L460.5 364.2L456.7 368.8L453.2 362.1L452.4 364.2L454.8 368.4L451.7 371.1L452 382L443.7 386.2L442.5 393.9L437 404.1L430.3 404.8L431.1 408.7L428.6 411.2L425.2 408L421.4 414.8L419.2 413L419.5 416.3L415.7 415.9L415.7 406.2L412.1 412.3L410.2 407.9L408.8 412.4L400.7 412.2L399.7 409.1L398 412.6L394.9 409.8L392.4 410.8L392.1 405.5L390.6 408.5L386.8 404.8L385 405.5L383.6 397.6L381.4 401.5L385.6 413.9L388.1 414.6L383.7 415.2L381.6 411.7L372.4 410.4L372.7 413.1L364.4 416L362.8 420L373.3 415.8L373.6 421.9L367.1 423.4L369.1 425.9L368.3 433.7L369.9 434.2L370.8 432.2L372 433.7L368.5 439L363.8 439.4L363.8 437.7L366.8 436.8L360 435.7L358.5 432.9L361.5 431.5L359.5 427.3L356.5 431.7L349.5 428.4L347.9 433.7L341.8 433.5L339.9 429.9L334.3 429.1L335.5 412.3L331.5 417.5L329.3 417.7L331 421.6L329.9 422.4L325.1 423.8L322.6 419.3L319.4 427.4L306.2 425.9L303.9 422.6L303 428.1L298.8 431.9L296.9 432.7L292.4 427.4L290.9 431.1L293.3 437.5L298.3 442.4L302.2 439.1L309 438.3L305.9 452.1L302.8 453.1L298.2 451.4L295.4 455.1L296.8 464.1L289.6 459.1L291.8 449.8L287.3 442.9L286.1 433.8L282.7 439.4L272 441.1L277.4 443.7L271.3 448.3L274.7 448.6L275.7 454.9L281.1 459.1L283 462L279.8 462L283.7 463.5L284.5 467L279.8 468.9L274.4 465.8L270.6 467.6L271.3 471.2L276.8 471.1L278.7 472.7L272.9 478.9L271.2 478.1L268.6 480.1L270 483.4L267.5 483.4L259.2 472L254.6 474.1L255.2 475.7L250.3 472.7L258.3 462L256.4 468.9L261.3 467.9L262.6 462.7L260.7 458.2L263.8 454.3L267.4 460.3L271.3 455.1L269 450.3L265.3 452.5L261.4 447.5L257.1 455.9L251.3 456.3L240 464.7L238.5 472.7L233.5 477.7L233.7 482.3L229.7 482.8L229.8 486.4L221.9 482.7L221.6 469.6L219 467.6L217 470.8L217.9 474.6L215.2 475.6L217.5 479.5L212.8 482.8L214.4 484.7L211.1 484.4L210.4 486.8L206 488.8L203.3 499.5L195.9 500.2L196.4 494.9L192.1 494.1L195.5 486.8L191.8 484.7L192.5 480.5L190.9 480.3L193.1 476.3L197.7 475.7L195.2 473.4L197.5 470.2L184.1 473.4L180.1 467.8L178.2 469.5L175.5 467.3L176 465.1L178 465.1L173.3 461.3L175 449.3L177.7 449.6L181 455.1L179.9 457.4L182.2 465.1L190.7 467.8L191.5 465.8L188.1 465.3L186.4 460.2L183.7 462.1L183 453.7L189.2 454.3L189.7 458.2L197.2 463.5L196.8 460.2L205.1 462.7L198.9 459L194.7 452.9L181.7 449.4L190.3 446.1L197.1 449.8L198 444.2L206.4 445.1L205.8 443.7L208.9 442.9L207.5 441.3L200.8 441.3L202 434.5L200 432.5L197.7 434.5L198.3 438.3L195.1 445.7L192.8 445.2L194 442.9L192.8 442.2L182.5 444.8L187.2 433.7L184.7 426.9L188.2 423.5L182.3 425L181.6 429.6L177.3 428.4L178.5 427.6L176 424.5L180.3 424.5L180.1 422.1L182.6 419.6L177.8 412.2L176 411.6L176.8 414.1L174.8 415.6L171.8 407.7L174.9 405.9L177.3 408.5L179.8 404L180 410.7L185.9 414.6L187.2 419.3L189.6 410.3L182.3 402.1L181.6 394.8L176.7 395.5L182.9 393.3L181 392.5L185.9 380.2L190.2 383L186.6 377.5L193.3 362.9L202.4 361L206.8 357.6L211.3 361.9L209.3 355.8L195.1 357.1L190.7 354.4L191 350.2L202.7 341.9L205.6 335L208.6 333.1L215 333.1L219.4 336.7L220.2 333.2L212.3 326.9L214.6 325L220.7 325.3L224.4 321.9L221.9 319.8L215 322.7L204.1 322.2L203.8 317.6L196.3 316.6L195.9 313.3L216 311.1L225.4 306L227.4 303.1L211.3 310L205.8 301.5L207 300.5L202 295.4L198.7 295.4L196.6 292.9L193.3 295.4L193.7 292.1L196.8 290.6L203.3 290.8L197.1 285.5L201.4 277.1L195.2 274L201.4 270.6L195.8 268.3L193.8 263.1L204.5 257.2L199.3 257.2L196.1 260.8L193.7 260L192.4 254.6L195.2 251L191.3 249.7L190.1 243.6L195.1 242.7L195.7 240.2L192.5 237.5L194.7 235.2L191.6 233.3L191.9 230L194 229.7L192.1 226.7L188.3 230.1L188.9 238.8L187.1 242.3L182 239.8L182.9 231.6L182.2 228.3L179.8 227.4L178.1 232L176 232L179.8 242L175.5 245L176.1 239.2L173.5 234.9L173.6 229.7L169.5 233.6L164.9 234.9L163 231.7L167.2 231.3L168.1 228.9L163.1 225.1L160.8 231.5L160.4 225.1L163.8 219L165.6 222.9L168.1 222.9L166.2 219.8L168.7 220.6L170.5 219L166.8 218.2L168.1 214.4L166.2 211.2L169.9 209.2L169.6 212.6L173.7 212.4L174.6 202.8L176.7 202.2L178 211.5L174.3 220.4L175.1 222L178.4 220.3L181 222L178.5 215.5L179.5 214.4L181.8 216.8L185.3 214.4L182.9 212.2L185 211.7L186.7 207.1L180.8 203.5L182.8 201.3L179.1 199.9L180.7 198.5L184.1 199.6L184.1 197.6L189 198.1L187.8 202.7L188.4 204.5L191.1 203.2L192 205.6L190.9 213.3L192.5 216.1L195.7 204.3L201.4 209.8L193.3 198.8L194.4 197.7L198.5 201.5L200.5 200.2L195 196.6L194 192.3L205.3 198.9L205.8 208.3L210.3 199.1L217.2 200.5L220.7 203.4L219.4 210.6L222.2 207.7L223.7 208.5L225.4 222.1L223.7 223.5L225.6 225.9L226.7 217.5L230.5 218.3L226.4 213L238.1 207.5L239.7 203.8L238.5 202.2L242.8 199.2L237.4 200.7L236.3 206L231.2 206.3L224.4 201.2L223.2 198.2L228.6 197.6L227.4 196.1L231 196.9L228.5 190.7L229.2 187.8L227.4 188.3L225.4 194.3L217 193L217.8 185.4L226.7 181.7L226.8 178.5L223.7 180.8L221.2 177.8L213.3 184.2L210.7 184L212.6 180.1L209.1 180.4L208.9 178.9L213.7 174.7L210.2 174.2L208.2 170.1L218.1 170.1L219.4 173.9L222.7 167.9L227.4 168.6L211.1 161.4L213.5 155.7L208.8 155.1L206.6 157.8L204.3 156.1L206.4 152.3L202.6 149.4L202.5 145.8L206.9 142.2L203.1 142L203.3 137.2L199.4 130.8L197.1 112.8L208.5 114L208.5 123.5L217 127.3L210.1 122L212 106L209 106.2L208.9 93.9L217.6 89.3L225.3 77.8L231.8 72L236.5 62.6L247.2 55.1L253.3 52.7L273.1 51.5L281.6 54L307 50.7L311.3 54.2L332.8 53L344.8 47.3L349.6 42.4L354.6 33L354.6 21.8L362.2 17.4M234.2 591.2L234.9 592.6L232.9 594.1L233.6 596.4L227.6 602.9L224.7 609.9L219.2 610.4L215.8 613.2L206.6 615L203.6 617.6L191.3 619L187.5 617.8L178.9 617.9L176.2 619.2L174.7 622.1L173.2 622.4L171.7 621.7L169.7 618.3L167 617.3L164.3 614.4L163.4 610.9L165 606.4L167.4 602.6L170.6 600.7L173.3 595.9L175.7 595.2L176.9 592.7L190.3 588.5L192.6 586.4L201.4 585.5L207.4 582.8L220.3 581.6L223.1 582.1L225.5 584.8L229.9 586.6L232.9 592.6L234.2 591.2M396.8 436.1L396.3 438.8L395.5 439.6L394.2 439.1L396.2 444.8L393.9 444.5L391.2 442.9L388.5 448.6L391.8 450.9L390.4 452.2L381.9 454.3L385 452.1L383.3 450.5L383.8 447.5L381 449L380.2 448.4L379.8 445.8L382.6 444.8L383.8 439.8L382.5 439.1L377 442.9L373.6 438.2L373.9 434.8L376.5 432.7L381 431.5L387.5 433.7L384.9 430.2L384.3 426.5L385.5 426.6L391.8 423L390.8 421L391.3 418.9L392.7 417.8L394.6 419.4L394.1 425.2L395.5 428.7L393.7 435.3L396.4 434L396.8 436.1M183.1 477.4L182.5 482.3L180 487.4L179.1 488L176.7 485.7L176.4 488.2L167.8 493L161.9 493.4L163.1 490.3L162.6 489.7L160 488L160 490.3L158.2 488.1L159.3 484.3L161.8 481.3L164.4 481.1L165.7 477.9L169 475.7L169.3 474.1L170.3 475.5L173 474.8L173.6 473.1L170.6 469.8L171.2 468.9L174.1 469.6L177.9 473.4L180.4 472L183.1 477.4M335.5 442.1L335.1 450.7L333.9 451.7L334.3 455.1L332.9 455.4L330.2 453.9L327 454.9L325.1 448.3L323.6 447.4L322.4 448.3L320.8 453.5L319.5 453.5L316.8 451.5L313.9 440L313.9 436.1L314.9 434.1L316.8 433.1L317.8 429.9L320.4 428.2L321.8 428.6L323.7 431.1L322.8 433.9L320.7 436.1L322 439.8L324.7 441L325.8 443L331.9 441.3L335.5 442.1M194.6 131.9L191.8 130.3L185.8 131.3L184.1 130.5L182.2 128.1L185 127.4L186.4 125.8L181.9 117.4L182.6 109.7L185.6 107L187.2 106.5L195.4 112.9L195.2 117.8L196.4 120.9L196.4 125.8L197.7 128.1L194.6 131.9M199.7 141.1L201.4 143.8L194.5 146.6L188.8 151.6L186.8 151.4L186.4 150L185 150L184.9 148.9L183.4 149.7L181.8 149.2L182.3 148.6L180.9 146.5L181.3 145.7L182.5 145.9L186.6 143.1L191.5 142.8L193.4 141.9L194 139.4L195.3 138.9L199.7 141.1M185.4 258.8L187.8 264.5L181.7 264.1L181.4 262.4L182.9 260.2L180.8 261.6L179.7 261.1L181.7 257.2L181 256.5L179.8 257.9L179.4 256.9L178.4 257.4L178.6 250.7L177.2 245.1L179.6 242.6L181.3 242L182.7 244.6L181.6 246L183.2 250.2L183.1 252.2L185.4 255L183.5 255L183.5 255.7L185.4 256.5L185.4 258.8M217.7 498.5L218.1 500.7L215.7 499.7L214.8 500.7L211 499.4L211.6 497.2L207.6 496.2L206.7 492.8L207.8 488.9L210.9 488.1L212.9 489.2L216.1 496.8L217.7 498.5M591.2 137.6L592.7 138.8L592.6 141.6L590.6 146.8L588.8 147.7L584.3 145.9L582.8 144.2L582.4 141.9L583.1 140.2L591.2 137.6M254.7 479L260.2 479.4L261.2 481.2L259.7 485L254.3 486.4L249.6 484.2L250.2 482.2L249 481.1L254.7 479M309.6 456.6L311.4 458.2L312.8 464.3L311.9 467.4L310 468.4L305.8 464.5L305.4 463.3L306 461.2L308.4 458.7L309 455.9L307.7 454.4L307.8 453.5L310.9 453.3L310.7 455.6L309.6 456.6M34.5 89.1L35.5 90.4L35.4 92L34.1 92.9L32.4 91.8L29.6 92.3L29.6 93.4L32.1 94.5L30.2 95.9L26.5 95.4L23.8 93.1L24.7 89.1L27 89.9L32 88.2L34.5 89.1M335.8 438.7L336.7 439.8L335.7 440L331.6 439L328.1 439.5L326 437.1L329.4 431.2L330.9 430.8L331.3 432L330.5 436.1L330.9 436.4L332.5 433.5L333.4 433.3L335.8 438.7M175.5 109L178.9 109.2L179.7 110.1L179.1 112.1L177.5 113.5L171.8 112.8L169.1 113.7L168.7 112.5L171.1 108L172.3 107.6L175.5 109M158.8 415.8L153.9 414.6L155.1 410.1L157.8 408.8L158.9 406.6L160.5 405.5L163.7 405.5L160.4 408L161.9 412.3L159.9 413.7L158.8 415.8M179.6 436.6L181.3 437.2L181.5 439.6L179.7 441.3L178.7 440.9L179.3 439.1L176.5 437.5L171.3 438.8L169.7 437.7L175.2 434.8L175.7 433.3L174.7 431.2L175.7 430.7L180 433L177.5 435.2L177.7 436.4L179.6 436.6M217.6 490.3L216.8 489.8L219.4 485.4L224.2 484.1L224.3 486.3L226.5 489.2L223.2 488.9L220.4 490.7L218.8 493.4L217.6 490.3M149.5 445.9L149.5 448.3L147.6 447.5L146.8 448.5L144.5 448.3L142.5 452.4L140.4 452.8L139.6 452L139.3 448L141 446.3L148.5 444.8L149.5 445.9M153.9 431.1L154.3 429.6L155.2 429.4L156.9 431.4L156.1 435.9L153.8 437.2L151.7 436.1L147.6 436.8L151.4 431.5L153.6 431.8L153.9 431.1M164.5 451.3L164.4 454.5L163.2 454.6L161.3 452.3L158.9 452.9L155.1 447.2L159.5 447.1L163.6 448.8L164.5 451.3"/>
+                <circle class="km-dot" cx="678.3" cy="171.7" r="2.2"/>
+              </svg>
+              <div class="km-sweep" aria-hidden="true"></div>
+              <div class="km-labels" aria-hidden="true">
+                <span class="km-lbl cap" style="left:33.0%;top:20.2%">서울</span>
+            <span class="km-lbl" style="left:28.4%;top:21.7%">인천</span>
+            <span class="km-lbl" style="left:33.5%;top:25.6%">수원</span>
+            <span class="km-lbl" style="left:42.3%;top:14.6%">춘천</span>
+            <span class="km-lbl" style="left:57.5%;top:17.6%">강릉</span>
+            <span class="km-lbl" style="left:39.3%;top:34.8%">청주</span>
+            <span class="km-lbl" style="left:38.2%;top:41.1%">대전</span>
+            <span class="km-lbl" style="left:34.8%;top:49.8%">전주</span>
+            <span class="km-lbl" style="left:31.3%;top:61.1%">광주</span>
+            <span class="km-lbl" style="left:53.5%;top:49.4%">대구</span>
+            <span class="km-lbl" style="left:63.5%;top:45.1%">포항</span>
+            <span class="km-lbl" style="left:59.5%;top:61.4%">부산</span>
+            <span class="km-lbl" style="left:63.0%;top:53.1%">울산</span>
+            <span class="km-lbl" style="left:54.7%;top:57.7%">창원</span>
+            <span class="km-lbl" style="left:42.0%;top:67.4%">여수</span>
+            <span class="km-lbl" style="left:25.4%;top:65.2%">목포</span>
+            <span class="km-lbl" style="left:27.9%;top:88.9%">제주</span>
+            <span class="km-lbl isle" style="left:82.7%;top:21.2%">울릉도</span>
+            <span class="km-lbl isle" style="left:93.8%;top:26.5%">독도</span>
+              </div>
+              <div class="np-pins" id="nmapPins"></div>
+              <div class="km-live" aria-hidden="true"><i></i>야간 관제 시연</div>
+            </div>
+            <div class="km-legend" aria-label="범례">
+              <span><i class="ok"></i>정상</span>
+              <span><i class="warn"></i>주의</span>
+              <span><i class="bad"></i>점검 필요</span>
+              <span><i class="demo"></i>확장 시연 핀</span>
+              <em>점선 링 = 확장 시연 · 펄스 = 실시간 상태</em>
+            </div>
+          </div>
+          <aside class="np-detail" id="nmapDetail" aria-live="polite" aria-label="선택 단지 상세"></aside>
+          <div class="np-sites" id="nmapSites"></div>
+        </div>
+        <p class="nmap-note">위성 대신 초경량 SVG + 실시간 IoT(LoRa/LTE) 상태로 표현한 야간 관제 시연 화면입니다.</p>
       </div>
     </div>
   </div>
@@ -7410,6 +7703,7 @@
     if (!reportModal || reportOpen) return;
     if (timerOpen) closeTimer();
     if (asOpen) closeAs();
+    if (nmapOpen) closeMap();
     reportLastFocus = document.activeElement;
     renderReportPaper();
     reportModal.hidden = false;
@@ -7799,6 +8093,7 @@
     if (!timerModal || timerOpen) return;
     if (reportOpen) closeReport();
     if (asOpen) closeAs();
+    if (nmapOpen) closeMap();
     timerLastFocus = document.activeElement;
     syncTimerInputs();
     timerModal.hidden = false;
@@ -8153,6 +8448,7 @@
     if (!asModal || asOpen) return;
     if (reportOpen) closeReport();
     if (timerOpen) closeTimer();
+    if (nmapOpen) closeMap();
     asLastFocus = document.activeElement;
     renderAs();
     asModal.hidden = false;
@@ -8500,6 +8796,7 @@
     if (reportOpen) closeReport();
     if (timerOpen) closeTimer();
     if (asOpen) closeAs();
+    if (nmapOpen) closeMap();
     adminLastFocus = document.activeElement;
     renderAdmin();
     adminModal.hidden = false;
@@ -8585,6 +8882,320 @@
     var en = document.getElementById('adFEngineer'); if (en) en.value = '';
     renderAdmin();
     toast('＋ 새 단지 등록 — ' + site.name + ' (목록·KPI 반영)');
+  }
+
+
+  /* ---------- v4.6: 🗺️ 전국 야간 관제 맵 (초경량 인라인 SVG · 영업 시연 전용) ----------
+     · rooftop.admin.* (등록 단지) + 전국 확장 시연 핀 6곳을 근사 좌표에 자동 배치
+     · 내부 매출·계약 금액·만료일·담당 기사는 이 화면에 절대 표시하지 않음
+     · 외부 지도 API·타일·이미지 없음 (인라인 SVG + CSS 펄스) */
+  var NMAP_W = 720, NMAP_H = 672, NMAP_LON0 = 124.35, NMAP_LAT0 = 38.78, NMAP_KX = 90.2, NMAP_KY = 111.5;
+  var NMAP_DEMO_KEY = 'rooftop.map.demo';
+  var nmapModal = null, nmapLastFocus = null, nmapOpen = false;
+  var nmapState = { demo: true, sel: '' };
+
+  var NMAP_DEMO_SITES = [
+    { id: 'nmap-demo-busan', name: '부산 해운대 엘시티(시연)', region: '부산 해운대구', type: '아파트 옥탑', dongs: 8, smps: 32, comm: 'LoRa KR920', status: '정상', rate: 98, lon: 129.16, lat: 35.16 },
+    { id: 'nmap-demo-daegu', name: '대구 수성못 공원(시연)', region: '대구 수성구', type: '공원', dongs: 3, smps: 8, comm: 'LTE', status: '정상', rate: 97, lon: 128.62, lat: 35.83 },
+    { id: 'nmap-demo-daejeon', name: '대전 갑천 수변공원(시연)', region: '대전 유성구', type: '공원', dongs: 4, smps: 10, comm: 'LoRa KR920', status: '주의', rate: 91, lon: 127.38, lat: 36.35 },
+    { id: 'nmap-demo-gwangju', name: '광주 상무지구(시연)', region: '광주 서구', type: '단지 조경', dongs: 5, smps: 14, comm: 'LoRa KR920', status: '정상', rate: 99, lon: 126.85, lat: 35.15 },
+    { id: 'nmap-demo-gangneung', name: '강릉 경포해변(시연)', region: '강원 강릉시', type: '공원', dongs: 2, smps: 6, comm: 'LTE', status: '점검필요', rate: 82, lon: 128.90, lat: 37.80 },
+    { id: 'nmap-demo-jeju', name: '제주 노형공원(시연)', region: '제주 제주시', type: '공원', dongs: 2, smps: 5, comm: 'LTE', status: '정상', rate: 96, lon: 126.48, lat: 33.49 }
+  ];
+
+  /* 지역명 → 근사 좌표 (앞에 있을수록 우선 매칭 · 공백 제거 후 부분 일치) */
+  var NMAP_PLACES_RAW = [
+    '송도=126.63,37.38', '청학=126.66,37.42', '검단=126.66,37.59', '별솔=126.86,37.20', '동탄=127.07,37.20', '판교=127.11,37.39',
+    '분당=127.12,37.38', '위례=127.14,37.46', '광교=127.05,37.29', '미사=127.19,37.56', '운정=126.75,37.72', '일산=126.77,37.66',
+    '여의도=126.92,37.52', '잠실=127.10,37.51', '마포=126.90,37.56', '용산=126.97,37.53', '강남=127.03,37.50',
+    '해운대=129.16,35.16', '수성못=128.62,35.83', '상무=126.85,35.15', '갑천=127.38,36.35', '경포=128.90,37.80', '노형=126.48,33.49',
+    '인천서구=126.68,37.55', '인천중구=126.62,37.47', '인천동구=126.64,37.47', '인천미추홀=126.65,37.46', '인천연수=126.68,37.41', '인천남동=126.71,37.42', '인천부평=126.72,37.49', '인천계양=126.74,37.54', '인천강화=126.49,37.71',
+    '부산서구=129.02,35.10', '부산동구=129.05,35.13', '부산중구=129.03,35.10', '부산영도=129.07,35.08', '부산진구=129.05,35.16', '부산동래=129.08,35.20', '부산사하=128.98,35.10', '부산금정=129.09,35.24', '부산강서=128.98,35.21', '부산연제=129.08,35.18', '부산수영=129.11,35.16', '부산사상=128.99,35.15', '부산기장=129.22,35.24',
+    '대구서구=128.56,35.87', '대구동구=128.64,35.89', '대구중구=128.60,35.87', '대구남구=128.58,35.84', '대구북구=128.59,35.90', '대구수성=128.63,35.83', '대구달서=128.53,35.83', '대구달성=128.47,35.77',
+    '광주서구=126.85,35.15', '광주동구=126.92,35.15', '광주남구=126.90,35.13', '광주북구=126.87,35.18', '광주광산=126.79,35.15',
+    '서울강남=127.05,37.50', '서울송파=127.11,37.51', '서울마포=126.90,37.56', '서울영등포=126.91,37.52', '서울강서=126.83,37.56', '서울노원=127.07,37.65', '서울은평=126.92,37.62', '서울성북=127.02,37.60', '서울동작=126.94,37.51', '서울관악=126.95,37.46', '서울강동=127.15,37.55', '서울중랑=127.09,37.60',
+    '연수=126.68,37.41', '미추홀=126.65,37.46', '부평=126.72,37.49', '계양=126.74,37.54', '강화=126.49,37.71', '남동=126.71,37.42',
+    '수영=129.11,35.16', '동래=129.08,35.20', '금정=129.09,35.24', '기장=129.22,35.24', '영도=129.07,35.08', '사하=128.98,35.10', '연제=129.08,35.18', '사상=128.99,35.15', '강서=128.98,35.21',
+    '수성=128.63,35.83', '달서=128.53,35.83', '달성=128.47,35.77', '광산=126.79,35.15',
+    '서울=126.98,37.56', '인천=126.70,37.46', '부산=129.05,35.15', '대구=128.60,35.86', '대전=127.40,36.35', '광주=126.87,35.15', '울산=129.32,35.54', '세종=127.29,36.48',
+    '수원=127.00,37.27', '성남=127.14,37.42', '의정부=127.05,37.74', '안양=126.96,37.39', '부천=126.78,37.50', '광명=126.86,37.48', '평택=127.11,36.99', '안산=126.83,37.32', '고양=126.83,37.66', '과천=126.99,37.43', '구리=127.13,37.59', '남양주=127.22,37.64', '오산=127.04,37.15', '시흥=126.80,37.38', '군포=126.94,37.36', '의왕=126.97,37.34', '하남=127.21,37.54', '용인=127.18,37.24', '파주=126.78,37.76', '이천=127.44,37.27', '안성=127.28,37.01', '김포=126.72,37.62', '화성=126.83,37.20', '양주=127.06,37.79', '포천=127.20,37.89', '여주=127.64,37.30', '가평=127.51,37.83', '양평=127.49,37.49',
+    '춘천=127.73,37.88', '원주=127.92,37.34', '강릉=128.88,37.75', '동해=129.11,37.52', '태백=128.99,37.16', '속초=128.59,38.21', '삼척=129.17,37.45', '홍천=127.89,37.70', '횡성=127.99,37.49', '영월=128.46,37.18', '평창=128.39,37.37', '정선=128.66,37.38', '철원=127.31,38.15', '화천=127.71,38.11', '양구=127.99,38.11', '인제=128.17,38.07', '고성=128.47,38.38', '양양=128.62,38.07',
+    '청주=127.49,36.64', '충주=127.93,36.99', '제천=128.19,37.13', '보은=127.73,36.49', '옥천=127.57,36.31', '영동=127.78,36.18', '진천=127.44,36.86', '음성=127.69,36.94', '단양=128.37,36.98',
+    '천안=127.15,36.81', '공주=127.11,36.45', '보령=126.61,36.33', '아산=127.00,36.79', '서산=126.45,36.78', '논산=127.10,36.19', '당진=126.63,36.89', '금산=127.49,36.11', '부여=126.92,36.28', '서천=126.69,36.08', '청양=126.80,36.46', '홍성=126.66,36.60', '예산=126.85,36.68', '태안=126.30,36.75',
+    '전주=127.15,35.82', '군산=126.71,35.97', '익산=126.96,35.95', '정읍=126.86,35.57', '남원=127.39,35.42', '김제=126.88,35.80', '완주=127.16,35.90', '무주=127.66,36.01', '장수=127.52,35.65', '임실=127.29,35.61', '순창=127.14,35.37', '고창=126.70,35.44', '부안=126.73,35.73',
+    '목포=126.39,34.81', '여수=127.66,34.76', '순천=127.49,34.95', '나주=126.71,35.02', '광양=127.70,35.00', '담양=126.99,35.32', '곡성=127.29,35.28', '구례=127.46,35.21', '고흥=127.28,34.61', '보성=127.08,34.77', '화순=126.99,35.06', '장흥=126.91,34.68', '강진=126.77,34.64', '해남=126.60,34.57', '영암=126.70,34.80', '무안=126.48,34.99', '함평=126.52,35.07', '영광=126.51,35.28', '장성=126.78,35.30', '완도=126.75,34.31', '진도=126.26,34.48', '신안=126.11,34.83',
+    '포항=129.36,36.02', '경주=129.22,35.85', '김천=128.11,36.14', '안동=128.73,36.56', '구미=128.34,36.12', '영주=128.62,36.80', '영천=128.94,35.97', '상주=128.16,36.41', '문경=128.19,36.59', '경산=128.74,35.82', '의성=128.70,36.35', '청송=129.06,36.44', '영덕=129.37,36.42', '청도=128.73,35.65', '성주=128.28,35.92', '칠곡=128.40,35.99', '예천=128.45,36.66', '봉화=128.73,36.89', '울진=129.40,36.99', '울릉=130.90,37.50',
+    '창원=128.68,35.23', '진주=128.08,35.18', '통영=128.43,34.85', '사천=128.06,35.00', '김해=128.89,35.23', '밀양=128.75,35.50', '거제=128.62,34.88', '양산=129.04,35.34', '의령=128.26,35.32', '함안=128.41,35.27', '창녕=128.49,35.54', '남해=127.89,34.84', '하동=127.75,35.07', '산청=127.87,35.42', '함양=127.73,35.52', '거창=127.91,35.69', '합천=128.17,35.57',
+    '제주=126.53,33.50', '서귀포=126.56,33.25'
+  ];
+  var NMAP_PLACES = (function () {
+    var out = [], i, kv, ll;
+    for (i = 0; i < NMAP_PLACES_RAW.length; i++) {
+      kv = NMAP_PLACES_RAW[i].split('=');
+      ll = kv[1].split(',');
+      out.push([kv[0], parseFloat(ll[0]), parseFloat(ll[1])]);
+    }
+    return out;
+  })();
+
+  function nmapHash(s) {
+    var h = 0; s = String(s || '');
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  function nmapNormPlace(s) {
+    return String(s || '').replace(/\s+/g, '').replace(/특별자치시|특별자치도|특별시|광역시/g, '');
+  }
+  function nmapLookup(text) {
+    var a = String(text || '').replace(/\s+/g, ''), b = nmapNormPlace(text);
+    var cands = b !== a ? [a, b] : [a];
+    for (var c = 0; c < cands.length; c++) {
+      if (!cands[c]) continue;
+      for (var i = 0; i < NMAP_PLACES.length; i++) {
+        if (cands[c].indexOf(NMAP_PLACES[i][0]) >= 0) return { lon: NMAP_PLACES[i][1], lat: NMAP_PLACES[i][2] };
+      }
+    }
+    return null;
+  }
+  function nmapFallback(id) {
+    var h = nmapHash(id);
+    return { lon: 126.3 + ((h % 977) / 977) * 2.7, lat: 35.0 + (((h >>> 10) % 977) / 977) * 2.9 };
+  }
+  function nmapRateFor(s) {
+    var h = nmapHash(s.id || s.name);
+    if (s.status === '정상') return 97 + (h % 4);
+    if (s.status === '주의') return 88 + (h % 8);
+    return 72 + (h % 14);
+  }
+  function nmapStLabel(st) { return st === '점검필요' ? '점검 필요' : String(st || ''); }
+  function nmapUnitLbl(it) { return it.type === '공원' ? '구역' : '동'; }
+  function nmapCommLbl(c) { return c === 'LoRa KR920' ? 'LoRa 920MHz (KR920)' : 'LTE'; }
+
+  function nmapLayout(items) {
+    var i, j;
+    for (i = 0; i < items.length; i++) {
+      items[i].px = (items[i].lon - NMAP_LON0) * NMAP_KX;
+      items[i].py = (NMAP_LAT0 - items[i].lat) * NMAP_KY;
+    }
+    var done = [], TH = 74;
+    for (i = 0; i < items.length; i++) done.push(false);
+    for (i = 0; i < items.length; i++) {
+      if (done[i]) continue;
+      var group = [i]; done[i] = true;
+      for (j = i + 1; j < items.length; j++) {
+        if (done[j]) continue;
+        var dx = items[i].px - items[j].px, dy = items[i].py - items[j].py;
+        if (Math.sqrt(dx * dx + dy * dy) < TH) { group.push(j); done[j] = true; }
+      }
+      if (group.length < 2) continue;
+      var cx = 0, cy = 0;
+      for (j = 0; j < group.length; j++) { cx += items[group[j]].px; cy += items[group[j]].py; }
+      cx /= group.length; cy /= group.length;
+      var n = group.length;
+      var R = n >= 3 ? Math.max(46, 31 / Math.sin(Math.PI / n)) : 46;
+      if (R > 92) R = 92;
+      for (j = 0; j < n; j++) {
+        var a = -Math.PI / 2 + j * (2 * Math.PI / n);
+        items[group[j]].px = cx + R * Math.cos(a);
+        items[group[j]].py = cy + R * Math.sin(a) * 0.86;
+      }
+    }
+    for (i = 0; i < items.length; i++) {
+      items[i].px = Math.max(16, Math.min(NMAP_W - 16, items[i].px));
+      items[i].py = Math.max(20, Math.min(NMAP_H - 20, items[i].py));
+    }
+  }
+
+  function nmapBuild() {
+    var items = [], i, s, d, loc;
+    var sites = (adminState && adminState.sites) ? adminState.sites : [];
+    for (i = 0; i < sites.length; i++) {
+      s = sites[i];
+      items.push({
+        id: s.id, kind: 'admin', name: s.name, region: s.region, type: s.type,
+        dongs: s.dongs, smps: s.smps, comm: s.comm, status: s.status,
+        rate: nmapRateFor(s), lon: null, lat: null
+      });
+    }
+    if (nmapState.demo) {
+      for (i = 0; i < NMAP_DEMO_SITES.length; i++) {
+        d = NMAP_DEMO_SITES[i];
+        items.push({
+          id: d.id, kind: 'demo', name: d.name, region: d.region, type: d.type,
+          dongs: d.dongs, smps: d.smps, comm: d.comm, status: d.status, rate: d.rate,
+          lon: d.lon, lat: d.lat
+        });
+      }
+    }
+    for (i = 0; i < items.length; i++) {
+      if (items[i].lon == null) {
+        loc = nmapLookup(items[i].region + ' ' + items[i].name) || nmapLookup(items[i].name) || nmapFallback(items[i].id);
+        items[i].lon = loc.lon; items[i].lat = loc.lat;
+      }
+    }
+    nmapLayout(items);
+    return items;
+  }
+
+  function nmapShortName(name) {
+    var s = String(name || '').replace(/\(시연\)\s*$/, '').trim();
+    return s.length > 10 ? s.slice(0, 9) + '…' : s;
+  }
+  function nmapPinHtml(it) {
+    var sc = adStatusCls(it.status);
+    var sel = it.id === nmapState.sel;
+    var left = (it.px / NMAP_W * 100).toFixed(2), top = (it.py / NMAP_H * 100).toFixed(2);
+    return '<button type="button" class="np-pin ' + sc + (it.kind === 'demo' ? ' demo' : '') + (sel ? ' sel' : '') + '" style="left:' + left + '%;top:' + top + '%" data-act="map-pin" data-id="' + esc(it.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="' + esc(it.name + ' — ' + nmapStLabel(it.status) + ' · 점등률 ' + it.rate + '%') + '">' +
+      '<span class="np-ring r1" aria-hidden="true"></span><span class="np-ring r2" aria-hidden="true"></span>' +
+      '<span class="np-core" aria-hidden="true"></span>' +
+      '<span class="np-tag" aria-hidden="true">' + esc(nmapShortName(it.name)) + '</span></button>';
+  }
+  function nmapDetailHtml(it) {
+    var sc = adStatusCls(it.status);
+    var stLabel = nmapStLabel(it.status);
+    var ico = it.type === '아파트 옥탑' ? '🏢' : (it.type === '공원' ? '🌳' : '🌿');
+    var cur = it.kind === 'admin' && it.id === adminCurrentId();
+    var kindCls = it.kind === 'demo' ? ' demo' : (cur ? ' cur' : '');
+    var kindTxt = it.kind === 'demo' ? '🧪 확장 시연 핀' : (cur ? '✓ 관리 · 현재 단지' : '🏢 관리 단지');
+    return '<div class="np-d-top">' +
+        '<span class="np-kind' + kindCls + '">' + kindTxt + '</span>' +
+        '<span class="np-st ' + sc + '"><i></i>' + stLabel + '</span>' +
+      '</div>' +
+      '<h3 class="np-d-name">' + esc(it.name) + '</h3>' +
+      '<p class="np-d-region"><span>📍 ' + esc(it.region) + '</span><span class="sep">·</span><span>' + ico + ' ' + esc(it.type) + '</span></p>' +
+      '<div class="np-rate-box ' + sc + '">' +
+        '<div class="np-rate-top"><span class="np-rate-k">현재 점등률</span><span class="np-rate-v">' + it.rate + '<small>%</small></span></div>' +
+        '<div class="np-rate-bar" role="img" aria-label="점등률 ' + it.rate + '%"><i style="width:' + it.rate + '%"></i></div>' +
+      '</div>' +
+      '<dl class="np-facts">' +
+        '<div><dt>' + nmapUnitLbl(it) + ' 수</dt><dd>' + it.dongs + nmapUnitLbl(it) + '</dd></div>' +
+        '<div><dt>SMPS 수</dt><dd>' + it.smps + '대</dd></div>' +
+        '<div><dt>통신 방식</dt><dd>' + esc(nmapCommLbl(it.comm)) + '</dd></div>' +
+        '<div><dt>현재 상태</dt><dd>' + stLabel + '</dd></div>' +
+      '</dl>' +
+      (it.kind === 'admin'
+        ? '<button type="button" class="np-go" data-act="map-open-site" data-id="' + esc(it.id) + '">이 단지 관제 열기 →</button>' +
+          '<p class="np-hint">누르면 이 단지를 현재 단지로 전환해 통합 관제 화면을 바로 엽니다.</p>'
+        : '<p class="np-hint demo">🧪 전국 확장 시연용 가상 현장입니다 — 실제 관리 단지가 아니며 영업 시연용으로만 표시됩니다.</p>');
+  }
+  function nmapSiteHtml(it) {
+    var sc = adStatusCls(it.status);
+    var sel = it.id === nmapState.sel;
+    var stLabel = nmapStLabel(it.status);
+    return '<button type="button" class="np-site' + (sel ? ' sel' : '') + '" data-act="map-pin" data-id="' + esc(it.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+      '<i class="np-site-dot ' + sc + '" aria-hidden="true"></i>' +
+      '<span class="np-site-main"><span class="np-site-name">' + esc(it.name) + '</span>' +
+      '<span class="np-site-meta">' + (it.kind === 'demo' ? '확장 시연 · ' : '관리 · ') + esc(it.region) + ' · ' + esc(it.type) + ' · ' + it.dongs + nmapUnitLbl(it) + ' · SMPS ' + it.smps + '대 · ' + (it.comm === 'LoRa KR920' ? 'LoRa KR920' : 'LTE') + '</span></span>' +
+      '<span class="np-site-right"><b>' + it.rate + '%</b><em class="' + sc + '">' + stLabel + '</em></span>' +
+    '</button>';
+  }
+
+  function nmapRender() {
+    var items = nmapBuild(), i, found = false, selItem = null;
+    for (i = 0; i < items.length; i++) if (items[i].id === nmapState.sel) { found = true; break; }
+    if (!found) {
+      var cur = adminCurrentId(), pick = '';
+      for (i = 0; i < items.length; i++) if (items[i].id === cur) { pick = cur; break; }
+      if (!pick && items.length) pick = items[0].id;
+      nmapState.sel = pick;
+    }
+    for (i = 0; i < items.length; i++) if (items[i].id === nmapState.sel) { selItem = items[i]; break; }
+
+    var adminN = 0, demoN = 0, smpsSum = 0, dongsSum = 0, z = 0, w = 0, b = 0, rateSum = 0;
+    for (i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.kind === 'admin') adminN++; else demoN++;
+      smpsSum += it.smps; dongsSum += it.dongs; rateSum += it.rate;
+      if (it.status === '정상') z++; else if (it.status === '주의') w++; else b++;
+    }
+    var avg = items.length ? Math.round(rateSum / items.length * 10) / 10 : 0;
+
+    var sumEl = document.getElementById('nmapSummary');
+    if (sumEl) {
+      sumEl.innerHTML =
+        '<div class="nmap-chip"><span class="nmap-chip-k">🛰️ 관제 단지</span><b class="nmap-chip-v">' + items.length + '<small>곳</small></b><em>운영 ' + adminN + ' · 확장 시연 ' + demoN + '</em></div>' +
+        '<div class="nmap-chip"><span class="nmap-chip-k">🔌 총 SMPS</span><b class="nmap-chip-v">' + adNum(smpsSum) + '<small>대</small></b><em>동·구역 ' + dongsSum + '곳 · 제어기 기준</em></div>' +
+        '<div class="nmap-chip"><span class="nmap-chip-k">🚦 상태</span><b class="nmap-chip-v nmap-st-v"><span class="ok"><i></i>정상 ' + z + '</span><span class="warn"><i></i>주의 ' + w + '</span><span class="bad"><i></i>점검 필요 ' + b + '</span></b><em>주의·점검 필요 ' + (w + b) + '곳</em></div>' +
+        '<div class="nmap-chip"><span class="nmap-chip-k">💡 평균 점등률</span><b class="nmap-chip-v">' + avg.toFixed(1) + '<small>%</small></b><em>가상 시연 수치 기준</em></div>';
+    }
+    var pinsEl = document.getElementById('nmapPins');
+    if (pinsEl) {
+      var ph = '';
+      for (i = 0; i < items.length; i++) ph += nmapPinHtml(items[i]);
+      pinsEl.innerHTML = ph;
+    }
+    var sitesEl = document.getElementById('nmapSites');
+    if (sitesEl) {
+      var sh = '<div class="np-sites-head"><strong>단지 목록</strong><span>핀 또는 목록을 눌러 상세 보기</span></div><div class="np-site-list">';
+      for (i = 0; i < items.length; i++) sh += nmapSiteHtml(items[i]);
+      sh += '</div>';
+      sitesEl.innerHTML = sh;
+    }
+    var detEl = document.getElementById('nmapDetail');
+    if (detEl) detEl.innerHTML = selItem ? nmapDetailHtml(selItem) : '<div class="np-empty">표시할 단지가 없습니다.</div>';
+    var tg = document.getElementById('nmapDemoToggle');
+    if (tg) tg.setAttribute('aria-pressed', nmapState.demo ? 'true' : 'false');
+  }
+
+  function nmapSelect(id, fromPin) {
+    if (!id) return;
+    var prev = document.activeElement;
+    var wasBtn = !!(prev && prev.getAttribute && prev.getAttribute('data-act') === 'map-pin');
+    nmapState.sel = id;
+    nmapRender();
+    if (wasBtn) {
+      var btns = document.querySelectorAll('#nmapPins .np-pin, #nmapSites .np-site');
+      for (var i = 0; i < btns.length; i++) {
+        if (btns[i].getAttribute('data-id') === id) { if (btns[i].focus) btns[i].focus(); break; }
+      }
+    }
+    if (fromPin) {
+      var det = document.getElementById('nmapDetail');
+      if (det && window.matchMedia && window.matchMedia('(max-width: 979px)').matches) {
+        try { det.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+      }
+    }
+  }
+  function nmapToggleDemo() {
+    nmapState.demo = !nmapState.demo;
+    try { sSet(NMAP_DEMO_KEY, nmapState.demo ? '1' : '0'); } catch (e) {}
+    nmapRender();
+    toast(nmapState.demo ? '🧪 전국 확장 시연 핀 6곳 표시' : '🧪 확장 시연 핀 숨김 — 등록 단지만 표시');
+  }
+  function openMap() {
+    if (!nmapModal) nmapModal = document.getElementById('nmapModal');
+    if (!nmapModal || nmapOpen) return;
+    nmapLastFocus = document.activeElement;
+    if (reportOpen) closeReport();
+    if (timerOpen) closeTimer();
+    if (asOpen) closeAs();
+    if (adminOpen) closeAdmin();
+    nmapState.demo = sGet(NMAP_DEMO_KEY) !== '0';
+    nmapModal.hidden = false;
+    void nmapModal.offsetHeight;
+    nmapModal.classList.add('open');
+    document.documentElement.classList.add('nmap-open');
+    nmapOpen = true;
+    nmapRender();
+    var cb = nmapModal.querySelector('.nmap-bar [data-act="map-close"]');
+    if (cb && cb.focus) cb.focus();
+  }
+  function closeMap() {
+    if (!nmapOpen) return;
+    nmapOpen = false;
+    if (nmapModal) { nmapModal.classList.remove('open'); nmapModal.hidden = true; }
+    document.documentElement.classList.remove('nmap-open');
+    if (nmapLastFocus && nmapLastFocus.focus) nmapLastFocus.focus();
+    nmapLastFocus = null;
+  }
+  function nmapOpenSite(id) {
+    var site = adminFind(id);
+    if (!site) { toast('관리 단지 정보를 찾을 수 없어요'); return; }
+    closeMap();
+    adminSetCurrent(id);
+    setView('main');
+    toast('🗺️ ' + site.name + ' — 통합 관제 화면으로 전환했습니다');
+    if (window.scrollTo) window.scrollTo(0, 0);
   }
 
   /* ---------- v4.4: 🔔 lightning alarm sound (Web Audio synthesis · default OFF) ---------- */
@@ -8858,6 +9469,11 @@
     else if (act === 'admin-form-cancel') adminOpenForm(false);
     else if (act === 'admin-switch') adminSwitchSite(t.getAttribute('data-id'));
     else if (act === 'admin-delete') adminDeleteSite(t.getAttribute('data-id'));
+    else if (act === 'map-open') openMap();
+    else if (act === 'map-close') closeMap();
+    else if (act === 'map-toggle-demo') nmapToggleDemo();
+    else if (act === 'map-pin') nmapSelect(t.getAttribute('data-id'), true);
+    else if (act === 'map-open-site') nmapOpenSite(t.getAttribute('data-id'));
     else if (act === 'lt-sound') ltToggleSound();
     else if (act === 'lt-mute') ltStopSound(false);
     else if (act === 'simfault') setSmpsState(t.getAttribute('data-id'), 'fault');
@@ -8916,6 +9532,7 @@
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' || ev.key === 'Esc') {
+      if (nmapOpen) { closeMap(); return; }
       if (adminOpen) { closeAdmin(); return; }
       if (asOpen) { closeAs(); return; }
       if (timerOpen) { closeTimer(); return; }
