@@ -1,8 +1,22 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T19:44:21+09:00",
-  "generatedAtKst": "2026-12-30 19:44 KST",
-  "generatedAtUtc": "2026-12-30T10:44:21Z",
+  "status": "ok",
+  "warnings": [],
+  "sections": {
+    "dust": {
+      "ok": true,
+      "stale": false,
+      "error": null
+    },
+    "lightning": {
+      "ok": true,
+      "stale": false,
+      "error": null
+    }
+  },
+  "generatedAt": "2026-12-30T20:15:09+09:00",
+  "generatedAtKst": "2026-12-30 20:15 KST",
+  "generatedAtUtc": "2026-12-30T11:15:09Z",
   "source": {
     "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (station: 동춘)",
     "lightning": "KMA getLgt (lgtType=1, ground strikes)"
@@ -16,35 +30,30 @@
   "dust": {
     "station": "동춘",
     "stationLabel": "인천 연수구(동춘 권역)",
-    "dataTime": "2026-12-30 19:00",
-    "timeLabel": "19:00",
-    "pm10": 28,
-    "pm25": 18,
+    "dataTime": "2026-12-30 20:00",
+    "timeLabel": "20:00",
+    "pm10": 32,
+    "pm25": 20,
     "pm10Grade": 1,
-    "pm25Grade": 1,
+    "pm25Grade": 2,
     "pm10GradeText": "좋음",
-    "pm25GradeText": "좋음",
-    "pm10Value24": 25,
-    "pm25Value24": 15,
-    "o3": 0.005,
-    "o3Text": "0.005",
-    "no2": 0.049,
-    "no2Text": "0.049",
+    "pm25GradeText": "보통",
+    "pm10Value24": 27,
+    "pm25Value24": 16,
+    "o3": 0.004,
+    "o3Text": "0.004",
+    "no2": 0.051,
+    "no2Text": "0.051",
     "co": 0.7,
     "coText": "0.7",
     "so2": 0.003,
     "so2Text": "0.003",
-    "khai": 82,
+    "khai": 84,
     "khaiGrade": 2,
     "khaiGradeText": "보통",
-    "gradeKey": "good",
-    "grade": "좋음",
+    "gradeKey": "moderate",
+    "grade": "보통",
     "hourly": [
-      {
-        "dataTime": "2026-12-29 21:00",
-        "pm10": 21,
-        "pm25": 16
-      },
       {
         "dataTime": "2026-12-29 22:00",
         "pm10": 19,
@@ -154,12 +163,17 @@
         "dataTime": "2026-12-30 19:00",
         "pm10": 28,
         "pm25": 18
+      },
+      {
+        "dataTime": "2026-12-30 20:00",
+        "pm10": 32,
+        "pm25": 20
       }
     ]
   },
   "lightning": {
-    "queryTime": "2026-12-30 19:24",
-    "timeLabel": "19:24",
+    "queryTime": "2026-12-30 19:55",
+    "timeLabel": "19:55",
     "lgtType": 1,
     "resultCode": "03",
     "noData": true,
