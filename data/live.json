@@ -14,9 +14,9 @@
       "error": null
     }
   },
-  "generatedAt": "2026-12-30T20:15:09+09:00",
-  "generatedAtKst": "2026-12-30 20:15 KST",
-  "generatedAtUtc": "2026-12-30T11:15:09Z",
+  "generatedAt": "2026-12-30T20:46:14+09:00",
+  "generatedAtKst": "2026-12-30 20:46 KST",
+  "generatedAtUtc": "2026-12-30T11:46:14Z",
   "source": {
     "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (station: 동춘)",
     "lightning": "KMA getLgt (lgtType=1, ground strikes)"
@@ -172,8 +172,8 @@
     ]
   },
   "lightning": {
-    "queryTime": "2026-12-30 19:55",
-    "timeLabel": "19:55",
+    "queryTime": "2026-12-30 20:26",
+    "timeLabel": "20:26",
     "lgtType": 1,
     "resultCode": "03",
     "noData": true,
