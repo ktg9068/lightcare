@@ -2600,6 +2600,62 @@
   .ad-empty { padding: 26px 14px; border-radius: 16px; text-align: center; font-size: 12px; font-weight: 600; color: var(--quiet); background: var(--card); box-shadow: var(--card-shadow); }
   .ad-empty b { color: var(--text); font-weight: 800; }
 
+  /* ---------- v4.7: 🏢 관리자 전용 — 현장별 담당자 연락처 · 문서함 (이 모달 안에서만 표시) ---------- */
+  .ad-contact-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 7px 9px 7px 10px; border-radius: 12px; background: rgba(8, 17, 32, .72); box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .12); }
+  .ad-contact-main { min-width: 0; flex: 1 1 130px; display: flex; flex-direction: column; gap: 1px; }
+  .ad-contact-main b { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ad-contact-main span { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ad-contact-acts { display: flex; gap: 5px; flex: 0 0 auto; }
+  .ad-btn.mini { min-height: 40px; padding: 0 11px; border-radius: 9px; font-size: 11.5px; }
+  .ad-contact-acts .ad-btn.mini { min-height: 42px; }
+  a.ad-btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  .ad-btn.call { background: rgba(52, 211, 153, .14); color: #A7F3D0; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .42); }
+  .ad-btn.call:hover { background: rgba(52, 211, 153, .24); color: #FFFFFF; }
+  .ad-btn.sms { background: rgba(56, 189, 248, .14); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42); }
+  .ad-btn.sms:hover { background: rgba(56, 189, 248, .24); color: #FFFFFF; }
+  .ad-btn.danger { background: rgba(251, 113, 133, .10); color: #FDA4AF; box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .30); }
+  .ad-btn.danger:hover { background: rgba(251, 113, 133, .20); color: #FFFFFF; }
+  .ad-btn.link { background: rgba(167, 139, 250, .14); color: #DDD6FE; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .42); }
+  .ad-btn.link:hover { background: rgba(167, 139, 250, .24); color: #FFFFFF; }
+  .ad-meta-toggle { width: 100%; justify-content: space-between; text-align: left; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .26); }
+  .ad-meta-toggle[aria-expanded="true"] { background: rgba(56, 189, 248, .12); color: #E0F2FE; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42); }
+  .ad-meta { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 13px; background: rgba(8, 15, 28, .82); box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .16); }
+  .ad-meta-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ad-meta-head strong { font-size: 12px; font-weight: 800; color: var(--text); }
+  .ad-meta-head span { font-size: 10px; font-weight: 600; color: var(--faint); }
+  .ad-meta-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .ad-meta-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 8px 9px 9px; border-radius: 10px; background: rgba(17, 27, 46, .78); box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .12); }
+  .ad-mi-main { min-width: 0; flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; }
+  .ad-mi-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+  .ad-mi-top b { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+  .ad-role { display: inline-flex; padding: 1px 7px; border-radius: 6px; background: var(--fill); color: var(--quiet); box-shadow: inset 0 0 0 1px var(--hair-soft); font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .ad-primary { display: inline-flex; padding: 1px 6px; border-radius: 6px; background: var(--green-bg); color: #A7F3D0; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+  .ad-mi-phone { font-size: 12px; font-weight: 800; color: #7DD3FC; text-decoration: none; font-variant-numeric: tabular-nums; letter-spacing: .01em; width: fit-content; }
+  a.ad-mi-phone:hover { text-decoration: underline; }
+  .ad-mi-memo { font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; overflow-wrap: anywhere; }
+  .ad-mi-acts { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; flex-wrap: wrap; }
+  .ad-doc-cat { display: inline-flex; padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+  .ad-doc-cat.quote { background: rgba(52, 211, 153, .14); color: #A7F3D0; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .36); }
+  .ad-doc-cat.draw { background: rgba(56, 189, 248, .14); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .36); }
+  .ad-doc-cat.contract { background: rgba(167, 139, 250, .16); color: #DDD6FE; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .36); }
+  .ad-doc-cat.etc { background: rgba(251, 191, 36, .12); color: #FDE68A; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .32); }
+  .ad-doc-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 10.5px; font-weight: 600; color: var(--quiet); }
+  .ad-doc-meta .ad-doc-amt { font-size: 11.5px; font-weight: 800; color: #FCD34D; font-variant-numeric: tabular-nums; }
+  .ad-meta-empty { font-size: 11px; font-weight: 600; color: var(--faint); padding: 2px 2px 4px; }
+  .ad-mini-add { appearance: none; border: 0; cursor: pointer; align-self: flex-start; min-height: 40px; padding: 0 11px; border-radius: 9px; background: rgba(167, 139, 250, .12); color: #DDD6FE; box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .34); font-size: 11.5px; font-weight: 800; }
+  .ad-mini-add:hover { background: rgba(167, 139, 250, .22); color: #FFFFFF; }
+  .ad-mini-add:focus-visible { outline: 2px solid #A78BFA; outline-offset: 2px; }
+  .ad-mini-form { display: flex; flex-direction: column; gap: 8px; padding: 9px 10px 10px; border-radius: 11px; background: rgba(13, 24, 43, .9); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .26); }
+  .ad-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 8px; }
+  @media (max-width: 420px) { .ad-mini-grid { grid-template-columns: minmax(0, 1fr); } }
+  .ad-field input[type="tel"], .ad-field input[type="url"] {
+    appearance: none; -webkit-appearance: none; width: 100%; min-width: 0; height: 36px; padding: 0 9px; border: 0; border-radius: 9px;
+    background: #081120; color: var(--text); font: inherit; font-size: 13px; font-weight: 700; box-shadow: inset 0 0 0 1px var(--hair);
+    font-variant-numeric: tabular-nums;
+  }
+  .ad-field input[type="tel"]::placeholder, .ad-field input[type="url"]::placeholder { color: var(--faint); font-weight: 600; }
+  .ad-field input[type="tel"]:focus, .ad-field input[type="url"]:focus { outline: 2px solid #A78BFA; outline-offset: 1px; }
+
   @media (max-width: 560px) {
     .admin-scroll { padding-left: 10px; padding-right: 10px; }
     .admin-bar { padding-left: 12px; padding-right: 12px; }
@@ -3891,7 +3947,7 @@
   <div class="admin-shell">
     <div class="admin-bar">
       <div class="admin-bar-title">
-        <span class="admin-bar-kicker">v4.5 · 멀티 테넌트 콘솔 — 관리 단지 현황 · 계약 · 새 단지 생성 · 단지 전환 · 시연 데이터</span>
+        <span class="admin-bar-kicker">v4.7 · 멀티 테넌트 콘솔 — 관리 단지 · 담당자 연락처 · 문서함 · 새 단지 생성 · 시연 데이터</span>
         <strong id="adminTitle">🏢 마스터 관리자</strong>
       </div>
       <div class="admin-bar-actions">
@@ -3917,6 +3973,8 @@
             <label class="ad-field"><span>월 유지보수비 <em>원</em></span><input type="number" id="adFFee" min="0" max="100000000" step="10000" value="1500000" inputmode="numeric"></label>
             <label class="ad-field"><span>담당 기사</span><input type="text" id="adFEngineer" maxlength="20" placeholder="예: 조명팀 김반장" autocomplete="off"></label>
             <label class="ad-field"><span>통신 방식</span><select id="adFComm"><option>LoRa KR920</option><option>LTE</option></select></label>
+            <label class="ad-field"><span>현장 담당자명 <em>선택</em></span><input type="text" id="adFContactName" maxlength="30" placeholder="예: 관리소장 김○○" autocomplete="off"></label>
+            <label class="ad-field"><span>담당자 연락처 <em>선택</em></span><input type="tel" id="adFContactPhone" maxlength="20" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="off"></label>
           </div>
           <div class="ad-form-actions">
             <button type="submit" class="rbtn primary" id="adminSubmitBtn">등록</button>
@@ -3924,9 +3982,9 @@
             <span class="ad-form-hint">저장은 이 브라우저(localStorage)에만 보관됩니다.</span>
           </div>
         </form>
-        <p class="ad-note" id="adminNote">※ 아래 단지는 <b>시연용 샘플 데이터</b>입니다 — 실제 단지·개인 정보 없음. 새 단지 생성·전환 상태는 이 브라우저(localStorage · <code>rooftop.admin.*</code>)에 저장됩니다.</p>
+        <p class="ad-note" id="adminNote">※ 아래 단지는 <b>시연용 샘플 데이터</b>입니다 — 실제 단지·개인 정보 없음. 새 단지 생성·전환 상태와 현장별 담당자·문서함은 이 브라우저(localStorage · <code>rooftop.admin.*</code> · <code>rooftop.admin.contacts.*</code> · <code>rooftop.admin.docs.*</code>)에만 저장되며 <b>🗺️ 전국 맵·본체 화면에는 표시되지 않습니다</b>.</p>
         <div class="ad-list" id="adminList" aria-live="polite"></div>
-        <p class="ad-foot">현재 브라우저 시연 저장(로컬) — 실전 배포 시 중앙 DB(Supabase 등)로 통합 관리</p>
+        <p class="ad-foot">현재 브라우저 시연 저장(로컬) — 실전 배포 시 중앙 DB(Supabase 등) · 클라우드 드라이브(Google Drive/Supabase Storage) 연동으로 견적서·도면·계약서 원본 관리</p>
       </div>
     </div>
   </div>
@@ -8605,7 +8663,7 @@
       engineer: '협력사 박기사', comm: 'LTE', status: '정상', expiry: '2027-09-30' }
   ];
   var adminModal = null, adminLastFocus = null, adminOpen = false;
-  var adminState = { sites: [], formOpen: false };
+  var adminState = { sites: [], formOpen: false, metaOpen: {}, contactForm: {}, docForm: {} };
 
   function adInt(v, lo, hi, dflt) {
     var n = parseInt(v, 10);
@@ -8724,6 +8782,313 @@
     applyView();
   }
   function adStatusCls(st) { return st === '정상' ? 'ok' : (st === '주의' ? 'warn' : 'bad'); }
+
+  /* ---------- v4.7: 🏢 관리자 전용 — 현장별 담당자 연락처 · 문서함 (rooftop.admin.contacts.* / rooftop.admin.docs.*) ----------
+     · 이 정보는 🏢 관리자 모달 안에서만 표시 — 🗺️ 전국 맵·본체 화면에는 절대 노출하지 않음
+     · 실제 파일 업로드 대신 초경량 메타데이터 + https 링크/메모만 저장 (실전 배포 시 중앙 DB·클라우드 드라이브 연동) */
+  var ADMIN_CONTACT_PREFIX = 'rooftop.admin.contacts.';
+  var ADMIN_DOCS_PREFIX = 'rooftop.admin.docs.';
+  var ADMIN_DOC_CATS = ['견적서', '도면', '계약서', '기타'];
+  var ADMIN_CONTACT_SEED = {
+    'ad-seed-songdo': [
+      { id: 'ct-songdo-1', role: '관리소장', name: '김○○ (시연)', phone: '032-000-1001', memo: '평일 09~18시 · 야간 비상 연락 1순위' },
+      { id: 'ct-songdo-2', role: '시설과장', name: '이○○ (시연)', phone: '010-0000-1002', memo: '옥탑 판넬 출입 키 보유' },
+      { id: 'ct-songdo-3', role: '시공기사', name: '조명팀 김반장 (시연)', phone: '010-0000-1003', memo: '시공·A/S 담당 · 현장 방문 조율' }
+    ],
+    'ad-seed-cheonghak': [
+      { id: 'ct-cheonghak-1', role: '관리소장', name: '박○○ (시연)', phone: '032-000-2001', memo: '주의 단지 · 점검 일정 사전 협의' },
+      { id: 'ct-cheonghak-2', role: '전기팀장', name: '정○○ (시연)', phone: '010-0000-2002', memo: '당직 교대 · 야간 비상 연락 우선' }
+    ],
+    'ad-seed-hwaseong': [
+      { id: 'ct-hwaseong-1', role: '원청담당', name: '공원과 최○○ (시연)', phone: '010-0000-3001', memo: '화성시 공원 조경등 관리 주체 · 문서 수신' },
+      { id: 'ct-hwaseong-2', role: '시공기사', name: '조명팀 김반장 (시연)', phone: '010-0000-1003', memo: '긴급 점검 요청 시 우선 연락' }
+    ],
+    'ad-seed-geomdan': [
+      { id: 'ct-geomdan-1', role: '시설과장', name: '강○○ (시연)', phone: '032-000-4001', memo: '단지 조경부 판넬 담당' },
+      { id: 'ct-geomdan-2', role: '협력사', name: '박기사 (시연)', phone: '010-0000-4002', memo: '협력사 현장 대응 · 평일 주간' }
+    ]
+  };
+  var ADMIN_DOC_SEED = {
+    'ad-seed-songdo': [
+      { id: 'dc-songdo-1', cat: '계약서', title: '2026년 조경·옥탑 조명 유지보수 계약서', date: '2026-07-01 · v1.0', amount: 21600000, note: '월 180만원 × 12개월', url: '' },
+      { id: 'dc-songdo-2', cat: '견적서', title: '옥탑 판넬 101~104동 교체 견적서', date: '2026-11-18 · v1.2', amount: 8420000, note: '600W SMPS 16대 · KS SPD 4대 포함', url: '' },
+      { id: 'dc-songdo-3', cat: '도면', title: '옥탑 판넬 결선 준공도면 (101~104동)', date: '2026-08-05 · v1.0', amount: 0, note: 'DMX512 회로 · 스마트 볼라드 배치 포함', url: '' }
+    ],
+    'ad-seed-cheonghak': [
+      { id: 'dc-cheonghak-1', cat: '계약서', title: '2026년 유지보수 용역 계약서', date: '2026-04-01 · v1.0', amount: 25200000, note: '월 210만원 × 12개월', url: '' },
+      { id: 'dc-cheonghak-2', cat: '견적서', title: '조경부 LED 모듈 교체 견적서', date: '2026-12-02 · v1.1', amount: 1280000, note: 'LED 모듈 24개 · 방수 커넥터 별도', url: '' },
+      { id: 'dc-cheonghak-3', cat: '기타', title: '2026년 11월 정기점검 보고서', date: '2026-11-28 · v1.0', amount: 0, note: '주의 회로 2개소 조치 완료', url: '' }
+    ],
+    'ad-seed-hwaseong': [
+      { id: 'dc-hwaseong-1', cat: '계약서', title: '화성시 공원 조명 유지보수 계약(2026)', date: '2026-01-02 · v1.0', amount: 10200000, note: '월 85만원 × 12개월', url: '' },
+      { id: 'dc-hwaseong-2', cat: '견적서', title: '별솔공원 조경등 6구역 보수 견적서', date: '2026-12-10 · v1.0', amount: 3450000, note: 'SMPS 6대 · 방수형 LED 12개', url: '' },
+      { id: 'dc-hwaseong-3', cat: '도면', title: '별솔공원 조경등 배치 도면', date: '2026-02-14 · v1.1', amount: 0, note: '1~6구역 · DMX 회로 3회선', url: '' }
+    ],
+    'ad-seed-geomdan': [
+      { id: 'dc-geomdan-1', cat: '계약서', title: '2026년 유지보수 계약서', date: '2026-10-01 · v1.0', amount: 17400000, note: '월 145만원 × 12개월', url: '' },
+      { id: 'dc-geomdan-2', cat: '견적서', title: '조경부 판넬 SMPS 12대 견적서', date: '2026-10-01 · v1.0', amount: 4980000, note: '600W SMPS 12대 · CT 12개 포함', url: '' },
+      { id: 'dc-geomdan-3', cat: '도면', title: '검단 호반써밋 조경부 판넬 결선도', date: '2026-10-12 · v1.2', amount: 0, note: 'L-1~L-6 · 스마트 볼라드 연동', url: '' }
+    ]
+  };
+  function adContactNormalize(c) {
+    c = c || {};
+    return {
+      id: String(c.id || ('ct-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6))),
+      role: String(c.role || '담당자').slice(0, 20),
+      name: String(c.name || '').slice(0, 30),
+      phone: String(c.phone || '').slice(0, 24),
+      memo: String(c.memo || '').slice(0, 80)
+    };
+  }
+  function adDocNormalize(d) {
+    d = d || {};
+    var cat = ADMIN_DOC_CATS.indexOf(d.cat) >= 0 ? d.cat : '기타';
+    var amt = adInt(d.amount, 0, 1000000000, 0);
+    return {
+      id: String(d.id || ('dc-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6))),
+      cat: cat,
+      title: String(d.title || '').slice(0, 60),
+      date: String(d.date || '').slice(0, 30),
+      amount: amt,
+      note: String(d.note || '').slice(0, 80),
+      url: adSafeUrl(d.url)
+    };
+  }
+  function adContactsGet(siteId) {
+    var raw = sGet(ADMIN_CONTACT_PREFIX + siteId);
+    if (raw != null) {
+      var out = [];
+      try {
+        var arr = JSON.parse(raw);
+        if (Object.prototype.toString.call(arr) === '[object Array]') {
+          for (var i = 0; i < arr.length; i++) out.push(adContactNormalize(arr[i]));
+          return out;
+        }
+      } catch (e) {}
+      return out;
+    }
+    var seed = ADMIN_CONTACT_SEED[siteId] || [], copy = [];
+    for (var j = 0; j < seed.length; j++) copy.push(adContactNormalize(seed[j]));
+    return copy;
+  }
+  function adContactsSave(siteId, list) { try { sSet(ADMIN_CONTACT_PREFIX + siteId, JSON.stringify(list)); } catch (e) {} }
+  function adDocsGet(siteId) {
+    var raw = sGet(ADMIN_DOCS_PREFIX + siteId);
+    if (raw != null) {
+      var out = [];
+      try {
+        var arr = JSON.parse(raw);
+        if (Object.prototype.toString.call(arr) === '[object Array]') {
+          for (var i = 0; i < arr.length; i++) out.push(adDocNormalize(arr[i]));
+          return out;
+        }
+      } catch (e) {}
+      return out;
+    }
+    var seed = ADMIN_DOC_SEED[siteId] || [], copy = [];
+    for (var j = 0; j < seed.length; j++) copy.push(adDocNormalize(seed[j]));
+    return copy;
+  }
+  function adDocsSave(siteId, list) { try { sSet(ADMIN_DOCS_PREFIX + siteId, JSON.stringify(list)); } catch (e) {} }
+  function adPhoneDigits(p) {
+    var t = String(p || '').replace(/[^0-9+]/g, '');
+    return t.replace(/\+/g, function (m, i) { return i === 0 ? '+' : ''; });
+  }
+  function adPhoneOk(p) {
+    var s = String(p || '').trim();
+    var d = s.replace(/\D/g, '');
+    return d.length >= 7 && d.length <= 15 && /^[0-9+\-\s()]+$/.test(s);
+  }
+  function adSafeUrl(u) {
+    u = String(u || '').trim();
+    if (!u || !/^https:\/\//i.test(u)) return '';
+    try {
+      var p = new URL(u);
+      if (p.protocol !== 'https:' || !p.hostname) return '';
+      return p.href;
+    } catch (e) { return ''; }
+  }
+  function adDocCatCls(cat) { return cat === '견적서' ? 'quote' : (cat === '도면' ? 'draw' : (cat === '계약서' ? 'contract' : 'etc')); }
+
+  function adContactItemHtml(siteId, c, idx) {
+    var tel = adPhoneDigits(c.phone), hasTel = tel.replace(/\D/g, '').length >= 7;
+    return '<li class="ad-meta-item">' +
+      '<div class="ad-mi-main">' +
+        '<div class="ad-mi-top"><span class="ad-role">' + esc(c.role) + '</span><b>' + esc(c.name) + '</b>' + (idx === 0 && hasTel ? '<span class="ad-primary">우선 연락</span>' : '') + '</div>' +
+        (hasTel ? '<a class="ad-mi-phone" href="tel:' + esc(tel) + '">' + esc(c.phone) + '</a>' : '<span class="ad-mi-phone">' + esc(c.phone || '연락처 없음') + '</span>') +
+        (c.memo ? '<span class="ad-mi-memo">' + esc(c.memo) + '</span>' : '') +
+      '</div>' +
+      '<div class="ad-mi-acts">' +
+        (hasTel ? '<a class="ad-btn mini call" href="tel:' + esc(tel) + '" aria-label="' + esc(c.name + '에게 전화') + '">📞 전화</a>' : '') +
+        (hasTel ? '<a class="ad-btn mini sms" href="sms:' + esc(tel) + '" aria-label="' + esc(c.name + '에게 문자') + '">💬 문자</a>' : '') +
+        '<button type="button" class="ad-btn mini danger" data-act="admin-contact-del" data-id="' + esc(siteId) + '" data-cid="' + esc(c.id) + '" aria-label="' + esc(c.name + ' 삭제') + '">삭제</button>' +
+      '</div>' +
+    '</li>';
+  }
+  function adDocItemHtml(siteId, d) {
+    var url = adSafeUrl(d.url);
+    var amt = d.amount ? '<b class="ad-doc-amt">' + adNum(d.amount) + '원</b>' : '';
+    return '<li class="ad-meta-item">' +
+      '<div class="ad-mi-main">' +
+        '<div class="ad-mi-top"><span class="ad-doc-cat ' + adDocCatCls(d.cat) + '">' + esc(d.cat) + '</span><b>' + esc(d.title) + '</b></div>' +
+        ((d.date || amt) ? '<div class="ad-doc-meta">' + (d.date ? '<span>📅 ' + esc(d.date) + '</span>' : '') + amt + '</div>' : '') +
+        (d.note ? '<span class="ad-mi-memo">' + esc(d.note) + '</span>' : '') +
+      '</div>' +
+      '<div class="ad-mi-acts">' +
+        (url ? '<a class="ad-btn mini link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">열기 ↗</a>' : '') +
+        '<button type="button" class="ad-btn mini danger" data-act="admin-doc-del" data-id="' + esc(siteId) + '" data-did="' + esc(d.id) + '" aria-label="' + esc(d.title + ' 삭제') + '">삭제</button>' +
+      '</div>' +
+    '</li>';
+  }
+  function adMetaHtml(s) {
+    var sid = s.id;
+    var cs = adContactsGet(sid), ds = adDocsGet(sid);
+    var open = !!adminState.metaOpen[sid];
+    var total = cs.length + ds.length;
+    var html = '<div class="ad-contact-row">';
+    if (cs.length) {
+      var c0 = cs[0], tel0 = adPhoneDigits(c0.phone), ok0 = tel0.replace(/\D/g, '').length >= 7;
+      html += '<div class="ad-contact-main"><b>📇 ' + esc(c0.role) + ' ' + esc(c0.name) + '</b><span>' + esc(c0.phone) + (cs.length > 1 ? ' · 외 ' + (cs.length - 1) + '명' : '') + '</span></div>' +
+        '<div class="ad-contact-acts">' +
+        (ok0 ? '<a class="ad-btn mini call" href="tel:' + esc(tel0) + '" aria-label="' + esc(c0.role + ' ' + c0.name + '에게 전화') + '">📞 전화</a>' : '') +
+        (ok0 ? '<a class="ad-btn mini sms" href="sms:' + esc(tel0) + '" aria-label="' + esc(c0.role + ' ' + c0.name + '에게 문자') + '">💬 문자</a>' : '') +
+        '</div>';
+    } else {
+      html += '<div class="ad-contact-main"><b>📇 담당자 미등록</b><span>연락처·문서함에서 담당자를 추가하세요</span></div>';
+    }
+    html += '</div>';
+    html += '<button type="button" class="ad-btn ghost ad-meta-toggle" data-act="admin-meta-toggle" data-id="' + esc(sid) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="adMeta-' + esc(sid) + '">📋 연락처·문서함 (' + total + ') ' + (open ? '▴' : '▾') + '</button>';
+    if (open) {
+      html += '<div class="ad-meta" id="adMeta-' + esc(sid) + '">';
+      html += '<div class="ad-meta-head"><strong>📇 현장 담당자</strong><span>' + cs.length + '명 · 시연용 가상 번호</span></div>';
+      if (cs.length) {
+        html += '<ul class="ad-meta-list">';
+        for (var i = 0; i < cs.length; i++) html += adContactItemHtml(sid, cs[i], i);
+        html += '</ul>';
+      } else {
+        html += '<p class="ad-meta-empty">등록된 담당자가 없습니다 — 아래 ＋ 담당자 추가로 등록하세요.</p>';
+      }
+      var cf = !!adminState.contactForm[sid];
+      html += '<button type="button" class="ad-mini-add" data-act="admin-contact-form-toggle" data-id="' + esc(sid) + '" aria-expanded="' + (cf ? 'true' : 'false') + '">' + (cf ? '▴ 담당자 추가 닫기' : '＋ 담당자 추가') + '</button>';
+      if (cf) {
+        html += '<form class="ad-mini-form ad-contact-form" data-site="' + esc(sid) + '" novalidate>' +
+          '<div class="ad-mini-grid">' +
+            '<label class="ad-field"><span>역할</span><select data-f="role"><option>관리소장</option><option>시설과장</option><option>전기팀장</option><option>원청담당</option><option>시공기사</option><option>협력사</option><option>기타</option></select></label>' +
+            '<label class="ad-field"><span>이름 <b>필수</b></span><input type="text" data-f="name" maxlength="30" placeholder="예: 김○○" autocomplete="off"></label>' +
+            '<label class="ad-field"><span>전화번호 <b>필수</b></span><input type="tel" data-f="phone" maxlength="20" placeholder="예: 010-0000-0000" inputmode="tel" autocomplete="off"></label>' +
+            '<label class="ad-field"><span>메모</span><input type="text" data-f="memo" maxlength="80" placeholder="예: 야간 비상 연락 우선" autocomplete="off"></label>' +
+          '</div>' +
+          '<div class="ad-form-actions"><button type="submit" class="ad-btn primary mini">담당자 저장</button><button type="button" class="ad-btn ghost mini" data-act="admin-contact-form-toggle" data-id="' + esc(sid) + '">취소</button><span class="ad-form-hint">실제 개인번호 대신 시연용 가상 번호로 저장됩니다.</span></div>' +
+        '</form>';
+      }
+      html += '<div class="ad-meta-head"><strong>📁 문서함</strong><span>' + ds.length + '건 · 견적서·도면·계약서</span></div>';
+      if (ds.length) {
+        html += '<ul class="ad-meta-list">';
+        for (var j = 0; j < ds.length; j++) html += adDocItemHtml(sid, ds[j]);
+        html += '</ul>';
+      } else {
+        html += '<p class="ad-meta-empty">등록된 문서가 없습니다 — 아래 ＋ 문서 추가로 등록하세요.</p>';
+      }
+      var df = !!adminState.docForm[sid];
+      html += '<button type="button" class="ad-mini-add" data-act="admin-doc-form-toggle" data-id="' + esc(sid) + '" aria-expanded="' + (df ? 'true' : 'false') + '">' + (df ? '▴ 문서 추가 닫기' : '＋ 문서 추가') + '</button>';
+      if (df) {
+        html += '<form class="ad-mini-form ad-doc-form" data-site="' + esc(sid) + '" novalidate>' +
+          '<div class="ad-mini-grid">' +
+            '<label class="ad-field"><span>분류</span><select data-f="cat"><option>견적서</option><option>도면</option><option>계약서</option><option>기타</option></select></label>' +
+            '<label class="ad-field"><span>문서명 <b>필수</b></span><input type="text" data-f="title" maxlength="60" placeholder="예: 옥탑 판넬 교체 견적서" autocomplete="off"></label>' +
+            '<label class="ad-field"><span>작성일 · 버전</span><input type="text" data-f="date" maxlength="30" placeholder="예: 2026-12-30 · v1.0" autocomplete="off"></label>' +
+            '<label class="ad-field"><span>금액 <em>원</em></span><input type="number" data-f="amount" min="0" max="1000000000" step="10000" inputmode="numeric" placeholder="선택"></label>' +
+            '<label class="ad-field"><span>요약 메모</span><input type="text" data-f="note" maxlength="80" placeholder="예: SMPS 16대 · SPD 4대 포함" autocomplete="off"></label>' +
+            '<label class="ad-field"><span>링크 URL <em>https://</em></span><input type="url" data-f="url" maxlength="300" placeholder="https://drive.google.com/..." autocomplete="off"></label>' +
+          '</div>' +
+          '<div class="ad-form-actions"><button type="submit" class="ad-btn primary mini">문서 저장</button><button type="button" class="ad-btn ghost mini" data-act="admin-doc-form-toggle" data-id="' + esc(sid) + '">취소</button><span class="ad-form-hint">파일 업로드 없이 메타데이터 + https 링크만 저장합니다.</span></div>' +
+        '</form>';
+      }
+      html += '</div>';
+    }
+    return html;
+  }
+  function adminToggleMeta(siteId) {
+    if (!adminFind(siteId)) return;
+    adminState.metaOpen[siteId] = !adminState.metaOpen[siteId];
+    if (!adminState.metaOpen[siteId]) { adminState.contactForm[siteId] = false; adminState.docForm[siteId] = false; }
+    renderAdmin();
+  }
+  function adminToggleContactForm(siteId) {
+    if (!adminFind(siteId)) return;
+    adminState.contactForm[siteId] = !adminState.contactForm[siteId];
+    if (adminState.contactForm[siteId]) adminState.docForm[siteId] = false;
+    renderAdmin();
+    if (adminState.contactForm[siteId]) {
+      var f = document.querySelector('#adMeta-' + siteId + ' .ad-contact-form [data-f="name"]');
+      if (f && f.focus) f.focus();
+    }
+  }
+  function adminToggleDocForm(siteId) {
+    if (!adminFind(siteId)) return;
+    adminState.docForm[siteId] = !adminState.docForm[siteId];
+    if (adminState.docForm[siteId]) adminState.contactForm[siteId] = false;
+    renderAdmin();
+    if (adminState.docForm[siteId]) {
+      var f = document.querySelector('#adMeta-' + siteId + ' .ad-doc-form [data-f="title"]');
+      if (f && f.focus) f.focus();
+    }
+  }
+  function adFormVal(form, name) { var el = form.querySelector('[data-f="' + name + '"]'); return el ? String(el.value || '').trim() : ''; }
+  function adminAddContact(form) {
+    var siteId = form.getAttribute('data-site');
+    if (!siteId || !adminFind(siteId)) return;
+    var nameEl = form.querySelector('[data-f="name"]'), phoneEl = form.querySelector('[data-f="phone"]');
+    var name = adFormVal(form, 'name'), phone = adFormVal(form, 'phone');
+    if (!name) { toast('담당자 이름을 입력해 주세요'); if (nameEl && nameEl.focus) nameEl.focus(); return; }
+    if (!adPhoneOk(phone)) { toast('전화번호를 확인해 주세요 (예: 010-0000-0000)'); if (phoneEl && phoneEl.focus) phoneEl.focus(); return; }
+    var list = adContactsGet(siteId);
+    var c = adContactNormalize({ role: adFormVal(form, 'role') || '담당자', name: name, phone: phone, memo: adFormVal(form, 'memo') });
+    list.push(c);
+    adContactsSave(siteId, list);
+    adminState.contactForm[siteId] = false;
+    renderAdmin();
+    toast('＋ 담당자 추가 — ' + c.role + ' ' + c.name);
+  }
+  function adminAddDoc(form) {
+    var siteId = form.getAttribute('data-site');
+    if (!siteId || !adminFind(siteId)) return;
+    var titleEl = form.querySelector('[data-f="title"]'), urlEl = form.querySelector('[data-f="url"]');
+    var title = adFormVal(form, 'title');
+    if (!title) { toast('문서명을 입력해 주세요'); if (titleEl && titleEl.focus) titleEl.focus(); return; }
+    var urlRaw = adFormVal(form, 'url'), url = '';
+    if (urlRaw) {
+      url = adSafeUrl(urlRaw);
+      if (!url) { toast('링크는 https:// 로 시작하는 주소만 저장됩니다'); if (urlEl && urlEl.focus) urlEl.focus(); return; }
+    }
+    var amt = parseInt(adFormVal(form, 'amount').replace(/,/g, ''), 10);
+    if (isNaN(amt) || amt < 0) amt = 0;
+    if (amt > 1000000000) amt = 1000000000;
+    var list = adDocsGet(siteId);
+    var d = adDocNormalize({ cat: adFormVal(form, 'cat') || '기타', title: title, date: adFormVal(form, 'date'), amount: amt, note: adFormVal(form, 'note'), url: url });
+    list.push(d);
+    adDocsSave(siteId, list);
+    adminState.docForm[siteId] = false;
+    renderAdmin();
+    toast('＋ 문서 추가 — [' + d.cat + '] ' + d.title);
+  }
+  function adminDelContact(siteId, cid) {
+    var list = adContactsGet(siteId), out = [], removed = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === cid) removed = list[i]; else out.push(list[i]); }
+    if (!removed) return;
+    adContactsSave(siteId, out);
+    renderAdmin();
+    toast('담당자 삭제 — ' + removed.name);
+  }
+  function adminDelDoc(siteId, did) {
+    var list = adDocsGet(siteId), out = [], removed = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === did) removed = list[i]; else out.push(list[i]); }
+    if (!removed) return;
+    adDocsSave(siteId, out);
+    renderAdmin();
+    toast('문서 삭제 — ' + removed.title);
+  }
+
   function adCardHtml(s, curId) {
     var cur = s.id === curId;
     var dday = adDDay(s.expiry);
@@ -8747,6 +9112,7 @@
         '<div><span>계약 만료일</span><b' + (expWarn ? ' class="ad-exp-warn"' : '') + '>' + esc(expTxt) + '</b></div>' +
         '<div><span>담당 기사</span><b>' + esc(s.engineer) + '</b></div>' +
       '</div>' +
+      adMetaHtml(s) +
       '<div class="ad-card-actions">' +
         (cur ? '<button type="button" class="ad-btn primary" disabled>✓ 현재 단지</button>' : '<button type="button" class="ad-btn primary" data-act="admin-switch" data-id="' + esc(s.id) + '">이 단지로 전환 →</button>') +
         (s.custom ? '<button type="button" class="ad-btn ghost" data-act="admin-delete" data-id="' + esc(s.id) + '">삭제</button>' : '') +
@@ -8833,6 +9199,8 @@
     var site = adminFind(id);
     if (!site || !site.custom) return;
     adminRemoveStored(id);
+    try { sRemove(ADMIN_CONTACT_PREFIX + id); sRemove(ADMIN_DOCS_PREFIX + id); } catch (e) {}
+    delete adminState.metaOpen[id]; delete adminState.contactForm[id]; delete adminState.docForm[id];
     var next = [];
     for (var i = 0; i < adminState.sites.length; i++) if (adminState.sites[i].id !== id) next.push(adminState.sites[i]);
     adminState.sites = next;
@@ -8860,6 +9228,12 @@
     }
     var typeEl = document.getElementById('adFType');
     var commEl = document.getElementById('adFComm');
+    var cName = adVal('adFContactName'), cPhone = adVal('adFContactPhone');
+    if (cPhone && !adPhoneOk(cPhone)) {
+      toast('담당자 연락처를 확인해 주세요 (예: 010-0000-0000)');
+      var cpEl = document.getElementById('adFContactPhone'); if (cpEl && cpEl.focus) cpEl.focus();
+      return;
+    }
     var site = adNormalize({
       id: 'ad-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
       name: name,
@@ -8875,12 +9249,19 @@
     }, true);
     adminState.sites.push(site);
     adminSaveSite(site);
+    if (cName || cPhone) {
+      var initList = adContactsGet(site.id);
+      initList.push(adContactNormalize({ role: '현장 담당자', name: cName || '현장 담당자', phone: cPhone, memo: '새 단지 등록 시 입력' }));
+      adContactsSave(site.id, initList);
+    }
     adminState.formOpen = false;
     if (nameEl) nameEl.value = '';
     var re = document.getElementById('adFRegion'); if (re) re.value = '';
     var en = document.getElementById('adFEngineer'); if (en) en.value = '';
+    var cn = document.getElementById('adFContactName'); if (cn) cn.value = '';
+    var cp = document.getElementById('adFContactPhone'); if (cp) cp.value = '';
     renderAdmin();
-    toast('＋ 새 단지 등록 — ' + site.name + ' (목록·KPI 반영)');
+    toast('＋ 새 단지 등록 — ' + site.name + ' (목록·KPI 반영' + ((cName || cPhone) ? ' · 담당자 1명' : '') + ')');
   }
 
 
@@ -9468,6 +9849,11 @@
     else if (act === 'admin-form-cancel') adminOpenForm(false);
     else if (act === 'admin-switch') adminSwitchSite(t.getAttribute('data-id'));
     else if (act === 'admin-delete') adminDeleteSite(t.getAttribute('data-id'));
+    else if (act === 'admin-meta-toggle') adminToggleMeta(t.getAttribute('data-id'));
+    else if (act === 'admin-contact-form-toggle') adminToggleContactForm(t.getAttribute('data-id'));
+    else if (act === 'admin-doc-form-toggle') adminToggleDocForm(t.getAttribute('data-id'));
+    else if (act === 'admin-contact-del') adminDelContact(t.getAttribute('data-id'), t.getAttribute('data-cid'));
+    else if (act === 'admin-doc-del') adminDelDoc(t.getAttribute('data-id'), t.getAttribute('data-did'));
     else if (act === 'map-open') openMap();
     else if (act === 'map-close') closeMap();
     else if (act === 'map-toggle-demo') nmapToggleDemo();
@@ -9486,6 +9872,12 @@
     } else if (ev.target && ev.target.id === 'adminForm') {
       if (ev.preventDefault) ev.preventDefault();
       adminSubmitForm();
+    } else if (ev.target && ev.target.classList && ev.target.classList.contains('ad-contact-form')) {
+      if (ev.preventDefault) ev.preventDefault();
+      adminAddContact(ev.target);
+    } else if (ev.target && ev.target.classList && ev.target.classList.contains('ad-doc-form')) {
+      if (ev.preventDefault) ev.preventDefault();
+      adminAddDoc(ev.target);
     }
   });
 
