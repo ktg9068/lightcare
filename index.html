@@ -8324,7 +8324,10 @@
     n = Number(n) || 0;
     if (n >= 10000) {
       var man = Math.round(n / 1000) / 10;
-      return (man === Math.floor(man) ? String(Math.floor(man)) : man.toFixed(1)) + '만원';
+      var whole = Math.floor(man);
+      var frac = Math.round((man - whole) * 10);
+      if (frac === 0 || frac === 10) return adNum(whole + (frac === 10 ? 1 : 0)) + '만원';
+      return adNum(whole) + '.' + frac + '만원';
     }
     return adNum(n) + '원';
   }
