@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090E18">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23090E18%27/%3E%3Cpath d=%27M6 22h20M9 22V12h6v10M18 22V8h7v14%27 fill=%27none%27 stroke=%27%2338BDF8%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<title>🏢 LIGHTCARE HQ — 본사 전용 (자산대장 · 가견적 · 영업 DB · 시공 관리)</title>
+<title>🏢 LIGHTCARE HQ — 본사 전용 (자산대장 · 가견적 · 영업 DB · 시공 관리 · 소모품·안전점검)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -686,6 +686,90 @@
     #printSheet { display: block !important; }
     .ps { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+
+  /* ---------- v3 : 🔋 소모품 교체 주기 · 🛡️ 안전·정기점검 ---------- */
+  .hq-tabs button { position: relative; }
+  .tab-badge { position: absolute; top: 3px; right: 4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; display: inline-grid; place-items: center; font-size: 10px; font-weight: 800; line-height: 1; background: var(--red-dot); color: #fff; box-shadow: 0 0 0 2px rgba(9, 14, 24, .92); }
+  @media (max-width: 719px) {
+    .hq-tabs { flex-wrap: wrap; gap: 5px; padding: 7px 10px; overflow-x: visible; }
+    .hq-tabs button { flex: 1 1 calc(33.333% - 4px); max-width: none; padding: 9px 3px; font-size: 12px; gap: 3px; }
+    .tab-badge { top: 6px; right: 7px; min-width: 8px; width: 8px; height: 8px; padding: 0; font-size: 0; }
+  }
+  .kpi.k-red::before { background: var(--red-dot); }
+
+  .v3-sec { display: flex; flex-direction: column; gap: 10px; }
+  .v3-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .v3-head > div { min-width: 0; flex: 1 1 260px; }
+  .v3-head h2 { font-size: 17px; font-weight: 800; line-height: 1.35; }
+  .v3-head h2 em { font-size: 12px; font-weight: 600; color: var(--faint); margin-left: 4px; }
+  .v3-head p { font-size: 12.5px; color: var(--quiet); margin-top: 3px; max-width: 780px; }
+  .v3-sales { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 14px; background: linear-gradient(120deg, rgba(56, 189, 248, .14), rgba(16, 24, 39, .6) 70%); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .32); min-width: 0; }
+  .v3-sales-ico { font-size: 22px; flex-shrink: 0; }
+  .v3-sales > div { min-width: 0; }
+  .v3-sales b { display: block; font-size: 12.5px; font-weight: 800; color: var(--blue); }
+  .v3-sales-val { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -.01em; }
+  .v3-sales-val em { font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-left: 6px; letter-spacing: 0; }
+  .v3-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v3-filters select { background: rgba(9, 14, 24, .65); color: var(--text); border: 1px solid var(--hair); border-radius: 999px; padding: 7px 28px 7px 12px; font: inherit; font-size: 12.5px; font-weight: 700; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%); background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; max-width: 100%; }
+  .v3-filters select:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; }
+  .v3-status { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v3-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  @media (min-width: 900px) { .v3-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+  .v3-item { position: relative; background: var(--card); border-radius: 14px; padding: 11px 12px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 8px; min-width: 0; border-left: 3px solid var(--green-dot); }
+  .v3-item.dd-bad { border-left-color: var(--red-dot); }
+  .v3-item.dd-warn { border-left-color: var(--amber-dot); }
+  .v3-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .v3-item-title { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .v3-item-title b { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+  .v3-imemo { font-size: 11.5px; color: var(--faint); line-height: 1.4; }
+  .v3-item-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .v3-dd { flex-shrink: 0; display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .v3-dd.dd-bad { background: var(--red-bg); color: var(--red); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .4); }
+  .v3-dd.dd-warn { background: var(--amber-bg); color: var(--amber); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .4); }
+  .v3-dd.dd-ok { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .35); }
+  .v3-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+  @media (min-width: 640px) { .v3-meta { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .v3-meta > div { background: var(--fill); border-radius: 9px; padding: 6px 8px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .v3-meta span { font-size: 10.5px; color: var(--faint); }
+  .v3-meta b { font-size: 12.5px; font-weight: 700; }
+  .v3-item-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .v3-hist { font-size: 11.5px; color: var(--faint); line-height: 1.4; flex: 1 1 150px; min-width: 0; }
+  .v3-item-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .v3-empty { padding: 22px 14px; text-align: center; font-size: 13px; color: var(--quiet); border-radius: 14px; border: 1px dashed var(--hair); background: var(--card-2); }
+
+  .v3-alert { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 13px; background: var(--red-bg); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .38); font-size: 12.5px; }
+  .v3-alert b { color: var(--red); font-size: 13px; }
+  .v3-alert span { color: #FECDD3; line-height: 1.45; }
+
+  .v3-insp-list { display: flex; flex-direction: column; gap: 9px; }
+  .v3-insp { background: var(--card); border-radius: 14px; padding: 12px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 8px; border-left: 3px solid var(--green-dot); min-width: 0; }
+  .v3-insp.has-bad { border-left-color: var(--red-dot); }
+  .v3-insp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+  .v3-insp-site { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+  .v3-insp-site b { font-size: 15px; font-weight: 800; }
+  .v3-insp-when { font-size: 12px; color: var(--quiet); }
+  .v3-insp-when b { color: var(--text); font-weight: 700; }
+  .v3-itable { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  @media (min-width: 760px) { .v3-itable { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .v3-itable li { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 9px; background: var(--fill); font-size: 12px; min-width: 0; }
+  .v3-itable .n { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; background: var(--fill-2); color: var(--quiet); }
+  .v3-itable .l { color: var(--quiet); line-height: 1.4; min-width: 0; }
+  .v3-itable .r { font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .v3-itable li.good .r { color: var(--green); }
+  .v3-itable li.na .r { color: var(--faint); }
+  .v3-itable li.bad { background: var(--red-bg); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .4); }
+  .v3-itable li.bad .n { background: var(--red-dot); color: #fff; }
+  .v3-itable li.bad .l { color: #FECDD3; font-weight: 700; }
+  .v3-itable li.bad .r { color: var(--red); }
+  .v3-insp-bad { padding: 8px 10px; border-radius: 11px; background: var(--red-bg); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .38); font-size: 12.5px; color: #FECDD3; line-height: 1.5; }
+  .v3-insp-bad b { color: var(--red); display: block; font-size: 12px; margin-bottom: 2px; }
+  .v3-insp-bad ul { margin: 0; padding-left: 16px; }
+  .v3-insp-memo { font-size: 12.5px; color: var(--text); line-height: 1.5; white-space: pre-wrap; background: var(--fill); border-radius: 10px; padding: 8px 10px; }
+  .v3-insp-memo span { display: block; font-size: 10.5px; color: var(--faint); font-weight: 700; margin-bottom: 2px; }
+  .v3-insp-photo { display: flex; gap: 6px; }
+  .v3-insp-photo img { width: 112px; height: 84px; object-fit: cover; border-radius: 10px; display: block; background: #0b1220; box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .v3-insp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .v3-insp-foot .hint { flex: 1 1 160px; }
 </style>
 </head>
 <body>
@@ -695,7 +779,7 @@
       <div class="hq-logo" aria-hidden="true">🏢</div>
       <div>
         <h1>LIGHTCARE <b>HQ</b></h1>
-        <p>본사 전용 · 시공 단지 자산대장 · 가견적기 · 영업 DB · 시공 관리</p>
+        <p>본사 전용 · 시공 단지 자산대장 · 가견적기 · 영업 DB · 시공 관리 · 소모품·안전점검</p>
       </div>
     </div>
     <nav class="hq-links" aria-label="바로가기">
@@ -711,6 +795,7 @@
     <button type="button" role="tab" id="tabBtnQuote" data-act="tab" data-val="quote" aria-selected="false" aria-controls="tabQuote">🧮 가견적기</button>
     <button type="button" role="tab" id="tabBtnCrm" data-act="tab" data-val="crm" aria-selected="false" aria-controls="tabCrm">🎯 영업 DB</button>
     <button type="button" role="tab" id="tabBtnBuild" data-act="tab" data-val="build" aria-selected="false" aria-controls="tabBuild">🚧 시공 관리</button>
+    <button type="button" role="tab" id="tabBtnMaint" data-act="tab" data-val="maint" aria-selected="false" aria-controls="tabMaint">🛡️ 소모품·점검<span class="tab-badge" id="maintTabBadge" hidden>0</span></button>
   </nav>
 
   <!-- ================= TAB 1 : 시공 단지 ================= -->
@@ -813,6 +898,9 @@
 
     <p class="foot-note">※ 시공 관리 데이터는 <b>100% 시연용 가상 정보</b>(마스킹 이름 · 가상 주민번호 · 가상 계좌 · 가상 번호)입니다. 실제 신분증·통장사본·주민등록번호·계좌번호는 이 저장소에 절대 넣지 않으며, 실전 배포 시 암호화 중앙 DB(Supabase) 연동 예정입니다. 출력 체크·작업일보는 이 브라우저의 <b>lightcare.hq.v2.*</b> 저장값에 보관됩니다.</p>
   </section>
+
+  <!-- ================= TAB 5 : 소모품·안전점검 (v3) ================= -->
+  <section id="tabMaint" class="page" role="tabpanel" aria-labelledby="tabBtnMaint" hidden></section>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -2232,10 +2320,10 @@
      탭 전환
   ============================================================ */
   function showTab(name) {
-    if (['sites', 'quote', 'crm', 'build'].indexOf(name) < 0) name = 'sites';
+    if (['sites', 'quote', 'crm', 'build', 'maint'].indexOf(name) < 0) name = 'sites';
     S.tab = name;
-    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild' };
-    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild' };
+    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild', maint: 'tabMaint' };
+    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild', maint: 'tabBtnMaint' };
     for (var k in map) {
       var sec = document.getElementById(map[k]);
       if (sec) sec.hidden = (k !== name);
@@ -2246,6 +2334,7 @@
     if (name === 'crm') renderCrm();
     if (name === 'sites') renderSites();
     if (name === 'build' && window.LC_V2) window.LC_V2.render();
+    if (name === 'maint' && window.LC_V3) window.LC_V3.render();
   }
 
   /* ============================================================
@@ -3467,6 +3556,488 @@
   });
 
   window.LC_V2 = { render: render };
+})();
+</script>
+<!-- ============================================================
+     HQ v3 : 🔋 소모품 교체 주기(D-day) · 🛡️ 안전·정기점검 체크리스트 수신함
+     저장 키 접두사: lightcare.hq.v2.*  (👷 crew/index.html 과 같은 브라우저에서 공유)
+       · lightcare.hq.v2.consumables : 소모품 교체 주기 품목 + 교체 이력
+       · lightcare.hq.v2.inspections : 안전·정기점검 체크리스트 (crew 제출 → HQ 수신)
+     ※ 100% 시연용 가상 데이터 — 실제 개인 정보·고객 자료 없음
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  var K = 'lightcare.hq.v2.';
+  var K_CONS = K + 'consumables';
+  var K_INSP = K + 'inspections';
+
+  var SITE_NAMES = ['송도 더샵 센트럴', '청학 롯데캐슬', '화성 별솔공원', '검단 호반써밋'];
+  var CYCLES = [6, 12, 24, 36, 48, 60, 72, 84, 120];
+  var DUE_SOON_DAYS = 60;
+  var INSP_TYPES = ['정기 안전점검', '우기·낙뢰 전 점검', '준공 전 점검'];
+  var INSP_ITEMS = [
+    '분전반 외함·도어 시건장치 및 방수 패킹 상태',
+    'ELB(누전차단기) 테스트 버튼 동작 여부',
+    '접지선 연결 및 외함 접지 상태 확인',
+    'SPD(서지보호기) 표시등 정상(녹색) 여부',
+    '600W SMPS 발열·소음 및 출력 전압 이상 여부',
+    '배관·케이블 피복 손상 및 방수 접속부(커넥터) 상태',
+    '볼라드·등기구 고정 볼트/기초 흔들림 및 렌즈 오염',
+    '야간 점등·천문 타이머/DMX 신호 정상 동작 여부'
+  ];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var S3 = { site: 'all', status: 'all', addOpen: false };
+
+  /* ---------- 유틸 ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function jGet(k, d) { var r = lsGet(k); if (r == null) return d; try { var v = JSON.parse(r); return v == null ? d : v; } catch (e) { return d; } }
+  function jSet(k, v) { return lsSet(k, JSON.stringify(v)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n) { return num(n) + '원'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dstr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dstr(new Date()); }
+  function parseD(ds) { var p = String(ds).split('-'); return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)); }
+  function addDays(ds, n) { var d = parseD(ds); d.setDate(d.getDate() + n); return dstr(d); }
+  function addMonths(ds, months) {
+    var p = String(ds).split('-');
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10) - 1, d = parseInt(p[2], 10);
+    var tm = m + months, ty = y + Math.floor(tm / 12);
+    tm = ((tm % 12) + 12) % 12;
+    var last = new Date(ty, tm + 1, 0).getDate();
+    return ty + '-' + pad2(tm + 1) + '-' + pad2(Math.min(d, last));
+  }
+  function daysUntil(ds) {
+    var a = parseD(todayStr()), b = parseD(ds);
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function uid3(prefix) { return prefix + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+  function safeImg(u) { return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || '')) ? u : ''; }
+  function toast3(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toast3._t);
+    toast3._t = setTimeout(function () { el.hidden = true; }, 2800);
+  }
+
+  /* ---------- 시연용 시드 (100% 가상) ---------- */
+  function buildSeedCons() {
+    var t = todayStr();
+    var defs = [
+      { site: '송도 더샵 센트럴', name: '600W SMPS #2 (LRS-600-24)', cycleMonths: 60, dueIn: -18, unitPrice: 185000, memo: '옥탑 2호 판넬 SMPS 랙 #2 · 3BL 정원 볼라드 회로' },
+      { site: '검단 호반써밋', name: 'LED 볼라드 드라이버 (LB-120 24V)', cycleMonths: 48, dueIn: -6, unitPrice: 78000, memo: '중앙광장 볼라드 12구 구동 드라이버' },
+      { site: '송도 더샵 센트럴', name: 'KS SPD 서지보호기 (SHC2K40 2P)', cycleMonths: 36, dueIn: 12, unitPrice: 210000, memo: '옥탑 주 판넬 2차 측 설치' },
+      { site: '청학 롯데캐슬', name: 'BLE 비콘 배터리 (DX-CP35-G)', cycleMonths: 24, dueIn: 38, unitPrice: 15000, memo: '101~105동 조경등 비콘 8개소 · 개소당 단가' },
+      { site: '청학 롯데캐슬', name: '천문 타이머 백업전지 (CR2032)', cycleMonths: 24, dueIn: 55, unitPrice: 8000, memo: 'L-1~L-4 판넬 타이머 4대' },
+      { site: '화성 별솔공원', name: '방수 글랜드 패킹 (M20)', cycleMonths: 36, dueIn: 148, unitPrice: 32000, memo: '1~6구역 배관 인입부 방수 패킹 세트' },
+      { site: '화성 별솔공원', name: 'DMX 서지 어레스터', cycleMonths: 36, dueIn: 232, unitPrice: 95000, memo: 'DMX512 라인 조명 연출 분기' },
+      { site: '검단 호반써밋', name: '방수 글랜드 패킹 (M20)', cycleMonths: 36, dueIn: 265, unitPrice: 32000, memo: '중앙광장 분전함 인입부' },
+      { site: '송도 더샵 센트럴', name: '600W SMPS #1 (LRS-600-24)', cycleMonths: 60, dueIn: 310, unitPrice: 185000, memo: '옥탑 1호 판넬 SMPS 랙 #1' },
+      { site: '청학 롯데캐슬', name: '옥탑 판넬 도어 방수 가스켓', cycleMonths: 36, dueIn: 410, unitPrice: 26000, memo: '옥탑 주 판넬 도어' }
+    ];
+    return defs.map(function (d, i) {
+      var next = addDays(t, d.dueIn);
+      var install = addMonths(next, -d.cycleMonths);
+      return { id: 'cons-seed-' + (i + 1), site: d.site, name: d.name, cycleMonths: d.cycleMonths, installDate: install, unitPrice: d.unitPrice, memo: d.memo || '', history: [], source: 'seed', createdAt: t + 'T09:00:00' };
+    });
+  }
+  function buildSeedInsp() {
+    var t = todayStr();
+    var d1 = addDays(t, -2), d2 = addDays(t, -1);
+    return [
+      {
+        id: 'insp-seed-1', siteId: 'cons-site-songdo-daeshap', siteName: '송도 더샵 센트럴', date: d1, time: '14:20', inspector: '최*영', type: '정기 안전점검',
+        items: ['good', 'good', 'good', 'good', 'good', 'good', 'good', 'good'],
+        memo: '월간 정기 안전점검 — 분전반 외함 잠금·방수 패킹 양호, ELB 테스트 정상 동작. 접지·SPD 표시등(녹색) 정상, SMPS 발열 이상 없음.',
+        photo: '', source: 'seed', ack: true, ackAt: d1 + 'T16:00:00', createdAt: d1 + 'T14:20:00'
+      },
+      {
+        id: 'insp-seed-2', siteId: 'cons-site-cheonghak', siteName: '청학 롯데캐슬', date: d2, time: '10:05', inspector: '박*철', type: '우기·낙뢰 전 점검',
+        items: ['good', 'good', 'good', 'bad', 'good', 'good', 'good', 'good'],
+        memo: '옥탑 L-2 판넬 SPD(서지보호기) 표시등 소등 — 서지 흡수 후 수명 종료로 보임. 교체 부품 발주 요청. 그 외 항목 양호.',
+        photo: '', source: 'seed', ack: false, ackAt: '', createdAt: d2 + 'T10:05:00'
+      }
+    ];
+  }
+  function ensureSeed() {
+    if (lsGet(K_CONS) == null) jSet(K_CONS, buildSeedCons());
+    if (lsGet(K_INSP) == null) jSet(K_INSP, buildSeedInsp());
+  }
+
+  /* ---------- 소모품 정규화 · 조회 ---------- */
+  function normCons(c) {
+    c = c || {};
+    var hist = [];
+    if (Array.isArray(c.history)) {
+      hist = c.history.slice(-30).filter(function (h) { return h && /^\d{4}-\d{2}-\d{2}$/.test(String(h.date || '')); }).map(function (h) {
+        return { date: String(h.date), prevInstall: String(h.prevInstall || ''), prevDue: String(h.prevDue || ''), nextDue: String(h.nextDue || '') };
+      });
+    }
+    var cyc = parseInt(c.cycleMonths, 10);
+    if (!(cyc >= 1)) cyc = 36;
+    if (cyc > 240) cyc = 240;
+    var site = String(c.site || SITE_NAMES[0]).slice(0, 30);
+    return {
+      id: String(c.id || uid3('cons-')),
+      site: site,
+      name: String(c.name || '품목').slice(0, 60),
+      cycleMonths: cyc,
+      installDate: /^\d{4}-\d{2}-\d{2}$/.test(String(c.installDate || '')) ? c.installDate : todayStr(),
+      unitPrice: Math.max(0, Math.round(Number(c.unitPrice) || 0)),
+      memo: String(c.memo || '').slice(0, 120),
+      history: hist,
+      source: c.source === 'seed' ? 'seed' : 'hq',
+      createdAt: String(c.createdAt || '')
+    };
+  }
+  function getCons() {
+    ensureSeed();
+    var a = jGet(K_CONS, []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (r) { return r && r.name && r.installDate; }).map(normCons);
+  }
+  function saveCons(list) {
+    var ok = jSet(K_CONS, list);
+    if (!ok) toast3('저장 공간이 부족해 소모품 정보를 저장하지 못했습니다');
+    return ok;
+  }
+  function consInfo(c) {
+    var due = addMonths(c.installDate, c.cycleMonths);
+    var d = daysUntil(due);
+    return { due: due, dday: d, status: d < 0 ? 'over' : (d <= DUE_SOON_DAYS ? 'soon' : 'ok') };
+  }
+  function ddayText(inf) {
+    if (inf.status === 'over') return '기한 초과 D+' + (-inf.dday);
+    if (inf.dday === 0) return 'D-DAY (오늘)';
+    return 'D-' + inf.dday;
+  }
+
+  /* ---------- 점검표 정규화 · 조회 ---------- */
+  function normInsp(r) {
+    r = r || {};
+    var items = [];
+    for (var i = 0; i < 8; i++) {
+      var v = Array.isArray(r.items) ? r.items[i] : '';
+      items.push(v === 'bad' ? 'bad' : (v === 'good' ? 'good' : 'na'));
+    }
+    var inspType = INSP_TYPES.indexOf(r.type) >= 0 ? r.type : (String(r.type || '').slice(0, 20) || INSP_TYPES[0]);
+    return {
+      id: String(r.id || uid3('insp-')),
+      siteId: String(r.siteId || '').slice(0, 60),
+      siteName: String(r.siteName || '현장').slice(0, 40),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')) ? r.date : todayStr(),
+      time: String(r.time || '').slice(0, 5),
+      inspector: String(r.inspector || '').slice(0, 30),
+      type: inspType,
+      items: items,
+      memo: String(r.memo || '').slice(0, 400),
+      photo: safeImg(r.photo || ''),
+      source: r.source === 'seed' ? 'seed' : (r.source === 'crew' ? 'crew' : 'hq'),
+      ack: !!r.ack,
+      ackAt: String(r.ackAt || ''),
+      createdAt: String(r.createdAt || '')
+    };
+  }
+  function getInsp() {
+    ensureSeed();
+    var a = jGet(K_INSP, []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (r) { return r && (r.siteName || r.siteId) && r.date; }).map(normInsp);
+  }
+  function badCount(r) { var n = 0; for (var i = 0; i < r.items.length; i++) if (r.items[i] === 'bad') n++; return n; }
+
+  /* ---------- 렌더 : Section A ---------- */
+  function consStats(cons) {
+    var st = { total: cons.length, over: 0, soon: 0, ok: 0, overAmt: 0, soonAmt: 0, okAmt: 0, totalAmt: 0, sites: 0 };
+    var seen = {};
+    for (var i = 0; i < cons.length; i++) {
+      var c = cons[i], inf = consInfo(c);
+      st.totalAmt += c.unitPrice;
+      st[inf.status]++;
+      st[inf.status + 'Amt'] += c.unitPrice;
+      seen[c.site] = true;
+    }
+    st.sites = Object.keys(seen).length;
+    st.needAmt = st.overAmt + st.soonAmt;
+    st.needCount = st.over + st.soon;
+    return st;
+  }
+
+  function histText(c) {
+    if (!c.history.length) return '교체 이력 없음 — 설치일 기준 자동 계산';
+    var last = c.history[c.history.length - 1];
+    return '최근 교체 ' + last.date + (c.history.length > 1 ? ' (누적 ' + c.history.length + '회)' : '') + (last.prevInstall ? ' · 이전 설치 ' + last.prevInstall : '');
+  }
+
+  function itemHtml(c) {
+    var inf = consInfo(c);
+    var cls = inf.status === 'over' ? 'dd-bad' : (inf.status === 'soon' ? 'dd-warn' : 'dd-ok');
+    var h = '<article class="v3-item ' + cls + '" data-cons-id="' + esc(c.id) + '" data-status="' + inf.status + '">';
+    h += '<div class="v3-item-top"><div class="v3-item-title"><b>' + esc(c.name) + '</b>';
+    h += '<div class="v3-item-tags"><span class="tag info">🏢 ' + esc(c.site) + '</span>' + (c.source === 'seed' ? '<span class="tag demo">시연 샘플</span>' : '<span class="tag">HQ 등록</span>') + '</div>';
+    if (c.memo) h += '<span class="v3-imemo">📝 ' + esc(c.memo) + '</span>';
+    h += '</div><span class="v3-dd ' + cls + '">' + ddayText(inf) + '</span></div>';
+    h += '<div class="v3-meta">';
+    h += '<div><span>설치일</span><b>' + esc(c.installDate) + '</b></div>';
+    h += '<div><span>권장 주기</span><b>' + c.cycleMonths + '개월</b></div>';
+    h += '<div><span>다음 교체 예정일</span><b>' + esc(inf.due) + '</b></div>';
+    h += '<div><span>예상 교체 단가</span><b>' + won(c.unitPrice) + '</b></div>';
+    h += '</div>';
+    h += '<div class="v3-item-foot"><span class="v3-hist">' + esc(histText(c)) + '</span><div class="v3-item-acts">';
+    h += '<button type="button" class="btn sm primary" data-v3="replace" data-id="' + esc(c.id) + '">🔁 교체 완료 기록</button>';
+    h += '<button type="button" class="btn xs ghost" data-v3="del" data-id="' + esc(c.id) + '" aria-label="' + esc(c.name) + ' 품목 삭제">삭제</button>';
+    h += '</div></div></article>';
+    return h;
+  }
+
+  function addFormHtml() {
+    var opts = SITE_NAMES.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    var cOpts = CYCLES.map(function (m) { return '<option value="' + m + '"' + (m === 36 ? ' selected' : '') + '>' + m + '개월</option>'; }).join('');
+    var h = '<form class="card add-form" data-v3-form="cons" novalidate>';
+    h += '<div class="form-head"><h3>＋ 소모품 품목 추가</h3><button type="button" class="btn xs ghost" data-v3="add-toggle">닫기</button></div>';
+    h += '<div class="fgrid fgrid-4">';
+    h += '<label class="fld"><span>단지/현장 *</span><select name="site">' + opts + '</select></label>';
+    h += '<label class="fld span2"><span>품목명 *</span><input name="name" type="text" maxlength="60" placeholder="예: 600W SMPS #3 (LRS-600-24)"></label>';
+    h += '<label class="fld"><span>설치일 *</span><input name="installDate" type="date" value="' + todayStr() + '"></label>';
+    h += '<label class="fld"><span>권장 주기 *</span><select name="cycleMonths">' + cOpts + '</select></label>';
+    h += '<label class="fld"><span>예상 교체 단가 (원)</span><input name="unitPrice" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>';
+    h += '<label class="fld span2"><span>메모 (선택)</span><input name="memo" type="text" maxlength="120" placeholder="예: 옥탑 3호 판넬 SMPS 랙 #3"></label>';
+    h += '</div>';
+    h += '<div class="form-actions"><button type="submit" class="btn primary">품목 등록</button><span class="hint">※ 권장 주기는 설치일로부터 개월 수 — 등록 즉시 다음 교체 예정일과 D-day가 계산됩니다.</span></div>';
+    h += '</form>';
+    return h;
+  }
+
+  function sectionAHtml(cons, st) {
+    var h = '<section class="v3-sec" aria-labelledby="v3ConsTitle">';
+    h += '<div class="v3-head"><div><h2 id="v3ConsTitle">🔋 소모품 교체 주기 (D-day) <em>전체 ' + st.total + '품목 · ' + st.sites + '개 단지/현장 · 시연 데이터</em></h2>';
+    h += '<p>SMPS·SPD·비콘 배터리 등 수명이 있는 소모품의 다음 교체 예정일을 관리합니다. <b>기한 초과</b>는 빨강, <b>D-' + DUE_SOON_DAYS + ' 이내</b>는 노랑, 정상은 초록으로 표시됩니다.</p></div>';
+    h += '<button type="button" class="btn primary" data-v3="add-toggle" aria-expanded="' + (S3.addOpen ? 'true' : 'false') + '">' + (S3.addOpen ? '✕ 품목 추가 닫기' : '＋ 품목 추가') + '</button></div>';
+    if (S3.addOpen) h += addFormHtml();
+
+    h += '<div class="v3-sales"><span class="v3-sales-ico" aria-hidden="true">💰</span><div><b>교체 임박 품목 합계 = 예상 유지보수 추가 매출</b>';
+    h += '<div class="v3-sales-val">' + won(st.needAmt) + '<em>기한 초과 ' + st.over + '건 + 임박 ' + st.soon + '건 (D-' + DUE_SOON_DAYS + ' 이내) · 예상 교체 단가 합계 기준</em></div></div></div>';
+
+    /* 필터 : 단지/현장 select + 상태 chips */
+    var siteOpts = '<option value="all">🏢 전체 단지/현장 (' + st.total + ')</option>';
+    SITE_NAMES.forEach(function (n) {
+      var cnt = 0;
+      for (var i = 0; i < cons.length; i++) if (cons[i].site === n) cnt++;
+      siteOpts += '<option value="' + esc(n) + '"' + (S3.site === n ? ' selected' : '') + '>' + esc(n) + ' (' + cnt + ')</option>';
+    });
+    cons.forEach(function (c) { if (SITE_NAMES.indexOf(c.site) < 0) siteOpts += '<option value="' + esc(c.site) + '"' + (S3.site === c.site ? ' selected' : '') + '>' + esc(c.site) + '</option>'; });
+
+    var filtered = cons.filter(function (c) { return S3.site === 'all' || c.site === S3.site; });
+    var fcnt = { all: filtered.length, over: 0, soon: 0, ok: 0 };
+    filtered.forEach(function (c) { fcnt[consInfo(c).status]++; });
+
+    h += '<div class="v3-filters">';
+    h += '<select data-v3="site" aria-label="단지/현장 필터">' + siteOpts + '</select>';
+    h += '<div class="v3-status" role="group" aria-label="교체 상태 필터">';
+    var defs = [['all', '전체'], ['over', '기한 초과'], ['soon', '임박 D-' + DUE_SOON_DAYS], ['ok', '정상']];
+    defs.forEach(function (d) {
+      var on = S3.status === d[0];
+      h += '<button type="button" class="chip' + (on ? ' active' : '') + '" data-v3="status" data-val="' + d[0] + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + d[1] + ' <em>' + fcnt[d[0]] + '</em></button>';
+    });
+    h += '</div></div>';
+
+    var shown = filtered.filter(function (c) { return S3.status === 'all' || consInfo(c).status === S3.status; });
+    shown.sort(function (a, b) { return consInfo(a).dday - consInfo(b).dday; });
+
+    h += '<div class="v3-list" id="v3ConsList">';
+    if (!shown.length) h += '<div class="v3-empty">조건에 맞는 소모품 품목이 없습니다. 필터를 바꾸거나 ＋ 품목 추가로 등록하세요.</div>';
+    else h += shown.map(itemHtml).join('');
+    h += '</div>';
+    h += '<p class="foot-note">※ 소모품 품목·교체 이력은 이 브라우저의 <b>lightcare.hq.v2.consumables</b> 저장값에만 보관됩니다 — 100% 시연용 가상 데이터. 다음 교체 예정일 = 설치일 + 권장 주기(개월).</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ---------- 렌더 : Section B ---------- */
+  function inspHtml(r) {
+    var cnt = { good: 0, bad: 0, na: 0 };
+    var badIdx = [];
+    for (var i = 0; i < 8; i++) { cnt[r.items[i]]++; if (r.items[i] === 'bad') badIdx.push(i); }
+    var hasBad = badIdx.length > 0;
+    var h = '<article class="v3-insp' + (hasBad ? ' has-bad' : '') + '" data-insp-id="' + esc(r.id) + '">';
+    h += '<div class="v3-insp-top"><div class="v3-insp-site"><b>' + esc(r.siteName) + '</b>';
+    h += '<span class="tag info">' + esc(r.type) + '</span>';
+    h += '<span class="tag ok">합격 ' + cnt.good + '</span>';
+    h += '<span class="tag' + (cnt.bad ? ' bad' : '') + '">불량 ' + cnt.bad + '</span>';
+    h += '<span class="tag' + (cnt.na ? ' demo' : '') + '">해당없음 ' + cnt.na + '</span>';
+    h += r.source === 'crew' ? '<span class="tag ok">📱 기술자 앱 제출</span>' : (r.source === 'seed' ? '<span class="tag demo">시연 샘플</span>' : '<span class="tag">HQ 등록</span>');
+    h += r.ack ? '<span class="tag ok">✅ 확인 완료</span>' : '<span class="tag warn">⏳ 확인 대기</span>';
+    h += '</div><div class="v3-insp-when">📅 <b>' + esc(r.date) + ' (' + WD[parseD(r.date).getDay()] + ')' + (r.time ? ' ' + esc(r.time) : '') + '</b> · 점검자 <b>' + esc(r.inspector || '-') + '</b></div></div>';
+
+    h += '<ol class="v3-itable">';
+    for (var k = 0; k < 8; k++) {
+      var v = r.items[k];
+      var rl = v === 'good' ? '✓ 양호' : (v === 'bad' ? '✗ 불량' : '－ 해당없음');
+      h += '<li class="' + v + '"><span class="n">' + (k + 1) + '</span><span class="l">' + esc(INSP_ITEMS[k]) + '</span><span class="r">' + rl + '</span></li>';
+    }
+    h += '</ol>';
+
+    if (hasBad) {
+      h += '<div class="v3-insp-bad"><b>⚠ 불량 항목 ' + badIdx.length + '건 — 조치 필요</b><ul>';
+      for (var b = 0; b < badIdx.length; b++) h += '<li>' + (badIdx[b] + 1) + '. ' + esc(INSP_ITEMS[badIdx[b]]) + '</li>';
+      h += '</ul></div>';
+    }
+    if (r.memo) h += '<div class="v3-insp-memo"><span>📝 점검 메모</span>' + esc(r.memo) + '</div>';
+    if (r.photo) h += '<div class="v3-insp-photo"><img src="' + esc(r.photo) + '" alt="' + esc(r.siteName + ' 점검 사진') + '" loading="lazy"></div>';
+
+    h += '<div class="v3-insp-foot">';
+    h += '<span class="hint">' + (r.ack ? '확인 완료' + (r.ackAt ? ' · ' + esc(String(r.ackAt).replace('T', ' ').slice(0, 16)) : '') : (hasBad ? '불량 항목 조치 후 확인 완료로 표시하세요' : '이상 없음 — 확인 완료로 표시하세요')) + '</span>';
+    h += '<button type="button" class="btn sm ' + (r.ack ? 'ok saved' : 'primary') + '" data-v3="ack" data-id="' + esc(r.id) + '" aria-pressed="' + (r.ack ? 'true' : 'false') + '">' + (r.ack ? '✅ 확인 완료 (해제)' : '✓ 확인 완료로 표시') + '</button>';
+    h += '</div></article>';
+    return h;
+  }
+
+  function sectionBHtml(insp) {
+    var pending = insp.filter(function (r) { return !r.ack && badCount(r) > 0; });
+    var sorted = insp.slice().sort(function (a, b) {
+      return String(b.date + (b.time || '') + b.createdAt).localeCompare(String(a.date + (a.time || '') + a.createdAt));
+    });
+    var h = '<section class="v3-sec" aria-labelledby="v3InspTitle">';
+    h += '<div class="v3-head"><div><h2 id="v3InspTitle">🛡️ 안전·정기점검 체크리스트 (HQ 수신함) <em>총 ' + insp.length + '건 · 미확인 불량 ' + pending.length + '건</em></h2>';
+    h += '<p>👷 기술자 앱(crew)의 <b>🛡️ 안전·정기점검 체크리스트</b>에서 제출한 점검표가 이곳에 바로 표시됩니다. 불량 항목은 빨간색으로 강조되며, 조치 후 <b>확인 완료</b>로 표시하세요.</p></div></div>';
+
+    if (pending.length) {
+      var plist = pending.map(function (r) { return esc(r.siteName) + ' · ' + esc(r.date) + ' (' + esc(r.type) + ') 불량 ' + badCount(r) + '건'; }).join(' / ');
+      h += '<div class="v3-alert" role="alert"><b>🚨 미확인 불량 ' + pending.length + '건 — 본사 확인이 필요합니다</b><span>' + plist + '</span></div>';
+    }
+
+    h += '<div class="v3-insp-list" id="v3InspList">';
+    if (!sorted.length) h += '<div class="v3-empty">접수된 안전·정기점검 체크리스트가 없습니다. 👷 기술자 앱에서 점검표를 제출하면 여기에 바로 표시됩니다.</div>';
+    else h += sorted.map(inspHtml).join('');
+    h += '</div>';
+    h += '<p class="foot-note">※ 점검표는 같은 브라우저의 <b>lightcare.hq.v2.inspections</b> 저장값에만 보관됩니다 (100% 시연용 — 실제 이름은 마스킹, 사진은 자동 압축 썸네일). 실전 배포 시 중앙 DB(Supabase) 연동 예정.</p>';
+    h += '</section>';
+    return h;
+  }
+
+  function updateBadge(insp) {
+    var el = document.getElementById('maintTabBadge');
+    if (!el) return;
+    if (!insp) insp = getInsp();
+    var n = 0;
+    for (var i = 0; i < insp.length; i++) if (!insp[i].ack && badCount(insp[i]) > 0) n++;
+    el.hidden = n <= 0;
+    el.textContent = String(n);
+    el.setAttribute('aria-label', '미확인 불량 ' + n + '건');
+  }
+
+  /* ---------- 메인 렌더 ---------- */
+  function render() {
+    ensureSeed();
+    var host = document.getElementById('tabMaint');
+    if (!host) return;
+    var cons = getCons(), insp = getInsp();
+    var st = consStats(cons);
+
+    var kpis = '<div class="kpis" id="v3Kpis">';
+    kpis += '<div class="kpi k-blue"><span class="k-label">📦 전체 관리 품목</span><div class="k-val">' + num(st.total) + '<small>품목</small></div><span class="k-sub">' + st.sites + '개 단지/현장 · 단가 합계 ' + won(st.totalAmt) + '</span></div>';
+    kpis += '<div class="kpi k-amber"><span class="k-label">⏳ 교체 임박 (D-' + DUE_SOON_DAYS + ' 이내)</span><div class="k-val">' + num(st.soon) + '<small>건</small></div><span class="k-sub">단가 합계 ' + won(st.soonAmt) + '</span></div>';
+    kpis += '<div class="kpi k-red"><span class="k-label">🚨 기한 초과</span><div class="k-val">' + num(st.over) + '<small>건</small></div><span class="k-sub">단가 합계 ' + won(st.overAmt) + ' · 즉시 교체 권장</span></div>';
+    kpis += '<div class="kpi k-green"><span class="k-label">✅ 정상</span><div class="k-val">' + num(st.ok) + '<small>건</small></div><span class="k-sub">단가 합계 ' + won(st.okAmt) + '</span></div>';
+    kpis += '</div>';
+
+    host.innerHTML = kpis + sectionAHtml(cons, st) + sectionBHtml(insp);
+    updateBadge(insp);
+  }
+
+  /* ---------- 동작 ---------- */
+  function addConsFromForm(form) {
+    var name = String(form.elements.name.value || '').trim();
+    if (!name) { toast3('품목명을 입력하세요'); form.elements.name.focus(); return; }
+    var site = String(form.elements.site.value || SITE_NAMES[0]);
+    var installDate = String(form.elements.installDate.value || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(installDate)) { toast3('설치일을 올바르게 입력하세요 (YYYY-MM-DD)'); form.elements.installDate.focus(); return; }
+    var cycle = parseInt(form.elements.cycleMonths.value, 10);
+    if (!(cycle >= 1)) cycle = 36;
+    var price = Math.max(0, Math.round(Number(form.elements.unitPrice.value) || 0));
+    var memo = String(form.elements.memo.value || '').trim().slice(0, 120);
+    var list = getCons();
+    var rec = normCons({ id: uid3('cons-'), site: site, name: name.slice(0, 60), cycleMonths: cycle, installDate: installDate, unitPrice: price, memo: memo, history: [], source: 'hq', createdAt: new Date().toISOString() });
+    list.push(rec);
+    if (!saveCons(list)) return;
+    S3.addOpen = false;
+    render();
+    var inf = consInfo(rec);
+    toast3('🔋 소모품 품목 추가 — ' + rec.name + ' · 다음 교체 ' + inf.due + ' (' + ddayText(inf) + ')');
+  }
+
+  function replaceCons(id) {
+    var list = getCons(), it = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) it = list[i];
+    if (!it) return;
+    var t = todayStr();
+    var prevDue = addMonths(it.installDate, it.cycleMonths);
+    var nextDue = addMonths(t, it.cycleMonths);
+    var msg = '🔁 교체 완료 기록\n\n' + it.name + ' (' + it.site + ')\n· 이전 설치일 ' + it.installDate + ' → 오늘 ' + t + '\n· 다음 교체 예정일 ' + nextDue + ' (으)로 재계산됩니다.\n\n기록할까요?';
+    if (!window.confirm(msg)) return;
+    if (!Array.isArray(it.history)) it.history = [];
+    it.history.push({ date: t, prevInstall: it.installDate, prevDue: prevDue, nextDue: nextDue });
+    it.installDate = t;
+    if (!saveCons(list)) return;
+    render();
+    toast3('🔁 교체 완료 기록 — ' + it.name + ' · 다음 교체 예정일 ' + nextDue);
+  }
+
+  function delCons(id) {
+    var list = getCons(), it = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) it = list[i];
+    if (!it) return;
+    if (!window.confirm('이 소모품 품목을 삭제할까요?\n\n' + it.name + ' (' + it.site + ')')) return;
+    saveCons(list.filter(function (x) { return x.id !== id; }));
+    render();
+    toast3('소모품 품목을 삭제했습니다');
+  }
+
+  function toggleAck(id) {
+    var list = getInsp(), rec = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) rec = list[i];
+    if (!rec) return;
+    rec.ack = !rec.ack;
+    rec.ackAt = rec.ack ? new Date().toISOString() : '';
+    if (!jSet(K_INSP, list)) { toast3('저장 공간이 부족해 저장하지 못했습니다'); return; }
+    render();
+    toast3(rec.ack ? '✅ 확인 완료로 표시했습니다 — ' + rec.siteName : '확인 대기를 해제했습니다 — ' + rec.siteName);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-v3]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-v3');
+    if (act === 'add-toggle') { S3.addOpen = !S3.addOpen; render(); return; }
+    if (act === 'status') { S3.status = t.getAttribute('data-val') || 'all'; render(); return; }
+    if (act === 'replace') { replaceCons(t.getAttribute('data-id')); return; }
+    if (act === 'del') { delCons(t.getAttribute('data-id')); return; }
+    if (act === 'ack') { toggleAck(t.getAttribute('data-id')); return; }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-v3') === 'site') { S3.site = t.value || 'all'; render(); }
+  });
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (form && form.getAttribute && form.getAttribute('data-v3-form') === 'cons') { e.preventDefault(); addConsFromForm(form); }
+  });
+  window.addEventListener('storage', function (ev) {
+    if (!ev.key || ev.key.indexOf(K) !== 0) return;
+    var sec = document.getElementById('tabMaint');
+    if (sec && !sec.hidden) render();
+    else updateBadge();
+  });
+
+  ensureSeed();
+  render();
+  window.LC_V3 = { render: render };
 })();
 </script>
 </body>
