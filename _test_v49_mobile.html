@@ -14,15 +14,27 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function loadFrame(src) {
     return new Promise(function (res) {
-      f.addEventListener('load', function () { setTimeout(res, 1400); }, { once: true });
+      f.addEventListener('load', async function () {
+        setTimeout(res, 1400);
+      }, { once: true });
       f.src = src;
     });
+  }
+  async function waitForApp() {
+    for (var i = 0; i < 40; i++) {
+      var d = f.contentDocument;
+      if (d && d.getElementById('appNav') && d.querySelector('#appNav [data-view="seclight"]')) return d;
+      await wait(250);
+    }
+    throw new Error('appNav not ready');
   }
   var R = {};
   (async function () {
     try {
-      await loadFrame('_test_v49_frame.html?a=1');
-      var w = f.contentWindow, d = f.contentDocument;
+      await loadFrame('_test_v49_frame.html?a=' + Date.now());
+      var d = await waitForApp();
+      var w = f.contentWindow;
+      await wait(500);
       var tab = d.querySelector('#appNav [data-view="seclight"]');
       R.tabLabel = tab ? tab.textContent : null;
       tab.click();
