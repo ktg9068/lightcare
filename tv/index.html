@@ -20,14 +20,14 @@
     --amber: #FBBF24;
     --red: #FB7185;
     --violet: #B794F6;
-    --sky1: #02060f; --sky2: #06142b; --sky3: #0c2a4e; --sky4: #123c66;
-    --aura: rgba(56, 189, 248, .20);
+    --sky1: #02040a; --sky2: #040914; --sky3: #070e1c; --sky4: #0a1526;
+    --aura: rgba(56, 150, 220, .09);
     --glass-line: rgba(255, 255, 255, .10);
   }
   /* 대기질(KHAI) 등급에 따른 밤하늘 무드 */
-  .stage[data-air="mod"]  { --sky1: #040816; --sky2: #0b1630; --sky3: #182750; --sky4: #243766; --aura: rgba(129, 140, 248, .17); }
-  .stage[data-air="bad"]  { --sky1: #0d0a12; --sky2: #1e1622; --sky3: #33251f; --sky4: #4a3220; --aura: rgba(251, 191, 36, .16); }
-  .stage[data-air="vbad"] { --sky1: #120a0e; --sky2: #26161a; --sky3: #40241f; --sky4: #5a2f22; --aura: rgba(251, 113, 133, .15); }
+  .stage[data-air="mod"]  { --sky1: #02050c; --sky2: #040a18; --sky3: #081224; --sky4: #0d1c36; --aura: rgba(110, 125, 240, .08); }
+  .stage[data-air="bad"]  { --sky1: #07060a; --sky2: #0f0c12; --sky3: #19120f; --sky4: #241811; --aura: rgba(251, 191, 36, .07); }
+  .stage[data-air="vbad"] { --sky1: #0a0507; --sky2: #140b0d; --sky3: #20110f; --sky4: #2e1812; --aura: rgba(251, 113, 133, .07); }
 
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -173,13 +173,13 @@
 
   /* ============ SVG SCENE ============ */
   .scene svg text { font-family: inherit; }
-  .mull { stroke: rgba(150, 190, 255, .055); stroke-width: 1; fill: none; }
+  .mull { stroke: rgba(150, 190, 255, .026); stroke-width: 1; fill: none; }
   .win.tw { animation: winBreath 12s ease-in-out infinite; }
-  @keyframes winBreath { 0%, 100% { opacity: .95; } 50% { opacity: .55; } }
+  @keyframes winBreath { 0%, 100% { opacity: .5; } 50% { opacity: .24; } }
   .windows { transition: opacity 1s ease; }
-  .star { fill: #EAF4FF; animation: twinkle 5s ease-in-out infinite; }
+  .star { fill: #D8E8FF; animation: twinkle 5s ease-in-out infinite; }
   .star.big { fill: #ffffff; }
-  @keyframes twinkle { 0%, 100% { opacity: .25; } 50% { opacity: .95; } }
+  @keyframes twinkle { 0%, 100% { opacity: .1; } 50% { opacity: .55; } }
   .stars { transition: opacity 1.2s ease; }
   .stage[data-air="mod"] .stars { opacity: .72; }
   .stage[data-air="bad"] .stars { opacity: .22; }
@@ -191,39 +191,44 @@
   .mast { stroke: rgba(190, 210, 240, .55); stroke-width: 2; fill: none; }
   .beacon { fill: #ff6b6b; animation: beacon 2.6s ease-in-out infinite; }
   @keyframes beacon { 0%, 100% { opacity: .22; } 50% { opacity: 1; } }
-  .sil { fill: #081527; }
-  .backsil rect { fill: #0a1a2f; }
-  .bridge { stroke: #143a63; stroke-width: 3; fill: none; stroke-linecap: round; }
-  .far-dot { fill: #ffd9a0; }
-  .sea line, .ripples line, .refl { stroke: rgba(150, 215, 255, .22); stroke-width: 1.4; stroke-linecap: round; animation: shimmer 6s ease-in-out infinite; }
-  .refl { stroke: rgba(220, 240, 255, .4); stroke-width: 2; }
-  @keyframes shimmer { 0%, 100% { opacity: .15; } 50% { opacity: .65; } }
+  .sil { fill: #030811; }
+  .backsil rect { fill: #040913; }
+  .bridge { stroke: #0a1a2e; stroke-width: 3; fill: none; stroke-linecap: round; }
+  .far-dot { fill: #ffcf8f; }
+  .sea line, .ripples line, .refl { stroke: rgba(150, 215, 255, .15); stroke-width: 1.4; stroke-linecap: round; animation: shimmer 6s ease-in-out infinite; }
+  .refl { stroke: rgba(215, 240, 255, .45); stroke-width: 2; }
+  .wrefl { stroke-linecap: round; animation: shimmer 5s ease-in-out infinite; }
+  @keyframes shimmer { 0%, 100% { opacity: .12; } 50% { opacity: .55; } }
   .ripple { fill: none; stroke: rgba(150, 225, 255, .45); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ripple 6s ease-out infinite; }
   @keyframes ripple { 0% { transform: scale(.35); opacity: .7; } 100% { transform: scale(1.25); opacity: 0; } }
-  .jet path { fill: none; stroke: #c8ecff; stroke-width: 2.2; stroke-linecap: round; opacity: .75; animation: jet 3.2s ease-in-out infinite; }
+  .jet path { fill: none; stroke: #e8f8ff; stroke-width: 2.4; stroke-linecap: round; opacity: .82; animation: jet 3.2s ease-in-out infinite; }
   .jet:nth-child(odd) path { animation-delay: 1.1s; }
   @keyframes jet { 0%, 100% { opacity: .4; } 50% { opacity: .95; } }
-  .path { fill: none; stroke: #101e33; stroke-width: 22; stroke-linecap: round; }
+  .path { fill: none; stroke: #050b14; stroke-width: 22; stroke-linecap: round; }
   .hang { stroke: rgba(150, 200, 255, .30); stroke-width: 1.2; fill: none; }
   .runner { fill: #fff6da; filter: drop-shadow(0 0 8px #ffe2a0); }
 
-  /* LED tones + glow (currentColor drives all children) */
-  .tn-cyan  { color: #5FE0FF; }
-  .tn-gold  { color: #FFC76E; }
-  .tn-warm  { color: #FFA257; }
-  .tn-violet { color: #B794F6; }
-  .tn-white { color: #E8F3FF; }
+  /* LED tones + glow (currentColor drives all children) — 야간 사진 대비 강화: 블룸 + 백열 코어 */
+  .tn-cyan  { color: #6FE6FF; }
+  .tn-gold  { color: #FFD27A; }
+  .tn-warm  { color: #FFAE62; }
+  .tn-violet { color: #C2A2FF; }
+  .tn-white { color: #F2F8FF; }
   .tn-amber { color: #FBBF24; }
+  .tn-emerald { color: #7DF0B4; }
   .ledg { animation: ledBreath 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.32s); }
-  @keyframes ledBreath { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+  @keyframes ledBreath { 0%, 100% { opacity: .88; } 50% { opacity: 1; } }
   .led-far, .led-halo, .led { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-  .led-far { stroke-width: 18; opacity: .07; }
-  .led-halo { stroke-width: 8; opacity: .24; }
-  .led { stroke-width: 2.6; }
+  .led-far { stroke-width: 18; opacity: .5; }
+  .led-halo { stroke-width: 7.5; opacity: .58; }
+  .led { stroke-width: 3; }
+  .led-core { fill: none; stroke: #ffffff; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
   .lamp { fill: currentColor; stroke: none; }
-  .lamphalo { fill: currentColor; stroke: none; opacity: .22; }
+  .lampcore { fill: #ffffff; stroke: none; }
+  .lamphalo { fill: currentColor; stroke: none; opacity: .5; }
+  .boll-body { fill: #04080f; }
   .ledg.twinkle { animation: twk 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.53s); }
-  @keyframes twk { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes twk { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
 
   /* 조명 연출 모드 */
   .stage[data-mode="show"] .ledg { animation: none; }
@@ -232,9 +237,9 @@
     0% { color: #FFC56B; } 18% { color: #5FE0FF; } 36% { color: #B794F6; } 52% { color: #F5A6FF; }
     66% { color: #5FE0FF; } 84% { color: #FFC56B; } 100% { color: #FFC56B; }
   }
-  .stage[data-mode="show"] .visual { filter: saturate(1.1) brightness(1.05); }
-  .stage[data-mode="dim"] .visual { filter: brightness(.46) saturate(.85); }
-  .stage[data-mode="dim"] .windows { opacity: .55; }
+  .stage[data-mode="show"] .visual { filter: saturate(1.24) brightness(1.06); }
+  .stage[data-mode="dim"] .visual { filter: brightness(.34) saturate(.78); }
+  .stage[data-mode="dim"] .windows { opacity: .28; }
   .stage[data-mode="dim"] .ledg { animation-duration: 8s; }
 
   /* pins */
@@ -251,6 +256,22 @@
   .pin.warn .pin-label text { fill: #FDE68A; }
   .pin:hover .pin-label rect, .pin.active .pin-label rect { fill: rgba(8, 20, 38, .9); stroke: currentColor; }
   .pin:hover .pin-core, .pin.active .pin-core { transform: scale(1.3); }
+
+  /* ============ KIOSK LOCK MODE (?site=...&kiosk=1) ============ */
+  .stage[data-kiosk="1"] #sitePills,
+  .stage[data-kiosk="1"] .modes,
+  .stage[data-kiosk="1"] #tvCycle,
+  .stage[data-kiosk="1"] #tvKioskLink,
+  .stage[data-kiosk="1"] .hq-link,
+  .stage[data-kiosk="1"] #modeCard,
+  .stage[data-kiosk="1"] .ticker-brand { display: none !important; }
+  .stage[data-kiosk="1"] .kpi { grid-template-columns: 1.12fr 1.2fr 1.18fr 1fr; }
+  @media (max-width: 1000px) {
+    .stage[data-kiosk="1"] .kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .stage[data-kiosk="1"] .kpi { grid-template-columns: 1fr; }
+  }
 
   /* ============ RESPONSIVE (flow layout) ============ */
   @media (max-width: 1000px) {
@@ -285,7 +306,7 @@
 </style>
 </head>
 <body>
-<div class="stage" id="stage" data-mode="night" data-air="mod" data-lt="safe">
+<div class="stage" id="stage" data-mode="night" data-air="mod" data-lt="safe" data-kiosk="0">
   <div class="visual">
     <div class="scene" id="scene"></div>
     <div class="vignette" aria-hidden="true"></div>
@@ -325,8 +346,9 @@
         </div>
         <div class="tb-actions">
           <button type="button" class="pill" id="tvCycle" aria-pressed="false">🔁 자동 순환</button>
+          <button type="button" class="pill" id="tvKioskLink" title="이 단지의 로비 키오스크 고정 모드 링크 복사">🔗 키오스크 링크</button>
           <button type="button" class="pill" id="tvFull" aria-pressed="false">⛶ 전체화면</button>
-          <a class="pill" href="../hq/" title="본사 HQ 대시보드">← HQ</a>
+          <a class="pill hq-link" href="../hq/" title="본사 HQ 대시보드">← HQ</a>
         </div>
       </div>
     </header>
@@ -403,19 +425,19 @@
      ========================================================= */
   function glow(p, name, rgb) {
     return '<radialGradient id="' + p + '-glow-' + name + '" cx=".5" cy=".5" r=".5">'
-      + '<stop offset="0" stop-color="rgba(' + rgb + ',.62)"/><stop offset=".45" stop-color="rgba(' + rgb + ',.20)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></radialGradient>';
+      + '<stop offset="0" stop-color="rgba(' + rgb + ',.8)"/><stop offset=".42" stop-color="rgba(' + rgb + ',.28)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></radialGradient>';
   }
   function cone(p, name, rgb) {
     return '<linearGradient id="' + p + '-cone-' + name + '" x1="0" y1="1" x2="0" y2="0">'
-      + '<stop offset="0" stop-color="rgba(' + rgb + ',.55)"/><stop offset=".55" stop-color="rgba(' + rgb + ',.16)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></linearGradient>';
+      + '<stop offset="0" stop-color="rgba(' + rgb + ',.8)"/><stop offset=".5" stop-color="rgba(' + rgb + ',.26)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></linearGradient>';
   }
   function leaf(p, name, rgb) {
-    return '<radialGradient id="' + p + '-leaf-' + name + '" cx=".5" cy=".6" r=".5">'
-      + '<stop offset="0" stop-color="rgba(' + rgb + ',.55)"/><stop offset=".6" stop-color="rgba(' + rgb + ',.18)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></radialGradient>';
+    return '<radialGradient id="' + p + '-leaf-' + name + '" cx=".5" cy=".62" r=".52">'
+      + '<stop offset="0" stop-color="rgba(' + rgb + ',.78)"/><stop offset=".55" stop-color="rgba(' + rgb + ',.24)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></radialGradient>';
   }
   function wash(p, name, rgb) {
     return '<linearGradient id="' + p + '-wash-' + name + '" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0" stop-color="rgba(' + rgb + ',.34)"/><stop offset=".55" stop-color="rgba(' + rgb + ',.10)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></linearGradient>';
+      + '<stop offset="0" stop-color="rgba(' + rgb + ',.48)"/><stop offset=".55" stop-color="rgba(' + rgb + ',.15)"/><stop offset="1" stop-color="rgba(' + rgb + ',0)"/></linearGradient>';
   }
   function commonDefs(p) {
     return '<defs>'
@@ -423,13 +445,15 @@
       + '<stop offset="0" style="stop-color:var(--sky1)"/><stop offset=".48" style="stop-color:var(--sky2)"/><stop offset=".8" style="stop-color:var(--sky3)"/><stop offset="1" style="stop-color:var(--sky4)"/>'
       + '</linearGradient>'
       + '<radialGradient id="' + p + '-aura" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--aura)"/><stop offset="1" style="stop-color:var(--aura)" stop-opacity="0"/></radialGradient>'
-      + '<radialGradient id="' + p + '-moon" cx=".38" cy=".36" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9eefb"/><stop offset="1" stop-color="#aebbd6"/></radialGradient>'
-      + '<radialGradient id="' + p + '-moonhalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(190,220,255,.42)"/><stop offset=".45" stop-color="rgba(140,190,255,.10)"/><stop offset="1" stop-color="rgba(120,180,255,0)"/></radialGradient>'
+      + '<radialGradient id="' + p + '-moon" cx=".38" cy=".36" r=".72"><stop offset="0" stop-color="#eef4ff"/><stop offset=".55" stop-color="#c6d3ea"/><stop offset="1" stop-color="#7787a8"/></radialGradient>'
+      + '<radialGradient id="' + p + '-moonhalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgba(170,205,245,.26)"/><stop offset=".45" stop-color="rgba(130,180,245,.07)"/><stop offset="1" stop-color="rgba(120,180,255,0)"/></radialGradient>'
       + glow(p, 'warm', '255,186,102') + glow(p, 'gold', '255,200,110') + glow(p, 'cyan', '86,214,255')
       + glow(p, 'emerald', '74,222,150') + glow(p, 'white', '210,230,255') + glow(p, 'violet', '167,139,250')
       + cone(p, 'emerald', '120,240,180') + cone(p, 'warm', '255,210,150')
       + leaf(p, 'emerald', '110,240,170') + leaf(p, 'warm', '255,205,130')
       + wash(p, 'gold', '255,200,110') + wash(p, 'cyan', '90,215,255') + wash(p, 'warm', '255,180,110')
+      + '<filter id="' + p + '-bloom" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.2"/></filter>'
+      + '<filter id="' + p + '-bloom-wide" filterUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8"/></filter>'
       + '</defs>';
   }
 
@@ -461,15 +485,15 @@
     for (i = 0; i <= rows; i++) gd += 'M' + gx.toFixed(1) + ' ' + (gy + i * cellH).toFixed(1) + 'h' + (cols * cellW).toFixed(1);
     for (i = 0; i <= cols; i++) gd += 'M' + (gx + i * cellW).toFixed(1) + ' ' + gy.toFixed(1) + 'v' + (rows * cellH).toFixed(1);
     var out = '<path class="mull" d="' + gd + '"/>';
-    var pal = o.pal || ['#ffd58a', '#ffc774', '#ffe0a6', '#ffcf8a', '#ffd58a', '#ffc774', '#bfe4ff', '#9fe8dc'];
-    var prob = o.lit == null ? 0.42 : o.lit;
+    var pal = o.pal || ['#ffc87c', '#f2ac5f', '#ffd08c', '#e59a52', '#ffbe72', '#d98f4a'];
+    var prob = o.lit == null ? 0.13 : o.lit;
     var oxO = (cellW - ww) / 2, oyO = (cellH - wh) / 2;
     var wins = '', rr, cc;
     for (rr = 0; rr < rows; rr++) {
       for (cc = 0; cc < cols; cc++) {
         if (r() > prob) continue;
         var c = pal[Math.floor(r() * pal.length)];
-        var op = (0.55 + r() * 0.45).toFixed(2);
+        var op = (0.22 + r() * 0.3).toFixed(2);
         var tw = r() < 0.12;
         wins += '<rect class="win' + (tw ? ' tw' : '') + '" x="' + (gx + cc * cellW + oxO).toFixed(1) + '" y="' + (gy + rr * cellH + oyO).toFixed(1) + '" width="' + ww + '" height="' + wh + '" rx="1.6" fill="' + c + '" style="opacity:' + op + (tw ? ';animation-delay:' + (-r() * 12).toFixed(1) + 's' : '') + '"/>';
       }
@@ -477,48 +501,66 @@
     return out + '<g class="windows">' + wins + '</g>';
   }
 
-  /* LED 라인: 넓은 후광 + 중간 후광 + 선명한 선 (currentColor) */
+  /* LED 라인: 넓은 블룸(feGaussianBlur) + 중간 후광 + 선명한 선 + 백열 코어(white-hot) */
+  var curP = 'sd';
   function ledPath(d, tone, i) {
-    return '<g class="ledg" style="--i:' + i + '"><path class="led-far ' + tone + '" d="' + d + '"/><path class="led-halo ' + tone + '" d="' + d + '"/><path class="led ' + tone + '" d="' + d + '"/></g>';
+    var f = ' filter="url(#' + curP + '-bloom-wide)"';
+    return '<g class="ledg" style="--i:' + i + '">'
+      + '<path class="led-far ' + tone + '" d="' + d + '"' + f + '/>'
+      + '<path class="led-halo ' + tone + '" d="' + d + '"/>'
+      + '<path class="led ' + tone + '" d="' + d + '"/>'
+      + '<path class="led-core" d="' + d + '"/>'
+      + '</g>';
   }
   /* LED 점등(점선) */
   function ledDots(d, tone, i, gap, lw) {
     lw = lw || 5;
     var da = ' stroke-dasharray="0.1 ' + gap + '"';
-    return '<g class="ledg" style="--i:' + i + '"><path class="led-far ' + tone + '" d="' + d + '" style="stroke-width:' + (lw * 2.6).toFixed(1) + '"' + da + '/><path class="led ' + tone + '" d="' + d + '" style="stroke-width:' + lw.toFixed(1) + '"' + da + '/></g>';
+    var f = ' filter="url(#' + curP + '-bloom-wide)"';
+    return '<g class="ledg" style="--i:' + i + '">'
+      + '<path class="led-far ' + tone + '" d="' + d + '" style="stroke-width:' + (lw * 3.4).toFixed(1) + '"' + f + da + '/>'
+      + '<path class="led-halo ' + tone + '" d="' + d + '" style="stroke-width:' + (lw * 2).toFixed(1) + '"' + da + '/>'
+      + '<path class="led ' + tone + '" d="' + d + '" style="stroke-width:' + lw.toFixed(1) + '"' + da + '/>'
+      + '<path class="led-core" d="' + d + '" style="stroke-width:' + (lw * 0.46).toFixed(1) + '"' + da + '/>'
+      + '</g>';
   }
 
   function bollard(p, x, y, tone, i, sc) {
     sc = sc || 1;
     return '<g class="bollard">'
-      + '<ellipse cx="' + x.toFixed(1) + '" cy="' + (y + 1).toFixed(1) + '" rx="' + (26 * sc).toFixed(1) + '" ry="' + (8 * sc).toFixed(1) + '" fill="url(#' + p + '-glow-' + tone + ')"/>'
-      + '<rect x="' + (x - 2.4 * sc).toFixed(1) + '" y="' + (y - 15 * sc).toFixed(1) + '" width="' + (4.8 * sc).toFixed(1) + '" height="' + (15 * sc).toFixed(1) + '" rx="1" fill="#0a1322"/>'
-      + '<g class="ledg" style="--i:' + i + '"><circle class="lamphalo tn-' + tone + '" cx="' + x.toFixed(1) + '" cy="' + (y - 16 * sc).toFixed(1) + '" r="' + (8 * sc).toFixed(1) + '"/><circle class="lamp tn-' + tone + '" cx="' + x.toFixed(1) + '" cy="' + (y - 16 * sc).toFixed(1) + '" r="' + (3.4 * sc).toFixed(1) + '"/></g>'
+      + '<ellipse class="boll-pool" cx="' + x.toFixed(1) + '" cy="' + (y + 2).toFixed(1) + '" rx="' + (58 * sc).toFixed(1) + '" ry="' + (17 * sc).toFixed(1) + '" fill="url(#' + p + '-glow-' + tone + ')"/>'
+      + '<ellipse class="boll-pool" cx="' + x.toFixed(1) + '" cy="' + (y + 2).toFixed(1) + '" rx="' + (25 * sc).toFixed(1) + '" ry="' + (7.5 * sc).toFixed(1) + '" fill="url(#' + p + '-glow-' + tone + ')"/>'
+      + '<rect x="' + (x - 2.6 * sc).toFixed(1) + '" y="' + (y - 16 * sc).toFixed(1) + '" width="' + (5.2 * sc).toFixed(1) + '" height="' + (16 * sc).toFixed(1) + '" rx="1" class="boll-body"/>'
+      + '<g class="ledg" style="--i:' + i + '"><circle class="lamphalo tn-' + tone + '" cx="' + x.toFixed(1) + '" cy="' + (y - 17 * sc).toFixed(1) + '" r="' + (14 * sc).toFixed(1) + '"/><circle class="lamp tn-' + tone + '" cx="' + x.toFixed(1) + '" cy="' + (y - 17 * sc).toFixed(1) + '" r="' + (4.6 * sc).toFixed(1) + '"/><circle class="lampcore" cx="' + x.toFixed(1) + '" cy="' + (y - 17 * sc).toFixed(1) + '" r="' + (1.9 * sc).toFixed(1) + '"/></g>'
       + '</g>';
   }
 
   function tree(p, x, baseY, sc, kind) {
     kind = kind || 'emerald';
+    var tone = kind === 'warm' ? 'warm' : 'emerald';
     var trunkH = 42 * sc, cy = baseY - trunkH - 28 * sc;
     function n(v) { return Number(v).toFixed(1); }
+    var pts = n(x - 34 * sc) + ',' + n(baseY) + ' ' + n(x + 34 * sc) + ',' + n(baseY) + ' ' + n(x + 10 * sc) + ',' + n(cy - 12 * sc) + ' ' + n(x - 10 * sc) + ',' + n(cy - 12 * sc);
     var g = '<g class="tree">';
-    g += '<polygon points="' + n(x - 24 * sc) + ',' + n(baseY) + ' ' + n(x + 24 * sc) + ',' + n(baseY) + ' ' + n(x + 8 * sc) + ',' + n(cy - 8 * sc) + ' ' + n(x - 8 * sc) + ',' + n(cy - 8 * sc) + '" fill="url(#' + p + '-cone-' + kind + ')"/>';
-    g += '<ellipse cx="' + n(x) + '" cy="' + n(baseY + 2) + '" rx="' + n(30 * sc) + '" ry="' + n(8 * sc) + '" fill="url(#' + p + '-glow-' + kind + ')"/>';
-    g += '<path d="M' + n(x - 3 * sc) + ' ' + n(baseY) + ' L' + n(x - 1.8 * sc) + ' ' + n(cy + 14 * sc) + ' L' + n(x + 1.8 * sc) + ' ' + n(cy + 14 * sc) + ' L' + n(x + 3 * sc) + ' ' + n(baseY) + ' Z" fill="#08120f"/>';
-    g += '<circle cx="' + n(x) + '" cy="' + n(cy) + '" r="' + n(34 * sc) + '" fill="#0d2c22"/>';
-    g += '<circle cx="' + n(x - 24 * sc) + '" cy="' + n(cy + 12 * sc) + '" r="' + n(22 * sc) + '" fill="#0b261e"/>';
-    g += '<circle cx="' + n(x + 23 * sc) + '" cy="' + n(cy + 10 * sc) + '" r="' + n(24 * sc) + '" fill="#0f3328"/>';
-    g += '<circle cx="' + n(x) + '" cy="' + n(cy - 14 * sc) + '" r="' + n(22 * sc) + '" fill="#123a2c"/>';
-    g += '<circle cx="' + n(x - 4 * sc) + '" cy="' + n(cy + 12 * sc) + '" r="' + n(26 * sc) + '" fill="url(#' + p + '-leaf-' + kind + ')"/>';
+    g += '<polygon points="' + pts + '" fill="url(#' + p + '-cone-' + kind + ')" filter="url(#' + curP + '-bloom-wide)" opacity=".85"/>';
+    g += '<polygon points="' + pts + '" fill="url(#' + p + '-cone-' + kind + ')" opacity=".55"/>';
+    g += '<ellipse cx="' + n(x) + '" cy="' + n(baseY + 2) + '" rx="' + n(46 * sc) + '" ry="' + n(12 * sc) + '" fill="url(#' + p + '-glow-' + kind + ')"/>';
+    g += '<path d="M' + n(x - 3 * sc) + ' ' + n(baseY) + ' L' + n(x - 1.8 * sc) + ' ' + n(cy + 14 * sc) + ' L' + n(x + 1.8 * sc) + ' ' + n(cy + 14 * sc) + ' L' + n(x + 3 * sc) + ' ' + n(baseY) + ' Z" fill="#030a07"/>';
+    g += '<circle cx="' + n(x) + '" cy="' + n(cy) + '" r="' + n(34 * sc) + '" fill="#06130e"/>';
+    g += '<circle cx="' + n(x - 24 * sc) + '" cy="' + n(cy + 12 * sc) + '" r="' + n(22 * sc) + '" fill="#050f0b"/>';
+    g += '<circle cx="' + n(x + 23 * sc) + '" cy="' + n(cy + 10 * sc) + '" r="' + n(24 * sc) + '" fill="#071710"/>';
+    g += '<circle cx="' + n(x) + '" cy="' + n(cy - 14 * sc) + '" r="' + n(22 * sc) + '" fill="#081b13"/>';
+    g += '<circle cx="' + n(x - 4 * sc) + '" cy="' + n(cy + 12 * sc) + '" r="' + n(27 * sc) + '" fill="url(#' + p + '-leaf-' + kind + ')" filter="url(#' + curP + '-bloom)"/>';
+    g += '<g class="ledg" style="--i:' + Math.round(x + baseY) + '"><circle class="lamphalo tn-' + tone + '" cx="' + n(x) + '" cy="' + n(baseY - 1) + '" r="' + n(10 * sc) + '"/><circle class="lamp tn-' + tone + '" cx="' + n(x) + '" cy="' + n(baseY - 1) + '" r="' + n(3.2 * sc) + '"/><circle class="lampcore" cx="' + n(x) + '" cy="' + n(baseY - 1) + '" r="' + n(1.4 * sc) + '"/></g>';
     g += '</g>';
     return g;
   }
 
   function farTree(x, y, r) {
     return '<g class="far-tree">'
-      + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#0b2233"/>'
-      + '<circle cx="' + (x - r * 0.6).toFixed(1) + '" cy="' + (y + r * 0.25).toFixed(1) + '" r="' + (r * 0.7).toFixed(1) + '" fill="#0a1f2e"/>'
-      + '<circle cx="' + (x + r * 0.6).toFixed(1) + '" cy="' + (y + r * 0.2).toFixed(1) + '" r="' + (r * 0.75).toFixed(1) + '" fill="#0c2536"/>'
+      + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(1) + '" fill="#04101a"/>'
+      + '<circle cx="' + (x - r * 0.6).toFixed(1) + '" cy="' + (y + r * 0.25).toFixed(1) + '" r="' + (r * 0.7).toFixed(1) + '" fill="#030c14"/>'
+      + '<circle cx="' + (x + r * 0.6).toFixed(1) + '" cy="' + (y + r * 0.2).toFixed(1) + '" r="' + (r * 0.75).toFixed(1) + '" fill="#05121c"/>'
       + '</g>';
   }
 
@@ -576,9 +618,9 @@
     var x = t.x, w = t.w, top = t.top, cx = x + w / 2, g = '';
     var tone = t.tone, cham = 30, name = tone.slice(3);
     g += '<g class="tower">';
-    g += '<rect x="' + (x - 10) + '" y="' + (base - 4) + '" width="' + (w + 20) + '" height="10" rx="2" fill="#0a1626"/>';
+    g += '<rect x="' + (x - 10) + '" y="' + (base - 4) + '" width="' + (w + 20) + '" height="10" rx="2" fill="#040a13"/>';
     g += '<path d="M' + x + ' ' + base + ' L' + x + ' ' + (top + cham) + ' L' + (x + cham) + ' ' + top + ' L' + (x + w - cham) + ' ' + top + ' L' + (x + w) + ' ' + (top + cham) + ' L' + (x + w) + ' ' + base + ' Z" fill="url(#' + p + '-facade)"/>';
-    g += '<path d="M' + (x + w * 0.52).toFixed(0) + ' ' + base + ' L' + (x + w) + ' ' + base + ' L' + (x + w) + ' ' + (top + cham) + ' L' + (x + w - cham) + ' ' + top + ' L' + (x + w * 0.74).toFixed(0) + ' ' + top + ' Z" fill="url(#' + p + '-sheen)" opacity=".55"/>';
+    g += '<path d="M' + (x + w * 0.52).toFixed(0) + ' ' + base + ' L' + (x + w) + ' ' + base + ' L' + (x + w) + ' ' + (top + cham) + ' L' + (x + w - cham) + ' ' + top + ' L' + (x + w * 0.74).toFixed(0) + ' ' + top + ' Z" fill="url(#' + p + '-sheen)" opacity=".4"/>';
     g += windows(t.seed, x + 7, top + 48, w - 14, base - (top + 48) - 14, { cellW: 15, cellH: 18, ww: 8.5, wh: 10, lit: t.lit });
     g += '<path class="fin" d="M' + (x + 3) + ' ' + base + ' V' + (top + cham + 2) + ' M' + (x + w - 3) + ' ' + base + ' V' + (top + cham + 2) + '"/>';
     // 옥탑 아래 워시(상향 조명)
@@ -587,7 +629,7 @@
     var ci = idx * 3;
     g += ledPath('M' + (x + 5) + ' ' + (top + cham + 1) + ' L' + (x + cham + 2) + ' ' + (top + 4) + ' L' + (x + w - cham - 2) + ' ' + (top + 4) + ' L' + (x + w - 5) + ' ' + (top + cham + 1), tone, ci);
     g += ledDots('M' + (x + 9) + ' ' + (top + cham + 14) + ' H' + (x + w - 9), tone, ci + 1, 20, 3);
-    g += ledPath('M' + (x + 5) + ' ' + (top + cham + 8) + ' V' + (top + cham + 98) + ' M' + (x + w - 5) + ' ' + (top + cham + 8) + ' V' + (top + cham + 98), tone, ci + 2);
+    g += ledPath('M' + (x + 5) + ' ' + (top + cham + 8) + ' V' + (base - 26) + ' M' + (x + w - 5) + ' ' + (top + cham + 8) + ' V' + (base - 26), tone, ci + 2);
     if (t.tall) {
       g += '<path class="mast" d="M' + cx + ' ' + top + ' V' + (top - 18) + '"/>';
       g += '<circle class="beacon" cx="' + cx + '" cy="' + (top - 19) + '" r="3.2"/>';
@@ -601,13 +643,14 @@
 
   function sceneSongdo() {
     var p = 'sd', S = '', i, k;
+    curP = p;
     var defs = commonDefs(p) + '<defs>'
-      + '<linearGradient id="sd-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4a78"/><stop offset=".35" stop-color="#0e2d52"/><stop offset="1" stop-color="#061426"/></linearGradient>'
-      + '<linearGradient id="sd-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13294e"/><stop offset=".6" stop-color="#0a1a34"/><stop offset="1" stop-color="#060f20"/></linearGradient>'
-      + '<linearGradient id="sd-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(140,190,255,0)"/><stop offset=".5" stop-color="rgba(140,190,255,.14)"/><stop offset="1" stop-color="rgba(140,190,255,.02)"/></linearGradient>'
-      + '<linearGradient id="sd-plaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1d34"/><stop offset=".5" stop-color="#081524"/><stop offset="1" stop-color="#04090f"/></linearGradient>'
-      + '<linearGradient id="sd-plazaglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(70,160,230,.26)"/><stop offset="1" stop-color="rgba(70,160,230,0)"/></linearGradient>'
-      + '<radialGradient id="sd-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2aa6e0"/><stop offset=".55" stop-color="#125d94"/><stop offset="1" stop-color="#0a2c4e"/></radialGradient>'
+      + '<linearGradient id="sd-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071424"/><stop offset=".35" stop-color="#040b16"/><stop offset="1" stop-color="#02050a"/></linearGradient>'
+      + '<linearGradient id="sd-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1729"/><stop offset=".6" stop-color="#060d18"/><stop offset="1" stop-color="#03060c"/></linearGradient>'
+      + '<linearGradient id="sd-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(140,190,255,0)"/><stop offset=".5" stop-color="rgba(140,190,255,.08)"/><stop offset="1" stop-color="rgba(140,190,255,.01)"/></linearGradient>'
+      + '<linearGradient id="sd-plaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b13"/><stop offset=".5" stop-color="#03070c"/><stop offset="1" stop-color="#020407"/></linearGradient>'
+      + '<linearGradient id="sd-plazaglow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(70,160,230,.12)"/><stop offset="1" stop-color="rgba(70,160,230,0)"/></linearGradient>'
+      + '<radialGradient id="sd-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3fc4ff"/><stop offset=".5" stop-color="#1467a2"/><stop offset="1" stop-color="#061d36"/></radialGradient>'
       + '</defs>';
 
     S += '<rect width="1600" height="900" fill="url(#sd-sky)"/>';
@@ -644,18 +687,18 @@
     // ---- 5개동 타워
     var base = 612;
     var towers = [
-      { x: 140, w: 170, top: 300, seed: 1011, tone: 'tn-gold', lit: .40 },
-      { x: 370, w: 190, top: 200, seed: 1022, tone: 'tn-cyan', lit: .46 },
-      { x: 625, w: 205, top: 250, seed: 1033, tone: 'tn-gold', lit: .44 },
-      { x: 895, w: 185, top: 186, seed: 1044, tone: 'tn-cyan', lit: .48, tall: true },
-      { x: 1150, w: 190, top: 282, seed: 1055, tone: 'tn-gold', lit: .42 }
+      { x: 140, w: 170, top: 300, seed: 1011, tone: 'tn-gold', lit: .12 },
+      { x: 370, w: 190, top: 200, seed: 1022, tone: 'tn-cyan', lit: .15 },
+      { x: 625, w: 205, top: 250, seed: 1033, tone: 'tn-gold', lit: .13 },
+      { x: 895, w: 185, top: 186, seed: 1044, tone: 'tn-cyan', lit: .16, tall: true },
+      { x: 1150, w: 190, top: 282, seed: 1055, tone: 'tn-gold', lit: .12 }
     ];
     for (i = 0; i < towers.length; i++) S += songdoTower(p, towers[i], i, base);
 
     // ---- 광장
     S += '<rect x="0" y="612" width="1600" height="288" fill="url(#sd-plaza)"/>';
     S += '<rect x="0" y="612" width="1600" height="40" fill="url(#sd-plazaglow)"/>';
-    S += '<path d="M0 612 H1600" stroke="rgba(120,200,255,.28)" stroke-width="1.4"/>';
+    S += '<path d="M0 612 H1600" stroke="rgba(120,200,255,.14)" stroke-width="1.4"/>';
 
     // 수목 (좌우 끝)
     S += tree(p, 78, 642, 1.0, 'emerald');
@@ -685,7 +728,7 @@
     for (k = 0; k < jets.length; k++) {
       var dx = jets[k][0], hh = jets[k][1], jy = 654;
       var dJet = dx === 0 ? ('M780 ' + jy + ' V' + (jy - hh)) : ('M780 ' + jy + ' Q ' + (780 + dx * 0.52) + ' ' + (jy - hh * 1.42) + ' ' + (780 + dx) + ' ' + jy);
-      S += '<g class="jet"><path d="' + dJet + '"/></g>';
+      S += '<g class="jet"><path d="' + dJet + '" filter="url(#' + p + '-bloom)"/></g>';
     }
     S += '<circle class="lamp tn-cyan" cx="780" cy="656" r="3.6"/>';
 
@@ -708,17 +751,17 @@
     var ci = idx * 3;
     g += '<g class="tower">';
     g += '<rect x="' + x + '" y="' + (top + 16) + '" width="' + w + '" height="' + (base - top - 16) + '" fill="url(#' + p + '-facade)"/>';
-    g += '<rect x="' + (x + 12) + '" y="' + (top + 18) + '" width="' + (w - 24) + '" height="126" fill="url(#' + p + '-wash-warm)"/>';
-    g += windows(t.seed, x + 16, top + 40, w - 32, base - (top + 40) - 16, { cellW: 19, cellH: 24, ww: 11, wh: 14, lit: .44, pal: ['#ffd48a', '#ffc470', '#ffe2ab', '#f7b96a'] });
+    g += '<rect x="' + (x + 12) + '" y="' + (top + 18) + '" width="' + (w - 24) + '" height="150" fill="url(#' + p + '-wash-warm)"/>';
+    g += windows(t.seed, x + 16, top + 40, w - 32, base - (top + 40) - 16, { cellW: 19, cellH: 24, ww: 11, wh: 14, lit: .13, pal: ['#ffc87c', '#f2ac5f', '#ffd08c', '#e59a52'] });
     // 코너 필라스터
-    g += '<rect x="' + x + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#232230"/>';
-    g += '<rect x="' + (x + w - 14) + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#232230"/>';
-    g += '<rect x="' + (x + 13) + '" y="' + (top + 16) + '" width="3" height="' + (base - top - 16) + '" fill="rgba(255,205,140,.18)"/>';
-    g += '<rect x="' + (x + w - 16) + '" y="' + (top + 16) + '" width="3" height="' + (base - top - 16) + '" fill="rgba(255,205,140,.12)"/>';
+    g += '<rect x="' + x + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#12111a"/>';
+    g += '<rect x="' + (x + w - 14) + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#12111a"/>';
+    g += '<rect x="' + (x + 13) + '" y="' + (top + 16) + '" width="3" height="' + (base - top - 16) + '" fill="rgba(255,205,140,.34)"/>';
+    g += '<rect x="' + (x + w - 16) + '" y="' + (top + 16) + '" width="3" height="' + (base - top - 16) + '" fill="rgba(255,205,140,.2)"/>';
     // 코니스 + 페디먼트
-    g += '<rect x="' + (x - 10) + '" y="' + top + '" width="' + (w + 20) + '" height="18" rx="2" fill="#2a2733"/>';
-    g += '<rect x="' + (x - 10) + '" y="' + (top + 15) + '" width="' + (w + 20) + '" height="3" fill="rgba(0,0,0,.4)"/>';
-    g += '<path d="M' + (cx - 58) + ' ' + top + ' L' + cx + ' ' + (top - 30) + ' L' + (cx + 58) + ' ' + top + ' Z" fill="#242230"/>';
+    g += '<rect x="' + (x - 10) + '" y="' + top + '" width="' + (w + 20) + '" height="18" rx="2" fill="#161520"/>';
+    g += '<rect x="' + (x - 10) + '" y="' + (top + 15) + '" width="' + (w + 20) + '" height="3" fill="rgba(0,0,0,.45)"/>';
+    g += '<path d="M' + (cx - 58) + ' ' + top + ' L' + cx + ' ' + (top - 30) + ' L' + (cx + 58) + ' ' + top + ' Z" fill="#14131c"/>';
     // 앰버/골드 코니스 LED
     g += ledPath('M' + (x - 8) + ' ' + (top - 1) + ' H' + (x + w + 8), 'tn-warm', ci);
     g += ledPath('M' + (cx - 56) + ' ' + (top - 2) + ' L' + cx + ' ' + (top - 29) + ' L' + (cx + 56) + ' ' + (top - 2), 'tn-gold', ci + 1);
@@ -731,11 +774,12 @@
 
   function sceneCheonghak() {
     var p = 'ch', S = '', i;
+    curP = p;
     var defs = commonDefs(p) + '<defs>'
-      + '<linearGradient id="ch-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1c28"/><stop offset=".5" stop-color="#131520"/><stop offset="1" stop-color="#0a0c14"/></linearGradient>'
-      + '<linearGradient id="ch-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a26"/><stop offset="1" stop-color="#04080e"/></linearGradient>'
-      + '<radialGradient id="ch-arch" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#ffe4a6"/><stop offset=".5" stop-color="#e5a34a"/><stop offset="1" stop-color="#7a4a1e"/></radialGradient>'
-      + '<linearGradient id="ch-walkway" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2233"/><stop offset="1" stop-color="#0b1018"/></linearGradient>'
+      + '<linearGradient id="ch-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#100e17"/><stop offset=".5" stop-color="#08070e"/><stop offset="1" stop-color="#040408"/></linearGradient>'
+      + '<linearGradient id="ch-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a11"/><stop offset="1" stop-color="#020407"/></linearGradient>'
+      + '<radialGradient id="ch-arch" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="#fff1c8"/><stop offset=".5" stop-color="#f0ac4f"/><stop offset="1" stop-color="#8a541f"/></radialGradient>'
+      + '<linearGradient id="ch-walkway" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1520"/><stop offset=".45" stop-color="#0a0910"/><stop offset="1" stop-color="#030509"/></linearGradient>'
       + '</defs>';
 
     S += '<rect width="1600" height="900" fill="url(#ch-sky)"/>';
@@ -778,21 +822,22 @@
 
     // ---- 정문 아치 게이트하우스
     S += '<g class="gate" transform="translate(0,-46)">';
-    S += '<ellipse cx="800" cy="642" rx="190" ry="84" fill="url(#ch-glow-warm)" opacity=".9"/>';
+    S += '<ellipse cx="800" cy="642" rx="210" ry="92" fill="url(#ch-glow-warm)" opacity=".95"/>';
     S += '<path d="M700 700 L900 700 L1010 950 L590 950 Z" fill="url(#ch-walkway)"/>';
+    S += '<path d="M706 700 V646 Q 800 574 894 646 V700 Z" fill="url(#ch-arch)" filter="url(#ch-bloom-wide)" opacity=".75"/>';
     S += '<path d="M706 700 V646 Q 800 574 894 646 V700 Z" fill="url(#ch-arch)"/>';
-    S += '<path d="M706 700 V646 Q 800 574 894 646 V700" fill="none" stroke="#332f3d" stroke-width="9"/>';
-    S += '<rect x="642" y="600" width="64" height="100" rx="2" fill="#242230"/>';
-    S += '<rect x="894" y="600" width="64" height="100" rx="2" fill="#242230"/>';
-    S += '<rect x="642" y="600" width="6" height="100" fill="rgba(255,210,150,.22)"/>';
-    S += '<rect x="894" y="600" width="6" height="100" fill="rgba(255,210,150,.22)"/>';
-    S += '<path d="M600 600 L1000 600 L984 574 L616 574 Z" fill="#2b2836"/>';
-    S += '<path d="M742 574 L800 540 L858 574 Z" fill="#242230"/>';
+    S += '<path d="M706 700 V646 Q 800 574 894 646 V700" fill="none" stroke="#221f2b" stroke-width="9"/>';
+    S += '<rect x="642" y="600" width="64" height="100" rx="2" fill="#14131c"/>';
+    S += '<rect x="894" y="600" width="64" height="100" rx="2" fill="#14131c"/>';
+    S += '<rect x="642" y="600" width="6" height="100" fill="rgba(255,210,150,.38)"/>';
+    S += '<rect x="894" y="600" width="6" height="100" fill="rgba(255,210,150,.38)"/>';
+    S += '<path d="M600 600 L1000 600 L984 574 L616 574 Z" fill="#191722"/>';
+    S += '<path d="M742 574 L800 540 L858 574 Z" fill="#14131c"/>';
     S += ledPath('M614 573 H986', 'tn-warm', 42);
     S += ledPath('M744 572 L800 541 L856 572', 'tn-gold', 43);
     S += '<g class="ledg" style="--i:44">'
-      + '<circle class="lamphalo tn-warm" cx="674" cy="642" r="16"/><circle class="lamp tn-warm" cx="674" cy="642" r="5"/>'
-      + '<circle class="lamphalo tn-warm" cx="926" cy="642" r="16"/><circle class="lamp tn-warm" cx="926" cy="642" r="5"/>'
+      + '<circle class="lamphalo tn-warm" cx="674" cy="642" r="22"/><circle class="lamp tn-warm" cx="674" cy="642" r="5.6"/><circle class="lampcore" cx="674" cy="642" r="2.4"/>'
+      + '<circle class="lamphalo tn-warm" cx="926" cy="642" r="22"/><circle class="lamp tn-warm" cx="926" cy="642" r="5.6"/><circle class="lampcore" cx="926" cy="642" r="2.4"/>'
       + '</g>';
     S += '</g>';
 
@@ -812,9 +857,11 @@
      ========================================================= */
   function sceneHwaseong() {
     var p = 'hs', S = '', i, k;
+    curP = p;
     var defs = commonDefs(p) + '<defs>'
-      + '<linearGradient id="hs-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4a72"/><stop offset=".18" stop-color="#0f3050"/><stop offset="1" stop-color="#051322"/></linearGradient>'
-      + '<linearGradient id="hs-prom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17283f"/><stop offset=".45" stop-color="#0d1929"/><stop offset="1" stop-color="#050a12"/></linearGradient>'
+      + '<linearGradient id="hs-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071523"/><stop offset=".16" stop-color="#040c16"/><stop offset=".55" stop-color="#02060c"/><stop offset="1" stop-color="#010306"/></linearGradient>'
+      + '<linearGradient id="hs-prom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080e17"/><stop offset=".45" stop-color="#04080e"/><stop offset="1" stop-color="#020407"/></linearGradient>'
+      + '<linearGradient id="hs-streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fdff" stop-opacity=".95"/><stop offset=".35" stop-color="#7FE8FF" stop-opacity=".6"/><stop offset="1" stop-color="#4FD6FF" stop-opacity="0"/></linearGradient>'
       + '</defs>';
 
     S += '<rect width="1600" height="900" fill="url(#hs-sky)"/>';
@@ -825,16 +872,16 @@
     S += '<path class="sil" d="M0 404 L0 372 Q 150 352 320 370 T 680 362 T 1040 374 T 1380 358 T 1600 372 L1600 404 Z" opacity=".9"/>';
     // 호수
     S += '<rect x="0" y="400" width="1600" height="500" fill="url(#hs-water)"/>';
-    S += '<ellipse cx="800" cy="406" rx="760" ry="16" fill="url(#hs-glow-cyan)" opacity=".5"/>';
+    S += '<ellipse cx="800" cy="404" rx="760" ry="12" fill="url(#hs-glow-cyan)" opacity=".3"/>';
 
     // ---- 건너편 수변 수목 + 업라이트
-    S += '<rect x="0" y="390" width="1600" height="14" fill="#081a28"/>';
+    S += '<rect x="0" y="390" width="1600" height="14" fill="#03080f"/>';
     var rf = rng(313);
     var far = '<g class="fartrees">', fx, fr;
     for (i = 0; i < 30; i++) {
       fx = 12 + i * 54 + (rf() * 22 - 11); fr = 14 + rf() * 18;
       far += farTree(fx, 392 - fr * 0.55, fr);
-      if (rf() < 0.55) far += '<ellipse cx="' + fx.toFixed(0) + '" cy="398" rx="' + (fr * 0.9).toFixed(0) + '" ry="3.5" fill="url(#' + p + '-glow-emerald)" opacity=".55"/>';
+      if (rf() < 0.55) far += '<ellipse cx="' + fx.toFixed(0) + '" cy="400" rx="' + (fr * 1.15).toFixed(0) + '" ry="4.5" fill="url(#' + p + '-glow-emerald)" opacity=".95"/>';
     }
     far += '</g>';
     S += far;
@@ -852,13 +899,13 @@
     }
     S += '</g>';
     // 달빛 반사
-    S += '<ellipse cx="1268" cy="470" rx="46" ry="74" fill="url(#hs-glow-white)" opacity=".4"/>';
+    S += '<ellipse cx="1268" cy="470" rx="42" ry="66" fill="url(#hs-glow-white)" opacity=".22"/>';
     for (i = 0; i < 5; i++) S += '<line class="refl" x1="' + (1228 + i * 16) + '" y1="' + (428 + i * 16) + '" x2="' + (1308 - i * 16) + '" y2="' + (428 + i * 16) + '" style="animation-duration:' + (4 + i) + 's;animation-delay:' + (-i) + 's"/>';
 
     // ---- 작은 섬
-    S += '<ellipse cx="360" cy="520" rx="92" ry="16" fill="#0a1c2c"/>';
-    S += '<ellipse cx="360" cy="521" rx="92" ry="16" fill="none" stroke="rgba(140,210,255,.18)" stroke-width="1.2"/>';
-    S += '<ellipse cx="372" cy="520" rx="66" ry="14" fill="url(#' + p + '-glow-emerald)" opacity=".5"/>';
+    S += '<ellipse cx="360" cy="520" rx="92" ry="16" fill="#040c14"/>';
+    S += '<ellipse cx="360" cy="521" rx="92" ry="16" fill="none" stroke="rgba(140,210,255,.12)" stroke-width="1.2"/>';
+    S += '<ellipse cx="372" cy="520" rx="74" ry="15" fill="url(#' + p + '-glow-emerald)" opacity=".85"/>';
     S += farTree(322, 500, 24) + farTree(372, 494, 30) + farTree(408, 506, 18);
 
     // ---- 산책로 곡선
@@ -875,17 +922,24 @@
     var hang = '';
     for (k = 1; k < 16; k += 3) hang += 'M' + arch[k][0].toFixed(0) + ' ' + arch[k][1].toFixed(0) + ' L' + deck[k][0].toFixed(0) + ' ' + deck[k][1].toFixed(0) + ' ';
     S += '<g class="bridge-g">';
-    S += '<path d="' + linePath(deck) + '" fill="none" stroke="rgba(80,190,255,.10)" stroke-width="34" stroke-linecap="round"/>';
-    // 수면 반사
-    for (i = 0; i < 7; i++) S += '<line class="refl" x1="' + (720 + i * 44) + '" y1="548" x2="' + (720 + i * 44) + '" y2="' + (576 + (i % 3) * 6) + '" style="animation-duration:' + (4 + i * 0.4).toFixed(1) + 's;animation-delay:' + (-i).toFixed(1) + 's"/>';
+    S += '<path d="' + linePath(deck) + '" fill="none" stroke="rgba(80,190,255,.12)" stroke-width="34" stroke-linecap="round"/>';
     S += '<path class="hang" d="' + hang + '"/>';
-    S += '<path d="' + linePath(deck) + '" fill="none" stroke="#16283f" stroke-width="13" stroke-linecap="round"/>';
+    S += '<path d="' + linePath(deck) + '" fill="none" stroke="#0a1522" stroke-width="13" stroke-linecap="round"/>';
     var rail = deck.map(function (q) { return [q[0], q[1] - 10]; });
-    S += '<path d="' + linePath(rail) + '" fill="none" stroke="rgba(170,215,255,.38)" stroke-width="1.6"/>';
+    S += '<path d="' + linePath(rail) + '" fill="none" stroke="rgba(170,215,255,.5)" stroke-width="1.6"/>';
     var dl = deck.map(function (q) { return [q[0], q[1] - 6]; });
     S += ledPath(linePath(dl), 'tn-cyan', 10);
     S += ledPath(linePath(arch), 'tn-cyan', 11);
+    S += ledDots(linePath(arch.map(function (q) { return [q[0], q[1] + 7]; })), 'tn-white', 12, 15, 2.2);
     S += '</g>';
+    // 수면 반사 — 보행교 LED가 검은 물 위로 세로로 번짐
+    var wr = rng(949);
+    for (i = 0; i < 16; i++) {
+      var wxs = 626 + i * 23 + (i % 3) * 4;
+      var wys = 452 + (i % 4) * 9 + wr() * 8;
+      var wlen = 46 + wr() * 78;
+      S += '<line class="wrefl" x1="' + wxs.toFixed(0) + '" y1="' + wys.toFixed(0) + '" x2="' + wxs.toFixed(0) + '" y2="' + (wys + wlen).toFixed(0) + '" stroke="url(#hs-streak)" stroke-width="' + (i % 3 === 0 ? 3.2 : 2).toFixed(1) + '" style="animation-duration:' + (3.6 + (i % 4) * 0.9).toFixed(1) + 's;animation-delay:' + (-(i * 0.45)).toFixed(1) + 's"/>';
+    }
 
     // ---- 수변 산책로
     var promD = linePath(curve) + ' L1620 900 L-20 900 Z';
@@ -894,7 +948,7 @@
     var inner2 = curve.map(function (q) { return [q[0], q[1] + 64]; });
     S += '<path d="' + linePath(inner) + '" fill="none" stroke="rgba(150,200,255,.08)" stroke-width="1.3"/>';
     S += '<path d="' + linePath(inner2) + '" fill="none" stroke="rgba(150,200,255,.05)" stroke-width="1.1"/>';
-    S += '<path d="' + linePath(curve) + '" fill="none" stroke="rgba(255,196,110,.14)" stroke-width="26" stroke-linecap="round"/>';
+    S += '<path d="' + linePath(curve) + '" fill="none" stroke="rgba(255,196,110,.10)" stroke-width="26" stroke-linecap="round"/>';
     // 엣지 LED — 12개 세그먼트(파노라마 웨이브가 좌→우로 흐름). 5번째 세그먼트는 점검 중(앰버)
     for (k = 0; k < 12; k++) {
       var seg = curve.slice(k * 4, k * 4 + 5);
@@ -939,8 +993,8 @@
       var x = tiers[i][0], w = tiers[i][1], top = tiers[i][2];
       var bot = (i === 0) ? base : tiers[i - 1][2];
       g += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + (bot - top) + '" fill="url(#' + p + '-facade)"/>';
-      g += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="9" fill="#0a1930" opacity=".9"/>';
-      g += windows(b.seed + i * 7, x + 5, top + 16, w - 10, bot - top - 22, { cellW: 14, cellH: 17, ww: 8, wh: 10, lit: .43 });
+      g += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="9" fill="#050d1c" opacity=".9"/>';
+      g += windows(b.seed + i * 7, x + 5, top + 16, w - 10, bot - top - 22, { cellW: 14, cellH: 17, ww: 8, wh: 10, lit: .12 });
     }
     // 상부 워시
     g += '<rect x="' + (x2 + 4) + '" y="' + (top2 + 8) + '" width="' + (w2 - 8) + '" height="62" fill="url(#' + p + '-wash-cyan)"/>';
@@ -957,10 +1011,11 @@
 
   function sceneGeomdan() {
     var p = 'gd', S = '', i;
+    curP = p;
     var trackD = 'M170 730 A610 95 0 1 1 1390 730 A610 95 0 1 1 170 730';
     var defs = commonDefs(p) + '<defs>'
-      + '<linearGradient id="gd-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132a4f"/><stop offset=".55" stop-color="#0b1c36"/><stop offset="1" stop-color="#071022"/></linearGradient>'
-      + '<linearGradient id="gd-plaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1c30"/><stop offset=".5" stop-color="#081422"/><stop offset="1" stop-color="#04090f"/></linearGradient>'
+      + '<linearGradient id="gd-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1628"/><stop offset=".55" stop-color="#050d1a"/><stop offset="1" stop-color="#03060c"/></linearGradient>'
+      + '<linearGradient id="gd-plaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a12"/><stop offset=".5" stop-color="#03060b"/><stop offset="1" stop-color="#020407"/></linearGradient>'
       + '<path id="gd-track" d="' + trackD + '"/>'
       + '</defs>';
 
@@ -973,7 +1028,7 @@
 
     // 지면
     S += '<rect x="0" y="618" width="1600" height="282" fill="url(#gd-plaza)"/>';
-    S += '<path d="M0 620 H1600" stroke="rgba(120,200,255,.22)" stroke-width="1.3"/>';
+    S += '<path d="M0 620 H1600" stroke="rgba(120,200,255,.12)" stroke-width="1.3"/>';
 
     // ---- 스텝형 4개동
     var base = 620;
@@ -987,14 +1042,14 @@
 
     // ---- 포켓파크 퍼걸러 (좌측 전경)
     S += '<g class="pergola">';
-    S += '<ellipse cx="186" cy="668" rx="152" ry="18" fill="url(#gd-glow-warm)" opacity=".9"/>';
+    S += '<ellipse cx="186" cy="668" rx="168" ry="22" fill="url(#gd-glow-warm)" opacity=".95"/>';
     var px = [84, 180, 278];
-    for (i = 0; i < px.length; i++) S += '<rect x="' + (px[i] - 4) + '" y="576" width="8" height="92" fill="#1c2638"/>';
-    for (i = 0; i < 9; i++) S += '<rect x="' + (64 + i * 27) + '" y="542" width="7" height="22" fill="#141d2e"/>';
-    S += '<rect x="58" y="562" width="246" height="16" rx="2" fill="#1a2436"/>';
-    S += '<rect x="120" y="640" width="120" height="10" rx="3" fill="#1b2638"/><rect x="130" y="650" width="6" height="18" fill="#141d2e"/><rect x="224" y="650" width="6" height="18" fill="#141d2e"/>';
+    for (i = 0; i < px.length; i++) S += '<rect x="' + (px[i] - 4) + '" y="576" width="8" height="92" fill="#0c1320"/>';
+    for (i = 0; i < 9; i++) S += '<rect x="' + (64 + i * 27) + '" y="542" width="7" height="22" fill="#080d16"/>';
+    S += '<rect x="58" y="562" width="246" height="16" rx="2" fill="#0d1420"/>';
+    S += '<rect x="120" y="640" width="120" height="10" rx="3" fill="#0c1320"/><rect x="130" y="650" width="6" height="18" fill="#080d16"/><rect x="224" y="650" width="6" height="18" fill="#080d16"/>';
     for (i = 0; i < 7; i++) {
-      S += '<g class="ledg twinkle" style="--i:' + i + '"><circle class="lamphalo tn-warm" cx="' + (80 + i * 36) + '" cy="586" r="10"/><circle class="lamp tn-warm" cx="' + (80 + i * 36) + '" cy="586" r="3.4"/></g>';
+      S += '<g class="ledg twinkle" style="--i:' + i + '"><circle class="lamphalo tn-warm" cx="' + (80 + i * 36) + '" cy="586" r="15"/><circle class="lamp tn-warm" cx="' + (80 + i * 36) + '" cy="586" r="4.2"/><circle class="lampcore" cx="' + (80 + i * 36) + '" cy="586" r="1.8"/></g>';
     }
     S += ledPath('M60 579 H302', 'tn-warm', 36);
     S += '</g>';
@@ -1003,9 +1058,9 @@
     S += tree(p, 1520, 660, 0.9, 'emerald');
 
     // ---- 러닝트랙 루프
-    S += '<ellipse cx="780" cy="730" rx="610" ry="95" fill="none" stroke="#152a42" stroke-width="24"/>';
-    S += '<ellipse cx="780" cy="730" rx="596" ry="82" fill="none" stroke="rgba(150,200,255,.10)" stroke-width="1.2"/>';
-    S += '<ellipse cx="780" cy="730" rx="610" ry="95" fill="none" stroke="rgba(150,200,255,.14)" stroke-width="1.4" stroke-dasharray="14 18"/>';
+    S += '<ellipse cx="780" cy="730" rx="610" ry="95" fill="none" stroke="#0a1626" stroke-width="24"/>';
+    S += '<ellipse cx="780" cy="730" rx="596" ry="82" fill="none" stroke="rgba(150,200,255,.07)" stroke-width="1.2"/>';
+    S += '<ellipse cx="780" cy="730" rx="610" ry="95" fill="none" stroke="rgba(150,200,255,.10)" stroke-width="1.4" stroke-dasharray="14 18"/>';
     S += ledDots(trackD, 'tn-gold', 40, 30, 3.6);
     S += '<circle class="runner" r="4.5"><animateMotion dur="24s" repeatCount="indefinite" rotate="auto"><mpath href="#gd-track"/></animateMotion></circle>';
 
@@ -1070,7 +1125,7 @@
     lightning: { timeLabel: '04:06', within50kmCount: 0, status: 'safe', statusText: '안전' }
   };
 
-  var ST = { site: 0, mode: 'night', cycle: false, live: null, liveOk: false, tickerIdx: 0, ticks: TICKERS.slice(), toastTimer: null };
+  var ST = { site: 0, mode: 'night', cycle: false, live: null, liveOk: false, tickerIdx: 0, ticks: TICKERS.slice(), toastTimer: null, kiosk: false };
 
   /* =========================================================
      장면 구성
@@ -1133,6 +1188,7 @@
     ST.tickerIdx = 0;
     showTicker(true);
     hideToast();
+    if (ST.kiosk) document.title = s.name + ' · LIGHTCARE TV';
   }
 
   /* =========================================================
@@ -1277,6 +1333,7 @@
      ========================================================= */
   var cycleTimer = null;
   function setCycle(on) {
+    if (ST.kiosk) on = false;
     ST.cycle = !!on;
     var b = $('tvCycle');
     b.setAttribute('aria-pressed', ST.cycle ? 'true' : 'false');
@@ -1286,6 +1343,65 @@
       cycleTimer = setInterval(function () {
         setSite((ST.site + 1) % SITES.length);
       }, 8000);
+    }
+  }
+
+  /* =========================================================
+     로비 키오스크 고정 모드 (?site=songdo|cheonghak|hwaseong|geomdan&kiosk=1)
+     ========================================================= */
+  function parseQuery() {
+    var q = {}, s = String(window.location.search || '').replace(/^\?/, '').split('&'), i, kv, k, v;
+    for (i = 0; i < s.length; i++) {
+      if (!s[i]) continue;
+      kv = s[i].split('=');
+      k = kv[0] || '';
+      try { k = decodeURIComponent(k); } catch (e) {}
+      if (!k) continue;
+      v = (kv[1] || '').replace(/\+/g, ' ');
+      try { v = decodeURIComponent(v); } catch (e2) {}
+      q[k] = v;
+    }
+    return q;
+  }
+  function siteIndexById(id) {
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) return i;
+    return -1;
+  }
+  function kioskUrl() {
+    var s = SITES[ST.site];
+    return window.location.origin + window.location.pathname + '?site=' + encodeURIComponent(s.id) + '&kiosk=1';
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function (res, rej) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) res(); else rej(new Error('copy failed'));
+      } catch (e) { rej(e); }
+    });
+  }
+  function flashKioskBtn(b, label) {
+    if (b._t) clearTimeout(b._t);
+    b.textContent = label;
+    b._t = setTimeout(function () { b.textContent = '🔗 키오스크 링크'; }, 2000);
+  }
+  function applyQuery() {
+    var q = parseQuery();
+    var idx = q.site ? siteIndexById(String(q.site).toLowerCase()) : -1;
+    var kiosk = (q.kiosk === '1' || q.kiosk === 'true');
+    ST.kiosk = kiosk;
+    if (kiosk) {
+      $('stage').setAttribute('data-kiosk', '1');
+      setCycle(false);
+      setMode('night');
+      if (idx >= 0) setSite(idx);
+      else document.title = SITES[ST.site].name + ' · LIGHTCARE TV';
+    } else if (idx >= 0) {
+      setSite(idx);
     }
   }
 
@@ -1308,6 +1424,13 @@
       setMode(MODE_ORDER[(MODE_ORDER.indexOf(ST.mode) + 1) % MODE_ORDER.length]);
     });
     $('tvCycle').addEventListener('click', function () { setCycle(!ST.cycle); });
+    $('tvKioskLink').addEventListener('click', function () {
+      var b = this;
+      copyText(kioskUrl()).then(
+        function () { flashKioskBtn(b, '✓ 키오스크 링크 복사됨'); },
+        function () { flashKioskBtn(b, '⚠ 복사 실패 — 주소창 URL 확인'); }
+      );
+    });
     $('tvFull').addEventListener('click', toggleFull);
     document.addEventListener('fullscreenchange', syncFullBtn);
     $('scene').addEventListener('click', onSceneClick);
@@ -1326,6 +1449,7 @@
     loadLive();
     setInterval(loadLive, 5 * 60 * 1000);
     setSite(0);
+    applyQuery();
     setInterval(function () { showTicker(false); }, 5000);
     syncFullBtn();
     $('stage').setAttribute('data-ready', '1');
