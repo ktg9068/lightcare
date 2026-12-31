@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090E18">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23090E18%27/%3E%3Cpath d=%27M6 22h20M9 22V12h6v10M18 22V8h7v14%27 fill=%27none%27 stroke=%27%2338BDF8%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<title>🏢 LIGHTCARE HQ — 본사 전용 (자산대장 · 가견적 · 영업 DB · 시공 관리 · 소모품·안전점검)</title>
+<title>🏢 LIGHTCARE HQ — 본사 전용 (자산대장 · 가견적 · 영업 DB · 시공 관리 · 소모품·안전점검 · 에너지·경보)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -770,6 +770,82 @@
   .v3-insp-photo img { width: 112px; height: 84px; object-fit: cover; border-radius: 10px; display: block; background: #0b1220; box-shadow: inset 0 0 0 1px var(--hair-soft); }
   .v3-insp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
   .v3-insp-foot .hint { flex: 1 1 160px; }
+
+  /* ---------- v4 : 📊 에너지·경보 ---------- */
+  .hq-links a.tv { background: var(--violet-bg); color: var(--violet); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .45); }
+  .hq-links a.tv:hover { background: rgba(167, 139, 250, .26); color: #DDD6FE; }
+  .hq-links a.seclight { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .4); }
+  .hq-links a.seclight:hover { background: rgba(16, 185, 129, .26); color: #A7F3D0; }
+  .v4-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v4-qbtn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--quiet); background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); }
+  .v4-qbtn:hover { color: var(--text); background: var(--fill-2); }
+  .v4-qbtn.hl { background: var(--blue-bg); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45); }
+  .v4-ctrl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .v4-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v4-select-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+  .v4-select-wrap span { font-size: 11.5px; color: var(--faint); font-weight: 600; white-space: nowrap; }
+  .v4-select { background: rgba(9, 14, 24, .65); color: var(--text); border: 1px solid var(--hair); border-radius: 999px; padding: 7px 28px 7px 12px; font: inherit; font-size: 12.5px; font-weight: 700; -webkit-appearance: none; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%); background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; max-width: 100%; }
+  .v4-select:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; }
+  .v4-chart-wrap { position: relative; margin-top: 10px; border-radius: 12px; background: rgba(9, 14, 24, .55); box-shadow: inset 0 0 0 1px var(--hair-soft); padding: 8px 4px 2px; }
+  .v4-chart { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .v4-chart text { font-family: inherit; }
+  .v4-tip { position: absolute; top: 8px; transform: translateX(-50%); width: 168px; max-width: 46vw; padding: 8px 10px; border-radius: 10px; background: #0B1626; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45), 0 12px 24px -10px rgba(0, 0, 0, .85); pointer-events: none; z-index: 5; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; line-height: 1.35; }
+  .v4-tip-l { font-weight: 800; color: var(--key); font-size: 11.5px; margin-bottom: 2px; }
+  .v4-tip-r { display: flex; justify-content: space-between; gap: 8px; color: var(--quiet); }
+  .v4-tip-r b { color: var(--text); font-weight: 800; white-space: nowrap; }
+  .v4-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 11.5px; color: var(--quiet); margin-top: 8px; }
+  .v4-legend i { display: inline-block; width: 12px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .v4-legend .lg-bar { background: linear-gradient(180deg, #38BDF8, rgba(56, 189, 248, .25)); }
+  .v4-legend .lg-line { width: 14px; height: 2px; background: #FBBF24; }
+  .v4-legend .lg-dash { width: 14px; height: 0; border-top: 2px dashed #94A3B8; }
+  .v4-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v4-rules { display: flex; flex-direction: column; gap: 7px; }
+  .v4-rule { display: grid; grid-template-columns: 42px minmax(0, 1.5fr) 96px 132px 32px; grid-template-areas: "sw name dur chan del"; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .v4-rule.off { opacity: .55; }
+  .v4-rule-sw { grid-area: sw; }
+  .v4-rule-name { grid-area: name; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .v4-rule-name b { font-size: 13px; font-weight: 800; line-height: 1.35; }
+  .v4-rule-thr { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--faint); }
+  .v4-rule-dur { grid-area: dur; }
+  .v4-rule-chan { grid-area: chan; }
+  .v4-rule-del { grid-area: del; justify-self: end; }
+  .v4-mini { background: rgba(9, 14, 24, .65); color: var(--text); border: 1px solid var(--hair); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 12px; font-weight: 700; min-width: 0; width: 100%; -webkit-appearance: none; appearance: none; }
+  .v4-mini:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; }
+  .v4-mini.thr { width: 86px; padding: 3px 6px; font-size: 11.5px; border-radius: 6px; }
+  .v4-dur-wrap { display: flex; align-items: center; gap: 4px; }
+  .v4-dur-wrap input { width: 58px; text-align: right; padding: 6px 6px; }
+  .v4-dur-wrap span { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+  .v4-chan { padding: 6px 24px 6px 9px; font-size: 11.5px; border-radius: 8px; background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%); background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+  .v4-sw { position: relative; width: 42px; height: 24px; border-radius: 999px; border: 0; cursor: pointer; background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--hair); transition: background .15s; padding: 0; }
+  .v4-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #CBD5E1; transition: transform .15s, background .15s; }
+  .v4-sw[aria-checked="true"] { background: rgba(16, 185, 129, .45); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .6); }
+  .v4-sw[aria-checked="true"]::after { transform: translateX(18px); background: #34D399; }
+  .v4-sim-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+  @media (min-width: 760px) { .v4-sim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .v4-sim-card { border-radius: 13px; padding: 11px 12px; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--hair-soft); display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .v4-sim-card.ignored { box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .38); }
+  .v4-sim-card.fired { background: linear-gradient(160deg, rgba(244, 63, 94, .13), rgba(15, 23, 42, .6)); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .45); }
+  .v4-sim-card h4 { font-size: 12px; font-weight: 700; color: var(--quiet); letter-spacing: .01em; }
+  .v4-sim-verdict { font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; line-height: 1.35; }
+  .v4-sim-card.ignored .v4-sim-verdict { color: var(--green); }
+  .v4-sim-card.fired .v4-sim-verdict { color: var(--red); }
+  .v4-log { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 11.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 3px; }
+  .v4-log-row { display: flex; gap: 8px; color: var(--quiet); }
+  .v4-log-row .ts { color: var(--faint); flex-shrink: 0; }
+  .v4-log-row b { color: var(--text); font-weight: 700; }
+  .v4-log-row.warn { color: #FDE68A; }
+  .v4-log-row.bad { color: var(--red); font-weight: 700; }
+  .v4-log-row.ok { color: var(--green); }
+  .v4-sim-note { font-size: 12px; color: var(--quiet); line-height: 1.5; padding: 9px 11px; border-radius: 11px; background: var(--fill); margin-top: 10px; }
+  @media (max-width: 719px) {
+    .v4-rule { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 8px; }
+    .v4-rule-sw { order: 1; }
+    .v4-rule-name { order: 2; flex: 1 1 120px; }
+    .v4-rule-del { order: 3; }
+    .v4-rule-dur { order: 4; flex: 1 1 126px; display: flex; align-items: center; gap: 5px; }
+    .v4-rule-dur::before { content: "지속시간"; font-size: 11px; color: var(--faint); font-weight: 600; }
+    .v4-rule-chan { order: 5; flex: 1 1 132px; }
+  }
 </style>
 </head>
 <body>
@@ -779,11 +855,13 @@
       <div class="hq-logo" aria-hidden="true">🏢</div>
       <div>
         <h1>LIGHTCARE <b>HQ</b></h1>
-        <p>본사 전용 · 시공 단지 자산대장 · 가견적기 · 영업 DB · 시공 관리 · 소모품·안전점검</p>
+        <p>본사 전용 · 시공 단지 자산대장 · 가견적기 · 영업 DB · 시공 관리 · 소모품·안전점검 · 에너지·경보</p>
       </div>
     </div>
     <nav class="hq-links" aria-label="바로가기">
-      <a class="crew" href="../crew/">👷 기술자 앱 시연 열기 ↗</a>
+      <a class="crew" href="../crew/">👷 기술자 앱</a>
+      <a class="tv" href="../tv/">📺 로비 TV 뷰</a>
+      <a class="seclight" href="../seclight/">🚨 스마트 보안등·V2X</a>
       <a href="../" target="_blank" rel="noopener noreferrer">🗺️ 전국 맵</a>
       <a href="../" target="_blank" rel="noopener noreferrer">🖥️ 현장 화면</a>
     </nav>
@@ -796,6 +874,7 @@
     <button type="button" role="tab" id="tabBtnCrm" data-act="tab" data-val="crm" aria-selected="false" aria-controls="tabCrm">🎯 영업 DB</button>
     <button type="button" role="tab" id="tabBtnBuild" data-act="tab" data-val="build" aria-selected="false" aria-controls="tabBuild">🚧 시공 관리</button>
     <button type="button" role="tab" id="tabBtnMaint" data-act="tab" data-val="maint" aria-selected="false" aria-controls="tabMaint">🛡️ 소모품·점검<span class="tab-badge" id="maintTabBadge" hidden>0</span></button>
+    <button type="button" role="tab" id="tabBtnEnergy" data-act="tab" data-val="energy" aria-selected="false" aria-controls="tabEnergy">📊 에너지·경보</button>
   </nav>
 
   <!-- ================= TAB 1 : 시공 단지 ================= -->
@@ -901,6 +980,9 @@
 
   <!-- ================= TAB 5 : 소모품·안전점검 (v3) ================= -->
   <section id="tabMaint" class="page" role="tabpanel" aria-labelledby="tabBtnMaint" hidden></section>
+
+  <!-- ================= TAB 6 : 에너지·경보 (v4) ================= -->
+  <section id="tabEnergy" class="page" role="tabpanel" aria-labelledby="tabBtnEnergy" hidden></section>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -2320,10 +2402,10 @@
      탭 전환
   ============================================================ */
   function showTab(name) {
-    if (['sites', 'quote', 'crm', 'build', 'maint'].indexOf(name) < 0) name = 'sites';
+    if (['sites', 'quote', 'crm', 'build', 'maint', 'energy'].indexOf(name) < 0) name = 'sites';
     S.tab = name;
-    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild', maint: 'tabMaint' };
-    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild', maint: 'tabBtnMaint' };
+    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild', maint: 'tabMaint', energy: 'tabEnergy' };
+    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild', maint: 'tabBtnMaint', energy: 'tabBtnEnergy' };
     for (var k in map) {
       var sec = document.getElementById(map[k]);
       if (sec) sec.hidden = (k !== name);
@@ -2335,6 +2417,7 @@
     if (name === 'sites') renderSites();
     if (name === 'build' && window.LC_V2) window.LC_V2.render();
     if (name === 'maint' && window.LC_V3) window.LC_V3.render();
+    if (name === 'energy' && window.LC_V4) window.LC_V4.render();
   }
 
   /* ============================================================
@@ -4044,6 +4127,557 @@
   ensureSeed();
   render();
   window.LC_V3 = { render: render };
+})();
+</script>
+
+<!-- ============================================================
+     HQ v4 : 📊 에너지·경보 (전력 피크·적산량 추이 그래프 · 지속시간 경보 규칙 · 오탐 방지 시뮬레이터)
+     저장 키: lightcare.hq.v2.alertRules   ·   전력 수치는 100% 시연용 합성 데이터
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  var K_ALERTS = 'lightcare.hq.v2.alertRules';
+  var TARIFF_WON = 130; /* 원/kWh 단순 가정 */
+
+  var SITES = [
+    { id: 'songdo',    name: '송도 더샵 센트럴', peak: 2.36 },
+    { id: 'cheonghak', name: '청학 롯데캐슬',   peak: 2.74 },
+    { id: 'hwaseong',  name: '화성 별솔공원',   peak: 1.18 },
+    { id: 'geomdan',   name: '검단 호반써밋',   peak: 1.86 }
+  ];
+
+  var PERIODS = [
+    { id: 'day',   label: '일(24h)' },
+    { id: 'week',  label: '주(7일)' },
+    { id: 'month', label: '월(30일)' },
+    { id: 'year',  label: '연(12개월)' }
+  ];
+
+  var CHANNELS = ['알림톡/SMS', 'HQ 배너/알림톡', '알림톡/사이렌', '문자/이메일', '알림톡/긴급', '앱 푸시'];
+
+  var DEFAULT_RULES = [
+    { id: 'rule-current-zero', name: 'SMPS 입력 전류 0A 지속', threshold: '0A', durationMin: 3, channel: '알림톡/SMS', enabled: true },
+    { id: 'rule-peak-over',    name: '소비전력 피크 초과', threshold: '2.6kW', durationMin: 5, channel: 'HQ 배너/알림톡', enabled: true },
+    { id: 'rule-lightning',    name: '근접 낙뢰 반경 경보', threshold: '15km', durationMin: 0, channel: '알림톡/사이렌', enabled: true },
+    { id: 'rule-heartbeat',    name: '보안등 통신 미응답(Heartbeat)', threshold: '미수신', durationMin: 10, channel: '문자/이메일', enabled: true },
+    { id: 'rule-spd-trip',     name: 'SPD 서지 트립 감지', threshold: '트립 ON', durationMin: 0, channel: '알림톡/긴급', enabled: true }
+  ];
+
+  /* 일(24h) 시간대별 부하 계수 — 스마트(천문 타이머 + 심야 30% 디밍) vs 기존 상시 점등 */
+  var SF = [0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.50, 0.10, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.40, 1.00, 1.00, 1.00, 1.00, 1.00, 0.30];
+  var BF = [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 0.50, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00];
+  var SF_DAY = 8.19;   /* sum(SF) ≈ 8.19 h 상당 */
+  var BF_DAY = 14.5;   /* sum(BF) = 14.5 h 상당 */
+  var SEASON = [1.25, 1.18, 1.02, 0.90, 0.82, 0.78, 0.80, 0.82, 0.88, 1.00, 1.12, 1.28];
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  var S4 = { period: 'day', site: 'all', rules: null, addOpen: false, sim: null, selIdx: -1, cache: null, narrow: null };
+
+  /* ---------- 유틸 ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function jGet(k, d) { var r = lsGet(k); if (r == null) return d; try { var v = JSON.parse(r); return v == null ? d : v; } catch (e) { return d; } }
+  function jSet(k, v) { return lsSet(k, JSON.stringify(v)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function fix(v, d) {
+    var m = Math.pow(10, d);
+    var r = Math.round((Number(v) || 0) * m) / m;
+    var p = r.toFixed(d).split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.length > 1 ? p[0] + '.' + p[1] : p[0];
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function toast4(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toast4._t);
+    toast4._t = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+  function hash(str) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var e = Math.pow(10, Math.floor(Math.log(v) / Math.LN10));
+    var f = v / e;
+    var n = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    return n * e;
+  }
+  function fmtAxis(v) { return v >= 100 ? num(v) : v >= 10 ? fix(v, 0) : fix(v, 1); }
+
+  /* ---------- 데이터 (100% 시연용 합성) ---------- */
+  function siteIds() {
+    if (S4.site === 'all') return SITES.map(function (s) { return s.id; });
+    return [S4.site];
+  }
+  function siteLabel() {
+    if (S4.site === 'all') return '전체 합산';
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === S4.site) return SITES[i].name;
+    return '전체 합산';
+  }
+  function periodLabel() {
+    for (var i = 0; i < PERIODS.length; i++) if (PERIODS[i].id === S4.period) return PERIODS[i].label;
+    return '';
+  }
+
+  function buildSeries(period, ids) {
+    var peakSum = 0, i;
+    for (i = 0; i < SITES.length; i++) if (ids.indexOf(SITES[i].id) >= 0) peakSum += SITES[i].peak;
+    var key = period + '|' + ids.join(',');
+    var buckets = [];
+    var now = new Date();
+    if (period === 'day') {
+      for (var h = 0; h < 24; h++) {
+        var r = mulberry(hash(key + '|h' + h));
+        var kwh = peakSum * SF[h] * (0.94 + 0.12 * r());
+        var base = peakSum * BF[h] * (0.96 + 0.08 * r());
+        buckets.push({ label: pad2(h) + '시', full: pad2(h) + ':00', kwh: kwh, kwhBase: base, peak: kwh, peakBase: base });
+      }
+    } else if (period === 'week' || period === 'month') {
+      var days = period === 'week' ? 7 : 30;
+      for (var k = days - 1; k >= 0; k--) {
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - k);
+        var dk = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+        var rr = mulberry(hash(key + '|d' + dk));
+        var n1 = 0.94 + 0.12 * rr();
+        var n2 = 0.96 + 0.08 * rr();
+        var kwhD = peakSum * SF_DAY * n1;
+        var baseD = peakSum * BF_DAY * n2;
+        buckets.push({
+          label: (d.getMonth() + 1) + '/' + d.getDate(),
+          full: (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')',
+          kwh: kwhD, kwhBase: baseD,
+          peak: peakSum * (0.94 + 0.10 * rr()), peakBase: peakSum * (0.98 + 0.04 * rr())
+        });
+      }
+    } else {
+      for (var m = 0; m < 12; m++) {
+        var rm = mulberry(hash(key + '|m' + m));
+        var dim = new Date(now.getFullYear(), m + 1, 0).getDate();
+        var kwhM = peakSum * SF_DAY * dim * SEASON[m] * (0.96 + 0.08 * rm());
+        var baseM = peakSum * BF_DAY * dim * SEASON[m] * (0.96 + 0.08 * rm());
+        buckets.push({
+          label: (m + 1) + '월',
+          full: now.getFullYear() + '년 ' + (m + 1) + '월',
+          kwh: kwhM, kwhBase: baseM,
+          peak: peakSum * (0.94 + 0.10 * rm()), peakBase: peakSum * (0.98 + 0.04 * rm())
+        });
+      }
+    }
+    return buckets;
+  }
+
+  /* ---------- SVG 차트 ---------- */
+  function chartSvg(buckets, narrow) {
+    var W = narrow ? 380 : 760;
+    var H = narrow ? 250 : 300;
+    var L = narrow ? 40 : 54, R = narrow ? 34 : 44, T = narrow ? 18 : 20, B = narrow ? 28 : 32;
+    var pw = W - L - R, ph = H - T - B;
+    var n = buckets.length;
+    var maxKwh = 0, maxPk = 0, i;
+    for (i = 0; i < n; i++) {
+      if (buckets[i].kwh > maxKwh) maxKwh = buckets[i].kwh;
+      if (buckets[i].kwhBase > maxKwh) maxKwh = buckets[i].kwhBase;
+      if (buckets[i].peak > maxPk) maxPk = buckets[i].peak;
+    }
+    var yMaxKwh = niceMax(maxKwh * 1.12);
+    var yMaxPk = niceMax(maxPk * 1.15);
+    var step = pw / n;
+    var barW = Math.max(3, Math.min(narrow ? 14 : 26, step * 0.56));
+    var fs = narrow ? 9.5 : 11;
+    var out = [];
+    out.push('<svg class="v4-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(periodLabel() + ' ' + siteLabel() + ' 전력 적산량·최대 피크 추이 그래프') + '">');
+    out.push('<defs><linearGradient id="v4BarGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#0EA5E9" stop-opacity="0.3"/></linearGradient></defs>');
+    for (var g = 0; g <= 4; g++) {
+      var gy = T + ph - (ph * g / 4);
+      out.push('<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(148,163,184,.14)" stroke-width="1"' + (g === 0 ? '' : ' stroke-dasharray="2 4"') + '/>');
+      out.push('<text x="' + (L - 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="end" font-size="' + fs + '" fill="#6B7A90">' + fmtAxis(yMaxKwh * g / 4) + '</text>');
+      out.push('<text x="' + (W - R + 6) + '" y="' + (gy + 3.5).toFixed(1) + '" text-anchor="start" font-size="' + fs + '" fill="#B98A2E">' + fmtAxis(yMaxPk * g / 4) + '</text>');
+    }
+    out.push('<text x="' + (L - 6) + '" y="' + (T - 7) + '" text-anchor="end" font-size="' + fs + '" fill="#6B7A90">kWh</text>');
+    out.push('<text x="' + (W - R + 6) + '" y="' + (T - 7) + '" text-anchor="start" font-size="' + fs + '" fill="#B98A2E">kW</text>');
+    if (S4.selIdx >= 0 && S4.selIdx < n) {
+      out.push('<rect x="' + (L + S4.selIdx * step).toFixed(1) + '" y="' + T + '" width="' + step.toFixed(1) + '" height="' + ph + '" fill="rgba(56,189,248,.10)"/>');
+    }
+    for (i = 0; i < n; i++) {
+      var bh = (buckets[i].kwh / yMaxKwh) * ph;
+      var bx = L + i * step + (step - barW) / 2;
+      var by = T + ph - bh;
+      out.push('<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(0.5, bh).toFixed(1) + '" rx="' + Math.min(3, barW / 2).toFixed(1) + '" fill="url(#v4BarGrad)"/>');
+    }
+    var ptsB = [], ptsP = [];
+    for (i = 0; i < n; i++) {
+      var cx = L + (i + 0.5) * step;
+      var byB = T + ph - (buckets[i].kwhBase / yMaxKwh) * ph;
+      var byP = T + ph - (buckets[i].peak / yMaxPk) * ph;
+      ptsB.push(cx.toFixed(1) + ',' + byB.toFixed(1));
+      ptsP.push(cx.toFixed(1) + ',' + byP.toFixed(1));
+    }
+    out.push('<polyline points="' + ptsB.join(' ') + '" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>');
+    out.push('<polyline points="' + ptsP.join(' ') + '" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>');
+    var dotR = n > 20 ? 1.8 : 2.6;
+    for (i = 0; i < n; i++) {
+      var pp = ptsP[i].split(',');
+      out.push('<circle cx="' + pp[0] + '" cy="' + pp[1] + '" r="' + dotR + '" fill="#0B1626" stroke="#FBBF24" stroke-width="1.6"/>');
+    }
+    var maxLabels = narrow ? 5 : 8;
+    var every = Math.max(1, Math.ceil(n / maxLabels));
+    for (i = 0; i < n; i++) {
+      if (i % every !== 0) continue;
+      var lx = L + (i + 0.5) * step;
+      out.push('<text x="' + lx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="' + fs + '" fill="#6B7A90">' + esc(buckets[i].label) + '</text>');
+    }
+    for (i = 0; i < n; i++) {
+      out.push('<rect x="' + (L + i * step).toFixed(1) + '" y="' + T + '" width="' + step.toFixed(1) + '" height="' + ph + '" fill="transparent" data-v4-hit="' + i + '" style="cursor:pointer"/>');
+    }
+    out.push('</svg>');
+    S4.cache = { W: W, H: H, L: L, R: R, T: T, B: B, pw: pw, ph: ph, step: step, buckets: buckets, n: n, narrow: narrow };
+    return out.join('');
+  }
+
+  function redrawChart() {
+    var wrap = document.querySelector('.v4-chart-wrap');
+    if (!wrap || !S4.cache) return;
+    var old = wrap.querySelector('svg');
+    if (!old) return;
+    old.outerHTML = chartSvg(S4.cache.buckets, S4.cache.narrow);
+  }
+
+  function showTip(idx) {
+    var c = S4.cache;
+    var wrap = document.querySelector('.v4-chart-wrap');
+    if (!wrap || !c || idx < 0 || idx >= c.n) return;
+    var tip = wrap.querySelector('.v4-tip');
+    if (!tip) return;
+    var b = c.buckets[idx];
+    var save = b.kwhBase > 0 ? (1 - b.kwh / b.kwhBase) * 100 : 0;
+    tip.innerHTML = '<div class="v4-tip-l">' + esc(b.full) + ' · ' + esc(siteLabel()) + '</div>' +
+      '<div class="v4-tip-r"><span>적산 전력</span><b>' + (b.kwh >= 100 ? num(b.kwh) : fix(b.kwh, 1)) + ' kWh</b></div>' +
+      '<div class="v4-tip-r"><span>최대 피크</span><b>' + fix(b.peak, 2) + ' kW</b></div>' +
+      '<div class="v4-tip-r"><span>기존 상시</span><b>' + (b.kwhBase >= 100 ? num(b.kwhBase) : fix(b.kwhBase, 1)) + ' kWh</b></div>' +
+      '<div class="v4-tip-r"><span>절감</span><b>' + fix(save, 1) + '%</b></div>';
+    var leftPct = (c.L + (idx + 0.5) * c.step) / c.W * 100;
+    leftPct = Math.max(18, Math.min(82, leftPct));
+    tip.style.left = leftPct.toFixed(1) + '%';
+    tip.hidden = false;
+  }
+  function hideTip(force) {
+    if (!force && S4.selIdx >= 0) return;
+    var tip = document.querySelector('.v4-tip');
+    if (tip) tip.hidden = true;
+  }
+
+  /* ---------- 경보 규칙 ---------- */
+  function normRule(r) {
+    var dur = parseInt(r && r.durationMin, 10);
+    if (isNaN(dur)) dur = 0;
+    dur = Math.max(0, Math.min(60, dur));
+    return {
+      id: String((r && r.id) || ('rule-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5))),
+      name: String((r && r.name) || '이름 없는 규칙').slice(0, 40),
+      threshold: String((r && r.threshold) || '').slice(0, 16),
+      durationMin: dur,
+      channel: String((r && r.channel) || CHANNELS[0]),
+      enabled: !(r && r.enabled === false)
+    };
+  }
+  function getRules() {
+    if (S4.rules) return S4.rules;
+    var raw = jGet(K_ALERTS, null);
+    if (Array.isArray(raw) && raw.length) S4.rules = raw.map(normRule);
+    else S4.rules = DEFAULT_RULES.map(normRule);
+    return S4.rules;
+  }
+  function saveRules() { jSet(K_ALERTS, getRules()); }
+  function findRule(id) {
+    var rules = getRules();
+    for (var i = 0; i < rules.length; i++) if (rules[i].id === id) return rules[i];
+    return null;
+  }
+  function toggleRule(id) {
+    var r = findRule(id); if (!r) return;
+    r.enabled = !r.enabled; saveRules(); render();
+    toast4((r.enabled ? '✅ 규칙 활성화 — ' : '⏸ 규칙 비활성화 — ') + r.name);
+  }
+  function delRule(id) {
+    var r = findRule(id); if (!r) return;
+    S4.rules = getRules().filter(function (x) { return x.id !== id; });
+    saveRules(); render();
+    toast4('경보 규칙을 삭제했습니다 — ' + r.name);
+  }
+  function addRuleFromForm(form) {
+    var name = String(form.elements.name.value || '').trim();
+    if (!name) { toast4('규칙명을 입력하세요'); form.elements.name.focus(); return; }
+    var thr = String(form.elements.threshold.value || '').trim().slice(0, 16) || '임계';
+    var dur = parseInt(form.elements.durationMin.value, 10);
+    if (isNaN(dur)) dur = 0;
+    dur = Math.max(0, Math.min(60, dur));
+    var chan = form.elements.channel.value || CHANNELS[0];
+    getRules().push({ id: 'rule-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name.slice(0, 40), threshold: thr, durationMin: dur, channel: chan, enabled: true });
+    saveRules();
+    S4.addOpen = false;
+    render();
+    toast4('경보 규칙을 추가했습니다 — ' + name);
+  }
+
+  /* ---------- 오탐 방지 시뮬레이션 ---------- */
+  function runSim() {
+    var rules = getRules();
+    if (!rules.length) { toast4('먼저 경보 규칙을 추가하세요'); return; }
+    var r = null, i;
+    for (i = 0; i < rules.length; i++) if (rules[i].id === 'rule-current-zero') r = rules[i];
+    if (!r) for (i = 0; i < rules.length; i++) if (rules[i].enabled) { r = rules[i]; break; }
+    if (!r) r = rules[0];
+    var dur = Math.max(0, Math.min(60, parseInt(r.durationMin, 10) || 0));
+    S4.sim = { ruleId: r.id, ruleName: r.name, threshold: r.threshold, channel: r.channel, dur: dur, base: Date.now() };
+    render();
+    var out = document.getElementById('v4SimOut');
+    if (out && out.scrollIntoView) { try { out.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+  }
+
+  function simHtml() {
+    var s = S4.sim;
+    if (!s) {
+      return '<div class="v4-sim-note">🧪 <b>오탐 방지 시뮬레이션</b>을 누르면 같은 규칙에 <b>① 45초 순간 글리치</b>와 <b>② 기준 시간을 넘긴 지속 이상</b>을 각각 적용해, 알림이 실제로 나가는지 타임스탬프 로그로 비교합니다.</div>';
+    }
+    var dur = s.dur;
+    function ts(sec) {
+      var d = new Date(s.base + sec * 1000);
+      return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+    }
+    function row(sec, cls, txt) {
+      return '<div class="v4-log-row' + (cls ? ' ' + cls : '') + '"><span class="ts">' + ts(sec) + '</span><span>' + txt + '</span></div>';
+    }
+    var g, f, gVerdict, fVerdict;
+    if (dur === 0) {
+      gVerdict = '🚨 즉시 경보 규칙 — 45초 글리치도 발송 조건 충족!';
+      g = row(0, '', '<b>' + esc(s.threshold) + '</b> 감지 (샘플 1/3)') +
+          row(0, 'bad', '지속시간 0분(즉시) → 🚨 알림톡 발송 조건 충족!');
+    } else {
+      gVerdict = '⏱ 무시됨 — 기준 ' + dur + '분 미만';
+      g = row(0, '', '<b>' + esc(s.threshold) + '</b> 감지 (샘플 1/3)') +
+          row(15, '', '지속 15초 — 대기 (기준 ' + dur + '분까지)') +
+          row(45, '', '정상 값 복귀 — 총 지속 45초') +
+          row(45, 'ok', '⏱ 무시됨 — 기준 ' + dur + '분 미만 (오탐 방지)');
+    }
+    var fm = dur + 1;
+    fVerdict = '🚨 알림톡 발송 조건 충족!';
+    f = row(0, '', '<b>' + esc(s.threshold) + '</b> 감지 (샘플 1/3)');
+    if (dur === 0) {
+      f += row(0, 'bad', '지속시간 0분(즉시) → 🚨 알림톡 발송 조건 충족!');
+      f += row(2, 'bad', '<b>' + esc(s.channel) + '</b> 발송 완료 → 담당자 010-0000-1003 (시연)');
+    } else {
+      for (var m = 1; m < dur; m++) {
+        f += row(m * 60, '', '지속 ' + m + '분 경과 — 대기 (' + (dur - m) + '분 남음)');
+      }
+      f += row(dur * 60, 'bad', '지속 ' + dur + '분 도달 → 🚨 알림톡 발송 조건 충족!');
+      f += row(dur * 60 + 2, 'bad', '<b>' + esc(s.channel) + '</b> 발송 완료 → 담당자 010-0000-1003 (시연)');
+      f += row(fm * 60, 'warn', '지속 ' + fm + '분 — 현장 점검 요청 (A/S 접수)');
+    }
+    return '<div class="v4-sim-grid">' +
+      '<div class="v4-sim-card ignored"><h4>시나리오 A · 45초 순간 글리치 (노이즈·접점 튐)</h4><div class="v4-sim-verdict">' + gVerdict + '</div><div class="v4-log">' + g + '</div></div>' +
+      '<div class="v4-sim-card fired"><h4>시나리오 B · ' + fm + '분 지속 이상</h4><div class="v4-sim-verdict">' + fVerdict + '</div><div class="v4-log">' + f + '</div></div>' +
+      '</div>' +
+      '<div class="v4-sim-note">적용 규칙: <b>' + esc(s.ruleName) + '</b> · 임계 <b>' + esc(s.threshold) + '</b> · 지속시간 <b>' + dur + '분</b> · 채널 <b>' + esc(s.channel) + '</b> — 알림 발송은 시연(실제 발송 없음)</div>';
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var host = document.getElementById('tabEnergy');
+    if (!host) return;
+    var narrow = (window.innerWidth || 1200) < 640;
+    S4.narrow = narrow;
+    var ids = siteIds();
+    var buckets = buildSeries(S4.period, ids);
+    var totKwh = 0, totBase = 0, i;
+    var maxB = buckets[0];
+    for (i = 0; i < buckets.length; i++) {
+      totKwh += buckets[i].kwh; totBase += buckets[i].kwhBase;
+      if (buckets[i].peak > maxB.peak) maxB = buckets[i];
+    }
+    var savePct = totBase > 0 ? (1 - totKwh / totBase) * 100 : 0;
+    var bill = Math.round(totKwh * TARIFF_WON);
+    var billBase = Math.round(totBase * TARIFF_WON);
+    var big = totKwh >= 1000;
+    var cut = totBase - totKwh;
+    var rules = getRules();
+    var html = '';
+
+    html += '<div class="v4-quick" aria-label="빠른 실행">' +
+      '<a class="v4-qbtn hl" href="../crew/">👷 기술자 앱</a>' +
+      '<a class="v4-qbtn hl" href="../tv/">📺 로비 TV 뷰</a>' +
+      '<a class="v4-qbtn hl" href="../seclight/">🚨 스마트 보안등·V2X</a>' +
+      '<a class="v4-qbtn" href="../" target="_blank" rel="noopener noreferrer">🖥️ 현장 관제 화면</a>' +
+      '</div>';
+
+    /* ---------- Section A ---------- */
+    html += '<div class="card v3-sec">';
+    html += '<div class="v3-head"><div><h2>⚡ 전력 피크·적산량 추이 <em>인라인 SVG · 외부 차트 라이브러리 0</em></h2>';
+    html += '<p>단지별 시간대 부하 곡선(일몰 점등 · 심야 30% 디밍 · 천문 타이머 반영)을 <b>적산 전력량(kWh) 막대</b>, <b>최대 수요(kW) 선</b>, <b>기존 상시 점등 대비 기준선(점선)</b>으로 비교합니다. 막대를 가리키거나 눌러 정확한 값을 확인하세요.</p></div></div>';
+    html += '<div class="v4-ctrl"><div class="v4-pills" role="group" aria-label="기간 선택">';
+    for (i = 0; i < PERIODS.length; i++) {
+      var on = S4.period === PERIODS[i].id;
+      html += '<button type="button" class="chip' + (on ? ' active' : '') + '" data-v4="period" data-val="' + PERIODS[i].id + '" aria-pressed="' + on + '">' + PERIODS[i].label + '</button>';
+    }
+    html += '</div><div class="v4-select-wrap"><span>단지</span><select class="v4-select" data-v4="site" aria-label="단지 선택">';
+    html += '<option value="all"' + (S4.site === 'all' ? ' selected' : '') + '>전체 합산</option>';
+    for (i = 0; i < SITES.length; i++) html += '<option value="' + SITES[i].id + '"' + (S4.site === SITES[i].id ? ' selected' : '') + '>' + esc(SITES[i].name) + '</option>';
+    html += '</select></div></div>';
+    html += '<div class="kpis">';
+    html += '<div class="kpi k-blue"><span class="k-label">⚡ 누적 적산 전력량</span><div class="k-val">' + (big ? num(totKwh) : fix(totKwh, 1)) + '<small>kWh</small></div><span class="k-sub">' + esc(periodLabel()) + ' · ' + esc(siteLabel()) + '</span></div>';
+    html += '<div class="kpi k-amber"><span class="k-label">📈 최대 피크</span><div class="k-val">' + fix(maxB.peak, 2) + '<small>kW</small></div><span class="k-sub">피크 시각 · ' + esc(maxB.full) + '</span></div>';
+    html += '<div class="kpi k-violet"><span class="k-label">💰 예상 전기요금</span><div class="k-val">' + num(bill) + '<small>원</small></div><span class="k-sub">' + TARIFF_WON + '원/kWh 가정 · 기존 상시 ' + num(billBase) + '원</span></div>';
+    html += '<div class="kpi k-green"><span class="k-label">🌙 스마트 디밍 절감 추정</span><div class="k-val">' + fix(savePct, 1) + '<small>%</small></div><span class="k-sub">기존 상시 점등 대비 −' + (cut >= 100 ? num(cut) : fix(cut, 1)) + ' kWh</span></div>';
+    html += '</div>';
+    html += '<div class="v4-chart-wrap">' + chartSvg(buckets, narrow) + '<div class="v4-tip" hidden></div></div>';
+    html += '<div class="v4-legend"><span><i class="lg-bar"></i>적산 전력량 (kWh · 왼쪽 축)</span><span><i class="lg-line"></i>최대 피크 수요 (kW · 오른쪽 축)</span><span><i class="lg-dash"></i>기존 상시 점등 대비 기준선 (kWh)</span></div>';
+    html += '<p class="foot-note">※ 전력 수치는 100% 시연용 합성 데이터입니다(심야 23:00~06:00 대기 30% 디밍 · 일몰·일출 천문 타이머 반영, 130원/kWh 단순 가정). 실전 배포 시 CT 센서(SCT-013)·INA226 계측값으로 대체됩니다.</p>';
+    html += '</div>';
+
+    /* ---------- Section B ---------- */
+    html += '<div class="card v3-sec">';
+    html += '<div class="v3-head"><div><h2>⏱ 지속시간 조건 경보 규칙 <em>오탐 방지 시뮬레이터</em></h2>';
+    html += '<p>순간적인 신호 글리치(0A 45초 등)는 <b>지속시간</b> 조건으로 걸러내고, 설정한 시간 이상 이어질 때만 알림을 보냅니다. 규칙 변경은 이 브라우저의 <code>lightcare.hq.v2.alertRules</code>에 저장됩니다.</p></div>';
+    html += '<div class="v4-actions"><button type="button" class="btn ghost sm" data-v4="add-toggle">＋ 규칙 추가</button><button type="button" class="btn primary sm" data-v4="sim">🧪 오탐 방지 시뮬레이션</button></div></div>';
+
+    if (S4.addOpen) {
+      html += '<form class="add-form" data-v4-form="rule" novalidate>';
+      html += '<div class="form-head"><h3>＋ 새 경보 규칙</h3></div>';
+      html += '<div class="fgrid fgrid-4">';
+      html += '<label class="fld span2"><span>규칙명 *</span><input name="name" type="text" maxlength="40" placeholder="예: 옥탑 판넬 온도 70℃ 초과"></label>';
+      html += '<label class="fld"><span>임계값</span><input name="threshold" type="text" maxlength="16" placeholder="예: 70℃"></label>';
+      html += '<label class="fld"><span>지속시간 (0~60분)</span><input name="durationMin" type="number" min="0" max="60" step="1" value="3"></label>';
+      html += '<label class="fld"><span>알림 채널</span><select name="channel">' + CHANNELS.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select></label>';
+      html += '</div><div class="form-actions"><button type="submit" class="btn primary sm">규칙 저장</button><button type="button" class="btn ghost sm" data-v4="add-toggle">취소</button></div></form>';
+    }
+
+    html += '<div class="v4-rules">';
+    for (i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      html += '<div class="v4-rule' + (r.enabled ? '' : ' off') + '" data-rule="' + esc(r.id) + '">';
+      html += '<button type="button" class="v4-sw v4-rule-sw" role="switch" aria-checked="' + r.enabled + '" aria-label="' + esc(r.name) + ' 규칙 ' + (r.enabled ? '끄기' : '켜기') + '" data-v4="toggle-rule" data-id="' + esc(r.id) + '"></button>';
+      html += '<div class="v4-rule-name"><b>' + esc(r.name) + '</b><span class="v4-rule-thr">임계 <input class="v4-mini thr" type="text" maxlength="16" value="' + esc(r.threshold) + '" data-v4-rule-threshold="' + esc(r.id) + '" aria-label="임계값"></span></div>';
+      html += '<div class="v4-rule-dur"><span class="v4-dur-wrap"><input class="v4-mini" type="number" min="0" max="60" step="1" value="' + r.durationMin + '" data-v4-rule-duration="' + esc(r.id) + '" aria-label="지속시간 (분)"><span>분</span></span></div>';
+      html += '<div class="v4-rule-chan"><select class="v4-mini v4-chan" data-v4-rule-channel="' + esc(r.id) + '" aria-label="알림 채널">' + CHANNELS.map(function (c) { return '<option' + (c === r.channel ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>';
+      html += '<button type="button" class="btn xs ghost v4-rule-del" data-v4="del-rule" data-id="' + esc(r.id) + '" aria-label="규칙 삭제">✕</button>';
+      html += '</div>';
+    }
+    html += '</div>';
+    html += '<div id="v4SimOut">' + simHtml() + '</div>';
+    html += '<p class="foot-note">※ 경보 규칙·시뮬레이션은 시연용이며 실제 알림(알림톡·SMS)은 발송되지 않습니다. 발송 연동은 실전 배포 시 카카오 알림톡·SMS 게이트웨이 / Supabase Edge Function으로 연결합니다.</p>';
+    html += '</div>';
+
+    host.innerHTML = html;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function onV4Click(e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-v4]') : null;
+    if (t) {
+      var act = t.getAttribute('data-v4');
+      if (act === 'period') { S4.period = t.getAttribute('data-val') || 'day'; S4.selIdx = -1; render(); return; }
+      if (act === 'add-toggle') {
+        S4.addOpen = !S4.addOpen; render();
+        if (S4.addOpen) { var inp = document.querySelector('[data-v4-form="rule"] input[name="name"]'); if (inp) inp.focus(); }
+        return;
+      }
+      if (act === 'sim') { runSim(); return; }
+      if (act === 'toggle-rule') { toggleRule(t.getAttribute('data-id')); return; }
+      if (act === 'del-rule') { delRule(t.getAttribute('data-id')); return; }
+    }
+    var hit = e.target && e.target.closest ? e.target.closest('[data-v4-hit]') : null;
+    if (hit) {
+      var idx = parseInt(hit.getAttribute('data-v4-hit'), 10);
+      if (S4.cache && idx >= 0 && idx < S4.cache.n) {
+        S4.selIdx = (S4.selIdx === idx) ? -1 : idx;
+        redrawChart();
+        if (S4.selIdx >= 0) showTip(idx); else hideTip(true);
+      }
+    }
+  }
+
+  document.addEventListener('click', onV4Click);
+  document.addEventListener('mouseover', function (e) {
+    var hit = e.target && e.target.closest ? e.target.closest('[data-v4-hit]') : null;
+    if (hit) showTip(parseInt(hit.getAttribute('data-v4-hit'), 10));
+  });
+  document.addEventListener('mouseout', function (e) {
+    var hit = e.target && e.target.closest ? e.target.closest('[data-v4-hit]') : null;
+    if (!hit) return;
+    var to = e.relatedTarget;
+    if (to && to.closest && to.closest('[data-v4-hit]')) return;
+    if (S4.selIdx >= 0) showTip(S4.selIdx); else hideTip(true);
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute('data-v4') === 'site') { S4.site = t.value || 'all'; S4.selIdx = -1; render(); return; }
+    var id;
+    if ((id = t.getAttribute('data-v4-rule-duration')) != null) {
+      var r = findRule(id); if (!r) return;
+      var v = parseInt(t.value, 10); if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(60, v));
+      r.durationMin = v; t.value = v; saveRules();
+      if (S4.sim && S4.sim.ruleId === id) S4.sim.dur = v;
+      render();
+      return;
+    }
+    if ((id = t.getAttribute('data-v4-rule-channel')) != null) {
+      var r2 = findRule(id); if (!r2) return;
+      r2.channel = t.value; saveRules();
+      if (S4.sim && S4.sim.ruleId === id) S4.sim.channel = r2.channel;
+      return;
+    }
+    if ((id = t.getAttribute('data-v4-rule-threshold')) != null) {
+      var r3 = findRule(id); if (!r3) return;
+      var tv = String(t.value || '').trim().slice(0, 16);
+      r3.threshold = tv || r3.threshold;
+      t.value = r3.threshold;
+      saveRules();
+      if (S4.sim && S4.sim.ruleId === id) S4.sim.threshold = r3.threshold;
+      return;
+    }
+  });
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form || !form.getAttribute || form.getAttribute('data-v4-form') !== 'rule') return;
+    e.preventDefault();
+    addRuleFromForm(form);
+  });
+  var rszT = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(rszT);
+    rszT = setTimeout(function () {
+      var sec = document.getElementById('tabEnergy');
+      if (!sec || sec.hidden) return;
+      var narrow = (window.innerWidth || 1200) < 640;
+      if (narrow !== S4.narrow) render();
+    }, 200);
+  });
+  window.addEventListener('storage', function (ev) {
+    if (!ev.key || ev.key !== K_ALERTS) return;
+    S4.rules = null;
+    var sec = document.getElementById('tabEnergy');
+    if (sec && !sec.hidden) render();
+  });
+
+  getRules();
+  window.LC_V4 = { render: render };
 })();
 </script>
 </body>

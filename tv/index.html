@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060B14">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23060B14%27/%3E%3Crect x=%275%27 y=%279%27 width=%2722%27 height=%2714%27 rx=%272%27 fill=%27none%27 stroke=%27%2338BDF8%27 stroke-width=%272%27/%3E%3Cpath d=%27M11 26h10%27 stroke=%27%2338BDF8%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>📺 LIGHTCARE TV — 관리실·로비 키오스크 (시연)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #060B14;
+    --card: rgba(15, 24, 40, .86);
+    --hair: rgba(148, 163, 184, .18);
+    --hair-soft: rgba(148, 163, 184, .10);
+    --fill: rgba(148, 163, 184, .09);
+    --text: #F1F5F9;
+    --quiet: #A3B1C6;
+    --faint: #6B7A90;
+    --key: #38BDF8;
+    --green: #34D399;
+    --green-bg: rgba(16, 185, 129, .14);
+    --amber: #FBBF24;
+    --amber-bg: rgba(245, 158, 11, .15);
+    --red: #FB7185;
+    --red-bg: rgba(244, 63, 94, .16);
+    --blue: #7DD3FC;
+    --violet: #C4B5FD;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+  body {
+    margin: 0;
+    background-color: var(--ground);
+    background-image:
+      radial-gradient(1200px 600px at 18% -10%, rgba(16, 44, 82, .85) 0%, rgba(16, 44, 82, 0) 62%),
+      radial-gradient(1000px 520px at 96% 0%, rgba(56, 189, 248, .10) 0%, rgba(56, 189, 248, 0) 60%),
+      radial-gradient(900px 500px at 50% 115%, rgba(16, 185, 129, .08) 0%, rgba(16, 185, 129, 0) 60%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 15px; line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, p { margin: 0; }
+  button, select { font: inherit; color: inherit; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+
+  .tv-shell {
+    height: 100dvh; max-width: 1920px; margin: 0 auto;
+    padding: clamp(10px, 1.5vw, 28px) clamp(12px, 2vw, 36px);
+    display: grid; grid-template-rows: auto 1fr auto;
+    gap: clamp(8px, 1.1vw, 18px);
+  }
+
+  /* ---------- header ---------- */
+  .tv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tv-brand { display: flex; align-items: center; gap: clamp(8px, 1vw, 14px); min-width: 0; }
+  .tv-logo {
+    width: clamp(38px, 3.4vw, 58px); height: clamp(38px, 3.4vw, 58px); flex-shrink: 0;
+    border-radius: 30%; display: grid; place-items: center;
+    font-size: clamp(19px, 1.8vw, 30px);
+    background: linear-gradient(140deg, rgba(56, 189, 248, .3), rgba(12, 20, 36, .9) 72%);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .5), 0 10px 30px -12px rgba(56, 189, 248, .55);
+  }
+  .tv-brand b { display: block; font-size: clamp(16px, 1.5vw, 26px); font-weight: 800; letter-spacing: .04em; }
+  .tv-brand b i { font-style: normal; color: var(--key); }
+  .tv-brand span { display: block; font-size: clamp(10.5px, .85vw, 14px); color: var(--quiet); margin-top: 2px; }
+  .tv-head-right { display: flex; align-items: center; gap: clamp(8px, 1.2vw, 18px); flex-wrap: wrap; }
+  .tv-clock { text-align: right; line-height: 1.1; }
+  .tv-clock b { display: block; font-size: clamp(24px, 2.9vw, 54px); font-weight: 800; letter-spacing: .01em; color: #E0F2FE; }
+  .tv-clock span { display: block; font-size: clamp(11px, .9vw, 15px); color: var(--quiet); margin-top: 3px; }
+  .tv-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tv-pill {
+    display: inline-flex; align-items: center; gap: 4px; text-decoration: none; cursor: pointer;
+    padding: clamp(5px, .5vw, 8px) clamp(9px, .9vw, 14px); border-radius: 999px; border: 0;
+    font-size: clamp(11px, .82vw, 13.5px); font-weight: 700; color: var(--quiet);
+    background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); white-space: nowrap;
+  }
+  .tv-pill:hover { color: var(--text); background: rgba(148, 163, 184, .16); }
+  .tv-pill.demo { color: var(--violet); background: rgba(167, 139, 250, .16); box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .35); cursor: default; }
+  .tv-pill.primary { color: var(--key); background: rgba(56, 189, 248, .15); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42); }
+
+  /* ---------- main ---------- */
+  .tv-main { display: flex; flex-direction: column; gap: clamp(8px, 1.1vw, 18px); min-height: 0; }
+  .tv-hero {
+    flex: 1 1 auto; min-height: 0;
+    display: flex; flex-direction: column; justify-content: center; gap: clamp(6px, .9vw, 16px);
+    padding: clamp(12px, 1.7vw, 30px) clamp(14px, 2vw, 34px);
+    border-radius: clamp(14px, 1.4vw, 24px);
+    background: linear-gradient(135deg, rgba(16, 40, 68, .78), rgba(12, 20, 36, .84) 58%, rgba(10, 16, 28, .9));
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .22), 0 24px 60px -30px rgba(0, 0, 0, .9);
+  }
+  .tv-site-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .tv-site-wrap { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+  .tv-site-wrap > span { font-size: clamp(11px, .85vw, 14px); color: var(--faint); font-weight: 700; white-space: nowrap; }
+  .tv-site-select {
+    max-width: 100%;
+    background: rgba(6, 11, 20, .7); color: var(--text); border: 1px solid var(--hair);
+    border-radius: 999px; padding: clamp(6px, .55vw, 9px) clamp(28px, 2.6vw, 40px) clamp(6px, .55vw, 9px) clamp(12px, 1vw, 16px);
+    font-size: clamp(12.5px, 1vw, 16px); font-weight: 800; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+    background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  .tv-site-select:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; }
+  .tv-chip {
+    padding: clamp(6px, .55vw, 9px) clamp(10px, 1vw, 15px); border-radius: 999px; border: 0; cursor: pointer;
+    font-size: clamp(11.5px, .88vw, 14px); font-weight: 800; color: var(--quiet);
+    background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); white-space: nowrap;
+  }
+  .tv-chip[aria-pressed="true"] { color: var(--key); background: rgba(56, 189, 248, .15); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45); }
+  .tv-health { display: flex; align-items: center; gap: clamp(10px, 1.4vw, 24px); min-width: 0; }
+  .tv-health-ico {
+    width: clamp(44px, 4.6vw, 88px); height: clamp(44px, 4.6vw, 88px); flex-shrink: 0;
+    display: grid; place-items: center; border-radius: 28%;
+    font-size: clamp(22px, 2.4vw, 46px);
+    background: rgba(16, 185, 129, .16); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .45), 0 0 40px -10px rgba(52, 211, 153, .5);
+  }
+  .tv-health.warn .tv-health-ico { background: var(--amber-bg); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .5), 0 0 40px -10px rgba(245, 158, 11, .5); }
+  .tv-health-txt { min-width: 0; }
+  .tv-health-l { display: block; font-size: clamp(11px, .9vw, 15px); color: var(--quiet); font-weight: 700; letter-spacing: .04em; }
+  .tv-health-txt b {
+    display: block; margin-top: 2px;
+    font-size: clamp(23px, 3.1vw, 62px); font-weight: 800; letter-spacing: -.01em; line-height: 1.16;
+    color: #A7F3D0; text-shadow: 0 0 34px rgba(52, 211, 153, .32);
+  }
+  .tv-health.warn .tv-health-txt b { color: #FDE68A; text-shadow: 0 0 34px rgba(245, 158, 11, .3); }
+  .tv-hero-sub { font-size: clamp(11.5px, .95vw, 16px); color: var(--quiet); }
+
+  /* ---------- tiles ---------- */
+  .tv-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, .9vw, 14px); }
+  .tv-tile {
+    display: flex; flex-direction: column; gap: clamp(4px, .45vw, 8px); min-width: 0;
+    padding: clamp(10px, 1.1vw, 20px) clamp(11px, 1.2vw, 22px);
+    border-radius: clamp(12px, 1.1vw, 20px);
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px var(--hair-soft), 0 18px 40px -26px rgba(0, 0, 0, .85);
+  }
+  .tv-tile-h { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+  .tv-tile-h span { font-size: clamp(11px, .88vw, 14px); font-weight: 800; color: var(--quiet); }
+  .tv-tile-h small { font-size: clamp(10px, .74vw, 12px); color: var(--faint); white-space: nowrap; }
+  .tv-tile-big { font-size: clamp(17px, 1.7vw, 32px); font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+  .tv-tile-big.is-ok { color: var(--green); }
+  .tv-tile-big.is-warn { color: var(--amber); }
+  .tv-tile-sub { font-size: clamp(10.5px, .82vw, 13.5px); color: var(--quiet); line-height: 1.45; }
+  .tv-dust-rows { display: flex; flex-direction: column; gap: clamp(2px, .3vw, 5px); }
+  .tv-dust-row { display: flex; align-items: baseline; gap: 6px; }
+  .tv-dust-row span { font-size: clamp(10.5px, .8vw, 13px); color: var(--faint); font-weight: 700; width: 46px; flex-shrink: 0; }
+  .tv-dust-row b { font-size: clamp(17px, 1.55vw, 28px); font-weight: 800; }
+  .tv-dust-row em { font-style: normal; font-size: clamp(10.5px, .8vw, 13px); font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+  .g-good { color: #6EE7B7; background: rgba(16, 185, 129, .16); }
+  .g-mod { color: #7DD3FC; background: rgba(56, 189, 248, .15); }
+  .g-bad { color: #FCD34D; background: rgba(245, 158, 11, .18); }
+  .g-vbad { color: #FDA4AF; background: rgba(244, 63, 94, .18); }
+
+  /* ---------- ticker ---------- */
+  .tv-ticker {
+    display: flex; align-items: center; gap: clamp(8px, 1vw, 14px); min-height: clamp(36px, 3.2vw, 54px);
+    padding: clamp(6px, .5vw, 9px) clamp(10px, 1.2vw, 18px);
+    border-radius: clamp(10px, .9vw, 16px);
+    background: rgba(10, 16, 28, .85); box-shadow: inset 0 0 0 1px var(--hair-soft);
+    overflow: hidden;
+  }
+  .tv-ticker-tag {
+    flex-shrink: 0; font-size: clamp(11px, .85vw, 14px); font-weight: 800; color: var(--key);
+    padding: 3px 10px; border-radius: 999px; background: rgba(56, 189, 248, .14);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .35); white-space: nowrap;
+  }
+  .tv-ticker-view { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+  .tv-ticker-view span {
+    display: block; font-size: clamp(12px, .95vw, 16px); color: #CBD5E1; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity .35s ease;
+  }
+  .tv-foot-note { text-align: center; font-size: 11px; color: var(--faint); padding: 2px 0 0; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .tv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .tv-shell { height: auto; min-height: 100dvh; }
+    .tv-hero { flex: 0 0 auto; }
+    .tv-clock { text-align: left; }
+    .tv-head-right { justify-content: space-between; width: 100%; }
+  }
+  @media (max-width: 560px) {
+    .tv-tiles { grid-template-columns: 1fr; }
+    .tv-ticker-view span { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="tv-shell">
+  <header class="tv-head">
+    <div class="tv-brand">
+      <div class="tv-logo" aria-hidden="true">💡</div>
+      <div>
+        <b>LIGHTCARE <i>TV</i></b>
+        <span>관리실 · 로비 안내 디스플레이</span>
+      </div>
+    </div>
+    <div class="tv-head-right">
+      <div class="tv-clock" aria-live="off">
+        <b id="tvTime">--:--:--</b>
+        <span id="tvDate">—</span>
+      </div>
+      <div class="tv-pills">
+        <a class="tv-pill" href="../hq/">← 본사 HQ</a>
+        <span class="tv-pill demo">시연 모드</span>
+        <button type="button" class="tv-pill primary" id="tvFull" aria-pressed="false">⛶ 전체화면</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <section class="tv-hero" aria-label="단지 조명 가동 현황">
+      <div class="tv-site-row">
+        <div class="tv-site-wrap">
+          <span>🏢 단지</span>
+          <select class="tv-site-select" id="tvSite" aria-label="단지 선택">
+            <option value="songdo">송도 더샵 센트럴</option>
+            <option value="cheonghak">청학 롯데캐슬</option>
+            <option value="hwaseong">화성 별솔공원</option>
+            <option value="geomdan">검단 호반써밋</option>
+          </select>
+        </div>
+        <button type="button" class="tv-chip" id="tvCycle" aria-pressed="false">🔁 자동 순환 OFF</button>
+      </div>
+      <div class="tv-health" id="tvHealth">
+        <div class="tv-health-ico" id="tvHealthIco" aria-hidden="true">✅</div>
+        <div class="tv-health-txt">
+          <span class="tv-health-l">실시간 조명 가동 상태</span>
+          <b id="tvHealthText">전체 조명 정상 가동 · 98.4%</b>
+        </div>
+      </div>
+      <div class="tv-hero-sub" id="tvHeroSub">—</div>
+    </section>
+
+    <section class="tv-tiles" aria-label="오늘의 대기·안전·절감 요약">
+      <div class="tv-tile">
+        <div class="tv-tile-h"><span>💨 미세먼지 · 대기질</span><small id="dustTime">—</small></div>
+        <div class="tv-dust-rows">
+          <div class="tv-dust-row"><span>PM10</span><b id="pm10Val">—</b><em id="pm10Grade" class="g-mod">—</em></div>
+          <div class="tv-dust-row"><span>PM2.5</span><b id="pm25Val">—</b><em id="pm25Grade" class="g-mod">—</em></div>
+        </div>
+        <div class="tv-tile-sub" id="khaiText">KHAI —</div>
+      </div>
+
+      <div class="tv-tile">
+        <div class="tv-tile-h"><span>⚡ 낙뢰 안전 (기상청)</span><small id="lgtTime">—</small></div>
+        <div class="tv-tile-big is-ok" id="lgtBig">안전</div>
+        <div class="tv-tile-sub" id="lgtSub">반경 50km 내 낙뢰 0건 — 안전</div>
+      </div>
+
+      <div class="tv-tile">
+        <div class="tv-tile-h"><span>🔌 SMPS · 제어판넬</span><small id="smpsTag">정상</small></div>
+        <div class="tv-tile-big" id="smpsBig">—</div>
+        <div class="tv-tile-sub" id="panelSub">—</div>
+      </div>
+
+      <div class="tv-tile">
+        <div class="tv-tile-h"><span>🌙 오늘 에너지 절감</span><small>스마트 디밍 · 기준선 대비</small></div>
+        <div class="tv-tile-big" id="saveBig">—</div>
+        <div class="tv-tile-sub" id="saveSub">—</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tv-ticker" aria-live="off">
+    <span class="tv-ticker-tag">📢 안내</span>
+    <div class="tv-ticker-view"><span id="tvTicker">—</span></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 100% 시연용 가상 단지 데이터 */
+  var SITES = [
+    { id: 'songdo',    name: '송도 더샵 센트럴', pct: 98.4, state: 'ok',   text: '전체 조명 정상 가동', smpsBig: 'SMPS 16대 · 정상 16', smpsTag: '정상', panel: '옥탑 판넬 4면 · LoRa KR920 정상', note: '101~104동 옥탑 · 스마트 볼라드 20개 정상', kwh: 18.6, won: 2418, savePct: 43.5 },
+    { id: 'cheonghak', name: '청학 롯데캐슬',   pct: 96.2, state: 'ok',   text: '전체 조명 정상 가동', smpsBig: 'SMPS 20대 · 정상 20', smpsTag: '정상', panel: '옥탑 판넬 5면 · LoRa KR920 정상', note: '101~105동 옥탑 · 조경부 판넬 정상', kwh: 21.4, won: 2782, savePct: 43.5 },
+    { id: 'hwaseong',  name: '화성 별솔공원',   pct: 91.5, state: 'warn', text: '일부 조명 점검 중',   smpsBig: 'SMPS 6대 · 정상 5 · 점검 1', smpsTag: '점검 1', panel: '공원 판넬 2면 · LTE 정상', note: '3구역 LED바 1개소 점검 예정', kwh: 9.2, won: 1196, savePct: 43.5 },
+    { id: 'geomdan',   name: '검단 호반써밋',   pct: 99.1, state: 'ok',   text: '전체 조명 정상 가동', smpsBig: 'SMPS 12대 · 정상 12', smpsTag: '정상', panel: '조경 판넬 6면 · LTE 정상', note: 'L-1~L-6 조경부 · 스마트 볼라드 30개 정상', kwh: 14.8, won: 1924, savePct: 43.5 }
+  ];
+
+  var TICKERS = [
+    '🌙 오늘 일몰 17:23 · 천문 타이머 자동 점등 완료',
+    '💡 심야 23:00~06:00 스마트 디밍 30% 운영 중',
+    '⚡ 낙뢰·SPD 원격접점 정상 — 이상 없음',
+    '🔧 다음 정기점검 2027-01-15 (청학 롯데캐슬)',
+    '🌫 미세먼지 좋음 — 조경등 연출 자동 절전 모드',
+    '📞 조명 이상 신고: 관리사무소 032-000-0000 (시연)'
+  ];
+
+  var SAMPLE = {
+    dust: { timeLabel: '샘플', pm10: 30, pm25: 18, pm10GradeText: '좋음', pm25GradeText: '보통', khai: 79, khaiGradeText: '보통' },
+    lightning: { timeLabel: '샘플', within50kmCount: 0, status: 'safe', statusText: '안전' }
+  };
+
+  var ST = { site: 0, cycle: false, live: null, liveOk: false, tickerIdx: 0 };
+
+  function $(id) { return document.getElementById(id); }
+  function num(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ---------- KST 시계 ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function tickClock() {
+    var now = new Date();
+    var k = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000));
+    $('tvTime').textContent = pad2(k.getHours()) + ':' + pad2(k.getMinutes()) + ':' + pad2(k.getSeconds());
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][k.getDay()];
+    $('tvDate').textContent = k.getFullYear() + '년 ' + (k.getMonth() + 1) + '월 ' + k.getDate() + '일 ' + wd + '요일 · KST';
+  }
+
+  /* ---------- 단지 표시 ---------- */
+  function renderSite() {
+    var s = SITES[ST.site];
+    var sel = $('tvSite');
+    if (sel.value !== s.id) sel.value = s.id;
+    var h = $('tvHealth');
+    if (s.state === 'warn') h.classList.add('warn'); else h.classList.remove('warn');
+    $('tvHealthIco').textContent = s.state === 'warn' ? '🛠️' : '✅';
+    $('tvHealthText').textContent = s.text + ' · ' + s.pct.toFixed(1) + '%';
+    $('tvHeroSub').textContent = s.name + ' · ' + s.note;
+    $('smpsBig').textContent = s.smpsBig;
+    $('smpsTag').textContent = s.smpsTag;
+    $('panelSub').textContent = s.panel;
+    $('saveBig').textContent = s.kwh.toFixed(1) + ' kWh';
+    $('saveSub').textContent = num(s.won) + '원 절감 · 기존 상시 점등 대비 −' + s.savePct.toFixed(1) + '%';
+  }
+
+  /* ---------- 실시간 공공데이터 (../data/live.json) ---------- */
+  function gradeCls(t) {
+    if (t === '좋음') return 'g-good';
+    if (t === '보통') return 'g-mod';
+    if (t === '나쁨') return 'g-bad';
+    if (t === '매우나쁨') return 'g-vbad';
+    return 'g-mod';
+  }
+  function renderLive() {
+    var j = ST.live || {};
+    var d = j.dust || SAMPLE.dust;
+    var l = j.lightning || SAMPLE.lightning;
+    var tag = ST.liveOk ? '' : ' · 샘플';
+    $('dustTime').textContent = '기준 ' + (d.timeLabel || d.dataTime || '—') + tag;
+    $('pm10Val').textContent = d.pm10 == null ? '—' : String(d.pm10);
+    $('pm25Val').textContent = d.pm25 == null ? '—' : String(d.pm25);
+    $('pm10Grade').textContent = d.pm10GradeText || '—';
+    $('pm10Grade').className = gradeCls(d.pm10GradeText);
+    $('pm25Grade').textContent = d.pm25GradeText || '—';
+    $('pm25Grade').className = gradeCls(d.pm25GradeText);
+    $('khaiText').textContent = 'KHAI ' + (d.khai == null ? '—' : d.khai) + ' (' + (d.khaiGradeText || '—') + ') · ' + (d.stationLabel || '인천 연수구(동춘 권역)');
+
+    var cnt = Number(l.within50kmCount != null ? l.within50kmCount : (l.count || 0));
+    var safe = (l.status === 'safe') || (l.status == null && cnt === 0);
+    var word = safe ? '안전' : '주의';
+    var big = $('lgtBig');
+    big.textContent = word;
+    big.className = 'tv-tile-big ' + (safe ? 'is-ok' : 'is-warn');
+    $('lgtSub').textContent = '반경 50km 내 낙뢰 ' + cnt + '건 — ' + (l.statusText || word);
+    $('lgtTime').textContent = '기준 ' + (l.timeLabel || l.queryTime || '—') + tag;
+  }
+  function loadLive() {
+    if (!window.fetch) { ST.liveOk = false; renderLive(); return; }
+    fetch('../data/live.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { ST.live = j; ST.liveOk = true; renderLive(); })
+      .catch(function () { ST.liveOk = false; renderLive(); });
+  }
+
+  /* ---------- 티커 ---------- */
+  function showTicker() {
+    var el = $('tvTicker');
+    el.style.opacity = '0';
+    setTimeout(function () {
+      el.textContent = TICKERS[ST.tickerIdx % TICKERS.length];
+      el.style.opacity = '1';
+      ST.tickerIdx++;
+    }, 320);
+  }
+
+  /* ---------- 전체화면 ---------- */
+  function syncFullBtn() {
+    var on = !!document.fullscreenElement;
+    $('tvFull').textContent = on ? '⛶ 전체화면 종료' : '⛶ 전체화면';
+    $('tvFull').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  $('tvFull').addEventListener('click', function () {
+    var el = document.documentElement;
+    if (!document.fullscreenElement) {
+      if (el.requestFullscreen) { try { var p = el.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    } else if (document.exitFullscreen) {
+      try { var p2 = document.exitFullscreen(); if (p2 && p2.catch) p2.catch(function () {}); } catch (e) {}
+    }
+  });
+  document.addEventListener('fullscreenchange', syncFullBtn);
+
+  /* ---------- 단지 선택 / 자동 순환 ---------- */
+  $('tvSite').addEventListener('change', function () {
+    var id = this.value;
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) ST.site = i;
+    renderSite();
+  });
+  var cycleTimer = null;
+  function setCycle(on) {
+    ST.cycle = !!on;
+    var b = $('tvCycle');
+    b.setAttribute('aria-pressed', ST.cycle ? 'true' : 'false');
+    b.textContent = ST.cycle ? '🔁 자동 순환 ON' : '🔁 자동 순환 OFF';
+    clearInterval(cycleTimer);
+    if (ST.cycle) {
+      cycleTimer = setInterval(function () {
+        ST.site = (ST.site + 1) % SITES.length;
+        renderSite();
+      }, 8000);
+    }
+  }
+  $('tvCycle').addEventListener('click', function () { setCycle(!ST.cycle); });
+
+  /* ---------- 시작 ---------- */
+  tickClock();
+  setInterval(tickClock, 1000);
+  renderSite();
+  renderLive();
+  loadLive();
+  setInterval(loadLive, 5 * 60 * 1000);
+  showTicker();
+  setInterval(showTicker, 5000);
+  syncFullBtn();
+})();
+</script>
+</body>
+</html>
