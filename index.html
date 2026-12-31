@@ -2854,7 +2854,7 @@
   }
   @media print { .nmap-modal { display: none !important; } }
 
-  /* ---------- v4.8: 🚨 스마트 보안등 · V2X 통합 뷰 (#viewSeclight · seclight 병합) ---------- */
+  /* ---------- v4.9: 💡 단지 내 보안등 통합 뷰 (#viewSeclight) ---------- */
   #viewSeclight { min-width: 0; }
   #viewSeclight .sl-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (min-width: 600px) { #viewSeclight .sl-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
@@ -3084,7 +3084,7 @@
       <button type="button" class="app-tab" data-act="view" data-view="dmx">🎨 DMX 스튜디오</button>
       <button type="button" class="app-tab" data-act="view" data-view="lightning">⚡ 낙뢰·SPD</button>
       <button type="button" class="app-tab" data-act="view" data-view="dust">🌫️ 미세먼지</button>
-      <button type="button" class="app-tab" data-act="view" data-view="seclight">🚨 보안등·V2X</button>
+      <button type="button" class="app-tab" data-act="view" data-view="seclight">💡 보안등</button>
     </nav>
     <section class="pkg-bar" aria-labelledby="pkgTitle">
       <h2 id="pkgTitle" class="pkg-kicker">패키지 구성 선택</h2>
@@ -3927,9 +3927,9 @@
 
 <div class="wrap studio sl-view" id="viewSeclight" hidden>
 
-  <section class="sl-kpis" id="slKpis" aria-label="스마트 보안등 요약 지표">
+  <section class="sl-kpis" id="slKpis" aria-label="단지 내 보안등 요약 지표">
     <div class="sl-kpi" id="slKpiPoles" data-tone="">
-      <div class="sl-kpi-label"><i class="dot info" id="slKpiPolesDot"></i>보안등 총 6기</div>
+      <div class="sl-kpi-label"><i class="dot info" id="slKpiPolesDot"></i>단지 내 보안등</div>
       <div class="sl-kpi-val" id="slKpiPolesVal">6<span class="unit">기</span></div>
       <div class="sl-kpi-sub" id="slKpiPolesSub">정상 6기 · 점검 중 0기 · SL-01~06</div>
     </div>
@@ -3941,29 +3941,29 @@
     <div class="sl-kpi" id="slKpiEvents" data-tone="">
       <div class="sl-kpi-label"><i class="dot info" id="slKpiEventsDot"></i>감지 이벤트</div>
       <div class="sl-kpi-val" id="slKpiEventsVal">0<span class="unit">건</span></div>
-      <div class="sl-kpi-sub" id="slKpiEventsSub">시나리오를 눌러 감지 이벤트를 발행하세요</div>
+      <div class="sl-kpi-sub" id="slKpiEventsSub">시나리오를 눌러 감지 상황을 기록하세요</div>
     </div>
-    <div class="sl-kpi" id="slKpiV2x" data-tone="">
-      <div class="sl-kpi-label"><i class="dot info" id="slKpiV2xDot"></i>V2X 송신 상태</div>
-      <div class="sl-kpi-val txt" id="slKpiV2xVal">대기</div>
-      <div class="sl-kpi-sub" id="slKpiV2xSub">대기 디밍 30% · I2V/V2X 피드 준비 완료</div>
+    <div class="sl-kpi" id="slKpiAlarm" data-tone="ok">
+      <div class="sl-kpi-label"><i class="dot ok" id="slKpiAlarmDot"></i>관리실 경보 상태</div>
+      <div class="sl-kpi-val txt" id="slKpiAlarmVal">정상 감시</div>
+      <div class="sl-kpi-sub" id="slKpiAlarmSub">경보 없음 · 대기 디밍 30%</div>
     </div>
   </section>
 
   <div class="sl-grid">
     <div class="sl-col">
-      <!-- 야간 스마트 보안등 장면 -->
-      <section class="sec sl-scene-sec" id="slSceneSec" aria-label="야간 스마트 보안등 거리 시연">
+      <!-- 야간 단지 내 보안등 장면 -->
+      <section class="sec sl-scene-sec" id="slSceneSec" aria-label="야간 단지 내 보안등 시연">
         <div class="sec-head">
           <div>
-            <h2>🌃 야간 스마트 보안등 #1~#6</h2>
-            <p class="sec-sub">등주를 클릭(탭)해 개별 제어 · 아래 시나리오 버튼으로 감지 이벤트를 시뮬레이션</p>
+            <h2>🌃 야간 단지 내 보안등 #1~#6</h2>
+            <p class="sec-sub">등주를 클릭(탭)해 개별 제어 · 아래 시나리오 버튼으로 감지 상황을 시뮬레이션</p>
           </div>
           <span class="tag info" id="slModeTag">대기 디밍 30%</span>
         </div>
 
         <div class="sl-scene-wrap">
-          <svg id="slSceneSvg" class="sl-svg sl-scene" viewBox="0 0 900 430" role="img" aria-label="스마트 보안등 6기가 설치된 야간 횡단보도 거리 시연 화면">
+          <svg id="slSceneSvg" class="sl-svg sl-scene" viewBox="0 0 900 430" role="img" aria-label="단지 내 보안등 6기가 설치된 야간 단지 보행로 시연 화면">
             <defs>
               <linearGradient id="slSkyGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#040810"/>
@@ -4066,7 +4066,7 @@
             <g class="sl-ice-layer">
               <polygon points="392,268 512,268 530,378 374,378" fill="url(#slIceGrad)"/>
               <path d="M408 296 l36 -10 M420 318 l42 -12 M406 342 l48 -14 M430 362 l40 -10" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-              <text x="452" y="398" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7DD3FC">⚠ 블랙아이스 위험 구간</text>
+              <text x="452" y="398" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7DD3FC">⚠ 산책로 결빙 위험</text>
             </g>
 
             <g class="sl-ped" aria-hidden="true">
@@ -4104,27 +4104,27 @@
         </div>
 
         <div class="sl-scens" role="group" aria-label="상황 시나리오">
-          <button type="button" class="sl-scen-btn ped" data-sl-scen="ped" aria-pressed="false">🚶 보행자 접근 시뮬레이션</button>
-          <button type="button" class="sl-scen-btn car" data-sl-scen="car" aria-pressed="false">🚗 차량 접근 시뮬레이션</button>
-          <button type="button" class="sl-scen-btn fog" data-sl-scen="fog" aria-pressed="false">🌧 폭우·안개 경고</button>
-          <button type="button" class="sl-scen-btn ice" data-sl-scen="ice" aria-pressed="false">❄ 노면 결빙(블랙아이스) 위험</button>
+          <button type="button" class="sl-scen-btn ped" data-sl-scen="ped" aria-pressed="false">🚶 보행자 통행</button>
+          <button type="button" class="sl-scen-btn car" data-sl-scen="car" aria-pressed="false">🚗 단지 내 차량 서행</button>
+          <button type="button" class="sl-scen-btn fog" data-sl-scen="fog" aria-pressed="false">🌧 폭우·안개</button>
+          <button type="button" class="sl-scen-btn ice" data-sl-scen="ice" aria-pressed="false">❄ 산책로 결빙</button>
           <button type="button" class="sl-scen-btn lightning" data-sl-scen="lightning" aria-pressed="false">⚡ 근접 낙뢰</button>
         </div>
-        <p class="sl-hint">시나리오는 8초 뒤 자동으로 대기 디밍으로 복귀합니다 (버튼을 다시 누르면 즉시 해제). 감지된 상황은 아래 <b>I2V/V2X 이벤트 JSON</b>으로 즉시 발행됩니다.</p>
+        <p class="sl-hint">시나리오는 8초 뒤 자동으로 대기 디밍으로 복귀합니다 (버튼을 다시 누르면 즉시 해제). 감지된 상황은 아래 <b>단지 보안등 이벤트 로그</b>에 바로 기록됩니다.</p>
 
         <div id="slPolePanel" class="sl-pole-panel"></div>
       </section>
 
       <!-- 6기 개별 상태 카드 -->
-      <section class="sec" id="slCardsSec" aria-label="보안등 6기 개별 상태 카드">
+      <section class="sec" id="slCardsSec" aria-label="단지 내 보안등 6기 개별 상태 카드">
         <div class="sec-head">
           <div>
-            <h2>🚨 보안등 6기 개별 상태</h2>
-            <p class="sec-sub">평상시 디밍 30% · 감지 시 100% 상향 · ⚠ 점검 중은 출력 0% (LIGHT_OUTAGE 발행)</p>
+            <h2>💡 단지 내 보안등 6기 개별 상태</h2>
+            <p class="sec-sub">평상시 디밍 30% · 감지 시 100% 상향 · ⚠ 점검 중은 출력 0% (점검 기록 남김)</p>
           </div>
           <span class="tag info" id="slCardsTag"><i class="dot"></i>6기 정상</span>
         </div>
-        <div class="sl-pole-cards" id="slPoleCards" role="group" aria-label="보안등 6기 개별 상태 카드 — 카드를 눌러 선택, ⚡ 100% · ⚠ 점검 · ↩ 대기 제어"></div>
+        <div class="sl-pole-cards" id="slPoleCards" role="group" aria-label="단지 내 보안등 6기 개별 상태 카드 — 카드를 눌러 선택, ⚡ 100% · ⚠ 점검 · ↩ 대기 제어"></div>
       </section>
 
       <!-- 에너지 절감 계산기 -->
@@ -4149,33 +4149,22 @@
     </div>
 
     <div class="sl-col">
-      <!-- V2X JSON 피드 -->
-      <section class="sec" id="slFeedSec" aria-label="자율주행차 I2V / V2X 위험알림 데이터 피드">
+      <!-- 단지 보안등 이벤트 로그 -->
+      <section class="sec" id="slLogSec" aria-label="단지 보안등 이벤트 로그">
         <div class="sec-head">
           <div>
-            <h2>📡 자율주행차 I2V / V2X 위험알림 피드</h2>
-            <p class="sec-sub">시나리오·등주 조작 시 실시간 JSON 갱신 · 표준 이벤트 규격</p>
+            <h2>📋 단지 보안등 이벤트 로그</h2>
+            <p class="sec-sub">감지·점검·대기 전환 기록 · 최신순 최대 20건 · 시나리오·등주 조작 시 바로 갱신</p>
           </div>
-          <span class="tag info" id="slFeedCount">이벤트 0건</span>
+          <span class="tag info" id="slLogCount">기록 0건</span>
         </div>
         <div class="sl-json-actions">
-          <button type="button" class="btn primary" data-sl="sl-copy-json">📋 JSON 복사</button>
-          <button type="button" class="btn secondary" data-sl="sl-download-json">⬇ JSON 다운로드</button>
-          <button type="button" class="btn ghost" data-sl="sl-clear-events">🗑 이벤트 로그 초기화</button>
+          <button type="button" class="btn primary" data-sl="sl-copy-log">📋 로그 복사</button>
+          <button type="button" class="btn secondary" data-sl="sl-download-log">⬇ 로그 다운로드</button>
+          <button type="button" class="btn ghost" data-sl="sl-clear-events">🗑 로그 초기화</button>
         </div>
-        <pre id="slJsonPre" class="sl-pre" tabindex="0" aria-label="최신 I2V 이벤트 JSON"></pre>
-        <p class="sl-feed-note">시연용 I2V/V2X 이벤트 규격 예시 — 추후 지자체 C-ITS·내비·자율주행 플랫폼 연계 시 표준 프로토콜(MQTT/REST) 변환 적용 예정</p>
-      </section>
-
-      <!-- 이벤트 로그 -->
-      <section class="sec" id="slLogSec" aria-label="이벤트 로그">
-        <div class="sec-head">
-          <div>
-            <h2>🗂 이벤트 로그</h2>
-            <p class="sec-sub">최신순 · 최대 20건 표시</p>
-          </div>
-        </div>
-        <div id="slEventLog" class="sl-log"></div>
+        <div id="slEventLog" class="sl-log" role="log" aria-live="polite" aria-label="단지 보안등 이벤트 기록 목록"></div>
+        <p class="sl-feed-note">시연용 가상 기록입니다 — 외부 전송 없이 이 브라우저 안에서만 생성되며, 실제 도입 시에는 관리실 PC·모바일 알림으로 이어집니다.</p>
       </section>
     </div>
   </div>
@@ -4187,11 +4176,11 @@
       <span><code>ESP32</code> + <code>LoRa E220</code> (920MHz KR920) + <code>PZEM-004T</code> (전력·전류 계측) + <code>24GHz 레이더</code> (보행자·차량 감지)</span>
       <span><b>기존 등주 교체 0원</b> — 기존 등주에 모듈 부착 방식</span>
     </div>
-    <p class="sl-retro-note">※ 모든 등주·좌표·이벤트는 100% 시연용 가상 데이터입니다(가상 좌표 · 실제 개인 정보 없음). 외부 API·CDN 없이 단일 페이지로 동작하며, 실전 배포 시 LoRa KR920 / LTE 통신과 지자체 C-ITS 연계 프로토콜로 대체됩니다.</p>
+    <p class="sl-retro-note">※ 모든 등주·이벤트는 100% 시연용 가상 데이터입니다(실제 개인 정보 없음). 외부 API·CDN 없이 단일 페이지로 동작하며, 실전 배포 시 LoRa KR920 / LTE 통신과 관리실 관제 서버 연동으로 대체됩니다.</p>
   </section>
 
   <footer class="foot" id="slFoot">
-    <b>스마트 보안등 · V2X/C-ITS 위험알림</b> · 스마트 보안등 6기 디밍·감지 + I2V/V2X JSON 피드 (ETRI 스마트조명 리빙랩 영감 · 시연)<br>
+    <b>단지 내 보안등</b> · 단지 보안등 6기 디밍·감지 + 관리실 이벤트 로그 (ETRI 스마트조명 리빙랩 영감 · 시연)<br>
     기존 등주에 ESP32 · LoRa E220 · PZEM-004T · 24GHz 레이더 모듈 부착 — 등주 교체 0원
   </footer>
 </div>
@@ -4590,7 +4579,7 @@
     lightning: { label: '낙뢰·SPD',     sub: '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점' },
     dust:      { label: '미세먼지',      sub: '에어코리아 동춘 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터' },
     beacon:    { label: 'BLE 비콘',     sub: 'L-1~L-4 스마트 볼라드 24대 BLE Advertising 수신 · 2단계 프라이버시 구조 · 시연용 가상 데이터' },
-    seclight:  { label: '보안등·V2X',   sub: '스마트 보안등 6기 디밍·감지 시뮬레이션 · I2V/V2X 위험알림 JSON 피드 · ESP32 + LoRa E220 + PZEM-004T + 24GHz 레이더 레트로핏' }
+    seclight:  { label: '보안등',      sub: '단지 내 보안등 6기 디밍·감지 시뮬레이션 · 관리실 경보 상태·이벤트 로그 · ESP32 + LoRa E220 + PZEM-004T + 24GHz 레이더 레트로핏' }
   };
 
   function esc(v) {
@@ -10236,44 +10225,41 @@
     ltPlayAlarm('live');
   }
 
-  /* ---------- v4.8: 🚨 스마트 보안등 · V2X (통합 관제 탭 · seclight 병합) ---------- */
+  /* ---------- v4.9: 💡 단지 내 보안등 (통합 관제 탭 · #viewSeclight) ---------- */
   var SL_POLE_X = [78, 222, 366, 534, 678, 822];
   var SL_POLE_ARM = [1, 1, 1, -1, -1, -1];
-  var SL_BASE_LAT = 37.4245, SL_BASE_LNG = 126.6636;
-  var SL_LNG_STEP = 0.00045;
   var SL_SCEN_DURATION = 8000;
   var SL_KWH_WON = 130;
   var SL_CO2_KG = 0.46;
-  var SL_PROTOCOL = 'I2V-JSON-DEMO/0.1';
   var SL_SCEN = {
     ped: {
-      tag: '보행자 감지 · 100% 상향', tagCls: 'warn',
-      poles: [2, 3, 4, 5], eventType: 'PEDESTRIAN_CROSSING', poleId: 'SL-03', anchor: 3,
-      severity: 'HIGH', ttl: 30, speed: 20, radius: 30,
-      msg: function () { return '보행자 접근 감지 — 횡단보도 주변 등주 100% 상향 (대기 ' + SL.dim + '%)'; }
+      label: '보행자 통행', tag: '보행자 감지 · 100% 상향', tagCls: 'warn',
+      poles: [2, 3, 4, 5], eventType: 'PEDESTRIAN_WALK', poleId: 'SL-03', anchor: 3,
+      severity: 'HIGH',
+      msg: function () { return '보행자 통행 감지 — 보행로 주변 등주 100% 상향 (대기 ' + SL.dim + '%)'; }
     },
     car: {
-      tag: '차량 감지 · 100% 상향', tagCls: 'info',
-      poles: [1, 2, 3, 4, 5, 6], eventType: 'VEHICLE_APPROACH', poleId: 'SL-01', anchor: 1,
-      severity: 'MEDIUM', ttl: 20, speed: 30, radius: 40,
-      msg: function () { return '차량 접근 감지 — 진행 방향 전 등주 100% 상향 (대기 ' + SL.dim + '%)'; }
+      label: '차량 서행', tag: '단지 내 차량 감지 · 100% 상향', tagCls: 'info',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'VEHICLE_SLOW', poleId: 'SL-01', anchor: 1,
+      severity: 'MEDIUM',
+      msg: function () { return '단지 내 차량 서행 감지 — 진행 방향 전 등주 100% 상향 (대기 ' + SL.dim + '%)'; }
     },
     fog: {
-      tag: '폭우·안개 · 100% 상향', tagCls: 'info',
-      poles: [1, 2, 3, 4, 5, 6], eventType: 'FOG_LOW_VISIBILITY', poleId: 'SL-ALL', anchor: 0,
-      severity: 'HIGH', ttl: 300, speed: 30, radius: 100,
-      msg: function () { return '폭우·안개 감지 — 전 구간 100% 상향 및 시인성 확보'; }
+      label: '폭우·안개', tag: '폭우·안개 · 100% 상향', tagCls: 'info',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'HEAVY_RAIN_FOG', poleId: 'SL-ALL', anchor: 0,
+      severity: 'HIGH',
+      msg: function () { return '폭우·안개 감지 — 단지 내 전 구간 100% 상향 및 시인성 확보'; }
     },
     ice: {
-      tag: '사고·장애 주의 · 100% 점멸', tagCls: 'info',
-      poles: [1, 2, 3, 4, 5, 6], eventType: 'BLACK_ICE_RISK', poleId: 'SL-04', anchor: 4,
-      severity: 'CRITICAL', ttl: 600, speed: 20, radius: 60,
-      msg: function () { return '노면 결빙(블랙아이스) 위험 — 횡단보도 앞 감속·주의'; }
+      label: '산책로 결빙', tag: '결빙 주의 · 100% 점멸', tagCls: 'info',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'PATH_ICE_RISK', poleId: 'SL-04', anchor: 4,
+      severity: 'CRITICAL',
+      msg: function () { return '산책로 결빙 위험 — 미끄럼 주의, 보행자 통행에 주의해 주세요'; }
     },
     lightning: {
-      tag: '사고·장애 주의 · 100% 점멸', tagCls: 'bad',
-      poles: [1, 2, 3, 4, 5, 6], eventType: 'LIGHTNING_ALERT', poleId: 'SL-ALL', anchor: 0,
-      severity: 'CRITICAL', ttl: 600, speed: 30, radius: 50,
+      label: '근접 낙뢰', tag: '낙뢰 주의 · 100% 점멸', tagCls: 'bad',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'CLOSE_LIGHTNING', poleId: 'SL-ALL', anchor: 0,
+      severity: 'CRITICAL',
       msg: function () { return '근접 낙뢰 감지(반경 15km) — 야간 시인성 확보·SPD 상태 확인'; }
     }
   };
@@ -10296,7 +10282,21 @@
       pad2(k.getUTCHours()) + ':' + pad2(k.getUTCMinutes()) + ':' + pad2(k.getUTCSeconds()) + '+09:00';
   }
   function slKstHms(iso) { return String(iso || '').slice(11, 19); }
-  function slPolePos(i) { return { lat: SL_BASE_LAT, lng: SL_BASE_LNG + (i - 3.5) * SL_LNG_STEP }; }
+  function slTypeLabel(t) {
+    if (t === 'PEDESTRIAN_WALK') return '보행자 통행';
+    if (t === 'VEHICLE_SLOW') return '차량 서행';
+    if (t === 'HEAVY_RAIN_FOG') return '폭우·안개';
+    if (t === 'PATH_ICE_RISK') return '산책로 결빙';
+    if (t === 'CLOSE_LIGHTNING') return '근접 낙뢰';
+    if (t === 'LIGHT_OUTAGE') return '점검·점등 불가';
+    return '야간 대기 디밍';
+  }
+  function slSevLabel(s) {
+    if (s === 'CRITICAL') return '긴급';
+    if (s === 'HIGH') return '높음';
+    if (s === 'MEDIUM') return '주의';
+    return '안내';
+  }
 
   function slBuildPoles() {
     var host = document.getElementById('slPoles');
@@ -10306,7 +10306,7 @@
       var n = i + 1;
       var x = SL_POLE_X[i], arm = SL_POLE_ARM[i], lx = x + arm * 30;
       var ax = Math.min(x, lx);
-      out += '<g class="sl-pole" data-sl-pole="' + n + '" tabindex="0" role="button" aria-label="스마트 보안등 #' + n + ' 개별 제어">';
+      out += '<g class="sl-pole" data-sl-pole="' + n + '" tabindex="0" role="button" aria-label="단지 내 보안등 #' + n + ' 개별 제어">';
       out += '<circle class="sl-halo" cx="' + lx + '" cy="150" r="114" fill="url(#slHaloWarm)"></circle>';
       out += '<ellipse class="sl-pool" cx="' + lx + '" cy="305" rx="80" ry="24" fill="url(#slPoolWarm)"></ellipse>';
       out += '<rect class="sl-hitzone" x="' + (Math.min(x, lx) - 14) + '" y="108" width="' + (Math.abs(lx - x) + 28) + '" height="160"></rect>';
@@ -10331,13 +10331,14 @@
     return SL.dim;
   }
   function slPoleStatus(i) {
-    if (SL.faults[i]) return { key: 'fault', label: '점검 중', sub: '점등 불가 · LIGHT_OUTAGE 발행', pct: 0 };
+    if (SL.faults[i]) return { key: 'fault', label: '점검 중', sub: '점등 불가 · 점검 기록 남김', pct: 0 };
     var sc = SL.scenario;
     if (sc && SL_SCEN[sc].poles.indexOf(i) >= 0) {
-      if (sc === 'ped') return { key: 'ped', label: '보행자 감지 100%', sub: '횡단보도 레이더 감지', pct: 100 };
-      if (sc === 'car') return { key: 'car', label: '차량 접근 100%', sub: '차량 접근 레이더 감지', pct: 100 };
+      if (sc === 'ped') return { key: 'ped', label: '보행자 감지 100%', sub: '보행로 레이더 감지', pct: 100 };
+      if (sc === 'car') return { key: 'car', label: '차량 접근 100%', sub: '단지 내 차량 서행 감지', pct: 100 };
       if (sc === 'fog') return { key: 'fog', label: '폭우·안개 감지 100%', sub: '시인성 확보 상향', pct: 100 };
-      if (sc === 'ice' || sc === 'lightning') return { key: 'caution', label: '사고·장애 주의 100% 점멸', sub: '주의 점멸 · 감속 안내', pct: 100 };
+      if (sc === 'ice') return { key: 'caution', label: '주의 100% 점멸', sub: '산책로 결빙 · 미끄럼 주의', pct: 100 };
+      if (sc === 'lightning') return { key: 'caution', label: '주의 100% 점멸', sub: '근접 낙뢰 · SPD 상태 확인', pct: 100 };
     }
     if (SL.groupOn || SL.manualOn[i]) return { key: 'on', label: '강제 점등 100%', sub: '수동 100% 유지', pct: 100 };
     return { key: 'normal', label: '평상시 디밍 ' + SL.dim + '%', sub: '레이더 감지 대기 · LoRa 연결', pct: SL.dim };
@@ -10392,12 +10393,12 @@
     if (!host) return;
     var i = SL.selected;
     if (!i) {
-      host.innerHTML = '<span class="sl-hint">👉 등주 <b>#1~#6</b>을 클릭(탭)하면 개별 제어 — <b>100% 강제 점등</b> · <b>대기 복귀</b> · <b>⚠ 점검 중 시뮬레이션(LIGHT_OUTAGE)</b></span>';
+      host.innerHTML = '<span class="sl-hint">👉 등주 <b>#1~#6</b>을 클릭(탭)하면 개별 제어 — <b>100% 강제 점등</b> · <b>대기 복귀</b> · <b>⚠ 점검 중 시뮬레이션(점검 기록 남김)</b></span>';
       return;
     }
     var lvl = slLevelOf(i);
     var st = slPoleStatus(i);
-    var html = '<div class="sl-pole-info"><b>💡 스마트 보안등 #' + i + '</b><span>SL-0' + i + ' · 현재 <b>' + lvl + '%</b> · ' + st.label + '</span></div>';
+    var html = '<div class="sl-pole-info"><b>💡 단지 내 보안등 #' + i + '</b><span>SL-0' + i + ' · 현재 <b>' + lvl + '%</b> · ' + st.label + '</span></div>';
     html += '<div class="sl-pole-btns">';
     html += '<button type="button" class="btn ' + (SL.manualOn[i] ? 'primary' : 'secondary') + (SL.manualOn[i] ? ' active' : '') + '" data-sl="sl-pole-on" data-pole="' + i + '" aria-pressed="' + (!!SL.manualOn[i]) + '">⚡ 100% 강제 점등</button>';
     html += '<button type="button" class="btn ghost" data-sl="sl-pole-reset" data-pole="' + i + '">↩ 대기 복귀</button>';
@@ -10418,7 +10419,7 @@
       var lvl = slLevelOf(i);
       var sel = SL.selected === i;
       html += '<div class="sl-pcard tone-' + st.key + (sel ? ' selected' : '') + '">';
-      html += '<button type="button" class="sl-pcard-main" data-sl-card="' + i + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="스마트 보안등 #' + i + ' — ' + st.label + ' (눌러서 선택)">';
+      html += '<button type="button" class="sl-pcard-main" data-sl-card="' + i + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="단지 내 보안등 #' + i + ' — ' + st.label + ' (눌러서 선택)">';
       html += '<span class="sl-pcard-head"><span class="sl-pcard-id">#' + i + '<em>SL-0' + i + '</em></span><span class="sl-pcard-pct">' + lvl + '%</span></span>';
       html += '<span class="sl-pcard-status">' + st.label + '</span>';
       html += '<span class="sl-pcard-sub">' + (st.key === 'fault' ? '점검 필요 · 출력 0%' : st.sub) + '</span>';
@@ -10481,15 +10482,17 @@
 
     var detectN = 0, latestDetect = null;
     for (var e = 0; e < SL.events.length; e++) {
-      if (SL.events[e].eventType !== 'NIGHT_DIMMING_STANDBY') { detectN++; if (!latestDetect) latestDetect = SL.events[e]; }
+      if (SL.events[e].eventType !== 'NIGHT_DIMMING') { detectN++; if (!latestDetect) latestDetect = SL.events[e]; }
     }
-    slSetKpi('slKpiEvents', detectN + '<span class="unit">건</span>', latestDetect ? ('최신 ' + latestDetect.eventType + ' · ' + slKstHms(latestDetect.timestampKst)) : '시나리오를 눌러 감지 이벤트를 발행하세요', '', false, detectN ? 'warn' : 'info');
+    slSetKpi('slKpiEvents', detectN + '<span class="unit">건</span>', latestDetect ? ('최신 ' + latestDetect.label + ' · ' + slKstHms(latestDetect.timestampKst)) : '시나리오를 눌러 감지 상황을 기록하세요', '', false, detectN ? 'warn' : 'info');
 
-    var latest = SL.events[0];
-    if (latest && latest.eventType !== 'NIGHT_DIMMING_STANDBY') {
-      slSetKpi('slKpiV2x', '송신 중', '최신 ' + latest.eventType + ' · ' + slKstHms(latest.timestampKst) + ' · ' + latest.severity, 'ok', true, 'ok');
+    /* 관리실 경보 상태 — 현재 점검·감지 상황을 실시간 반영 */
+    if (faultN) {
+      slSetKpi('slKpiAlarm', '경보 알림 중', '점검 중 ' + faultN + '기 · 점등 불가 등주 확인 필요', 'bad', true, 'bad');
+    } else if (SL.scenario && SL_SCEN[SL.scenario]) {
+      slSetKpi('slKpiAlarm', '경보 알림 중', SL_SCEN[SL.scenario].label + ' 감지 · 해당 등주 100% 점등 중', 'warn', true, 'warn');
     } else {
-      slSetKpi('slKpiV2x', '대기', '대기 디밍 ' + SL.dim + '% · I2V/V2X 피드 준비 완료', '', true, 'info');
+      slSetKpi('slKpiAlarm', '정상 감시', '경보 없음 · 대기 디밍 ' + SL.dim + '%', 'ok', true, 'ok');
     }
   }
 
@@ -10519,31 +10522,25 @@
     SL.seq += 1;
     var iso = slKstIso(new Date());
     var ev = {
+      no: SL.seq,
       eventType: type,
+      label: slTypeLabel(type),
       poleId: o.poleId || 'SL-ALL',
-      lat: Number((o.lat != null ? o.lat : SL_BASE_LAT).toFixed(6)),
-      lng: Number((o.lng != null ? o.lng : SL_BASE_LNG).toFixed(6)),
-      radiusMeters: o.radiusMeters || 30,
       severity: o.severity || 'MEDIUM',
-      ttlSeconds: o.ttlSeconds || 60,
       timestampKst: iso,
-      recommendedSpeedKph: o.recommendedSpeedKph || 30,
-      protocol: SL_PROTOCOL,
-      eventId: 'evt-' + iso.slice(0, 10).replace(/-/g, '') + '-' + iso.slice(11, 19).replace(/:/g, '') + '-' + pad2(SL.seq % 100),
       dimLevelPct: o.dimLevelPct != null ? o.dimLevelPct : 100,
       message: o.message || ''
     };
     SL.events.unshift(ev);
     if (SL.events.length > 30) SL.events.length = 30;
-    slRenderFeed();
+    slRenderLog();
     slRenderKpis();
     return ev;
   }
 
   function slEmitStandby() {
-    slEmit('NIGHT_DIMMING_STANDBY', {
-      poleId: 'SL-ALL', severity: 'INFO', ttlSeconds: 60, recommendedSpeedKph: 30, radiusMeters: 30,
-      dimLevelPct: SL.dim,
+    slEmit('NIGHT_DIMMING', {
+      poleId: 'SL-ALL', severity: 'INFO', dimLevelPct: SL.dim,
       message: '야간 저조도 대기 디밍 ' + SL.dim + '% 운영 중 — 보행자·차량·기상 감지 시 자동 100% 상향'
     });
   }
@@ -10561,13 +10558,10 @@
     SL.scenario = key;
     slApplyPoles();
     var c = SL_SCEN[key];
-    var pos = c.anchor ? slPolePos(c.anchor) : { lat: SL_BASE_LAT, lng: SL_BASE_LNG };
     slEmit(c.eventType, {
-      poleId: c.poleId, lat: pos.lat, lng: pos.lng, radiusMeters: c.radius,
-      severity: c.severity, ttlSeconds: c.ttl, recommendedSpeedKph: c.speed,
-      dimLevelPct: 100, message: c.msg()
+      poleId: c.poleId, severity: c.severity, dimLevelPct: 100, message: c.msg()
     });
-    toast('📡 ' + c.eventType + ' 이벤트 발행 — ' + c.tag);
+    toast('📋 ' + c.label + ' 기록 — ' + c.tag);
     SL.timer = setTimeout(function () {
       SL.scenario = null;
       SL.timer = null;
@@ -10599,37 +10593,30 @@
     }
     SL.faults[i] = true;
     slApplyPoles();
-    var pos = slPolePos(i);
     slEmit('LIGHT_OUTAGE', {
-      poleId: 'SL-0' + i, lat: pos.lat, lng: pos.lng, radiusMeters: 30,
-      severity: 'HIGH', ttlSeconds: 300, recommendedSpeedKph: 30, dimLevelPct: 0,
+      poleId: 'SL-0' + i, severity: 'HIGH', dimLevelPct: 0,
       message: '등주 #' + i + ' 점검 중 — 점등 불가(출력 0%), 야간 시인성 저하 주의'
     });
-    toast('⚠ #' + i + ' 등주 점검 중 — LIGHT_OUTAGE 이벤트 발행');
+    toast('⚠ #' + i + ' 등주 점검 중 — 점검 기록을 남겼습니다');
   }
 
   function slTypeCls(t) {
-    if (t === 'PEDESTRIAN_CROSSING') return 'ped';
-    if (t === 'VEHICLE_APPROACH') return 'car';
-    if (t === 'FOG_LOW_VISIBILITY') return 'fog';
-    if (t === 'BLACK_ICE_RISK') return 'ice';
-    if (t === 'LIGHTNING_ALERT') return 'lightning';
+    if (t === 'PEDESTRIAN_WALK') return 'ped';
+    if (t === 'VEHICLE_SLOW') return 'car';
+    if (t === 'HEAVY_RAIN_FOG') return 'fog';
+    if (t === 'PATH_ICE_RISK') return 'ice';
+    if (t === 'CLOSE_LIGHTNING') return 'lightning';
     if (t === 'LIGHT_OUTAGE') return 'fault';
     return 'standby';
   }
-  function slRenderFeed() {
-    var pre = document.getElementById('slJsonPre');
-    var latest = SL.events[0];
-    if (pre) pre.textContent = latest ? JSON.stringify(latest, null, 2) : '// 아직 발생한 이벤트가 없습니다.\n// 시나리오 버튼이나 등주를 눌러 등주가 발행한 I2V/V2X 이벤트 JSON을 확인하세요.';
-    var fc = document.getElementById('slFeedCount');
-    if (fc) fc.textContent = '이벤트 ' + SL.events.length + '건' + (latest ? ' · 최신 ' + latest.eventType : '');
-    slRenderLog();
-  }
   function slRenderLog() {
     var host = document.getElementById('slEventLog');
+    var latest = SL.events[0];
+    var cnt = document.getElementById('slLogCount');
+    if (cnt) cnt.textContent = '기록 ' + SL.events.length + '건' + (latest ? ' · 최신 ' + latest.label : '');
     if (!host) return;
     if (!SL.events.length) {
-      host.innerHTML = '<div class="sl-empty">발행된 이벤트가 없습니다 — 시나리오 버튼을 눌러 보세요.</div>';
+      host.innerHTML = '<div class="sl-empty">아직 기록이 없습니다 — 시나리오 버튼이나 등주를 눌러 보세요.</div>';
       return;
     }
     var html = '';
@@ -10637,13 +10624,21 @@
       var e = SL.events[i];
       html += '<div class="sl-ev">' +
         '<span class="sl-ev-t">' + esc(slKstHms(e.timestampKst)) + '</span>' +
-        '<span class="sl-ev-type t-' + slTypeCls(e.eventType) + '">' + esc(e.eventType) + '</span>' +
+        '<span class="sl-ev-type t-' + slTypeCls(e.eventType) + '">' + esc(e.label) + '</span>' +
         '<span class="sl-ev-pole">' + esc(e.poleId) + '</span>' +
-        '<span class="sl-ev-sev sev-' + esc(e.severity) + '">' + esc(e.severity) + '</span>' +
+        '<span class="sl-ev-sev sev-' + esc(e.severity) + '">' + esc(slSevLabel(e.severity)) + '</span>' +
         '<span class="sl-ev-msg">' + esc(e.message) + '</span>' +
         '</div>';
     }
     host.innerHTML = html;
+  }
+  function slLogText() {
+    var lines = [];
+    for (var i = 0; i < SL.events.length; i++) {
+      var e = SL.events[i];
+      lines.push('[' + slKstHms(e.timestampKst) + '] [' + e.label + '] ' + e.poleId + ' · ' + slSevLabel(e.severity) + ' — ' + e.message);
+    }
+    return lines.join('\n');
   }
 
   function slLegacyCopy(txt) {
@@ -10659,27 +10654,27 @@
       return ok;
     } catch (e) { return false; }
   }
-  function slCopyJson() {
-    var latest = SL.events[0];
-    if (!latest) { toast('복사할 이벤트가 없습니다 — 먼저 시나리오를 실행하세요'); return; }
-    var txt = JSON.stringify(latest, null, 2);
-    function ok() { toast('📋 최신 이벤트 JSON을 클립보드에 복사했습니다 (' + latest.eventType + ')'); }
-    function fail() { toast('복사에 실패했습니다 — JSON 영역을 직접 선택해 복사하세요'); }
+  function slCopyLog() {
+    if (!SL.events.length) { toast('복사할 기록이 없습니다 — 먼저 시나리오를 실행하세요'); return; }
+    var txt = '단지 보안등 이벤트 로그\n\n' + slLogText();
+    function ok() { toast('📋 이벤트 로그 ' + SL.events.length + '건을 클립보드에 복사했습니다'); }
+    function fail() { toast('복사에 실패했습니다 — 로그를 직접 선택해 복사하세요'); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(ok).catch(function () { if (slLegacyCopy(txt)) ok(); else fail(); });
     } else {
       if (slLegacyCopy(txt)) ok(); else fail();
     }
   }
-  function slDownloadJson() {
-    var latest = SL.events[0];
-    if (!latest) { toast('다운로드할 이벤트가 없습니다 — 먼저 시나리오를 실행하세요'); return; }
-    var txt = JSON.stringify(latest, null, 2) + '\n';
-    var blob = new Blob([txt], { type: 'application/json' });
+  function slDownloadLog() {
+    if (!SL.events.length) { toast('다운로드할 기록이 없습니다 — 먼저 시나리오를 실행하세요'); return; }
+    var now = new Date();
+    var stamp = now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate()) + '-' + pad2(now.getHours()) + pad2(now.getMinutes());
+    var txt = '\uFEFF' + '단지 보안등 이벤트 로그 (' + now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate()) + ')\n\n' + slLogText() + '\n';
+    var blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'i2v-' + latest.eventType.toLowerCase().replace(/_/g, '-') + '-' + slKstHms(latest.timestampKst).replace(/:/g, '') + '.json';
+    a.download = 'seclight-log-' + stamp + '.txt';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -10689,7 +10684,7 @@
   function slClearEvents() {
     SL.events = [];
     SL.seq = 0;
-    slRenderFeed();
+    slRenderLog();
     slRenderKpis();
     toast('🗑 이벤트 로그를 초기화했습니다');
   }
@@ -10700,7 +10695,7 @@
     slBuildPoles();
     slApplyPoles();
     slRenderCalc();
-    slRenderFeed();
+    slRenderLog();
     slEmitStandby();
     var r = document.getElementById('slDimRange');
     if (r) {
@@ -10736,8 +10731,8 @@
       if (act === 'sl-group-on') { SL.groupOn = true; slApplyPoles(); toast('⚡ 그룹 제어 — 전체 등주 100% 강제 점등'); return; }
       if (act === 'sl-group-off') { SL.groupOn = false; SL.manualOn = {}; slApplyPoles(); toast('↩ 그룹 제어 — 전체 대기 디밍(' + SL.dim + '%) 복귀'); return; }
       if (act === 'sl-group-clear-fault') { SL.faults = {}; slApplyPoles(); toast('⛑ 전체 등주 점검 해제 — 정상 상태로 복귀'); return; }
-      if (act === 'sl-copy-json') { slCopyJson(); return; }
-      if (act === 'sl-download-json') { slDownloadJson(); return; }
+      if (act === 'sl-copy-log') { slCopyLog(); return; }
+      if (act === 'sl-download-log') { slDownloadLog(); return; }
       if (act === 'sl-clear-events') { slClearEvents(); return; }
     }
     var pole = el.getAttribute('data-sl-pole') || el.getAttribute('data-sl-card');
