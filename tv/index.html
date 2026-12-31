@@ -226,7 +226,8 @@
   @keyframes twk { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 
   /* 조명 연출 모드 */
-  .stage[data-mode="show"] .ledg { animation: ledWave 5.4s linear infinite; animation-delay: calc(var(--i, 0) * -0.22s); }
+  .stage[data-mode="show"] .ledg { animation: none; }
+  .stage[data-mode="show"] .ledg > * { animation: ledWave 5.4s linear infinite; animation-delay: calc(var(--i, 0) * -0.22s); }
   @keyframes ledWave {
     0% { color: #FFC56B; } 18% { color: #5FE0FF; } 36% { color: #B794F6; } 52% { color: #F5A6FF; }
     66% { color: #5FE0FF; } 84% { color: #FFC56B; } 100% { color: #FFC56B; }
@@ -956,7 +957,7 @@
 
   function sceneGeomdan() {
     var p = 'gd', S = '', i;
-    var trackD = 'M170 708 A610 62 0 1 1 1390 708 A610 62 0 1 1 170 708';
+    var trackD = 'M170 730 A610 95 0 1 1 1390 730 A610 95 0 1 1 170 730';
     var defs = commonDefs(p) + '<defs>'
       + '<linearGradient id="gd-facade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132a4f"/><stop offset=".55" stop-color="#0b1c36"/><stop offset="1" stop-color="#071022"/></linearGradient>'
       + '<linearGradient id="gd-plaza" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1c30"/><stop offset=".5" stop-color="#081422"/><stop offset="1" stop-color="#04090f"/></linearGradient>'
@@ -1002,17 +1003,17 @@
     S += tree(p, 1520, 660, 0.9, 'emerald');
 
     // ---- 러닝트랙 루프
-    S += '<ellipse cx="780" cy="708" rx="610" ry="62" fill="none" stroke="#152a42" stroke-width="24"/>';
-    S += '<ellipse cx="780" cy="708" rx="598" ry="53" fill="none" stroke="rgba(150,200,255,.10)" stroke-width="1.2"/>';
-    S += '<ellipse cx="780" cy="708" rx="610" ry="62" fill="none" stroke="rgba(150,200,255,.14)" stroke-width="1.4" stroke-dasharray="14 18"/>';
+    S += '<ellipse cx="780" cy="730" rx="610" ry="95" fill="none" stroke="#152a42" stroke-width="24"/>';
+    S += '<ellipse cx="780" cy="730" rx="596" ry="82" fill="none" stroke="rgba(150,200,255,.10)" stroke-width="1.2"/>';
+    S += '<ellipse cx="780" cy="730" rx="610" ry="95" fill="none" stroke="rgba(150,200,255,.14)" stroke-width="1.4" stroke-dasharray="14 18"/>';
     S += ledDots(trackD, 'tn-gold', 40, 30, 3.6);
     S += '<circle class="runner" r="4.5"><animateMotion dur="24s" repeatCount="indefinite" rotate="auto"><mpath href="#gd-track"/></animateMotion></circle>';
 
     // ---- 트랙 옆 볼라드
     var bx = [300, 450, 600, 900, 1100, 1300];
     for (i = 0; i < bx.length; i++) {
-      var dy = 62 * Math.sqrt(Math.max(0, 1 - Math.pow((bx[i] - 780) / 610, 2)));
-      S += bollard(p, bx[i], 708 - dy - 8, 'warm', 50 + i, 1.0);
+      var dy = 95 * Math.sqrt(Math.max(0, 1 - Math.pow((bx[i] - 780) / 610, 2)));
+      S += bollard(p, bx[i], 730 - dy - 8, 'warm', 50 + i, 1.0);
     }
 
     // ---- 상태 핀
