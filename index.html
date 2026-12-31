@@ -10792,6 +10792,14 @@
         tabs[i].removeAttribute('title');
       }
     }
+    /* 모바일 390px: 가로 스크롤 탭 스트립에서 현재 탭이 가운데 보이도록 맞춤 (8탭 추가 후에도 사용성 유지) */
+    var navEl = document.getElementById('appNav');
+    if (navEl && navEl.scrollWidth > navEl.clientWidth) {
+      var actTab = navEl.querySelector('[aria-current="page"]');
+      if (actTab && actTab.scrollIntoView) {
+        try { actTab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' }); } catch (e) {}
+      }
+    }
   }
   function setView(v) {
     if (v !== 'main' && v !== 'dmx' && v !== 'lightning' && v !== 'panel' && v !== 'landscape' && v !== 'dust' && v !== 'beacon' && v !== 'seclight') return;
