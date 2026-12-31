@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#090E18">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23090E18%27/%3E%3Cpath d=%27M6 22h20M9 22V12h6v10M18 22V8h7v14%27 fill=%27none%27 stroke=%27%2338BDF8%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<title>🏢 LIGHTCARE HQ — 본사 전용 (자산대장 · 가견적 · 영업 DB)</title>
+<title>🏢 LIGHTCARE HQ — 본사 전용 (자산대장 · 가견적 · 영업 DB · 시공 관리)</title>
 <style>
   :root {
     color-scheme: dark;
@@ -527,6 +527,117 @@
   .ps-foot .ps-sign { text-align: right; }
   .ps-foot .ps-sign b { font-size: 10.5pt; }
 
+  /* ---------- v2 : 시공 관리 ---------- */
+  .hq-tabs { overflow-x: auto; }
+  @media (max-width: 560px) {
+    .hq-tabs { gap: 4px; padding: 7px 8px; }
+    .hq-tabs button { font-size: 11.5px; padding: 9px 3px; gap: 3px; }
+  }
+  .hq-links a.crew { background: var(--blue-bg); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45); }
+  .hq-links a.crew:hover { background: rgba(56, 189, 248, .26); color: #BAE6FD; }
+
+  .v2-subtabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v2-subnote { font-size: 11.5px; color: var(--faint); line-height: 1.45; }
+  .v2-subnote code { font-size: 11px; }
+  .v2-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .v2-card { display: flex; flex-direction: column; gap: 11px; padding: 14px; }
+  .v2-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .v2-top > div:first-child { min-width: 0; flex: 1 1 260px; }
+  .v2-top h3 { font-size: 17px; font-weight: 800; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .v2-top .v2-meta { font-size: 12px; color: var(--quiet); margin-top: 3px; line-height: 1.45; }
+  .v2-amt { text-align: right; flex-shrink: 0; }
+  .v2-amt b { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+  .v2-amt small { display: block; font-size: 10.5px; color: var(--faint); }
+
+  .v2-box { padding: 10px 11px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--hair-soft); display: flex; flex-direction: column; gap: 7px; }
+  .v2-box h4 { font-size: 12.5px; font-weight: 800; color: var(--quiet); display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .v2-box h4 em { font-style: normal; font-weight: 600; font-size: 11px; color: var(--faint); }
+  .v2-hand-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
+  @media (min-width: 760px) { .v2-hand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .v2-hand-grid > div { background: var(--fill); border-radius: 10px; padding: 7px 9px; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .v2-hand-grid span { font-size: 10.5px; color: var(--faint); }
+  .v2-hand-grid b { font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+  .v2-hand-grid .v2-note-warn { background: var(--amber-bg); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .28); }
+  .v2-hand-grid .v2-note-warn span { color: rgba(251, 191, 36, .82); }
+  .v2-hand-grid .v2-note-warn b { color: #FDE68A; }
+
+  .v2-pay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .v2-pay > div { border-radius: 10px; padding: 7px 8px; background: var(--fill); display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .v2-pay span { font-size: 10.5px; color: var(--faint); }
+  .v2-pay b { font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .v2-pay small { font-size: 10.5px; color: var(--quiet); }
+  .v2-pay .pay-done b { color: var(--green); }
+  .v2-pay .pay-bill b { color: var(--amber); }
+  .v2-pay .pay-wait b { color: var(--quiet); }
+  .v2-prog-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--quiet); }
+  .v2-prog-row b { color: var(--key); font-size: 13px; min-width: 34px; text-align: right; }
+  .v2-bar { flex: 1 1 auto; height: 8px; border-radius: 999px; background: var(--fill-2); overflow: hidden; }
+  .v2-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #0EA5E9, #38BDF8); }
+  .v2-dates { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--quiet); }
+  .v2-dates b { color: var(--text); font-weight: 700; }
+
+  .v2-workers { display: flex; flex-direction: column; gap: 7px; }
+  .v2-worker { display: grid; gap: 6px; padding: 9px 10px; border-radius: 12px; background: var(--fill); }
+  @media (min-width: 820px) {
+    .v2-worker { grid-template-columns: minmax(120px, 1.2fr) 124px 104px minmax(170px, 1.5fr); align-items: center; column-gap: 10px; }
+    .v2-worker .v2-days { grid-column: 1 / -1; }
+  }
+  .v2-who { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; }
+  .v2-who b { font-size: 13.5px; font-weight: 800; }
+  .v2-trade { font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); white-space: nowrap; }
+  .v2-trade.t-rope { background: var(--violet-bg); color: var(--violet); }
+  .v2-trade.t-weld { background: var(--amber-bg); color: var(--amber); }
+  .v2-trade.t-helper { background: var(--fill-2); color: var(--quiet); }
+  .v2-wage { font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  .v2-wage b { color: var(--text); font-weight: 700; }
+  .v2-mdays { font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  .v2-mdays b { font-size: 15px; font-weight: 800; color: var(--key); }
+  .v2-docs { display: flex; flex-wrap: wrap; gap: 4px; }
+  .v2-docbtn { padding: 4px 8px; border-radius: 999px; border: 0; cursor: pointer; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .v2-docbtn.ok { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .3); }
+  .v2-docbtn.no { background: var(--red-bg); color: var(--red); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .3); }
+  .v2-day { display: inline-flex; align-items: center; gap: 2px; padding: 4px 7px; border-radius: 8px; border: 0; cursor: pointer; font-size: 11px; font-weight: 700; color: var(--faint); background: rgba(9, 14, 24, .5); box-shadow: inset 0 0 0 1px var(--hair-soft); white-space: nowrap; }
+  .v2-day:hover { color: var(--text); }
+  .v2-day.on { background: var(--blue-bg); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .5); }
+  .v2-day .cvdot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .v2-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .v2-actions .btn { flex: 1 1 auto; }
+  @media (min-width: 860px) { .v2-actions .btn { flex: 0 1 auto; } }
+  .v2-reports { display: flex; flex-direction: column; gap: 8px; }
+  .v2-rep { padding: 10px 11px; border-radius: 12px; background: var(--fill); display: flex; flex-direction: column; gap: 5px; }
+  .v2-rep-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; color: var(--quiet); }
+  .v2-rep-top b { color: var(--text); font-size: 13px; }
+  .v2-rep-body { font-size: 12.5px; color: var(--text); line-height: 1.5; white-space: pre-wrap; }
+  .v2-rep-notes { font-size: 12px; color: var(--amber); white-space: pre-wrap; line-height: 1.5; }
+  .v2-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .v2-photos img { width: 100%; height: 84px; object-fit: cover; border-radius: 8px; display: block; background: #0b1220; box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  @media (min-width: 760px) { .v2-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); } .v2-photos img { height: 110px; } }
+  .v2-daylog { display: flex; flex-direction: column; gap: 4px; }
+  .v2-daylog-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; padding: 6px 9px; border-radius: 9px; background: var(--fill); font-size: 12px; color: var(--quiet); }
+  .v2-daylog-row b { color: var(--text); font-weight: 700; }
+
+  .v2-done-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  @media (min-width: 760px) { .v2-done-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .v2-done-grid > div { background: var(--fill); border-radius: 10px; padding: 8px 9px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .v2-done-grid span { font-size: 10.5px; color: var(--faint); }
+  .v2-done-grid b { font-size: 13.5px; font-weight: 800; }
+  .v2-done-grid small { font-size: 10.5px; color: var(--quiet); }
+
+  .v2-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(2, 6, 14, .74); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .v2-modal-card { width: min(480px, 100%); max-height: min(86vh, 660px); overflow-y: auto; background: #0F1B2E; border-radius: 16px; padding: 14px; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .35), 0 24px 60px -18px rgba(0, 0, 0, .9); display: flex; flex-direction: column; gap: 10px; }
+  .v2-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .v2-modal-head h3 { font-size: 15px; font-weight: 800; line-height: 1.35; }
+  .v2-modal-body { display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--quiet); }
+  .v2-lock { font-size: 11.5px; color: var(--violet); background: var(--violet-bg); padding: 8px 10px; border-radius: 10px; line-height: 1.45; font-weight: 600; }
+  .v2-idcard { border-radius: 13px; padding: 11px 12px; background: linear-gradient(135deg, rgba(56, 189, 248, .14), rgba(15, 23, 42, .6)); box-shadow: inset 0 0 0 1px var(--hair); display: flex; flex-direction: column; gap: 6px; }
+  .v2-idcard.miss { opacity: .6; }
+  .v2-idcard h5 { margin: 0; font-size: 11.5px; font-weight: 800; color: var(--key); letter-spacing: .04em; }
+  .v2-idcard dl { margin: 0; display: grid; grid-template-columns: 84px 1fr; gap: 3px 8px; font-size: 12.5px; }
+  .v2-idcard dt { color: var(--faint); }
+  .v2-idcard dd { margin: 0; color: var(--text); font-weight: 600; }
+  .v2-empty-msg { font-size: 12px; color: var(--faint); line-height: 1.5; }
+
   @media print {
     @page { size: A4; margin: 11mm 12mm; }
     html, body { background: #fff !important; color: #111 !important; color-scheme: light; }
@@ -543,20 +654,22 @@
       <div class="hq-logo" aria-hidden="true">🏢</div>
       <div>
         <h1>LIGHTCARE <b>HQ</b></h1>
-        <p>본사 전용 · 시공 단지 자산대장 · 가견적기 · 영업 DB</p>
+        <p>본사 전용 · 시공 단지 자산대장 · 가견적기 · 영업 DB · 시공 관리</p>
       </div>
     </div>
     <nav class="hq-links" aria-label="바로가기">
+      <a class="crew" href="../crew/">👷 기술자 앱 시연 열기 ↗</a>
       <a href="../" target="_blank" rel="noopener noreferrer">🗺️ 전국 맵</a>
       <a href="../" target="_blank" rel="noopener noreferrer">🖥️ 현장 화면</a>
     </nav>
   </header>
-  <div class="hq-note"><span>💾 <b>현재 브라우저 시연 저장</b> (localStorage · <code>rooftop.hq.*</code>) — 실전 배포 시 중앙 DB(Supabase) 연동</span></div>
+  <div class="hq-note"><span>💾 <b>현재 브라우저 시연 저장</b> (localStorage · <code>rooftop.hq.*</code> · <code>lightcare.hq.v2.*</code>) — 실전 배포 시 중앙 DB(Supabase) 연동</span></div>
 
   <nav class="hq-tabs" role="tablist" aria-label="본사 전용 메뉴">
     <button type="button" role="tab" id="tabBtnSites" data-act="tab" data-val="sites" aria-selected="true" aria-controls="tabSites">🏢 시공 단지</button>
     <button type="button" role="tab" id="tabBtnQuote" data-act="tab" data-val="quote" aria-selected="false" aria-controls="tabQuote">🧮 가견적기</button>
     <button type="button" role="tab" id="tabBtnCrm" data-act="tab" data-val="crm" aria-selected="false" aria-controls="tabCrm">🎯 영업 DB</button>
+    <button type="button" role="tab" id="tabBtnBuild" data-act="tab" data-val="build" aria-selected="false" aria-controls="tabBuild">🚧 시공 관리</button>
   </nav>
 
   <!-- ================= TAB 1 : 시공 단지 ================= -->
@@ -637,7 +750,37 @@
     <p class="foot-note">※ 영업 건은 브라우저 localStorage(<b>rooftop.hq.crm</b>)에만 저장됩니다 — 실전 배포 시 중앙 DB(Supabase) 연동.</p>
   </section>
 
+  <!-- ================= TAB 4 : 시공 관리 (v2) ================= -->
+  <section id="tabBuild" class="page" role="tabpanel" aria-labelledby="tabBtnBuild" hidden>
+    <div class="kpis" id="buildKpis"></div>
+
+    <div class="v2-subtabs" role="group" aria-label="시공 상태">
+      <button type="button" class="chip active" id="v2SubActive" data-v2="subtab" data-val="active" aria-pressed="true">🚧 시공 중 <em id="v2CntActive"></em></button>
+      <button type="button" class="chip" id="v2SubDone" data-v2="subtab" data-val="done" aria-pressed="false">✅ 시공 완료 <em id="v2CntDone"></em></button>
+      <span class="v2-subnote">💡 👷 기술자 앱에서 기록한 출력·작업일보가 이 브라우저에 바로 반영됩니다 (<code>lightcare.hq.v2.*</code>)</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-t">
+        <h2 id="v2ListTitle">🚧 시공 중 현장 <em id="v2ListCount"></em></h2>
+        <p id="v2ListDesc">영업 인계 · 계약금 · 현장 투입 인원 · 출력일수 · 기초서류 · 세무 내보내기까지 한 화면에서 관리합니다. (전부 시연용 가상 데이터)</p>
+      </div>
+      <a class="btn primary" href="../crew/">👷 기술자 앱 시연 열기 ↗</a>
+    </div>
+
+    <div id="v2List" class="v2-list"></div>
+
+    <p class="foot-note">※ 시공 관리 데이터는 <b>100% 시연용 가상 정보</b>(마스킹 이름 · 가상 주민번호 · 가상 계좌 · 가상 번호)입니다. 실제 신분증·통장사본·주민등록번호·계좌번호는 이 저장소에 절대 넣지 않으며, 실전 배포 시 암호화 중앙 DB(Supabase) 연동 예정입니다. 출력 체크·작업일보는 이 브라우저의 <b>lightcare.hq.v2.*</b> 저장값에 보관됩니다.</p>
+  </section>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="v2Modal" class="v2-modal" hidden role="dialog" aria-modal="true" aria-labelledby="v2ModalTitle">
+    <div class="v2-modal-card">
+      <div class="v2-modal-head"><h3 id="v2ModalTitle">미리보기</h3><button type="button" class="btn xs ghost" data-v2="modal-close" aria-label="닫기">✕ 닫기</button></div>
+      <div id="v2ModalBody" class="v2-modal-body"></div>
+    </div>
+  </div>
 </div>
 
 <div id="printSheet" aria-hidden="true"></div>
@@ -2031,10 +2174,10 @@
      탭 전환
   ============================================================ */
   function showTab(name) {
-    if (['sites', 'quote', 'crm'].indexOf(name) < 0) name = 'sites';
+    if (['sites', 'quote', 'crm', 'build'].indexOf(name) < 0) name = 'sites';
     S.tab = name;
-    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm' };
-    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm' };
+    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild' };
+    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild' };
     for (var k in map) {
       var sec = document.getElementById(map[k]);
       if (sec) sec.hidden = (k !== name);
@@ -2044,6 +2187,7 @@
     if (name === 'quote') { refreshMasterSelect(); calcQuote(); }
     if (name === 'crm') renderCrm();
     if (name === 'sites') renderSites();
+    if (name === 'build' && window.LC_V2) window.LC_V2.render();
   }
 
   /* ============================================================
@@ -2264,6 +2408,606 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+
+<!-- ============================================================
+     HQ v2 : 🚧 시공 관리 (시공 중 / 시공 완료 · 세무 내보내기 · 현장 작업일보)
+     저장 키 접두사: lightcare.hq.v2.*  (👷 crew/index.html 과 같은 브라우저에서 공유)
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  var K = 'lightcare.hq.v2.';
+  var K_ATT = K + 'attendance';
+  var K_REP = K + 'reports';
+  var TRADE_CLS = { '로프공': 't-rope', '용접': 't-weld', '조공': 't-helper' };
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+
+  /* ---------- 시연용 시드 데이터 (100% 가상 · 마스킹) ---------- */
+  var SITES = [
+    {
+      id: 'v2-act-sinansan', phase: 'active', name: '신안산선 광섬유(시연)', region: '경기 화성시',
+      client: '화성시 도시조성과(시연)', contract: 18500000,
+      pay: [
+        { k: '선금', pct: 30, st: 'done' },
+        { k: '중도금', pct: 40, st: 'billing' },
+        { k: '잔금', pct: 30, st: 'pending' }
+      ],
+      start: '2026-12-15', end: '2027-01-20', progress: 45,
+      handover: {
+        route: '지역 영업 DB → 발굴(2026-12-29) · 신안산선 국제테마파크역 역세권 조경광장',
+        owner: '공원과 최○○ (시연) · 010-0000-3101',
+        note: '야간 통행 많은 조경광장 — 안전관리 필수. F1-b 광원기 100W 5700K 2대 · R3-F 광섬유 12본 · 엔드피팅 F1-a 12세트 시공.'
+      },
+      crew: [
+        { id: 'v2w-s1', name: '홍*동', trade: '전공', dayRate: 280000, docs: { id: true, bank: true } },
+        { id: 'v2w-s2', name: '김*수', trade: '조공', dayRate: 170000, docs: { id: true, bank: true } },
+        { id: 'v2w-s3', name: '박*철', trade: '로프공', dayRate: 350000, docs: { id: true, bank: false } },
+        { id: 'v2w-s4', name: '이*호', trade: '용접', dayRate: 300000, docs: { id: false, bank: true } }
+      ]
+    },
+    {
+      id: 'v2-act-songdo', phase: 'active', name: '송도 3BL 볼라드 시공(시연)', region: '인천 연수구',
+      client: '(주)송도개발 시공팀(시연)', contract: 9800000,
+      pay: [
+        { k: '선금', pct: 20, st: 'done' },
+        { k: '중도금', pct: 40, st: 'done' },
+        { k: '잔금', pct: 40, st: 'pending' }
+      ],
+      start: '2026-11-20', end: '2027-01-10', progress: 70,
+      handover: {
+        route: '기존 유지보수 단지 소개(청학 롯데캐슬 시연) → 미팅 → 계약',
+        owner: '관리소장 김○○ (시연) · 032-000-1001',
+        note: '3BL 중앙 정원 스마트 볼라드 24개 교체. 지중선 매설 구간 굴착 시 통신선 보호 덕트 필수 — 작업 전 관리소에 굴착 신고.'
+      },
+      crew: [
+        { id: 'v2w-d1', name: '최*영', trade: '전공', dayRate: 280000, docs: { id: true, bank: true } },
+        { id: 'v2w-d2', name: '정*민', trade: '조공', dayRate: 170000, docs: { id: true, bank: false } },
+        { id: 'v2w-d3', name: '한*우', trade: '로프공', dayRate: 340000, docs: { id: true, bank: true } }
+      ]
+    },
+    {
+      id: 'v2-done-hwaseong', phase: 'done', name: '화성 별솔공원(시연)', region: '경기 화성시',
+      client: '화성시 공원과(시연)', contract: 10200000,
+      pay: [
+        { k: '선금', pct: 30, st: 'done' },
+        { k: '중도금', pct: 40, st: 'done' },
+        { k: '잔금', pct: 30, st: 'done' }
+      ],
+      start: '2026-09-01', end: '2026-11-18',
+      settle: '잔금 정산 완료 (2026-12-05)', warranty: '하자보수 1년 · 2027-11-17까지', warrantyEnd: '2027-11-17',
+      periodDays: 79, manDays: 42, laborCost: 8450000, crewCount: 4, trades: '전공 · 조공 · 로프공 · 용접'
+    },
+    {
+      id: 'v2-done-cheonghak', phase: 'done', name: '청학 롯데캐슬(시연)', region: '인천 연수구',
+      client: '청학 롯데캐슬 입주자대표회의(시연)', contract: 25200000,
+      pay: [
+        { k: '선금', pct: 20, st: 'done' },
+        { k: '중도금', pct: 50, st: 'done' },
+        { k: '잔금', pct: 30, st: 'done' }
+      ],
+      start: '2026-08-10', end: '2026-10-02',
+      settle: '정산 완료 (2026-10-20)', warranty: '하자보수 2년 · 2028-10-01까지', warrantyEnd: '2028-10-01',
+      periodDays: 54, manDays: 96, laborCost: 19800000, crewCount: 6, trades: '전공 · 조공 · 로프공 · 광섬유'
+    }
+  ];
+
+  var S = { sub: 'active', openReports: {}, lastFocus: null };
+
+  /* ---------- 유틸 ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function jGet(k, d) { var r = lsGet(k); if (r == null) return d; try { var v = JSON.parse(r); return v == null ? d : v; } catch (e) { return d; } }
+  function jSet(k, v) { return lsSet(k, JSON.stringify(v)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function won(n) { return num(n) + '원'; }
+  function manwon(n) { n = Number(n) || 0; if (Math.abs(n) >= 10000) return num(Math.round(n / 10000)) + '만원'; return num(n) + '원'; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dstr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dstr(new Date()); }
+  function curYM() { return todayStr().slice(0, 7); }
+  function parseD(ds) { var p = String(ds).split('-'); return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)); }
+  function dayLabel(ds) { var d = parseD(ds); return (d.getMonth() + 1) + '/' + d.getDate(); }
+  function dowLabel(ds) { return WD[parseD(ds).getDay()]; }
+  function nowHM() { var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  function recentWeekdays(n) {
+    var out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    var ym = curYM(), guard = 0;
+    while (out.length < n && guard < 80) {
+      d.setDate(d.getDate() - 1); guard++;
+      if (dstr(d).slice(0, 7) !== ym) break;
+      var w = d.getDay(); if (w === 0 || w === 6) continue;
+      out.push(dstr(d));
+    }
+    return out;
+  }
+  function lastNDays(n) {
+    var out = [], base = new Date(); base.setHours(0, 0, 0, 0);
+    for (var i = 0; i < n; i++) { var d = new Date(base.getTime()); d.setDate(d.getDate() - i); out.push(dstr(d)); }
+    return out;
+  }
+  function v2Toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(v2Toast._t);
+    v2Toast._t = setTimeout(function () { el.hidden = true; }, 2800);
+  }
+  function safeImg(u) { return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || '')) ? u : ''; }
+  function tradeCls(t) { return TRADE_CLS[t] || ''; }
+
+  /* ---------- 시드 생성 (출력일수 · 샘플 작업일보) ---------- */
+  function buildSeedAtt() {
+    var out = [], seq = 0;
+    function add(siteId, workerId, trade, dates) {
+      for (var i = 0; i < dates.length; i++) {
+        out.push({ id: 'v2a-seed-' + (++seq), siteId: siteId, workerId: workerId, date: dates[i], time: '07:50', trade: trade, memo: '', by: 'seed', createdAt: dates[i] + 'T07:50:00' });
+      }
+    }
+    add('v2-act-sinansan', 'v2w-s1', '전공', recentWeekdays(7));
+    add('v2-act-sinansan', 'v2w-s2', '조공', recentWeekdays(7));
+    add('v2-act-sinansan', 'v2w-s3', '로프공', recentWeekdays(6).filter(function (_, i) { return i !== 2; }));
+    add('v2-act-sinansan', 'v2w-s4', '용접', recentWeekdays(5).filter(function (_, i) { return i < 3; }));
+    add('v2-act-songdo', 'v2w-d1', '전공', recentWeekdays(6));
+    add('v2-act-songdo', 'v2w-d2', '조공', recentWeekdays(5).filter(function (_, i) { return i !== 1; }));
+    add('v2-act-songdo', 'v2w-d3', '로프공', recentWeekdays(4).filter(function (_, i) { return i < 3; }));
+    return out;
+  }
+  function buildSeedReports() {
+    var d0 = recentWeekdays(1)[0] || todayStr();
+    return [{
+      id: 'v2rep-seed-1', siteId: 'v2-act-sinansan', date: d0, time: '17:40', author: '홍*동', trade: '광섬유', crewCount: 3,
+      workContent: '국제테마파크역 조경광장 광원기 F1-b 100W 5700K 2대 기초 고정 및 R3-F 광섬유 케이블 1차 포설(12본 × 30m)',
+      notes: '오후 우천 예보로 작업 단축 — 잔여 케이블 6본 · 엔드피팅 12세트는 다음 작업일 포설 예정',
+      photos: [], source: 'seed', createdAt: d0 + 'T17:40:00'
+    }];
+  }
+  function ensureSeed() {
+    if (lsGet(K_ATT) == null) jSet(K_ATT, buildSeedAtt());
+    if (lsGet(K_REP) == null) jSet(K_REP, buildSeedReports());
+  }
+  function getAtt() {
+    ensureSeed();
+    var a = jGet(K_ATT, []);
+    return Array.isArray(a) ? a.filter(function (r) { return r && r.siteId && r.workerId && r.date; }) : [];
+  }
+  function getReports() {
+    ensureSeed();
+    var a = jGet(K_REP, []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (r) { return r && r.siteId && r.date; }).map(function (r) {
+      return {
+        id: String(r.id || ''), siteId: String(r.siteId), date: String(r.date).slice(0, 10), time: String(r.time || '').slice(0, 5),
+        author: String(r.author || '').slice(0, 30), trade: String(r.trade || '').slice(0, 20), crewCount: parseInt(r.crewCount, 10) || 1,
+        workContent: String(r.workContent || '').slice(0, 1200), notes: String(r.notes || '').slice(0, 600),
+        photos: (Array.isArray(r.photos) ? r.photos : []).map(safeImg).filter(Boolean).slice(0, 4),
+        source: r.source === 'crew' ? 'crew' : (r.source === 'seed' ? 'seed' : 'hq'), createdAt: String(r.createdAt || '')
+      };
+    });
+  }
+  function saveAtt(list) {
+    var ok = jSet(K_ATT, list);
+    if (!ok) v2Toast('저장 공간이 부족해 출력 체크를 저장하지 못했습니다');
+    return ok;
+  }
+
+  /* ---------- 조회·집계 ---------- */
+  function findSite(id) { for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) return SITES[i]; return null; }
+  function findWorker(siteId, wid) {
+    var s = findSite(siteId); if (!s || !s.crew) return null;
+    for (var i = 0; i < s.crew.length; i++) if (s.crew[i].id === wid) return s.crew[i];
+    return null;
+  }
+  function attMapFor(att, siteId, workerId, ym) {
+    var map = {};
+    for (var i = 0; i < att.length; i++) {
+      var r = att[i];
+      if (r.siteId === siteId && r.workerId === workerId && (!ym || String(r.date).slice(0, 7) === ym)) map[r.date] = r;
+    }
+    return map;
+  }
+  function dailyTax(dayRate) { return Math.round(Math.max(0, dayRate - 150000) * 0.0297); }
+  function siteStats(site, att, ym) {
+    var perWorker = {}, totalDays = 0, totalPay = 0, totalTax = 0, missing = [], byDate = {};
+    for (var i = 0; i < site.crew.length; i++) {
+      var w = site.crew[i];
+      var map = attMapFor(att, site.id, w.id, ym);
+      var dates = Object.keys(map).sort();
+      var days = dates.length, pay = days * w.dayRate, tax = days * dailyTax(w.dayRate);
+      perWorker[w.id] = { days: days, dates: dates, map: map, pay: pay, tax: tax };
+      totalDays += days; totalPay += pay; totalTax += tax;
+      if (!w.docs.id) missing.push(w.name + ' 신분증');
+      if (!w.docs.bank) missing.push(w.name + ' 통장사본');
+      for (var j = 0; j < dates.length; j++) {
+        var d = dates[j];
+        if (!byDate[d]) byDate[d] = { names: [], pay: 0 };
+        byDate[d].names.push(w.name + '(' + w.trade + ')');
+        byDate[d].pay += w.dayRate;
+      }
+    }
+    return { perWorker: perWorker, totalDays: totalDays, totalPay: totalPay, totalTax: totalTax, missing: missing, byDate: byDate, ym: ym };
+  }
+  function payCellHtml(site, p) {
+    var amt = Math.round(site.contract * p.pct / 100 / 1000) * 1000;
+    var stTxt = p.st === 'done' ? '✓ 입금 완료' : (p.st === 'billing' ? '⏳ 청구 완료' : '· 미청구');
+    var cls = p.st === 'done' ? 'pay-done' : (p.st === 'billing' ? 'pay-bill' : 'pay-wait');
+    return '<div class="' + cls + '"><span>' + esc(p.k) + ' ' + p.pct + '%</span><b>' + stTxt + '</b><small>' + won(amt) + '</small></div>';
+  }
+  function dday(expiry) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(expiry || ''))) return { txt: '', cls: '' };
+    var exp = parseD(expiry), now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = Math.round((exp.getTime() - today.getTime()) / 86400000);
+    if (d < 0) return { txt: '만료 D+' + (-d), cls: 'bad' };
+    if (d <= 90) return { txt: 'D-' + d, cls: 'warn' };
+    return { txt: 'D-' + d, cls: '' };
+  }
+
+  /* ---------- 렌더 : 시공 중 카드 ---------- */
+  function docBtnHtml(site, w, kind) {
+    var has = kind === 'id' ? !!w.docs.id : !!w.docs.bank;
+    var label = kind === 'id' ? '신분증' : '통장사본';
+    return '<button type="button" class="v2-docbtn ' + (has ? 'ok' : 'no') + '" data-v2="doc-preview" data-id="' + esc(site.id) + '" data-wid="' + esc(w.id) + '" data-kind="' + kind + '" aria-label="' + esc(w.name + ' ' + label + (has ? ' 제출됨 · 미리보기' : ' 미제출')) + '">' + label + (has ? ' ✓' : ' 미제출') + '</button>';
+  }
+
+  function reportsPanelHtml(site, st) {
+    var h = '<div class="sc-panel v2-reports">';
+    var dks = Object.keys(st.byDate).sort().reverse();
+    h += '<div class="mb-head"><h4>🗓 일자별 출력 현황 <em>자동 집계 · ' + esc(st.ym) + '</em></h4></div>';
+    if (!dks.length) h += '<p class="mb-empty">이번 달 출력 기록이 없습니다. 위 일자 체크 또는 👷 기술자 앱에서 기록하세요.</p>';
+    else {
+      h += '<div class="v2-daylog">';
+      for (var i = 0; i < dks.length; i++) {
+        var d = dks[i], row = st.byDate[d];
+        h += '<div class="v2-daylog-row"><span><b>' + esc(d) + ' (' + dowLabel(d) + ')</b> · ' + row.names.length + '명</span><span>' + esc(row.names.join(', ')) + '</span><span>1일 노무비 <b>' + won(row.pay) + '</b></span></div>';
+      }
+      h += '</div>';
+    }
+    var reps = getReports().filter(function (r) { return r.siteId === site.id; }).sort(function (a, b) {
+      return (b.date + (b.time || '')).localeCompare(a.date + (a.time || ''));
+    });
+    h += '<div class="mb-head mt"><h4>📋 제출된 작업일보 <em>' + reps.length + '건</em></h4></div>';
+    if (!reps.length) h += '<p class="mb-empty">제출된 작업일보가 없습니다. 👷 기술자 앱에서 사진과 함께 작성해 “본사 HQ로 업로드(시연)”하면 여기에 바로 표시됩니다.</p>';
+    else {
+      for (var k = 0; k < reps.length; k++) {
+        var r = reps[k];
+        h += '<div class="v2-rep">';
+        h += '<div class="v2-rep-top"><b>' + esc(r.date) + ' (' + dowLabel(r.date) + ')' + (r.time ? ' ' + esc(r.time) : '') + '</b>';
+        h += '<span class="tag info">' + esc(r.trade || '공종') + '</span><span class="tag">투입 ' + r.crewCount + '명</span>';
+        if (r.author) h += '<span>작성 ' + esc(r.author) + '</span>';
+        h += r.source === 'crew' ? '<span class="tag ok">📱 기술자 앱 제출</span>' : (r.source === 'seed' ? '<span class="tag demo">시연 샘플</span>' : '<span class="tag info">HQ 등록</span>');
+        h += '</div>';
+        if (r.workContent) h += '<div class="v2-rep-body">' + esc(r.workContent) + '</div>';
+        if (r.notes) h += '<div class="v2-rep-notes">⚠ 특이사항: ' + esc(r.notes) + '</div>';
+        if (r.photos.length) {
+          h += '<div class="v2-photos">';
+          for (var p = 0; p < r.photos.length; p++) h += '<img src="' + esc(r.photos[p]) + '" alt="' + esc(r.date + ' 현장 사진 ' + (p + 1)) + '" loading="lazy">';
+          h += '</div>';
+        }
+        h += '</div>';
+      }
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function activeCardHtml(site, att, ym) {
+    var st = siteStats(site, att, ym);
+    var days7 = lastNDays(7);
+    var repCount = getReports().filter(function (r) { return r.siteId === site.id; }).length;
+    var repOpen = !!S.openReports[site.id];
+    var progCls = site.progress >= 100 ? 'ok' : (site.progress >= 50 ? 'info' : 'warn');
+
+    var h = '<article class="card v2-card" data-build="' + esc(site.id) + '">';
+    h += '<div class="v2-top"><div><h3>' + esc(site.name) + ' <span class="tag demo">시연</span> <span class="tag ' + progCls + '">공정률 ' + site.progress + '%</span></h3>';
+    h += '<p class="v2-meta">📍 ' + esc(site.region) + ' · 발주처 ' + esc(site.client) + ' · 착공 ' + esc(site.start) + ' ~ 준공예정 ' + esc(site.end) + '</p></div>';
+    h += '<div class="v2-amt"><b>' + won(site.contract) + '</b><small>계약금액 (VAT 포함)</small></div></div>';
+
+    /* 영업 인계 */
+    h += '<div class="v2-box"><h4>🤝 영업 인계 정보</h4><div class="v2-hand-grid">';
+    h += '<div><span>발굴 경로</span><b>' + esc(site.handover.route) + '</b></div>';
+    h += '<div><span>담당자</span><b>' + esc(site.handover.owner) + '</b></div>';
+    h += '<div class="v2-note-warn"><span>현장 특이사항 · 주의</span><b>' + esc(site.handover.note) + '</b></div>';
+    h += '</div></div>';
+
+    /* 계약 현황 */
+    h += '<div class="v2-box"><h4>📄 계약 현황 <em>총 ' + won(site.contract) + ' (VAT 포함)</em></h4>';
+    h += '<div class="v2-pay">';
+    for (var p = 0; p < site.pay.length; p++) h += payCellHtml(site, site.pay[p]);
+    h += '</div>';
+    h += '<div class="v2-prog-row"><span>공정률</span><div class="v2-bar" role="progressbar" aria-label="공정률" aria-valuenow="' + site.progress + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + Math.max(0, Math.min(100, site.progress)) + '%"></i></div><b>' + site.progress + '%</b></div>';
+    h += '<div class="v2-dates"><span>착공일 <b>' + esc(site.start) + '</b></span><span>준공예정일 <b>' + esc(site.end) + '</b></span></div>';
+    h += '</div>';
+
+    /* 투입 인원 */
+    h += '<div class="v2-box"><h4>👷 현장 투입 인원 <em>' + site.crew.length + '명 · 이번 달(' + esc(ym) + ') 출력일수 기준</em></h4>';
+    h += '<div class="v2-workers">';
+    for (var i = 0; i < site.crew.length; i++) {
+      var w = site.crew[i], ws = st.perWorker[w.id];
+      h += '<div class="v2-worker">';
+      h += '<div class="v2-who"><b>' + esc(w.name) + '</b><span class="v2-trade ' + tradeCls(w.trade) + '">' + esc(w.trade) + '</span></div>';
+      h += '<div class="v2-wage">일당 <b>' + won(w.dayRate) + '</b></div>';
+      h += '<div class="v2-mdays">이번 달 <b>' + ws.days + '</b>일</div>';
+      h += '<div class="v2-docs">' + docBtnHtml(site, w, 'id') + docBtnHtml(site, w, 'bank') + '</div>';
+      h += '<div class="v2-days"><span style="font-size:10.5px;color:var(--faint)">일자 체크</span>';
+      for (var d = 0; d < days7.length; d++) {
+        var ds = days7[d], rec = ws.map[ds], on = !!rec, cv = on && rec.by === 'crew';
+        h += '<button type="button" class="v2-day' + (on ? ' on' : '') + '" data-v2="att-toggle" data-id="' + esc(site.id) + '" data-wid="' + esc(w.id) + '" data-date="' + ds + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + ds + ' ' + (on ? '출력 기록됨' + (cv ? ' · 기술자 앱' : '') : '클릭해서 출력 체크') + '">' + (cv ? '<i class="cvdot" aria-hidden="true"></i>' : '') + dayLabel(ds) + ' ' + dowLabel(ds) + (on ? ' ✓' : '') + '</button>';
+      }
+      h += '</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '<p class="hint">✓ 표시 = 출력 기록(이번 달 카운트 반영). <i class="cvdot" aria-hidden="true" style="display:inline-block;vertical-align:middle;width:5px;height:5px;border-radius:50%;background:var(--green)"></i> = 👷 기술자 앱에서 기록한 날.</p>';
+    h += '</div>';
+
+    /* 액션 */
+    h += '<div class="v2-actions">';
+    h += '<button type="button" class="btn primary" data-v2="csv" data-id="' + esc(site.id) + '">📊 세무신고 자료 내보내기 (CSV)</button>';
+    h += '<button type="button" class="btn" data-v2="copy" data-id="' + esc(site.id) + '">📧 세무사 발송 문구 복사</button>';
+    h += '<button type="button" class="btn' + (repOpen ? ' active' : '') + '" data-v2="reports" data-id="' + esc(site.id) + '" aria-expanded="' + (repOpen ? 'true' : 'false') + '">📋 현장 작업일보 <em>' + repCount + '</em></button>';
+    h += '<a class="btn ghost" href="../crew/">👷 기술자 앱 ↗</a>';
+    h += '</div>';
+
+    if (repOpen) h += reportsPanelHtml(site, st);
+    h += '</article>';
+    return h;
+  }
+
+  /* ---------- 렌더 : 시공 완료 카드 ---------- */
+  function doneCardHtml(site) {
+    var dd = dday(site.warrantyEnd);
+    var h = '<article class="card v2-card" data-done="' + esc(site.id) + '">';
+    h += '<div class="v2-top"><div><h3>' + esc(site.name) + ' <span class="tag demo">시연</span> <span class="tag ok">✅ 준공 완료</span></h3>';
+    h += '<p class="v2-meta">📍 ' + esc(site.region) + ' · 발주처 ' + esc(site.client) + ' · 준공일 ' + esc(site.end) + '</p></div>';
+    h += '<div class="v2-amt"><b>' + won(site.contract) + '</b><small>계약금액 (VAT 포함)</small></div></div>';
+
+    h += '<div class="v2-box"><h4>💰 최종 정산 현황 <em>' + esc(site.settle) + '</em></h4>';
+    h += '<div class="v2-pay">';
+    for (var p = 0; p < site.pay.length; p++) h += payCellHtml(site, site.pay[p]);
+    h += '</div>';
+    h += '<div class="v2-dates"><span>정산 상태 <b>' + esc(site.settle) + '</b></span><span>하자보수 <b>' + esc(site.warranty) + '</b> <em class="dd ' + dd.cls + '">' + esc(dd.txt) + '</em></span></div>';
+    h += '</div>';
+
+    h += '<div class="v2-done-grid">';
+    h += '<div><span>총 공수</span><b>' + num(site.manDays) + ' 명·일</b><small>시공 기간 전체</small></div>';
+    h += '<div><span>총 노무비</span><b>' + manwon(site.laborCost) + '</b><small>' + won(site.laborCost) + '</small></div>';
+    h += '<div><span>시공 기간</span><b>' + site.periodDays + '일</b><small>' + esc(site.start) + ' ~ ' + esc(site.end) + '</small></div>';
+    h += '<div><span>투입 인원</span><b>' + site.crewCount + '명</b><small>' + esc(site.trades) + '</small></div>';
+    h += '</div>';
+
+    h += '<div class="v2-actions"><a class="btn primary" href="../" target="_blank" rel="noopener noreferrer">→ 관제 앱(lightcare) 보기</a></div>';
+    h += '</article>';
+    return h;
+  }
+
+  /* ---------- CSV · 요약 문구 ---------- */
+  function csvCell(v) { v = String(v == null ? '' : v); return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function csvRow(arr) { return arr.map(csvCell).join(','); }
+  function csvSafeName(site) { return String(site.name).replace(/\(시연\)/g, '').replace(/[^0-9A-Za-z가-힣]+/g, '_').replace(/^_+|_+$/g, '') || site.id; }
+
+  function buildCsv(site) {
+    var att = getAtt(), ym = curYM(), st = siteStats(site, att, ym);
+    var rows = [];
+    rows.push(csvRow(['[LIGHTCARE HQ] 일용직 세무신고 참고 자료 (시연 — 실제 신고 자료 아님)']));
+    rows.push(csvRow(['현장명', site.name]));
+    rows.push(csvRow(['지역', site.region]));
+    rows.push(csvRow(['발주처', site.client]));
+    rows.push(csvRow(['계약금액(VAT 포함)', site.contract]));
+    rows.push(csvRow(['귀속 연월', ym]));
+    rows.push(csvRow(['작성일', todayStr()]));
+    rows.push('');
+    rows.push(csvRow(['[1] 개인별 출력일수 및 지급액']));
+    rows.push(csvRow(['성명', '직종', '일당(원)', '출력일수(일)', '총 지급액(원)', '원천세 참고(원)', '실지급 참고(원)', '신분증', '통장사본']));
+    for (var i = 0; i < site.crew.length; i++) {
+      var w = site.crew[i], p = st.perWorker[w.id];
+      rows.push(csvRow([w.name, w.trade, w.dayRate, p.days, p.pay, p.tax, p.pay - p.tax, w.docs.id ? '제출' : '미제출', w.docs.bank ? '제출' : '미제출']));
+    }
+    rows.push(csvRow(['합계', '', '', st.totalDays, st.totalPay, st.totalTax, st.totalPay - st.totalTax, '', '']));
+    rows.push('');
+    rows.push(csvRow(['[2] 일자별 출력 현황']));
+    rows.push(csvRow(['일자', '요일', '투입 인원(명)', '투입 명단', '일당 합계(원)']));
+    var dks = Object.keys(st.byDate).sort();
+    for (var k = 0; k < dks.length; k++) {
+      var d = dks[k], row = st.byDate[d];
+      rows.push(csvRow([d, dowLabel(d), row.names.length, row.names.join(' / '), row.pay]));
+    }
+    rows.push('');
+    rows.push(csvRow(['[3] 원천세 · 기초서류 안내 (참고)']));
+    rows.push(csvRow(['※ 일용근로자 원천세 참고 공식: (일급 − 150,000원) × 2.97% (소득세 2.7% + 지방소득세 0.27%) — 일급 150,000원 이하는 0원']));
+    rows.push(csvRow(['※ 원천세 참고액은 출력일별로 위 공식을 적용해 합산한 추정치이며, 실제 원천징수·신고 세액은 세무사 확인이 필요합니다.']));
+    rows.push(csvRow(['※ 총 지급액은 일당 × 출력일수의 단순 합계이며 식대 등 비과세·추가수당은 반영하지 않았습니다.']));
+    rows.push(csvRow(['※ 기초서류(신분증/통장사본) 상태는 시연용 마스킹 데이터 기준입니다. 미제출: ' + (st.missing.length ? st.missing.join(', ') : '없음')]));
+    return { csv: '\uFEFF' + rows.join('\r\n') + '\r\n', ym: ym, st: st };
+  }
+
+  function downloadCsv(site) {
+    if (!site) return;
+    var out = buildCsv(site);
+    var blob = new Blob([out.csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '세무신고자료_' + csvSafeName(site) + '_' + out.ym + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+    v2Toast('📊 세무신고 자료 CSV 내보내기 완료 — ' + site.crew.length + '명 · ' + out.st.totalDays + '명·일 · ' + won(out.st.totalPay));
+  }
+
+  function buildSummaryText(site) {
+    var att = getAtt(), ym = curYM(), st = siteStats(site, att, ym);
+    var L = [];
+    L.push('[LIGHTCARE HQ] 일용직 세무신고 자료 요약 (시연)');
+    L.push('현장: ' + site.name + ' / 발주처: ' + site.client);
+    L.push('귀속: ' + ym + ' / 작성일: ' + todayStr());
+    L.push('');
+    L.push('① 개인별 출력·지급');
+    for (var i = 0; i < site.crew.length; i++) {
+      var w = site.crew[i], p = st.perWorker[w.id];
+      L.push('- ' + w.name + ' (' + w.trade + ') · 일당 ' + num(w.dayRate) + '원 · ' + p.days + '일 · 총 ' + num(p.pay) + '원 · 원천세 참고 ' + num(p.tax) + '원 · 신분증 ' + (w.docs.id ? '✓' : '미제출') + ' / 통장사본 ' + (w.docs.bank ? '✓' : '미제출'));
+    }
+    L.push('합계: ' + site.crew.length + '명 · ' + st.totalDays + '명·일 · ' + num(st.totalPay) + '원 (원천세 참고 약 ' + num(st.totalTax) + '원)');
+    var dks = Object.keys(st.byDate).sort();
+    var daily = [];
+    for (var k = 0; k < dks.length; k++) daily.push(dayLabel(dks[k]) + ' ' + st.byDate[dks[k]].names.length + '명(' + num(st.byDate[dks[k]].pay) + '원)');
+    L.push('');
+    L.push('② 일자별 투입: ' + (daily.length ? daily.join(' / ') : '기록 없음'));
+    L.push('③ 서류 미제출: ' + (st.missing.length ? st.missing.join(', ') + ' → 제출 요청 필요' : '없음'));
+    L.push('④ 작업일보 제출: ' + getReports().filter(function (r) { return r.siteId === site.id; }).length + '건');
+    L.push('');
+    L.push('※ 일용직 원천세 참고 공식: (일급−150,000) × 2.97% (소득세 2.7% + 지방소득세 0.27%). 실제 신고 세액은 세무사 확인 필요.');
+    L.push('※ 상세 내역은 HQ에서 내보낸 CSV 파일 참고 (본 문구는 복사용이며 메일은 발송되지 않습니다).');
+    return L.join('\n');
+  }
+
+  function copySummary(siteId) {
+    var site = findSite(siteId); if (!site) return;
+    var text = buildSummaryText(site);
+    var okMsg = '📧 세무사 발송 문구를 복사했습니다 (메일은 발송되지 않음)';
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      v2Toast(ok ? okMsg : '복사에 실패했습니다 — 직접 선택해 복사하세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { v2Toast(okMsg); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------- 모달 ---------- */
+  function openDocModal(siteId, wid, kind) {
+    var w = findWorker(siteId, wid); if (!w) return;
+    var has = kind === 'id' ? !!w.docs.id : !!w.docs.bank;
+    document.getElementById('v2ModalTitle').textContent = (kind === 'id' ? '🪪 신분증' : '🏦 통장사본') + ' 미리보기 — ' + w.name;
+    var body = '<div class="v2-lock">🔒 시연용 화면 — 실제 신분증·통장사본은 추후 암호화 중앙 DB 연동 후 저장됩니다.</div>';
+    if (kind === 'id') {
+      body += '<div class="v2-idcard' + (has ? '' : ' miss') + '"><h5>주민등록증 · 시연용 마스킹</h5><dl>' +
+        '<dt>성명</dt><dd>' + esc(w.name) + '</dd>' +
+        '<dt>주민번호</dt><dd>900101-1******</dd>' +
+        '<dt>주소</dt><dd>인천 연수구 ○○로 *** (시연)</dd>' +
+        '<dt>발급일</dt><dd>2024-**-**</dd>' +
+        '<dt>제출 상태</dt><dd>' + (has ? '✓ 제출 완료 (마스킹)' : '✗ 미제출') + '</dd></dl></div>';
+    } else {
+      body += '<div class="v2-idcard' + (has ? '' : ' miss') + '"><h5>통장사본 · 시연용 마스킹</h5><dl>' +
+        '<dt>예금주</dt><dd>' + esc(w.name) + '</dd>' +
+        '<dt>은행</dt><dd>국민은행 (시연)</dd>' +
+        '<dt>계좌번호</dt><dd>****-**-****12</dd>' +
+        '<dt>제출 상태</dt><dd>' + (has ? '✓ 제출 완료 (마스킹)' : '✗ 미제출') + '</dd></dl></div>';
+    }
+    body += '<p class="v2-empty-msg">※ 실제 파일은 이 공개 저장소에 포함되지 않으며, 위 정보는 전부 가상의 시연용 마스킹 값입니다. 실전 배포 시 암호화 중앙 DB(Supabase Storage)에만 저장됩니다.</p>';
+    document.getElementById('v2ModalBody').innerHTML = body;
+    document.getElementById('v2Modal').hidden = false;
+    var cb = document.querySelector('#v2Modal [data-v2="modal-close"]');
+    if (cb) cb.focus();
+  }
+  function closeModal() { document.getElementById('v2Modal').hidden = true; }
+
+  /* ---------- 출력 체크 토글 ---------- */
+  function toggleAtt(siteId, wid, date) {
+    var att = getAtt(), idx = -1;
+    for (var i = 0; i < att.length; i++) {
+      if (att[i].siteId === siteId && att[i].workerId === wid && att[i].date === date) { idx = i; break; }
+    }
+    var w = findWorker(siteId, wid);
+    if (idx >= 0) {
+      att.splice(idx, 1);
+      saveAtt(att);
+      v2Toast('출력 기록을 취소했습니다 — ' + (w ? w.name : '') + ' · ' + date);
+    } else {
+      att.push({ id: 'v2a-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6), siteId: siteId, workerId: wid, date: date, time: nowHM(), trade: w ? w.trade : '', memo: '', by: 'hq', createdAt: new Date().toISOString() });
+      saveAtt(att);
+      v2Toast('✅ 출력 기록 저장 — ' + (w ? w.name : '') + ' (' + (w ? w.trade : '') + ') · ' + date);
+    }
+    render();
+  }
+
+  /* ---------- 메인 렌더 ---------- */
+  function render() {
+    ensureSeed();
+    var att = getAtt(), ym = curYM();
+    var actives = [], dones = [], i;
+    for (i = 0; i < SITES.length; i++) (SITES[i].phase === 'active' ? actives : dones).push(SITES[i]);
+
+    var totalContract = 0, totalDays = 0, totalPay = 0, missingCount = 0, repsTotal = 0;
+    for (i = 0; i < actives.length; i++) {
+      totalContract += actives[i].contract;
+      var st = siteStats(actives[i], att, ym);
+      totalDays += st.totalDays; totalPay += st.totalPay; missingCount += st.missing.length;
+    }
+    var allReps = getReports();
+    for (i = 0; i < allReps.length; i++) if (allReps[i].source === 'crew') repsTotal++;
+
+    document.getElementById('buildKpis').innerHTML =
+      '<div class="kpi k-blue"><span class="k-label">🚧 시공 중 현장</span><div class="k-val">' + num(actives.length) + '<small>곳</small></div><span class="k-sub">완료 ' + num(dones.length) + '곳 · 기술자 앱 제출 작업일보 ' + num(repsTotal) + '건</span></div>' +
+      '<div class="kpi k-green"><span class="k-label">💰 시공 중 계약금액</span><div class="k-val">' + manwon(totalContract) + '</div><span class="k-sub">' + won(totalContract) + ' · VAT 포함</span></div>' +
+      '<div class="kpi k-amber"><span class="k-label">👷 이번 달 총 출력일수</span><div class="k-val">' + num(totalDays) + '<small>명·일</small></div><span class="k-sub">' + esc(ym) + ' · 노무비 ' + won(totalPay) + '</span></div>' +
+      '<div class="kpi k-violet"><span class="k-label">📎 기초서류 미제출</span><div class="k-val">' + num(missingCount) + '<small>건</small></div><span class="k-sub">신분증 / 통장사본 기준 · 시연 데이터</span></div>';
+
+    document.getElementById('v2CntActive').textContent = actives.length;
+    document.getElementById('v2CntDone').textContent = dones.length;
+    var ba = document.getElementById('v2SubActive'), bd = document.getElementById('v2SubDone');
+    ba.setAttribute('aria-pressed', S.sub === 'active' ? 'true' : 'false');
+    bd.setAttribute('aria-pressed', S.sub === 'done' ? 'true' : 'false');
+    ba.classList.toggle('active', S.sub === 'active');
+    bd.classList.toggle('active', S.sub === 'done');
+
+    var list = document.getElementById('v2List');
+    if (S.sub === 'active') {
+      document.getElementById('v2ListTitle').innerHTML = '🚧 시공 중 현장 <em id="v2ListCount">(' + actives.length + '곳)</em>';
+      document.getElementById('v2ListDesc').textContent = '영업 인계 · 계약금 · 현장 투입 인원 · 출력일수 · 기초서류 · 세무 내보내기까지 한 화면에서 관리합니다. (전부 시연용 가상 데이터)';
+      list.innerHTML = actives.map(function (s) { return activeCardHtml(s, att, ym); }).join('');
+    } else {
+      document.getElementById('v2ListTitle').innerHTML = '✅ 시공 완료 현장 <em id="v2ListCount">(' + dones.length + '곳)</em>';
+      document.getElementById('v2ListDesc').textContent = '준공·정산이 끝난 현장의 최종 정산 상태 · 하자보수 기간 · 총 공수/노무비 요약입니다. (시연용 가상 데이터)';
+      list.innerHTML = dones.map(doneCardHtml).join('');
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-v2]') : null;
+    if (!t) {
+      if (e.target && e.target.id === 'v2Modal') closeModal();
+      return;
+    }
+    var act = t.getAttribute('data-v2');
+    if (act === 'subtab') { S.sub = t.getAttribute('data-val') === 'done' ? 'done' : 'active'; render(); return; }
+    if (act === 'att-toggle') { toggleAtt(t.getAttribute('data-id'), t.getAttribute('data-wid'), t.getAttribute('data-date')); return; }
+    if (act === 'doc-preview') { openDocModal(t.getAttribute('data-id'), t.getAttribute('data-wid'), t.getAttribute('data-kind')); return; }
+    if (act === 'modal-close') { closeModal(); return; }
+    if (act === 'reports') {
+      var id = t.getAttribute('data-id');
+      S.openReports[id] = !S.openReports[id];
+      render();
+      if (S.openReports[id]) {
+        var card = document.querySelector('[data-build="' + id + '"]');
+        if (card) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      return;
+    }
+    if (act === 'csv') { downloadCsv(findSite(t.getAttribute('data-id'))); return; }
+    if (act === 'copy') { copySummary(t.getAttribute('data-id')); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var m = document.getElementById('v2Modal');
+      if (m && !m.hidden) closeModal();
+    }
+  });
+  window.addEventListener('storage', function (ev) {
+    if (!ev.key || ev.key.indexOf(K) !== 0) return;
+    var sec = document.getElementById('tabBuild');
+    if (sec && !sec.hidden) render();
+  });
+
+  window.LC_V2 = { render: render };
 })();
 </script>
 </body>

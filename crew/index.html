@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090E18">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23090E18%27/%3E%3Cpath d=%27M6 22h20M9 22V12h6v10M18 22V8h7v14%27 fill=%27none%27 stroke=%27%2338BDF8%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>👷 LIGHTCARE CREW — 기술자 전용 (시연)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #090E18;
+    --card: rgba(17, 24, 39, .94);
+    --card-2: rgba(15, 23, 42, .72);
+    --hair: rgba(148, 163, 184, .16);
+    --hair-soft: rgba(148, 163, 184, .10);
+    --fill: rgba(148, 163, 184, .08);
+    --fill-2: rgba(148, 163, 184, .15);
+    --text: #F1F5F9;
+    --quiet: #A3B1C6;
+    --faint: #6B7A90;
+    --key: #38BDF8;
+    --on-key: #04121F;
+    --green: #34D399;
+    --green-bg: rgba(16, 185, 129, .15);
+    --amber: #FBBF24;
+    --amber-bg: rgba(245, 158, 11, .16);
+    --red: #FB7185;
+    --red-bg: rgba(244, 63, 94, .16);
+    --blue: #7DD3FC;
+    --blue-bg: rgba(56, 189, 248, .15);
+    --violet: #C4B5FD;
+    --violet-bg: rgba(167, 139, 250, .16);
+    --card-shadow: inset 0 0 0 1px rgba(148, 163, 184, .11), 0 16px 36px -20px rgba(0, 0, 0, .7);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+  body {
+    margin: 0; min-height: 100vh;
+    background-color: var(--ground);
+    background-image:
+      radial-gradient(900px 460px at 50% -80px, rgba(16, 26, 46, .95) 0%, rgba(16, 26, 46, 0) 62%),
+      radial-gradient(760px 400px at 95% -40px, rgba(56, 189, 248, .09) 0%, rgba(56, 189, 248, 0) 62%);
+    background-repeat: no-repeat; background-attachment: fixed;
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 15px; line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(26px + env(safe-area-inset-bottom));
+  }
+  h1, h2, h3, h4, p { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+
+  .cr-wrap { max-width: 520px; margin: 0 auto; padding: 0 12px; }
+  .cr-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 14px 12px 8px; max-width: 520px; margin: 0 auto;
+  }
+  .cr-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .cr-logo {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 13px;
+    display: grid; place-items: center; font-size: 21px;
+    background: linear-gradient(140deg, rgba(56, 189, 248, .28), rgba(16, 24, 39, .9) 70%);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45), 0 10px 24px -12px rgba(56, 189, 248, .55);
+  }
+  .cr-brand h1 { font-size: 18px; letter-spacing: .02em; line-height: 1.2; font-weight: 800; }
+  .cr-brand h1 b { color: var(--key); font-weight: 800; }
+  .cr-brand p { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+  .cr-back {
+    flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+    padding: 9px 11px; border-radius: 999px; text-decoration: none;
+    font-size: 12.5px; font-weight: 700; color: var(--key);
+    background: var(--blue-bg); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .4);
+    white-space: nowrap;
+  }
+  .cr-banner {
+    max-width: 520px; margin: 0 auto 10px; padding: 0 12px;
+  }
+  .cr-banner span {
+    display: block; font-size: 11.5px; line-height: 1.45; color: var(--violet);
+    background: var(--violet-bg); border-radius: 10px; padding: 7px 10px; font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(167, 139, 250, .25);
+  }
+
+  .cr-main { max-width: 520px; margin: 0 auto; padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 14px;
+    box-shadow: var(--card-shadow); min-width: 0;
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .card > h2 { font-size: 15.5px; font-weight: 800; line-height: 1.35; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .card > h2 em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--faint); }
+
+  .fld { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .fld > span { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .fld > span em { font-style: normal; color: var(--faint); font-weight: 500; }
+  .fld input, .fld select, .fld textarea {
+    width: 100%; min-width: 0;
+    background: rgba(9, 14, 24, .68); color: var(--text);
+    border: 1px solid var(--hair); border-radius: 12px;
+    padding: 12px 12px; font-size: 16px; line-height: 1.35;
+    -webkit-appearance: none; appearance: none;
+  }
+  .fld select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+    background-position: calc(100% - 17px) 50%, calc(100% - 11px) 50%;
+    background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+    padding-right: 30px;
+  }
+  .fld textarea { resize: vertical; min-height: 84px; }
+  .fld input::placeholder, .fld textarea::placeholder { color: var(--faint); opacity: .85; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; border-color: transparent; }
+  .fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+
+  .cr-big {
+    width: 100%; min-height: 58px; padding: 14px 16px; border-radius: 16px; border: 0; cursor: pointer;
+    font-size: 17px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    background: var(--fill-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair);
+    transition: transform .05s, background .15s;
+  }
+  .cr-big:active { transform: scale(.985); }
+  .cr-big.primary { background: var(--key); color: var(--on-key); box-shadow: none; }
+  .cr-big.primary:active { background: #67CFFA; }
+  .cr-big.on { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1.5px rgba(52, 211, 153, .55); }
+  .cr-big.ok { background: var(--green); color: #04211A; box-shadow: none; }
+  .cr-big:disabled { opacity: .55; cursor: default; }
+  .cr-mid {
+    width: 100%; min-height: 48px; padding: 11px 13px; border-radius: 13px; border: 0; cursor: pointer;
+    font-size: 14.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--fill-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair);
+  }
+  .cr-mid.ghost { background: transparent; color: var(--quiet); }
+  .cr-mid.primary { background: var(--blue-bg); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .5); }
+  .cr-mid:disabled { opacity: .55; cursor: default; }
+
+  .cr-winfo { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pill { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap; }
+  .pill.trade { background: var(--blue-bg); color: var(--blue); }
+  .pill.ok { background: var(--green-bg); color: var(--green); }
+  .pill.warn { background: var(--amber-bg); color: var(--amber); }
+  .pill.bad { background: var(--red-bg); color: var(--red); }
+  .pill.demo { background: var(--violet-bg); color: var(--violet); }
+
+  .cr-today { display: flex; flex-direction: column; gap: 5px; }
+  .cr-today-h { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .cr-trow {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border-radius: 11px; background: var(--fill); font-size: 13px;
+  }
+  .cr-trow b { font-weight: 800; }
+  .cr-trow small { color: var(--faint); font-size: 11.5px; }
+  .cr-empty { font-size: 12.5px; color: var(--faint); padding: 2px 0; }
+
+  /* photo */
+  .cr-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  .cr-photobtn {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 76px; padding: 14px; border-radius: 16px; cursor: pointer;
+    font-size: 15.5px; font-weight: 800; color: var(--key); text-align: center;
+    background: rgba(56, 189, 248, .08);
+    border: 1.5px dashed rgba(56, 189, 248, .5);
+  }
+  .cr-photobtn em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--faint); display: block; }
+  .cr-photobtn:active { background: rgba(56, 189, 248, .16); }
+  .cr-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .cr-photo { position: relative; }
+  .cr-photo img { width: 100%; height: 92px; object-fit: cover; border-radius: 11px; display: block; background: #0b1220; box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .cr-photo button {
+    position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    background: rgba(2, 6, 14, .78); color: var(--red); box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .5);
+  }
+
+  .cr-draft-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cr-draft-actions .cr-mid { width: 100%; }
+
+  .cr-recent { display: flex; flex-direction: column; gap: 6px; }
+  .cr-rep { padding: 9px 10px; border-radius: 11px; background: var(--fill); display: flex; flex-direction: column; gap: 3px; }
+  .cr-rep-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; }
+  .cr-rep-body { font-size: 12.5px; color: var(--quiet); line-height: 1.45; white-space: pre-wrap; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 90;
+    max-width: min(92vw, 500px);
+    padding: 12px 16px; border-radius: 14px;
+    background: #0F1B2E; color: var(--text); font-size: 13.5px; font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45), 0 18px 40px -12px rgba(0, 0, 0, .8);
+    text-align: center; line-height: 1.4;
+    animation: toastIn 200ms ease-out;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  .foot-note { font-size: 11.5px; color: var(--faint); line-height: 1.55; padding: 0 2px; }
+
+  /* ---------- 일일 작업일보 (A4 초안) ---------- */
+  .rp-wrap { border-radius: 14px; overflow: hidden; background: #fff; }
+  .rp { color: #111; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 10pt; line-height: 1.42; padding: 16px 15px; background: #fff; }
+  .rp-top { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2.5px solid #111; padding-bottom: 6px; margin-bottom: 8px; gap: 8px; }
+  .rp-brand { font-size: 14pt; font-weight: 800; letter-spacing: .02em; }
+  .rp-brand b { color: #0284C7; }
+  .rp-brand span { display: block; font-size: 7.5pt; font-weight: 400; color: #555; letter-spacing: 0; }
+  .rp-title { font-size: 17pt; font-weight: 800; letter-spacing: .26em; white-space: nowrap; }
+  .rp table { width: 100%; border-collapse: collapse; }
+  .rp-info { margin-bottom: 8px; }
+  .rp-info th, .rp-info td { border: 1px solid #9CA3AF; padding: 4px 7px; font-size: 9pt; text-align: left; vertical-align: middle; }
+  .rp-info th { width: 68px; background: #F1F5F9; font-weight: 700; white-space: nowrap; }
+  .rp-sec { border: 1px solid #9CA3AF; border-radius: 3px; padding: 6px 9px; font-size: 9pt; margin-bottom: 7px; }
+  .rp-sec b { display: block; margin-bottom: 2px; font-weight: 800; }
+  .rp-sec p { margin: 0; white-space: pre-wrap; }
+  .rp-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .rp-photos figure { margin: 0; }
+  .rp-photos img { width: 100%; height: 72px; object-fit: cover; border-radius: 3px; display: block; border: 1px solid #CBD5E1; }
+  .rp-photos figcaption { font-size: 7.5pt; color: #444; text-align: center; margin-top: 1px; }
+  .rp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; font-size: 7.8pt; color: #555; padding-top: 2px; }
+  .rp-foot b { color: #111; }
+
+  #printWrap { display: none; }
+
+  @media print {
+    @page { size: A4; margin: 11mm 12mm; }
+    html, body { background: #fff !important; color: #111 !important; color-scheme: light; }
+    .cr-head, .cr-banner, .cr-main, .toast { display: none !important; }
+    #printWrap { display: block !important; }
+    .rp { padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="cr-head">
+  <div class="cr-brand">
+    <div class="cr-logo" aria-hidden="true">👷</div>
+    <div>
+      <h1>LIGHTCARE <b>CREW</b></h1>
+      <p>기술자 전용 · 현장 출력·작업일보 (시연)</p>
+    </div>
+  </div>
+  <a class="cr-back" href="../hq/">← 본사 HQ 보기</a>
+</div>
+<div class="cr-banner"><span>시연용 (같은 브라우저 localStorage 연동 — 추후 중앙 DB 연결 시 실제 서버 업로드)</span></div>
+
+<main class="cr-main">
+  <!-- ===== 1. 현장 · 작업자 선택 + 출근/출력 ===== -->
+  <section class="card" aria-labelledby="secAtt">
+    <h2 id="secAtt">📍 현장 · 작업자 <em>시공 중 현장만 표시</em></h2>
+    <label class="fld"><span>현장 선택</span><select id="siteSel"></select></label>
+    <label class="fld"><span>작업자 선택 (시연 명단)</span><select id="workerSel"></select></label>
+    <div id="workerInfo" class="cr-winfo"></div>
+    <label class="fld"><span>투입 메모 <em>(선택 · 오늘 기록에 저장)</em></span><input id="attMemo" type="text" maxlength="60" placeholder="예: 3BL 중앙정원 볼라드 기초"></label>
+    <button type="button" class="cr-big primary" id="attBtn">✅ 출근 / 출력 기록</button>
+    <div id="attToday" class="cr-today"></div>
+  </section>
+
+  <!-- ===== 2. 현장 사진 → 작업일보 ===== -->
+  <section class="card" aria-labelledby="secReport">
+    <h2 id="secReport">📸 현장 사진 업로드 <em>→ 작업일보 자동 초안</em></h2>
+    <input id="photoInput" class="cr-file" type="file" accept="image/*" capture="environment" multiple aria-label="현장 사진 촬영 또는 선택">
+    <label for="photoInput" class="cr-photobtn" id="photoBtnLabel"><span>📷 현장 사진 찍기 / 선택<em>최대 3장 · 자동 압축(가로 480px)</em></span></label>
+    <div id="photoList" class="cr-photos" hidden></div>
+
+    <div class="fgrid">
+      <label class="fld"><span>공종</span><select id="tradeSel"></select></label>
+      <label class="fld"><span>투입인원 (명)</span><input id="crewCount" type="number" min="1" max="99" inputmode="numeric" value="1"></label>
+    </div>
+    <label class="fld"><span>작업내용 *</span><textarea id="workContent" rows="3" maxlength="1200" placeholder="예: 국제테마파크역 조경광장 광원기 F1-b 2대 기초 고정, R3-F 광섬유 12본 포설"></textarea></label>
+    <label class="fld"><span>특이사항</span><textarea id="notes" rows="2" maxlength="600" placeholder="예: 오후 우천으로 조기 종료, 안전모·안전대 착용 완료"></textarea></label>
+
+    <button type="button" class="cr-big" id="draftBtn">📝 작업일보 초안 생성</button>
+
+    <div id="previewBox" hidden style="display:flex;flex-direction:column;gap:9px">
+      <div id="reportPreview" class="rp-wrap"></div>
+      <div class="cr-draft-actions">
+        <button type="button" class="cr-mid primary" id="uploadBtn">☁️ 본사 HQ로 업로드(시연)</button>
+        <button type="button" class="cr-mid" id="printBtn">🖨️ PDF 인쇄</button>
+      </div>
+      <p class="foot-note">※ “본사 HQ로 업로드(시연)”는 같은 브라우저의 <b>lightcare.hq.v2.reports</b> 저장소에만 기록됩니다 — 실제 서버 전송은 없으며, 실전 배포 시 중앙 DB 업로드로 교체됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ===== 3. 최근 제출 ===== -->
+  <section class="card" aria-labelledby="secRecent">
+    <h2 id="secRecent">📋 이 현장에서 제출한 작업일보 <em id="recentCount"></em></h2>
+    <div id="recentList" class="cr-recent"></div>
+  </section>
+
+  <p class="foot-note">※ 시연용 화면입니다 — 모든 이름·사진·기록은 가상의 샘플이며, 실제 개인정보는 저장하지 않습니다. 데이터는 이 브라우저 localStorage(<b>lightcare.hq.v2.*</b>)에만 저장되며 본사 HQ의 <b>🚧 시공 관리</b> 화면에 즉시 반영됩니다.</p>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="printWrap" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var K = 'lightcare.hq.v2.';
+  var K_ATT = K + 'attendance';
+  var K_REP = K + 'reports';
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var TRADES = ['전공', '조공', '로프공', '용접', '광섬유', '기타'];
+
+  /* ---------- 시연 시드 (HQ v2와 동일한 현장·작업자 ID/명단) ---------- */
+  var SITES = [
+    {
+      id: 'v2-act-sinansan', name: '신안산선 광섬유(시연)', region: '경기 화성시',
+      crew: [
+        { id: 'v2w-s1', name: '홍*동', trade: '전공', dayRate: 280000, docs: { id: true, bank: true } },
+        { id: 'v2w-s2', name: '김*수', trade: '조공', dayRate: 170000, docs: { id: true, bank: true } },
+        { id: 'v2w-s3', name: '박*철', trade: '로프공', dayRate: 350000, docs: { id: true, bank: false } },
+        { id: 'v2w-s4', name: '이*호', trade: '용접', dayRate: 300000, docs: { id: false, bank: true } }
+      ]
+    },
+    {
+      id: 'v2-act-songdo', name: '송도 3BL 볼라드 시공(시연)', region: '인천 연수구',
+      crew: [
+        { id: 'v2w-d1', name: '최*영', trade: '전공', dayRate: 280000, docs: { id: true, bank: true } },
+        { id: 'v2w-d2', name: '정*민', trade: '조공', dayRate: 170000, docs: { id: true, bank: false } },
+        { id: 'v2w-d3', name: '한*우', trade: '로프공', dayRate: 340000, docs: { id: true, bank: true } }
+      ]
+    }
+  ];
+
+  /* ---------- 유틸 ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function jGet(k, d) { var r = lsGet(k); if (r == null) return d; try { var v = JSON.parse(r); return v == null ? d : v; } catch (e) { return d; } }
+  function jSet(k, v) { return lsSet(k, JSON.stringify(v)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function num(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function dstr(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayStr() { return dstr(new Date()); }
+  function curYM() { return todayStr().slice(0, 7); }
+  function parseD(ds) { var p = String(ds).split('-'); return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)); }
+  function dowLabel(ds) { return WD[parseD(ds).getDay()]; }
+  function nowHM() { var n = new Date(); return pad2(n.getHours()) + ':' + pad2(n.getMinutes()); }
+  function uid(prefix) { return prefix + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+  function recentWeekdays(n) {
+    var out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    var ym = curYM(), guard = 0;
+    while (out.length < n && guard < 80) {
+      d.setDate(d.getDate() - 1); guard++;
+      if (dstr(d).slice(0, 7) !== ym) break;
+      var w = d.getDay(); if (w === 0 || w === 6) continue;
+      out.push(dstr(d));
+    }
+    return out;
+  }
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg; el.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.hidden = true; }, 3000);
+  }
+
+  /* ---------- 시드 (HQ와 동일 로직) ---------- */
+  function buildSeedAtt() {
+    var out = [], seq = 0;
+    function add(siteId, workerId, trade, dates) {
+      for (var i = 0; i < dates.length; i++) {
+        out.push({ id: 'v2a-seed-' + (++seq), siteId: siteId, workerId: workerId, date: dates[i], time: '07:50', trade: trade, memo: '', by: 'seed', createdAt: dates[i] + 'T07:50:00' });
+      }
+    }
+    add('v2-act-sinansan', 'v2w-s1', '전공', recentWeekdays(7));
+    add('v2-act-sinansan', 'v2w-s2', '조공', recentWeekdays(7));
+    add('v2-act-sinansan', 'v2w-s3', '로프공', recentWeekdays(6).filter(function (_, i) { return i !== 2; }));
+    add('v2-act-sinansan', 'v2w-s4', '용접', recentWeekdays(5).filter(function (_, i) { return i < 3; }));
+    add('v2-act-songdo', 'v2w-d1', '전공', recentWeekdays(6));
+    add('v2-act-songdo', 'v2w-d2', '조공', recentWeekdays(5).filter(function (_, i) { return i !== 1; }));
+    add('v2-act-songdo', 'v2w-d3', '로프공', recentWeekdays(4).filter(function (_, i) { return i < 3; }));
+    return out;
+  }
+  function buildSeedReports() {
+    var d0 = recentWeekdays(1)[0] || todayStr();
+    return [{
+      id: 'v2rep-seed-1', siteId: 'v2-act-sinansan', date: d0, time: '17:40', author: '홍*동', trade: '광섬유', crewCount: 3,
+      workContent: '국제테마파크역 조경광장 광원기 F1-b 100W 5700K 2대 기초 고정 및 R3-F 광섬유 케이블 1차 포설(12본 × 30m)',
+      notes: '오후 우천 예보로 작업 단축 — 잔여 케이블 6본 · 엔드피팅 12세트는 다음 작업일 포설 예정',
+      photos: [], source: 'seed', createdAt: d0 + 'T17:40:00'
+    }];
+  }
+  function ensureSeed() {
+    if (lsGet(K_ATT) == null) jSet(K_ATT, buildSeedAtt());
+    if (lsGet(K_REP) == null) jSet(K_REP, buildSeedReports());
+  }
+  function getAtt() {
+    ensureSeed();
+    var a = jGet(K_ATT, []);
+    return Array.isArray(a) ? a.filter(function (r) { return r && r.siteId && r.workerId && r.date; }) : [];
+  }
+  function saveAtt(list) {
+    var ok = jSet(K_ATT, list);
+    if (!ok) toast('저장 공간이 부족해 기록하지 못했습니다');
+    return ok;
+  }
+  function getReports() {
+    ensureSeed();
+    var a = jGet(K_REP, []);
+    return Array.isArray(a) ? a.filter(function (r) { return r && r.siteId && r.date; }) : [];
+  }
+
+  /* ---------- 상태 ---------- */
+  var photos = [];
+  var draft = null;
+  var el = {};
+  ['siteSel', 'workerSel', 'workerInfo', 'attMemo', 'attBtn', 'attToday', 'photoInput', 'photoList',
+    'tradeSel', 'crewCount', 'workContent', 'notes', 'draftBtn', 'previewBox', 'reportPreview',
+    'uploadBtn', 'printBtn', 'recentList', 'recentCount', 'printWrap'].forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function curSite() {
+    var id = el.siteSel.value;
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === id) return SITES[i];
+    return SITES[0];
+  }
+  function curWorker() {
+    var s = curSite(), wid = el.workerSel.value;
+    for (var i = 0; i < s.crew.length; i++) if (s.crew[i].id === wid) return s.crew[i];
+    return s.crew[0];
+  }
+
+  /* ---------- 화면 갱신 ---------- */
+  function todayRecords(siteId) {
+    var t = todayStr();
+    return getAtt().filter(function (r) { return r.siteId === siteId && r.date === t; });
+  }
+  function renderWorkerInfo() {
+    var w = curWorker();
+    if (!w) { el.workerInfo.innerHTML = ''; return; }
+    var h = '<span class="pill trade">' + esc(w.trade) + '</span><span class="pill">일당 ' + num(w.dayRate) + '원</span>';
+    h += '<span class="pill ' + (w.docs.id ? 'ok' : 'bad') + '">신분증 ' + (w.docs.id ? '✓' : '미제출') + '</span>';
+    h += '<span class="pill ' + (w.docs.bank ? 'ok' : 'bad') + '">통장사본 ' + (w.docs.bank ? '✓' : '미제출') + '</span>';
+    el.workerInfo.innerHTML = h;
+  }
+  function renderAttBtn() {
+    var site = curSite(), w = curWorker();
+    var rec = null, list = todayRecords(site.id);
+    for (var i = 0; i < list.length; i++) if (list[i].workerId === w.id) rec = list[i];
+    if (rec) {
+      el.attBtn.classList.remove('primary'); el.attBtn.classList.add('on');
+      el.attBtn.textContent = '✅ 오늘 출력 기록됨 · ' + (rec.time || '') + ' (다시 누르면 취소)';
+    } else {
+      el.attBtn.classList.remove('on'); el.attBtn.classList.add('primary');
+      el.attBtn.textContent = '✅ 출근 / 출력 기록';
+    }
+    renderToday(site, list);
+  }
+  function renderToday(site, list) {
+    var h = '<div class="cr-today-h">오늘(' + todayStr() + ' ' + dowLabel(todayStr()) + ') 이 현장 투입 ' + list.length + '명</div>';
+    if (!list.length) {
+      h += '<div class="cr-empty">아직 오늘 출력 기록이 없습니다 — 위 버튼을 눌러 기록하세요.</div>';
+    } else {
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i], w = null;
+        for (var k = 0; k < site.crew.length; k++) if (site.crew[k].id === r.workerId) w = site.crew[k];
+        h += '<div class="cr-trow"><span><b>' + esc(w ? w.name : r.workerId) + '</b> <small>' + esc(r.trade || (w ? w.trade : '')) + ' · ' + esc(r.time || '') + (r.by === 'crew' ? ' · 📱' : '') + '</small></span><small>' + esc(r.memo || '') + '</small></div>';
+      }
+    }
+    el.attToday.innerHTML = h;
+  }
+  function renderPhotos() {
+    if (!photos.length) { el.photoList.hidden = true; el.photoList.innerHTML = ''; return; }
+    el.photoList.hidden = false;
+    el.photoList.innerHTML = photos.map(function (p, i) {
+      return '<div class="cr-photo"><img src="' + esc(p) + '" alt="현장 사진 ' + (i + 1) + '"><button type="button" data-photo-del="' + i + '" aria-label="사진 ' + (i + 1) + ' 삭제">✕</button></div>';
+    }).join('');
+  }
+  function renderRecent() {
+    var site = curSite();
+    var reps = getReports().filter(function (r) { return r.siteId === site.id; }).sort(function (a, b) {
+      return String(b.date + (b.time || '')).localeCompare(String(a.date + (a.time || '')));
+    });
+    el.recentCount.textContent = reps.length ? '(' + reps.length + '건)' : '';
+    if (!reps.length) {
+      el.recentList.innerHTML = '<div class="cr-empty">이 현장에 제출된 작업일보가 없습니다.</div>';
+      return;
+    }
+    el.recentList.innerHTML = reps.map(function (r) {
+      var pc = Array.isArray(r.photos) ? r.photos.length : 0;
+      var h = '<div class="cr-rep"><div class="cr-rep-top"><span>' + esc(r.date) + ' (' + dowLabel(r.date) + ') ' + esc(r.time || '') + '</span>';
+      h += '<span class="pill">' + esc(r.trade || '공종') + '</span><span class="pill">' + (parseInt(r.crewCount, 10) || 1) + '명</span>';
+      if (pc) h += '<span class="pill ok">📷 ' + pc + '장</span>';
+      h += r.source === 'crew' ? '<span class="pill demo">📱 제출됨</span>' : '<span class="pill">시연 샘플</span>';
+      h += '</div><div class="cr-rep-body">' + esc(String(r.workContent || '').slice(0, 140)) + '</div></div>';
+      return h;
+    }).join('');
+  }
+  function refresh() {
+    renderWorkerInfo();
+    renderAttBtn();
+    renderRecent();
+  }
+
+  /* ---------- 초기 셋업 ---------- */
+  function initSelects() {
+    el.siteSel.innerHTML = SITES.map(function (s) {
+      return '<option value="' + esc(s.id) + '">' + esc(s.name) + ' · ' + esc(s.region) + '</option>';
+    }).join('');
+    el.tradeSel.innerHTML = TRADES.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('');
+    fillWorkers();
+  }
+  function fillWorkers() {
+    var s = curSite();
+    el.workerSel.innerHTML = s.crew.map(function (w) {
+      return '<option value="' + esc(w.id) + '">' + esc(w.name) + ' (' + esc(w.trade) + ' · ' + num(w.dayRate) + '원)</option>';
+    }).join('');
+    var w = curWorker();
+    if (w) el.tradeSel.value = TRADES.indexOf(w.trade) >= 0 ? w.trade : '기타';
+  }
+
+  /* ---------- 사진 압축 ---------- */
+  function compressImage(file, maxW, quality) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('read')); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('decode')); };
+        img.onload = function () {
+          try {
+            var iw = img.naturalWidth || img.width || maxW, ih = img.naturalHeight || img.height || maxW;
+            var scale = Math.min(1, maxW / iw);
+            var w = Math.max(1, Math.round(iw * scale)), h = Math.max(1, Math.round(ih * scale));
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
+            var ctx = c.getContext('2d');
+            ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
+          } catch (e) { reject(e); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  el.photoInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(el.photoInput.files || []);
+    el.photoInput.value = '';
+    files = files.filter(function (f) { return f && /^image\//.test(f.type || ''); });
+    if (!files.length) { toast('이미지 파일만 선택할 수 있습니다'); return; }
+    var room = 3 - photos.length;
+    if (room <= 0) { toast('사진은 최대 3장까지 (시연)'); return; }
+    if (files.length > room) { toast('사진은 최대 3장까지만 저장됩니다'); files = files.slice(0, room); }
+    toast('📷 사진 압축 중…');
+    Promise.all(files.map(function (f) { return compressImage(f, 480, 0.55); })).then(function (list) {
+      list.forEach(function (u) { if (u && photos.length < 3) photos.push(u); });
+      renderPhotos();
+      toast('📷 사진 ' + list.length + '장 추가 완료 (자동 압축)');
+    }).catch(function () { toast('사진을 읽지 못했습니다 — 다른 사진으로 시도해 주세요'); });
+  });
+  el.photoList.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-photo-del]') : null;
+    if (!b) return;
+    var i = parseInt(b.getAttribute('data-photo-del'), 10);
+    if (!isNaN(i)) { photos.splice(i, 1); renderPhotos(); }
+  });
+
+  /* ---------- 출근/출력 ---------- */
+  el.attBtn.addEventListener('click', function () {
+    var site = curSite(), w = curWorker();
+    var t = todayStr(), att = getAtt(), idx = -1;
+    for (var i = 0; i < att.length; i++) {
+      if (att[i].siteId === site.id && att[i].workerId === w.id && att[i].date === t) { idx = i; break; }
+    }
+    if (idx >= 0) {
+      att.splice(idx, 1);
+      if (!saveAtt(att)) return;
+      toast('오늘 출력 기록을 취소했습니다 — ' + w.name);
+    } else {
+      att.push({
+        id: uid('v2a-'), siteId: site.id, workerId: w.id, date: t, time: nowHM(), trade: w.trade,
+        memo: String(el.attMemo.value || '').trim().slice(0, 60), by: 'crew', createdAt: new Date().toISOString()
+      });
+      if (!saveAtt(att)) return;
+      toast('✅ 출근/출력 기록 완료 — 본사 HQ “🚧 시공 관리”에 바로 반영됩니다');
+      el.attMemo.value = '';
+    }
+    refresh();
+    var cnt = todayRecords(site.id).length;
+    if (cnt && !el.crewCount.value) el.crewCount.value = String(cnt);
+  });
+
+  /* ---------- 작업일보 초안 ---------- */
+  function reportSheetHtml(d) {
+    var site = null;
+    for (var i = 0; i < SITES.length; i++) if (SITES[i].id === d.siteId) site = SITES[i];
+    var time = d.time ? ' ' + d.time : '';
+    var h = '<div class="rp">';
+    h += '<div class="rp-top"><div class="rp-brand">LIGHTCARE <b>HQ</b><span>스마트 경관조명 시공관리</span></div><div class="rp-title">작 업 일 보</div></div>';
+    h += '<table class="rp-info">';
+    h += '<tr><th>현장명</th><td colspan="3">' + esc(site ? site.name : d.siteId) + '</td></tr>';
+    h += '<tr><th>작성일</th><td>' + esc(d.date) + ' (' + dowLabel(d.date) + ')' + esc(time) + '</td><th>작성자</th><td>' + esc(d.author || '-') + ' (' + esc(d.trade) + ')</td></tr>';
+    h += '<tr><th>공종</th><td>' + esc(d.trade) + '</td><th>투입인원</th><td>' + d.crewCount + '명</td></tr>';
+    h += '</table>';
+    h += '<div class="rp-sec"><b>작업내용</b><p>' + esc(d.workContent || '-') + '</p></div>';
+    h += '<div class="rp-sec"><b>특이사항</b><p>' + esc(d.notes || '없음') + '</p></div>';
+    h += '<div class="rp-sec"><b>사진대지</b>';
+    if (d.photos && d.photos.length) {
+      h += '<div class="rp-photos">';
+      for (var p = 0; p < d.photos.length; p++) {
+        h += '<figure><img src="' + esc(d.photos[p]) + '" alt="현장 사진 ' + (p + 1) + '"><figcaption>사진 ' + (p + 1) + ' · ' + esc(d.date) + '</figcaption></figure>';
+      }
+      h += '</div>';
+    } else {
+      h += '<p>첨부 사진 없음</p>';
+    }
+    h += '</div>';
+    h += '<div class="rp-foot"><span>※ 시연용 자동 초안 — 실제 서버 업로드·보관은 중앙 DB 연동 후 제공됩니다.</span><span><b>LIGHTCARE HQ</b> 시공관리</span></div>';
+    h += '</div>';
+    return h;
+  }
+
+  el.draftBtn.addEventListener('click', function () {
+    var content = String(el.workContent.value || '').trim();
+    if (!content) { toast('작업내용을 입력하세요'); el.workContent.focus(); return; }
+    var w = curWorker();
+    var cnt = parseInt(el.crewCount.value, 10);
+    if (!(cnt >= 1)) cnt = Math.max(1, todayRecords(curSite().id).length);
+    if (cnt > 99) cnt = 99;
+    var trade = el.tradeSel.value || (w ? w.trade : '기타');
+    draft = {
+      siteId: curSite().id, date: todayStr(), time: nowHM(), author: w ? w.name : '', trade: trade,
+      crewCount: cnt, workContent: content.slice(0, 1200), notes: String(el.notes.value || '').trim().slice(0, 600),
+      photos: photos.slice(0, 3), uploaded: false
+    };
+    var html = reportSheetHtml(draft);
+    el.reportPreview.innerHTML = html;
+    el.printWrap.innerHTML = html;
+    el.previewBox.hidden = false;
+    el.uploadBtn.disabled = false;
+    el.uploadBtn.textContent = '☁️ 본사 HQ로 업로드(시연)';
+    el.previewBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('📝 작업일보 초안을 생성했습니다 — 아래에서 확인 후 업로드하세요');
+  });
+
+  el.uploadBtn.addEventListener('click', function () {
+    if (!draft || draft.uploaded) return;
+    var reports = getReports();
+    reports.push({
+      id: uid('v2rep-'), siteId: draft.siteId, date: draft.date, time: draft.time, author: draft.author,
+      trade: draft.trade, crewCount: draft.crewCount, workContent: draft.workContent, notes: draft.notes,
+      photos: draft.photos, source: 'crew', createdAt: new Date().toISOString()
+    });
+    if (!jSet(K_REP, reports)) {
+      toast('저장 공간이 부족해 업로드하지 못했습니다 — 사진 수를 줄여 다시 시도하세요');
+      return;
+    }
+    draft.uploaded = true;
+    el.uploadBtn.disabled = true;
+    el.uploadBtn.textContent = '✅ 본사 HQ 업로드 완료 (시연)';
+    toast('☁️ 작업일보를 HQ로 업로드했습니다 — HQ 🚧 시공 관리 › 현장 작업일보에서 확인');
+    renderRecent();
+  });
+
+  el.printBtn.addEventListener('click', function () {
+    if (!draft) return;
+    el.printWrap.innerHTML = reportSheetHtml(draft);
+    window.print();
+  });
+
+  /* ---------- 이벤트 ---------- */
+  el.siteSel.addEventListener('change', function () {
+    fillWorkers();
+    draft = null;
+    el.previewBox.hidden = true;
+    refresh();
+  });
+  el.workerSel.addEventListener('change', function () {
+    var w = curWorker();
+    if (w) el.tradeSel.value = TRADES.indexOf(w.trade) >= 0 ? w.trade : '기타';
+    refresh();
+  });
+  window.addEventListener('storage', function (ev) {
+    if (!ev.key || ev.key.indexOf(K) !== 0) return;
+    refresh();
+  });
+
+  /* ---------- 시작 ---------- */
+  ensureSeed();
+  initSelects();
+  refresh();
+  var tcnt = todayRecords(curSite().id).length;
+  if (tcnt) el.crewCount.value = String(tcnt);
+})();
+</script>
+</body>
+</html>
