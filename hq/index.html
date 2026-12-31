@@ -638,6 +638,47 @@
   .v2-idcard dd { margin: 0; color: var(--text); font-weight: 600; }
   .v2-empty-msg { font-size: 12px; color: var(--faint); line-height: 1.5; }
 
+  /* ---------- v2 : 📐 현장 도면함 ---------- */
+  .dw-list { display: flex; flex-direction: column; gap: 5px; }
+  .dw-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 9px; border-radius: 10px; background: var(--fill); }
+  .dw-main { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; }
+  .dw-main b { font-size: 12.5px; font-weight: 700; }
+  .dw-sub { font-size: 11px; color: var(--quiet); width: 100%; line-height: 1.4; }
+  .dw-fmt { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px; letter-spacing: .03em; white-space: nowrap; }
+  .dw-fmt.fmt-pdf { background: var(--red-bg); color: var(--red); }
+  .dw-fmt.fmt-dwg { background: var(--violet-bg); color: var(--violet); }
+  .dw-fmt.fmt-img { background: var(--green-bg); color: var(--green); }
+  .dw-fmt.fmt-link { background: var(--blue-bg); color: var(--blue); }
+  .dw-acts { display: flex; gap: 4px; flex-shrink: 0; }
+  .dw-note { font-size: 11px; color: var(--faint); line-height: 1.45; }
+  .dw-form-note { font-size: 11.5px; color: var(--faint); font-weight: 600; }
+
+  .dw-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 10px; background: rgba(2, 6, 14, .84); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .dw-card { width: min(920px, 100%); max-height: 94vh; background: #0B1626; border-radius: 16px; padding: 10px; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .35), 0 24px 60px -18px rgba(0, 0, 0, .9); display: flex; flex-direction: column; gap: 8px; }
+  .dw-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .dw-head > div { min-width: 0; }
+  .dw-head h3 { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+  .dw-head p { font-size: 11.5px; color: var(--quiet); margin-top: 2px; line-height: 1.4; }
+  .dw-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dw-tools button { width: 40px; height: 36px; border-radius: 10px; border: 0; cursor: pointer; font-size: 18px; font-weight: 800; line-height: 1; background: var(--fill-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair); }
+  .dw-tools button:hover { background: rgba(148, 163, 184, .26); }
+  .dw-tools button:disabled { opacity: .35; cursor: default; }
+  .dw-zoom { min-width: 56px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--key); }
+  .dw-tip { font-size: 11px; color: var(--faint); margin-left: auto; }
+  .dw-scroll { flex: 1 1 auto; overflow: auto; border-radius: 12px; background: #07131F; box-shadow: inset 0 0 0 1px var(--hair-soft); min-height: 200px; max-height: 66vh; -webkit-overflow-scrolling: touch; }
+  .dw-inner { width: 100%; }
+  .dw-inner svg { display: block; width: 100%; height: auto; }
+  .dw-inner img { display: block; width: 100%; height: auto; }
+  .dw-inner iframe { display: block; width: 100%; height: 62vh; border: 0; background: #fff; }
+  .dw-foot { font-size: 11.5px; color: var(--quiet); line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+  .dw-foot-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .dw-infocard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 220px; padding: 22px 16px; text-align: center; }
+  .dw-infocard .dw-ico { font-size: 34px; }
+  .dw-infocard b { font-size: 14px; font-weight: 800; color: var(--text); }
+  .dw-infocard span { font-size: 12px; color: var(--quiet); line-height: 1.5; max-width: 380px; }
+  .dw-repick { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .dw-label-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 9px; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--text); background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--hair); }
+
   @media print {
     @page { size: A4; margin: 11mm 12mm; }
     html, body { background: #fff !important; color: #111 !important; color-scheme: light; }
@@ -779,6 +820,23 @@
     <div class="v2-modal-card">
       <div class="v2-modal-head"><h3 id="v2ModalTitle">미리보기</h3><button type="button" class="btn xs ghost" data-v2="modal-close" aria-label="닫기">✕ 닫기</button></div>
       <div id="v2ModalBody" class="v2-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="dwViewer" class="dw-modal" hidden role="dialog" aria-modal="true" aria-labelledby="dwViewerTitle">
+    <div class="dw-card">
+      <div class="dw-head">
+        <div><h3 id="dwViewerTitle">도면 미리보기</h3><p id="dwViewerSub"></p></div>
+        <button type="button" class="btn sm ghost" data-v2="dw-close" aria-label="도면 미리보기 닫기">✕ 닫기</button>
+      </div>
+      <div class="dw-tools" id="dwTools">
+        <button type="button" data-v2="dw-zoom-out" id="dwZoomOut" aria-label="축소">－</button>
+        <span class="dw-zoom" id="dwZoomLabel">100%</span>
+        <button type="button" data-v2="dw-zoom-in" id="dwZoomIn" aria-label="확대">＋</button>
+        <span class="dw-tip">확대는 ＋/－ · 스크롤로 이동</span>
+      </div>
+      <div class="dw-scroll" id="dwScroll"><div class="dw-inner" id="dwInner"></div></div>
+      <div class="dw-foot" id="dwFoot"></div>
     </div>
   </div>
 </div>
@@ -2422,6 +2480,8 @@
   var K = 'lightcare.hq.v2.';
   var K_ATT = K + 'attendance';
   var K_REP = K + 'reports';
+  var K_DWG = K + 'drawings';
+  var LOCAL_URLS = {}; /* 로컬 파일 ObjectURL (세션 한정 · localStorage에는 절대 저장하지 않음) */
   var TRADE_CLS = { '로프공': 't-rope', '용접': 't-weld', '조공': 't-helper' };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -2494,7 +2554,7 @@
     }
   ];
 
-  var S = { sub: 'active', openReports: {}, lastFocus: null };
+  var S = { sub: 'active', openReports: {}, dwAdd: {}, lastFocus: null };
 
   /* ---------- 유틸 ---------- */
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -2565,9 +2625,31 @@
       photos: [], source: 'seed', createdAt: d0 + 'T17:40:00'
     }];
   }
+  /* ---------- 시연용 현장 도면함 시드 (샘플 도면 — 실제 고객/현장 도면 원본 없음) ---------- */
+  var SEED_DRAWINGS = [
+    { id: 'dwg-seed-1', siteId: 'v2-act-sinansan', title: '전등설비 평면도 (샘플)', ver: 'v1.2', date: '2026-12-10', area: '조경광장 A~C구역', fmt: 'PDF', kind: 'sample', sample: 'plan' },
+    { id: 'dwg-seed-2', siteId: 'v2-act-sinansan', title: '광섬유 결선도 (샘플)', ver: 'v1.0', date: '2026-12-12', area: '광원기 F1-b 100W', fmt: 'PDF', kind: 'sample', sample: 'fiber' },
+    { id: 'dwg-seed-3', siteId: 'v2-act-sinansan', title: '광원기 기초 상세도 (샘플)', ver: 'v1.1', date: '2026-12-08', area: '기초 상세 · 결선', fmt: 'DWG', kind: 'sample', sample: 'detail' },
+    { id: 'dwg-seed-4', siteId: 'v2-act-songdo', title: '볼라드 배치도 (샘플)', ver: 'v2.0', date: '2026-11-25', area: '3BL 중앙정원', fmt: 'PDF', kind: 'sample', sample: 'bollard' },
+    { id: 'dwg-seed-5', siteId: 'v2-act-songdo', title: '전등설비 평면도 (샘플)', ver: 'v1.0', date: '2026-11-28', area: '지하 1층 진입부', fmt: 'PDF', kind: 'sample', sample: 'plan' },
+    { id: 'dwg-seed-6', siteId: 'v2-act-songdo', title: '스마트 볼라드 결선 상세도 (샘플)', ver: 'v1.3', date: '2026-12-01', area: '상세 · 결선', fmt: 'DWG', kind: 'sample', sample: 'detail' },
+    { id: 'dwg-seed-7', siteId: 'v2-done-hwaseong', title: '조경등 배치 평면도 (샘플)', ver: 'v1.1', date: '2026-08-20', area: '1~6구역', fmt: 'PDF', kind: 'sample', sample: 'plan' },
+    { id: 'dwg-seed-8', siteId: 'v2-done-hwaseong', title: '공원 볼라드 배치도 (샘플)', ver: 'v1.0', date: '2026-08-22', area: '1~3구역', fmt: 'IMG', kind: 'sample', sample: 'bollard' },
+    { id: 'dwg-seed-9', siteId: 'v2-done-cheonghak', title: '옥탑 판넬 결선도 (샘플)', ver: 'v1.0', date: '2026-08-01', area: '101~105동', fmt: 'PDF', kind: 'sample', sample: 'detail' },
+    { id: 'dwg-seed-10', siteId: 'v2-done-cheonghak', title: '조경부 수목투사등 배치도 (샘플)', ver: 'v1.2', date: '2026-08-05', area: 'L-1~L-4 판넬', fmt: 'PDF', kind: 'sample', sample: 'plan' }
+  ];
+  function buildSeedDrawings() {
+    return SEED_DRAWINGS.map(function (d) {
+      var o = {};
+      for (var k in d) if (Object.prototype.hasOwnProperty.call(d, k)) o[k] = d[k];
+      o.url = ''; o.by = 'seed'; o.createdAt = d.date + 'T09:00:00';
+      return o;
+    });
+  }
   function ensureSeed() {
     if (lsGet(K_ATT) == null) jSet(K_ATT, buildSeedAtt());
     if (lsGet(K_REP) == null) jSet(K_REP, buildSeedReports());
+    if (lsGet(K_DWG) == null) jSet(K_DWG, buildSeedDrawings());
   }
   function getAtt() {
     ensureSeed();
@@ -2592,6 +2674,355 @@
     var ok = jSet(K_ATT, list);
     if (!ok) v2Toast('저장 공간이 부족해 출력 체크를 저장하지 못했습니다');
     return ok;
+  }
+  function uid2(prefix) { return prefix + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
+
+  /* ============================================================
+     📐 현장 도면함 (hq ↔ crew 공유: lightcare.hq.v2.drawings)
+     — 샘플 도면은 인라인 SVG 뷰어 · 외부 링크는 https:// 만 · 로컬 파일은 ObjectURL (세션 한정)
+  ============================================================ */
+  function safeHttpsUrl(u) {
+    u = String(u || '').trim();
+    if (!/^https:\/\//i.test(u)) return '';
+    try { var p = new URL(u); return p.protocol === 'https:' && p.hostname ? p.href : ''; } catch (e) { return ''; }
+  }
+  function normDwg(d) {
+    d = d || {};
+    var kind = ['sample', 'link', 'local'].indexOf(d.kind) >= 0 ? d.kind : 'sample';
+    var fmt = ['PDF', 'DWG', 'IMG'].indexOf(d.fmt) >= 0 ? d.fmt : 'PDF';
+    return {
+      id: String(d.id || uid2('dwg-')),
+      siteId: String(d.siteId || ''),
+      title: String(d.title || '도면').slice(0, 60),
+      ver: String(d.ver || '').slice(0, 12),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(d.date || '')) ? d.date : '',
+      area: String(d.area || '').slice(0, 40),
+      fmt: fmt,
+      kind: kind,
+      sample: ['plan', 'bollard', 'detail', 'fiber'].indexOf(d.sample) >= 0 ? d.sample : 'plan',
+      url: kind === 'link' ? safeHttpsUrl(d.url) : '',
+      localName: String(d.localName || '').slice(0, 70),
+      localSize: parseInt(d.localSize, 10) || 0,
+      by: String(d.by || '').slice(0, 10),
+      createdAt: String(d.createdAt || '')
+    };
+  }
+  function getDrawings() {
+    ensureSeed();
+    var a = jGet(K_DWG, []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (r) { return r && r.siteId && r.title; }).map(normDwg).filter(function (r) { return r.kind !== 'link' || r.url; });
+  }
+  function saveDrawings(list) {
+    var ok = jSet(K_DWG, list);
+    if (!ok) v2Toast('저장 공간이 부족해 도면을 저장하지 못했습니다');
+    return ok;
+  }
+  function fmtFromFile(name, type) {
+    var n = String(name || '').toLowerCase(), t = String(type || '').toLowerCase();
+    if (/\.pdf$/.test(n) || t === 'application/pdf') return 'PDF';
+    if (/\.(dwg|dxf)$/.test(n)) return 'DWG';
+    if (/^image\//.test(t) || /\.(png|jpe?g|gif|webp|bmp|heic)$/.test(n)) return 'IMG';
+    return 'PDF';
+  }
+
+  /* ---------- 인라인 SVG 샘플 도면 4종 ---------- */
+  function svgLamp(x, y, color) {
+    return '<g transform="translate(' + x + ',' + y + ')">' +
+      '<circle r="11" fill="rgba(56,189,248,.14)" stroke="' + color + '" stroke-width="1.8"/>' +
+      '<path d="M-6 0H6M0 -6V6" stroke="' + color + '" stroke-width="1.3"/>' +
+      '<circle r="2.4" fill="' + color + '"/></g>';
+  }
+  function svgBlt(x, y, color) {
+    return '<g transform="translate(' + x + ',' + y + ')">' +
+      '<rect x="-6" y="-6" width="12" height="12" rx="2" fill="rgba(52,211,153,.2)" stroke="' + color + '" stroke-width="1.6"/>' +
+      '<circle r="2" fill="' + color + '"/></g>';
+  }
+  function svgStar(x, y) {
+    return '<g transform="translate(' + x + ',' + y + ')">' +
+      '<circle r="14" fill="rgba(253,224,71,.10)" stroke="rgba(253,224,71,.5)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<circle r="5" fill="#FDE68A"/>' +
+      '<path d="M-13 0H-7M7 0H13M0 -13V-7M0 7V13" stroke="#FDE68A" stroke-width="1.2"/></g>';
+  }
+  function svgPlan() {
+    var s = '<g font-family="Malgun Gothic, sans-serif">';
+    s += '<rect x="44" y="92" width="580" height="336" rx="10" fill="rgba(56,189,248,.035)" stroke="rgba(125,211,252,.6)" stroke-width="1.6" stroke-dasharray="10 6"/>';
+    s += '<text x="52" y="86" font-size="10.5" fill="#7DA2C4">대지 경계 (시연)</text>';
+    s += '<rect x="84" y="128" width="290" height="186" rx="10" fill="rgba(56,189,248,.06)" stroke="#7DD3FC" stroke-width="1.8"/>';
+    s += '<text x="96" y="150" font-size="12.5" font-weight="700" fill="#E0F2FE">조경광장 A구역</text>';
+    s += '<path d="M374 224 H540 Q586 224 586 266 V 372" fill="none" stroke="#7DD3FC" stroke-width="16" opacity=".14" stroke-linecap="round"/>';
+    s += '<path d="M374 224 H540 Q586 224 586 266 V 372" fill="none" stroke="#7DD3FC" stroke-width="1.3"/>';
+    s += '<text x="420" y="212" font-size="10.5" fill="#7DA2C4">산책로 W 3,500</text>';
+    s += '<path d="M140 350 H168 V176 H190" fill="none" stroke="#38BDF8" stroke-width="1.4"/>';
+    s += '<text x="146" y="168" font-size="10" fill="#38BDF8">L-1 (8구)</text>';
+    s += '<path d="M140 364 H250 V330 H470 V300 H504" fill="none" stroke="#34D399" stroke-width="1.4"/>';
+    s += '<text x="286" y="358" font-size="10" fill="#34D399">L-2 (6구)</text>';
+    s += '<path d="M140 378 H560 V386" fill="none" stroke="#FBBF24" stroke-width="1.4"/>';
+    s += '<text x="410" y="398" font-size="10" fill="#FBBF24">L-3 (4구)</text>';
+    s += svgLamp(210, 176, '#38BDF8') + svgLamp(260, 176, '#38BDF8') + svgLamp(310, 176, '#38BDF8') + svgLamp(345, 240, '#38BDF8');
+    s += svgLamp(470, 300, '#34D399') + svgLamp(520, 300, '#34D399') + svgLamp(540, 344, '#34D399');
+    s += svgLamp(500, 380, '#FBBF24') + svgLamp(560, 380, '#FBBF24');
+    s += '<rect x="62" y="334" width="78" height="56" rx="5" fill="rgba(251,191,36,.16)" stroke="#FBBF24" stroke-width="1.6"/>';
+    s += '<text x="101" y="358" font-size="10.5" font-weight="700" fill="#FDE68A" text-anchor="middle">분전함</text>';
+    s += '<text x="101" y="374" font-size="9.5" fill="#FDE68A" text-anchor="middle">SMPS 2 · DMX</text>';
+    s += '<text x="44" y="452" font-size="10.5" fill="#7DA2C4">● 수목투사등 / 볼라드  ─ L-1 · L-2 · L-3 전원 회로  ▨ 분전함  (시연 샘플 도면)</text>';
+    return s + '</g>';
+  }
+  function svgBollard() {
+    var s = '<g font-family="Malgun Gothic, sans-serif">';
+    s += '<rect x="44" y="92" width="580" height="336" rx="10" fill="rgba(56,189,248,.035)" stroke="rgba(125,211,252,.6)" stroke-width="1.6" stroke-dasharray="10 6"/>';
+    s += '<text x="52" y="86" font-size="10.5" fill="#7DA2C4">3BL 중앙정원 경계 (시연)</text>';
+    s += '<path d="M70 372 C 190 372, 210 150, 360 150 S 540 250, 590 138" fill="none" stroke="#7DD3FC" stroke-width="18" opacity=".12" stroke-linecap="round"/>';
+    s += '<path d="M70 372 C 190 372, 210 150, 360 150 S 540 250, 590 138" fill="none" stroke="#7DD3FC" stroke-width="1.4"/>';
+    s += '<text x="86" y="424" font-size="10.5" fill="#7DA2C4">보행로 중심선 · 볼라드 간격 4,000 (시연)</text>';
+    var pts = [[96, 362], [150, 336], [186, 270], [214, 196], [282, 158], [360, 150], [438, 168], [500, 206], [552, 200], [586, 150]];
+    for (var i = 0; i < pts.length; i++) s += svgBlt(pts[i][0], pts[i][1], '#34D399');
+    s += '<circle cx="120" cy="170" r="26" fill="rgba(52,211,153,.10)" stroke="rgba(52,211,153,.55)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+    s += '<text x="120" y="174" font-size="9.5" fill="#86EFAC" text-anchor="middle">기존 수목</text>';
+    s += '<circle cx="470" cy="330" r="24" fill="rgba(52,211,153,.10)" stroke="rgba(52,211,153,.55)" stroke-width="1.4" stroke-dasharray="4 4"/>';
+    s += '<text x="470" y="334" font-size="9.5" fill="#86EFAC" text-anchor="middle">기존 수목</text>';
+    s += '<path d="M96 384 H150" stroke="#FBBF24" stroke-width="1.1"/><text x="104" y="398" font-size="9.5" fill="#FDE68A">4,000</text>';
+    s += '<rect x="70" y="106" width="112" height="44" rx="5" fill="rgba(251,191,36,.16)" stroke="#FBBF24" stroke-width="1.6"/>';
+    s += '<text x="126" y="124" font-size="10" font-weight="700" fill="#FDE68A" text-anchor="middle">SMPS·제어기 함</text>';
+    s += '<text x="126" y="139" font-size="9.5" fill="#FDE68A" text-anchor="middle">3BL 정원 입구</text>';
+    s += '<path d="M126 150 V 328" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>';
+    s += '<text x="44" y="448" font-size="10.5" fill="#7DA2C4">▣ 스마트 볼라드 10개 (LB-120 · DC24V · 4000K)  ─ 지중 전원선  (시연 샘플 도면)</text>';
+    return s + '</g>';
+  }
+  function svgDetail() {
+    var s = '<g font-family="Malgun Gothic, sans-serif">';
+    function box(x, y, w, h, title, t1, t2, color) {
+      var o = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="7" fill="rgba(56,189,248,.08)" stroke="' + color + '" stroke-width="1.8"/>';
+      o += '<text x="' + (x + w / 2) + '" y="' + (y + 21) + '" font-size="11" font-weight="700" fill="' + color + '" text-anchor="middle">' + title + '</text>';
+      if (t1) o += '<text x="' + (x + w / 2) + '" y="' + (y + 38) + '" font-size="9.5" fill="#9FC3DD" text-anchor="middle">' + t1 + '</text>';
+      if (t2) o += '<text x="' + (x + w / 2) + '" y="' + (y + 53) + '" font-size="9.5" fill="#9FC3DD" text-anchor="middle">' + t2 + '</text>';
+      return o;
+    }
+    s += box(40, 104, 150, 64, '광원기 F1-b', '100W · 5700K · 2대', '광섬유 12본', '#C4B5FD');
+    s += box(440, 104, 130, 64, 'KS SPD', 'SHC2K40 2P', '서지보호기', '#FBBF24');
+    s += box(40, 228, 110, 70, 'AC 220V', '분전함 20A', '입력', '#FBBF24');
+    s += box(165, 228, 110, 70, 'ELB 2P 30mA', '누전차단기', '', '#FBBF24');
+    s += box(290, 228, 120, 70, 'SMPS 600W', 'LRS-600-24', 'DC 24V 출력', '#FB7185');
+    s += box(425, 228, 130, 70, 'DC 분배 단자대', '+24V / GND', 'DMX D+ / D-', '#38BDF8');
+    s += box(40, 356, 130, 60, 'DMX512 제어기', '조명 연출', '', '#38BDF8');
+    s += box(190, 356, 120, 60, '스마트 볼라드', '8구 · DC24V', '', '#34D399');
+    s += box(330, 356, 130, 60, '수목투사등', '6구 · AC220V', '', '#34D399');
+    s += box(480, 356, 120, 60, 'LED바', '4구 · DC24V', '', '#34D399');
+    /* 전원 배선 */
+    s += '<path d="M150 263 H165 M275 263 H290 M410 263 H425" stroke="#FBBF24" stroke-width="2"/>';
+    s += '<path d="M505 228 V 168" stroke="#FBBF24" stroke-width="1.8"/>';
+    s += '<path d="M490 298 V 326" stroke="#FB7185" stroke-width="1.8"/>';
+    s += '<path d="M250 326 H540" stroke="#34D399" stroke-width="1.8"/>';
+    s += '<path d="M250 326 V 356 M395 326 V 356 M540 326 V 356" stroke="#34D399" stroke-width="1.8"/>';
+    s += '<path d="M170 386 H28 V 86 H115 V 104" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>';
+    s += '<text x="492" y="316" font-size="9.5" fill="#FDBA74">+24V</text>';
+    s += '<text x="500" y="196" font-size="9.5" fill="#FDE68A">SPD</text>';
+    s += '<text x="32" y="210" font-size="9.5" fill="#7DD3FC">DMX</text>';
+    s += '<text x="44" y="452" font-size="10.5" fill="#7DA2C4">※ 상세도/결선도 (시연 샘플) — 실제 회로·차단기 용량은 현장 도면 및 전기안전 기준 확인 필요</text>';
+    return s + '</g>';
+  }
+  function svgFiber() {
+    var s = '<g font-family="Malgun Gothic, sans-serif">';
+    s += '<rect x="230" y="92" width="394" height="336" rx="10" fill="rgba(56,189,248,.035)" stroke="rgba(125,211,252,.6)" stroke-width="1.6" stroke-dasharray="10 6"/>';
+    s += '<text x="238" y="86" font-size="10.5" fill="#7DA2C4">조경광장 광섬유 포설 구역 (시연)</text>';
+    s += '<rect x="44" y="120" width="140" height="70" rx="7" fill="rgba(167,139,250,.14)" stroke="#C4B5FD" stroke-width="1.8"/>';
+    s += '<text x="114" y="146" font-size="11.5" font-weight="700" fill="#E9D5FF" text-anchor="middle">광원기 F1-b ①</text>';
+    s += '<text x="114" y="162" font-size="9.5" fill="#C4B5FD" text-anchor="middle">100W · 5700K</text>';
+    s += '<text x="114" y="177" font-size="9.5" fill="#C4B5FD" text-anchor="middle">R3-F 12본</text>';
+    s += '<rect x="44" y="290" width="140" height="70" rx="7" fill="rgba(167,139,250,.14)" stroke="#C4B5FD" stroke-width="1.8"/>';
+    s += '<text x="114" y="316" font-size="11.5" font-weight="700" fill="#E9D5FF" text-anchor="middle">광원기 F1-b ②</text>';
+    s += '<text x="114" y="332" font-size="9.5" fill="#C4B5FD" text-anchor="middle">100W · 5700K</text>';
+    s += '<text x="114" y="347" font-size="9.5" fill="#C4B5FD" text-anchor="middle">R3-F 12본</text>';
+    var top = [[290, 140], [380, 190], [470, 136], [555, 210], [320, 250]];
+    var bot = [[300, 350], [400, 392], [500, 360], [560, 310], [250, 300]];
+    for (var i = 0; i < top.length; i++) {
+      s += '<path d="M184 155 Q ' + ((184 + top[i][0]) / 2) + ' ' + (top[i][1] - 40) + ' ' + top[i][0] + ' ' + top[i][1] + '" fill="none" stroke="#7DD3FC" stroke-width="1.3" opacity=".8"/>';
+      s += svgStar(top[i][0], top[i][1]);
+    }
+    for (var j = 0; j < bot.length; j++) {
+      s += '<path d="M184 325 Q ' + ((184 + bot[j][0]) / 2) + ' ' + (bot[j][1] + 30) + ' ' + bot[j][0] + ' ' + bot[j][1] + '" fill="none" stroke="#C4B5FD" stroke-width="1.3" opacity=".8"/>';
+      s += svgStar(bot[j][0], bot[j][1]);
+    }
+    s += '<text x="240" y="448" font-size="10.5" fill="#7DA2C4">✦ 엔드피팅 F1-a 12세트 (12본 × 30m · 별빛 연출)  (시연 샘플 도면)</text>';
+    return s + '</g>';
+  }
+  function sampleSvg(key, rec, siteName) {
+    var t = esc(rec.title || '샘플 도면');
+    var sub = esc((siteName || '') + ' · ' + (rec.area || '') + ' · ' + (rec.ver || '') + ' ' + (rec.date || ''));
+    var head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" role="img" aria-label="' + t + ' 샘플 도면">' +
+      '<defs><pattern id="dwgGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(125,211,252,.09)" stroke-width="0.6"/></pattern></defs>' +
+      '<rect width="800" height="540" fill="#07131F"/>' +
+      '<rect width="800" height="540" fill="url(#dwgGrid)"/>' +
+      '<rect x="16" y="16" width="768" height="508" rx="10" fill="none" stroke="rgba(125,211,252,.35)" stroke-width="1.2"/>';
+    var body = key === 'bollard' ? svgBollard() : (key === 'detail' ? svgDetail() : (key === 'fiber' ? svgFiber() : svgPlan()));
+    var foot = '<g font-family="Malgun Gothic, sans-serif">' +
+      '<text x="34" y="48" font-size="19" font-weight="700" fill="#E0F2FE">' + t + '</text>' +
+      '<text x="34" y="68" font-size="11.5" fill="#7DA2C4">' + sub + '</text>' +
+      '<g transform="translate(668,442)"><rect width="102" height="68" fill="rgba(7,19,31,.88)" stroke="rgba(125,211,252,.4)" stroke-width="1"/>' +
+      '<text x="8" y="18" font-size="10.5" font-weight="700" fill="#E0F2FE">LIGHTCARE HQ</text>' +
+      '<text x="8" y="33" font-size="9" fill="#7DA2C4">시연용 샘플 도면</text>' +
+      '<text x="8" y="47" font-size="9" fill="#7DA2C4">' + esc((rec.ver || '') + ' / ' + (rec.date || '')) + '</text>' +
+      '<text x="8" y="61" font-size="9" fill="#7DA2C4">축척 NTS · 단위 mm</text></g>' +
+      '<g transform="translate(742,62)"><path d="M0 26 L7 0 L14 26 L7 19 Z" fill="#38BDF8"/><text x="7" y="38" font-size="9" fill="#7DD3FC" text-anchor="middle">N</text></g>' +
+      '</g>';
+    return head + body + foot + '</svg>';
+  }
+
+  /* ---------- 도면함 UI ---------- */
+  function drawingBoxHtml(site) {
+    var list = getDrawings().filter(function (d) { return d.siteId === site.id; }).sort(function (a, b) { return String(b.date + b.ver).localeCompare(String(a.date + a.ver)); });
+    var addOpen = !!S.dwAdd[site.id];
+    var h = '<div class="v2-box">';
+    h += '<h4>📐 현장 도면함 <em>' + list.length + '건 · 시연용 샘플 도면 · 본사 HQ ↔ 기술자 앱 공유</em></h4>';
+    h += '<div class="dw-list">';
+    if (!list.length) h += '<p class="mb-empty">등록된 도면이 없습니다. 아래 ＋ 도면 추가로 외부 https 링크나 로컬 파일을 등록하세요.</p>';
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      var sub = [];
+      if (d.ver) sub.push(d.ver);
+      if (d.date) sub.push(d.date);
+      if (d.area) sub.push(d.area);
+      if (d.kind === 'link') sub.push('🔗 외부 링크');
+      if (d.kind === 'local') sub.push('📎 로컬 파일(세션) · ' + (d.localName || '') + (d.localSize ? ' (' + Math.max(1, Math.round(d.localSize / 1024)) + 'KB)' : ''));
+      h += '<div class="dw-row"><div class="dw-main"><span class="dw-fmt fmt-' + d.fmt.toLowerCase() + '">' + d.fmt + '</span><b>' + esc(d.title) + '</b><span class="dw-sub">' + esc(sub.join(' · ')) + '</span></div>';
+      h += '<div class="dw-acts"><button type="button" class="btn xs primary" data-v2="dw-view" data-id="' + esc(d.id) + '">미리보기</button>';
+      if (d.kind !== 'sample') h += '<button type="button" class="btn xs danger ghost" data-v2="dw-del" data-id="' + esc(d.id) + '">삭제</button>';
+      h += '</div></div>';
+    }
+    h += '</div>';
+    h += '<div class="dw-note">🔒 시연용 — 대용량 PDF/DWG 원본 저장·공유는 추후 중앙 DB/클라우드 스토리지 연동 후 지원</div>';
+    h += '<div class="v2-actions"><button type="button" class="btn sm' + (addOpen ? ' active' : '') + '" data-v2="dw-add-toggle" data-id="' + esc(site.id) + '" aria-expanded="' + (addOpen ? 'true' : 'false') + '">＋ 도면 추가</button></div>';
+    if (addOpen) {
+      h += '<form class="add-form" data-v2-form="dw" data-id="' + esc(site.id) + '" novalidate>';
+      h += '<div class="form-head"><h3>＋ 도면 추가 <em class="dw-form-note">시연용 — 원본은 저장되지 않습니다</em></h3><button type="button" class="btn xs ghost" data-v2="dw-add-toggle" data-id="' + esc(site.id) + '">닫기</button></div>';
+      h += '<div class="fgrid fgrid-4">';
+      h += '<label class="fld span2"><span>도면명 *</span><input name="title" type="text" maxlength="60" placeholder="예: 3BL 조경광장 전등설비 평면도"></label>';
+      h += '<label class="fld"><span>버전</span><input name="ver" type="text" maxlength="12" placeholder="예: v1.0"></label>';
+      h += '<label class="fld"><span>날짜</span><input name="date" type="date" value="' + todayStr() + '"></label>';
+      h += '<label class="fld"><span>층 / 구역</span><input name="area" type="text" maxlength="40" placeholder="예: 3BL 중앙정원"></label>';
+      h += '<label class="fld"><span>형식</span><select name="fmt"><option>PDF</option><option>DWG</option><option>IMG</option></select></label>';
+      h += '<label class="fld span2"><span>외부 안전 링크 <em>(https:// 만 · 예: 구글 드라이브 공유 링크)</em></span><input name="url" type="url" maxlength="300" placeholder="https://drive.google.com/..."></label>';
+      h += '<label class="fld span2"><span>또는 로컬 파일 선택 <em>(이미지/PDF · 이 브라우저에서만 즉시 열람)</em></span><input name="file" type="file" accept=".pdf,.dwg,.dxf,image/*"></label>';
+      h += '</div>';
+      h += '<div class="form-actions"><button type="submit" class="btn primary">도면 등록</button><span class="hint">※ https:// 링크만 저장됩니다. 로컬 파일은 localStorage에 저장하지 않고 이번 브라우저 세션에서만 열람되며, 실제 도면 원본은 공개 저장소에 올리지 않습니다.</span></div>';
+      h += '</form>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function addDrawingFromForm(form) {
+    var siteId = form.getAttribute('data-id');
+    var title = String(form.elements.title.value || '').trim();
+    if (!title) { v2Toast('도면명을 입력하세요'); form.elements.title.focus(); return; }
+    var ver = String(form.elements.ver.value || '').trim() || 'v1.0';
+    var dateVal = String(form.elements.date.value || '');
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(dateVal) ? dateVal : todayStr();
+    var area = String(form.elements.area.value || '').trim().slice(0, 40);
+    var fmtSel = form.elements.fmt.value;
+    var fileEl = form.elements.file;
+    var file = fileEl && fileEl.files && fileEl.files[0] ? fileEl.files[0] : null;
+    var urlRaw = String(form.elements.url.value || '').trim();
+    var rec = null;
+    if (file) {
+      var id = uid2('dwg-');
+      var objUrl = '';
+      try { objUrl = URL.createObjectURL(file); } catch (e) {}
+      LOCAL_URLS[id] = { url: objUrl, type: file.type || '', name: file.name };
+      rec = { id: id, siteId: siteId, title: title.slice(0, 60), ver: ver.slice(0, 12), date: date, area: area, fmt: fmtFromFile(file.name, file.type), kind: 'local', sample: '', url: '', localName: file.name.slice(0, 70), localSize: file.size || 0, by: 'hq', createdAt: new Date().toISOString() };
+    } else if (urlRaw) {
+      var okUrl = safeHttpsUrl(urlRaw);
+      if (!okUrl) { v2Toast('외부 링크는 https:// 주소만 등록할 수 있습니다'); form.elements.url.focus(); return; }
+      rec = { id: uid2('dwg-'), siteId: siteId, title: title.slice(0, 60), ver: ver.slice(0, 12), date: date, area: area, fmt: ['PDF', 'DWG', 'IMG'].indexOf(fmtSel) >= 0 ? fmtSel : 'PDF', kind: 'link', sample: '', url: okUrl, localName: '', localSize: 0, by: 'hq', createdAt: new Date().toISOString() };
+    } else {
+      v2Toast('외부 링크(https://)를 입력하거나 로컬 파일을 선택하세요');
+      return;
+    }
+    var list = getDrawings();
+    list.push(normDwg(rec));
+    if (!saveDrawings(list)) return;
+    S.dwAdd[siteId] = false;
+    render();
+    v2Toast('📐 도면함에 등록했습니다: ' + rec.title);
+  }
+
+  /* ---------- 도면 뷰어 모달 (확대/축소) ---------- */
+  var DW = { zoom: 1, rec: null, zoomable: false };
+
+  function setZoom(z) {
+    if (!DW.zoomable) return;
+    z = Math.max(1, Math.min(3, Math.round(z * 100) / 100));
+    DW.zoom = z;
+    document.getElementById('dwInner').style.width = (z * 100) + '%';
+    document.getElementById('dwZoomLabel').textContent = Math.round(z * 100) + '%';
+    document.getElementById('dwZoomOut').disabled = z <= 1;
+    document.getElementById('dwZoomIn').disabled = z >= 3;
+  }
+  function closeViewer() {
+    document.getElementById('dwViewer').hidden = true;
+    DW.rec = null;
+  }
+  function openViewer(id) {
+    var list = getDrawings(), rec = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) rec = list[i];
+    if (!rec) return;
+    DW.rec = rec; DW.zoom = 1; DW.zoomable = false;
+    var site = findSite(rec.siteId);
+    document.getElementById('dwViewerTitle').textContent = rec.title;
+    var subParts = [];
+    if (site) subParts.push(site.name);
+    if (rec.ver) subParts.push(rec.ver);
+    if (rec.date) subParts.push(rec.date);
+    if (rec.area) subParts.push(rec.area);
+    subParts.push(rec.fmt);
+    document.getElementById('dwViewerSub').textContent = subParts.join(' · ');
+
+    var inner = document.getElementById('dwInner');
+    var foot = document.getElementById('dwFoot');
+    inner.innerHTML = ''; foot.innerHTML = '';
+    inner.style.width = '100%';
+
+    if (rec.kind === 'sample') {
+      inner.innerHTML = sampleSvg(rec.sample, rec, site ? site.name : '');
+      DW.zoomable = true;
+      foot.innerHTML = '<span>📐 인라인 SVG로 그린 시연용 샘플 도면입니다 (실제 고객·현장 도면 원본 아님).</span>';
+    } else if (rec.kind === 'link') {
+      var host = '';
+      try { host = new URL(rec.url).hostname; } catch (e) {}
+      inner.innerHTML = '<div class="dw-infocard"><div class="dw-ico">🔗</div><b>외부 공유 링크 (https)</b><span>' + esc(host) + '<br>' + esc(rec.url) + '</span><span>보안을 위해 페이지에서 자동으로 불러오지 않습니다 — 아래 버튼으로 새 탭에서 여세요.</span></div>';
+      foot.innerHTML = '<div class="dw-foot-acts"><a class="btn sm primary" href="' + esc(rec.url) + '" target="_blank" rel="noopener noreferrer">외부 링크 열기 ↗</a><span class="hint">신뢰하는 https:// 링크만 열람하세요.</span></div>';
+    } else if (rec.kind === 'local') {
+      var ob = LOCAL_URLS[rec.id];
+      if (ob && ob.url) {
+        if (rec.fmt === 'IMG') {
+          inner.innerHTML = '<img src="' + esc(ob.url) + '" alt="' + esc(rec.title) + '">';
+          DW.zoomable = true;
+        } else if (rec.fmt === 'PDF') {
+          inner.innerHTML = '<iframe src="' + esc(ob.url) + '" title="' + esc(rec.title) + ' PDF 미리보기"></iframe>';
+        } else {
+          inner.innerHTML = '<div class="dw-infocard"><div class="dw-ico">📎</div><b>' + esc(rec.localName || rec.title) + '</b><span>DWG 등 벡터 도면은 브라우저에서 직접 미리보기를 지원하지 않습니다 — 이번 세션에 선택된 상태로만 유지됩니다.</span></div>';
+        }
+        foot.innerHTML = '<div class="dw-foot-acts"><span class="hint">📎 로컬 파일 · ' + esc(rec.localName || '') + ' · 새로고침하면 사라집니다 (localStorage에 저장 안 함).</span></div>';
+      } else {
+        inner.innerHTML = '<div class="dw-infocard"><div class="dw-ico">📎</div><b>세션이 끝난 로컬 파일입니다</b><span>로컬 파일은 보안상 저장되지 않아 새로고침 후에는 다시 선택해야 열립니다.</span></div>';
+        foot.innerHTML = '<div class="dw-foot-acts"><label class="dw-label-btn">📎 파일 다시 선택해서 열기<input type="file" class="dw-repick" id="dwRepick" accept=".pdf,.dwg,.dxf,image/*"></label><span class="hint">파일은 이 브라우저 밖으로 전송되지 않습니다.</span></div>';
+        var rp = document.getElementById('dwRepick');
+        if (rp) rp.addEventListener('change', function () {
+          var f = rp.files && rp.files[0]; if (!f) return;
+          try { LOCAL_URLS[rec.id] = { url: URL.createObjectURL(f), type: f.type || '', name: f.name }; } catch (e) {}
+          var lst = getDrawings();
+          for (var k = 0; k < lst.length; k++) if (lst[k].id === rec.id) { lst[k].fmt = fmtFromFile(f.name, f.type); lst[k].localName = f.name.slice(0, 70); lst[k].localSize = f.size || 0; }
+          saveDrawings(lst);
+          render();
+          openViewer(rec.id);
+        });
+      }
+    }
+    document.getElementById('dwViewer').hidden = false;
+    document.getElementById('dwTools').style.visibility = DW.zoomable ? 'visible' : 'hidden';
+    setZoom(1);
+    var cb = document.querySelector('#dwViewer [data-v2="dw-close"]');
+    if (cb) cb.focus();
   }
 
   /* ---------- 조회·집계 ---------- */
@@ -2744,6 +3175,8 @@
     h += '<p class="hint">✓ 표시 = 출력 기록(이번 달 카운트 반영). <i class="cvdot" aria-hidden="true" style="display:inline-block;vertical-align:middle;width:5px;height:5px;border-radius:50%;background:var(--green)"></i> = 👷 기술자 앱에서 기록한 날.</p>';
     h += '</div>';
 
+    h += drawingBoxHtml(site);
+
     /* 액션 */
     h += '<div class="v2-actions">';
     h += '<button type="button" class="btn primary" data-v2="csv" data-id="' + esc(site.id) + '">📊 세무신고 자료 내보내기 (CSV)</button>';
@@ -2779,6 +3212,7 @@
     h += '<div><span>투입 인원</span><b>' + site.crewCount + '명</b><small>' + esc(site.trades) + '</small></div>';
     h += '</div>';
 
+    h += drawingBoxHtml(site);
     h += '<div class="v2-actions"><a class="btn primary" href="../" target="_blank" rel="noopener noreferrer">→ 관제 앱(lightcare) 보기</a></div>';
     h += '</article>';
     return h;
@@ -2971,10 +3405,18 @@
   }
 
   /* ---------- 이벤트 ---------- */
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (form && form.getAttribute && form.getAttribute('data-v2-form') === 'dw') {
+      e.preventDefault();
+      addDrawingFromForm(form);
+    }
+  });
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-v2]') : null;
     if (!t) {
       if (e.target && e.target.id === 'v2Modal') closeModal();
+      if (e.target && e.target.id === 'dwViewer') closeViewer();
       return;
     }
     var act = t.getAttribute('data-v2');
@@ -2982,6 +3424,21 @@
     if (act === 'att-toggle') { toggleAtt(t.getAttribute('data-id'), t.getAttribute('data-wid'), t.getAttribute('data-date')); return; }
     if (act === 'doc-preview') { openDocModal(t.getAttribute('data-id'), t.getAttribute('data-wid'), t.getAttribute('data-kind')); return; }
     if (act === 'modal-close') { closeModal(); return; }
+    if (act === 'dw-view') { openViewer(t.getAttribute('data-id')); return; }
+    if (act === 'dw-close') { closeViewer(); return; }
+    if (act === 'dw-zoom-in') { setZoom(DW.zoom + 0.5); return; }
+    if (act === 'dw-zoom-out') { setZoom(DW.zoom - 0.5); return; }
+    if (act === 'dw-add-toggle') { var dsid = t.getAttribute('data-id'); S.dwAdd[dsid] = !S.dwAdd[dsid]; render(); return; }
+    if (act === 'dw-del') {
+      var did = t.getAttribute('data-id'), dl = getDrawings(), dd = null;
+      for (var di = 0; di < dl.length; di++) if (dl[di].id === did) dd = dl[di];
+      if (!dd) return;
+      if (!window.confirm('이 도면을 도면함에서 삭제할까요?\n\n' + dd.title)) return;
+      saveDrawings(dl.filter(function (x) { return x.id !== did; }));
+      render();
+      v2Toast('도면을 삭제했습니다');
+      return;
+    }
     if (act === 'reports') {
       var id = t.getAttribute('data-id');
       S.openReports[id] = !S.openReports[id];
@@ -2997,6 +3454,8 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      var dv = document.getElementById('dwViewer');
+      if (dv && !dv.hidden) { closeViewer(); return; }
       var m = document.getElementById('v2Modal');
       if (m && !m.hidden) closeModal();
     }
