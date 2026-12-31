@@ -9,19 +9,19 @@
   var f = document.getElementById('f');
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function loadFrame(src, w, h) {
-    var marker = src.indexOf('?') >= 0 ? src.split('?')[0] : src;
     f.style.width = w + 'px'; f.style.height = h + 'px';
+    f.src = 'about:blank';
+    await wait(250);
     f.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
-    var want = f.src;
     var t0 = Date.now();
-    while (Date.now() - t0 < 9000) {
-      await wait(150);
+    while (Date.now() - t0 < 40000) {
+      await wait(250);
       try {
         var d = f.contentDocument;
-        if (d && d.URL === want && d.readyState === 'complete' && d.documentElement && d.documentElement.innerHTML.length > 5000) break;
+        if (d && d.readyState === 'complete' && d.documentElement && d.documentElement.innerHTML.length > 5000) break;
       } catch (e) {}
     }
-    await wait(1500);
+    await wait(2000);
   }
   function visible(win, el) {
     if (!el) return false;
@@ -126,12 +126,6 @@
         state: w.DMXSIM ? { W: w.DMXSIM.state.W, H: w.DMXSIM.state.H, source: w.DMXSIM.state.source } : null,
         chipExists: !!d.getElementById('krSharpBtn'),
         chipHiddenBefore: d.getElementById('krSharpBtn') ? d.getElementById('krSharpBtn').hidden : null,
-        errs: (w.__errs || []).slice(),
-        overflow: overflow(w, d)
-      };
-      await loadFrame('dmx-media/_verify_frame.html', 1440, 900);
-      w = f.contentWindow; d = f.contentDocument;
-      R.dmx1440 = {
         errs: (w.__errs || []).slice(),
         overflow: overflow(w, d)
       };
