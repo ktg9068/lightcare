@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050812">
+<title>미디어파사드 DMX512 시뮬레이터 v0.2</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌈%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#050812;
+  --card:rgba(15,24,48,.86);
+  --card2:rgba(10,17,36,.9);
+  --brd:rgba(96,146,255,.18);
+  --line:rgba(120,160,255,.14);
+  --tx:#eaf1ff;
+  --mut:#8ea3c9;
+  --cyan:#4ad8ff;
+  --amber:#ffb648;
+  --pink:#ff7a9c;
+  --green:#63f2a8;
+  --radius:16px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,-apple-system,sans-serif;
+  color:var(--tx);
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(52,116,255,.22), transparent 62%),
+    radial-gradient(760px 460px at 98% -4%, rgba(255,92,205,.13), transparent 58%),
+    var(--bg);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.42;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+.app{max-width:1320px;margin:0 auto;padding:8px 16px 5px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:center;gap:10px;padding:0 2px 8px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#1b2c5c,#0d1734);border:1px solid var(--brd);box-shadow:0 0 22px rgba(74,216,255,.18);flex:none}
+.head-txt{min-width:0}
+h1{font-size:17px;font-weight:900;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.25}
+.ver{font-size:10.5px;font-weight:800;color:#06101f;background:linear-gradient(90deg,var(--cyan),var(--green));padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+.sub{margin:1px 0 0;font-size:11px;color:var(--mut);font-weight:500}
+.badge{font-size:11px;font-weight:800;color:#ffd58a;border:1px solid rgba(255,182,72,.38);background:rgba(255,170,50,.1);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.hq-back{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#cfe9ff;text-decoration:none;padding:5px 10px;border-radius:999px;background:rgba(74,216,255,.1);border:1px solid rgba(74,216,255,.4);white-space:nowrap}
+.hq-back:hover{background:rgba(74,216,255,.24);color:#fff}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 404px;gap:12px;align-items:start}
+.panel{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{
+  background:linear-gradient(180deg, rgba(17,27,56,.9), rgba(10,16,34,.92));
+  border:1px solid var(--brd);
+  border-radius:var(--radius);
+  padding:9px 11px;
+  box-shadow:0 10px 28px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.035);
+  min-width:0;
+}
+.card-title{display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;margin-bottom:6px;line-height:1.3;min-width:0}
+.card-title .num{width:18px;height:18px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#04101f;font-size:11.5px;font-weight:900;display:grid;place-items:center;flex:none}
+.card-title small{font-weight:600;color:var(--mut);font-size:11px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* ---------- stage ---------- */
+.stage-card{padding:9px 10px 7px}
+.stage-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 3px 6px;flex-wrap:wrap}
+.stage-title{font-weight:800;font-size:13.5px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stage-meta{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums;font-weight:600}
+.canvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:#04070f;border:1px solid var(--line)}
+#wall{display:block;width:100%;height:300px;touch-action:manipulation;cursor:crosshair}
+.stage-chip{
+  display:inline-block;max-width:250px;
+  font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;
+  background:rgba(74,216,255,.1);border:1px solid rgba(74,216,255,.4);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;
+  color:#cfe9ff;line-height:1.5;
+}
+.stage-chip.test{color:#ffd98f;border-color:rgba(255,182,72,.65);background:rgba(255,170,50,.14)}
+.pip{
+  position:absolute;top:8px;right:8px;width:clamp(92px, 22%, 136px);
+  border-radius:9px;overflow:hidden;border:1px solid rgba(140,190,255,.45);
+  box-shadow:0 6px 18px rgba(0,0,0,.55);background:#000;pointer-events:none;
+}
+.pip[hidden]{display:none}
+#pip{display:block;width:100%;height:auto}
+.pip-tag{position:absolute;left:5px;top:5px;font-size:9.5px;font-weight:800;background:rgba(5,10,22,.78);padding:2px 6px;border-radius:999px;color:#cfe4ff;border:1px solid rgba(140,190,255,.3)}
+.stage-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 3px 0;font-size:11px;color:var(--mut)}
+.stage-foot b{color:#cfe0ff;font-weight:700}
+.legend{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lg{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:4px}
+.lg-start{background:var(--green)}
+.lg-end{background:var(--pink)}
+
+/* ---------- source / controls ---------- */
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.preset{
+  appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--tx);
+  font:inherit;font-weight:700;font-size:12.5px;padding:7px 6px;border-radius:10px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  transition:border-color .15s, background .15s, box-shadow .15s;
+}
+.preset:hover{border-color:rgba(120,180,255,.45);background:rgba(90,140,255,.08)}
+.preset.active{
+  border-color:var(--cyan);color:#fff;
+  background:linear-gradient(135deg, rgba(74,216,255,.22), rgba(59,130,246,.12));
+  box-shadow:inset 0 0 0 1px rgba(74,216,255,.35), 0 0 16px rgba(74,216,255,.18);
+}
+.text-row{margin-top:7px}
+.text-row[hidden]{display:none}
+.kr-sharp{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;font-weight:800;color:#cfe9ff;background:rgba(74,216,255,.12);border:1px solid rgba(74,216,255,.45);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.kr-sharp:hover{background:rgba(74,216,255,.24);color:#fff}
+.kr-sharp[hidden]{display:none}
+input[type=text]{
+  width:100%;background:#060c1c;border:1px solid var(--line);color:var(--tx);
+  border-radius:10px;padding:8px 11px;font:inherit;font-size:13px;font-weight:600;outline:none;
+}
+input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(74,216,255,.18)}
+.btn{
+  appearance:none;font:inherit;font-size:12.5px;font-weight:700;color:var(--tx);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;
+  padding:8px 11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:border-color .15s, background .15s, filter .15s;
+}
+.btn:hover{border-color:rgba(120,180,255,.45);background:rgba(90,140,255,.1)}
+.file-row{display:flex;gap:6px;margin-top:6px}
+.file-btn{flex:1;cursor:pointer;min-width:0}
+.file-btn{position:relative}
+.file-btn input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.icon-btn{width:38px;padding:7px 0;flex:none;font-size:13px}
+.file-info.err{color:#ffb08a}
+.test-btn{width:100%;margin-top:6px;border-color:rgba(255,182,72,.32);background:rgba(255,170,50,.07);color:#ffe0a8;padding:7px 10px}
+.test-btn:hover{border-color:rgba(255,182,72,.6);background:rgba(255,170,50,.13)}
+.test-btn[aria-pressed=true]{
+  background:linear-gradient(135deg, rgba(255,182,72,.3), rgba(255,120,60,.16));
+  border-color:var(--amber);color:#fff;box-shadow:0 0 18px rgba(255,170,60,.25);
+}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field + .field, .grid2 + .field, .field + .grid2, .grid2 + .grid2{margin-top:6px}
+.grid2 .field{margin-top:0}
+.grid2 + .grid2{margin-top:6px}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--mut);font-weight:600;gap:6px}
+.field-head b{color:var(--tx);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;margin:auto 0;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:999px;background:linear-gradient(90deg,#2b6cff,#4ad8ff)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid #4ad8ff;margin-top:-5px;box-shadow:0 0 9px rgba(74,216,255,.6)}
+input[type=range]::-moz-range-track{height:5px;border-radius:999px;background:#2b5bd6}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #4ad8ff}
+select{
+  appearance:none;-webkit-appearance:none;width:100%;background:#060c1c;
+  border:1px solid var(--line);color:var(--tx);border-radius:10px;
+  padding:6px 9px;font:inherit;font-size:12px;font-weight:700;outline:none;cursor:pointer;
+  text-overflow:ellipsis;
+}
+select:focus{border-color:var(--cyan)}
+.seg{display:flex;gap:3px;background:#060c1c;border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg button{flex:1;appearance:none;border:0;background:transparent;color:var(--mut);font:inherit;font-size:11.5px;font-weight:800;padding:4px 2px;border-radius:7px;cursor:pointer}
+.seg button.active{background:linear-gradient(135deg,#2d7bff,#39c9ff);color:#031022;box-shadow:0 2px 10px rgba(60,160,255,.35)}
+.toggles{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.toggle{
+  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--mut);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 7px;cursor:pointer;user-select:none;
+}
+.toggle input{accent-color:#4ad8ff;width:13px;height:13px;margin:0}
+.toggle:has(input:checked){color:var(--tx);border-color:rgba(74,216,255,.45);background:rgba(74,216,255,.09)}
+
+/* ---------- DMX card ---------- */
+.dmx-card{
+  border-color:rgba(255,182,72,.26);
+  background:linear-gradient(180deg, rgba(26,27,48,.94), rgba(12,15,31,.95));
+}
+.dmx-card .card-title .num{background:linear-gradient(135deg,#ffc24a,#ff8a3c)}
+.dmx-card .card-title small{color:#d9b37a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}
+.stat small{display:block;font-size:10px;color:var(--mut);font-weight:700;white-space:nowrap}
+.stat b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.22;white-space:nowrap}
+.stat.accent{border-color:rgba(255,182,72,.42);background:rgba(255,170,50,.09)}
+.stat.accent b{color:#ffc766}
+.stat.accent small{color:#e0b97c}
+.dmx-note{font-size:10.5px;color:var(--mut);margin-top:5px;font-weight:600}
+.univ-list{
+  margin-top:5px;max-height:46px;overflow:auto;border:1px solid var(--line);border-radius:9px;
+  background:#070d1d;padding:2px 5px;font-size:10.5px;font-variant-numeric:tabular-nums;scrollbar-width:thin;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 6px;align-content:start;
+}
+.univ-row{display:flex;align-items:baseline;gap:4px;padding:2px 2px;white-space:nowrap;overflow:hidden;border-bottom:1px dashed rgba(120,160,255,.1);min-width:0}
+.univ-row .u{color:#ffc766;font-weight:900}
+.univ-row .r{color:var(--mut);font-weight:600}
+.univ-row .c{margin-left:auto;color:#cfe0ff;font-weight:700}
+.readout{
+  margin-top:6px;border:1px solid rgba(74,216,255,.26);border-radius:11px;
+  background:linear-gradient(135deg, rgba(10,24,48,.92), rgba(8,14,30,.92));padding:6px 8px;
+}
+.ro-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#bfe6ff;margin-bottom:4px}
+.ro-hint{font-weight:600;color:var(--mut);font-size:10px}
+.ro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.ro-grid > div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:3px 6px;min-width:0}
+.ro-grid small{display:block;font-size:9.5px;color:var(--mut);white-space:nowrap;font-weight:600}
+.ro-grid b{display:block;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.25}
+.ro-rgb{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:11px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.swatch{width:15px;height:15px;border-radius:5px;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 9px currentColor;flex:none;background:#000}
+#roRgb{font-weight:800;color:var(--tx)}
+#roChDetail{color:var(--mut);margin-left:auto;font-size:10.5px;font-weight:600}
+.csv-btn{
+  width:100%;margin-top:6px;padding:9px 12px;font-size:13px;font-weight:800;
+  background:linear-gradient(135deg,#ffbf55,#ff8a3c);color:#221300;border:0;
+  box-shadow:0 6px 18px rgba(255,150,50,.26);
+}
+.csv-btn:hover{filter:brightness(1.06);background:linear-gradient(135deg,#ffbf55,#ff8a3c)}
+.csv-btn small{font-weight:800;opacity:.72;font-size:11.5px}
+.foot-note{
+  margin:6px 2px 0;font-size:11px;color:var(--mut);
+  display:flex;gap:6px;align-items:flex-start;line-height:1.5;font-weight:500;
+}
+.foot-note span{min-width:0}
+
+#mediaHost{position:fixed;left:-9999px;top:0;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .layout{grid-template-columns:1fr}
+  .app{padding:8px 12px 8px}
+  .stage-meta{font-size:11px}
+}
+@media (max-width:520px){
+  .app{padding:8px 10px 8px}
+  .logo{width:36px;height:36px;font-size:20px}
+  h1{font-size:16px}
+  .sub{font-size:10.5px}
+  .badge{display:none}
+  .card{padding:10px 10px}
+  .stat b{font-size:16px}
+  .ro-grid b{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="logo">🌈</div>
+    <div class="head-txt">
+      <h1>미디어파사드 DMX512 시뮬레이터 <span class="ver">v0.2</span></h1>
+      <p class="sub">영상·이미지·글자를 건물 LED 도트에 입히고, DMX512 유니버스·채널 주소를 바로 확인하세요</p>
+    </div>
+    <span class="badge">체험·검수용</span>
+    <a class="hq-back" href="../hq/" title="본사 HQ로 돌아가기">← HQ</a>
+  </header>
+
+  <main class="layout">
+
+    <section class="card stage-card">
+      <div class="stage-head">
+        <div class="stage-title">🏢 건물 외벽 LED 매트릭스 <span class="stage-chip" id="stageChip">🌈 무지개 파도</span></div>
+        <div class="stage-meta" id="stageMeta">32 × 16 도트 · 도트 간격 10cm · 3.2m × 1.6m</div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="wall" aria-label="건물 외벽 LED 도트 매트릭스 시뮬레이션 화면"></canvas>
+        <div class="pip" id="pipBox">
+          <canvas id="pip"></canvas>
+          <span class="pip-tag">원본 소스</span>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <span>💡 도트를 마우스로 가리키거나 손가락으로 <b>탭</b>하면 DMX 주소가 표시됩니다.</span>
+        <span class="legend"><i class="lg lg-start"></i>#1 시작 <i class="lg lg-end"></i><span id="legendEnd">끝 #512</span></span>
+      </div>
+    </section>
+
+    <aside class="panel">
+
+      <section class="card">
+        <div class="card-title"><span class="num">1</span>소스 선택 <small class="file-info" id="fileInfo" title="기본 프리셋 재생 중 · 파일 없이 바로 체험">기본 프리셋 재생 중 · 파일 없이 바로 체험</small></div>
+        <div class="preset-grid" id="presetGrid">
+          <button class="preset active" type="button" data-preset="rainbow">🌈 무지개 파도</button>
+          <button class="preset" type="button" data-preset="aurora">🌌 오로라</button>
+          <button class="preset" type="button" data-preset="fireworks">🎆 불꽃·스파클</button>
+          <button class="preset" type="button" data-preset="text">🔤 흘러가는 글자</button>
+        </div>
+        <div class="text-row" id="textRow" hidden>
+          <input id="textInput" type="text" maxlength="24" placeholder="LED에 흘릴 글자 (직접 입력)" value="DMX512 미디어파사드" autocomplete="off" spellcheck="false">
+          <button class="kr-sharp" id="krSharpBtn" type="button" hidden>한글 선명 보기 (64×24)</button>
+        </div>
+        <div class="file-row">
+          <label class="btn file-btn" for="fileInput">📁 내 영상·이미지 열기 <span style="color:var(--mut);font-weight:600;font-size:11px">MP4·WebM·GIF·JPG</span>
+            <input id="fileInput" type="file" accept="video/*,image/*">
+          </label>
+          <button class="btn icon-btn" id="playBtn" type="button" title="일시정지" aria-label="일시정지">⏸</button>
+        </div>
+        <button class="btn test-btn" id="testBtn" type="button" aria-pressed="false">📍 포트/픽셀 번호 순서대로 점등</button>
+      </section>
+
+      <section class="card">
+        <div class="card-title"><span class="num">2</span>현장 LED 벽면 설정</div>
+        <div class="grid2">
+          <label class="field">
+            <span class="field-head">가로 도트 수 <b id="wVal">32</b></span>
+            <input id="wRange" type="range" min="8" max="80" step="1" value="32" aria-label="가로 도트 수">
+          </label>
+          <label class="field">
+            <span class="field-head">세로 도트 수 <b id="hVal">16</b></span>
+            <input id="hRange" type="range" min="4" max="40" step="1" value="16" aria-label="세로 도트 수">
+          </label>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <span class="field-head">도트 간격 <b id="wallSize">3.2m × 1.6m</b></span>
+            <div class="seg" id="pitchSeg" role="group" aria-label="도트 간격">
+              <button type="button" data-pitch="10" class="active">10cm</button>
+              <button type="button" data-pitch="20">20cm</button>
+              <button type="button" data-pitch="30">30cm</button>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field-head">밝기 · 글로우 <b id="glowVal">80%</b></span>
+            <input id="glowRange" type="range" min="0" max="100" step="1" value="80" aria-label="밝기와 글로우">
+          </label>
+        </div>
+        <div class="grid2">
+          <label class="field">
+            <span class="field-head">배선 순서</span>
+            <select id="orderSel" aria-label="배선 순서">
+              <option value="zigzag" selected>지그재그(S자) 좌→우</option>
+              <option value="oneway">단방향 좌→우</option>
+              <option value="vertical">상→하 S자</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-head">시작 위치</span>
+            <select id="startSel" aria-label="시작 위치">
+              <option value="tl" selected>좌상 (↖)</option>
+              <option value="bl">좌하 (↙)</option>
+              <option value="tr">우상 (↗)</option>
+              <option value="br">우하 (↘)</option>
+            </select>
+          </label>
+        </div>
+        <div class="toggles">
+          <label class="toggle"><input id="wireChk" type="checkbox" checked><span>배선 선 보기</span></label>
+          <label class="toggle"><input id="pipChk" type="checkbox" checked><span>원본 비교 (PiP)</span></label>
+        </div>
+      </section>
+
+      <section class="card dmx-card">
+        <div class="card-title"><span class="num">3</span>DMX512 / Art-Net 주소 자동 계산 <small>170픽셀 · 510채널/유니버스</small></div>
+        <div class="stats">
+          <div class="stat"><small>총 픽셀 수</small><b id="statPixels">512</b></div>
+          <div class="stat"><small>총 채널 수</small><b id="statChannels">1,536</b></div>
+          <div class="stat accent"><small>DMX512 유니버스</small><b id="statUniv">4</b></div>
+        </div>
+        <div class="univ-list" id="univList"></div>
+        <div class="readout">
+          <div class="ro-head">📍 선택 도트 주소 <span class="ro-hint">마우스 올리기 · 탭해서 고정</span></div>
+          <div class="ro-grid">
+            <div><small>픽셀 #</small><b id="roPixel">#1</b></div>
+            <div><small>좌표 (X,Y)</small><b id="roXY">(1, 1)</b></div>
+            <div><small>Universe</small><b id="roUniv">U1</b></div>
+            <div><small>시작 CH</small><b id="roCh">CH 1</b></div>
+          </div>
+          <div class="ro-rgb">
+            <span class="swatch" id="roSwatch"></span>
+            <span id="roRgb">RGB 0, 0, 0</span>
+            <span id="roChDetail">R 1 · G 2 · B 3</span>
+          </div>
+        </div>
+        <button class="btn csv-btn" id="csvBtn" type="button">⬇️ DMX 주소표 CSV 다운로드 <small id="csvCount">(512행)</small></button>
+      </section>
+
+    </aside>
+  </main>
+
+  <div class="foot-note">💡 <span>이 화면은 체험·검수 시뮬레이터이며, 다음 단계에서 노트북 Art-Net(UDP 6454) 실전 송출 프로그램(.exe/Python)으로 연결할 수 있습니다.</span></div>
+</div>
+
+<div id="mediaHost" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= utilities ================= */
+const $ = (s)=>document.querySelector(s);
+const $$ = (s)=>Array.from(document.querySelectorAll(s));
+const clamp = (v,a,b)=>v<a?a:(v>b?b:v);
+const fmt = (n)=>n.toLocaleString('ko-KR');
+const TAU = Math.PI*2;
+function hash01(n){ const s=Math.sin(n*127.1+311.7)*43758.5453; return s-Math.floor(s); }
+function roundRect(ctx,x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+/* ================= DOM refs ================= */
+const canvasWrap = $('#canvasWrap');
+const wall = $('#wall'), wallCtx = wall.getContext('2d');
+const pipBox = $('#pipBox'), pipCanvas = $('#pip'), pipCtx = pipCanvas.getContext('2d');
+const stageChip = $('#stageChip'), stageMeta = $('#stageMeta');
+const presetBtns = $$('.preset');
+const textRow = $('#textRow'), textInput = $('#textInput'), krSharpBtn = $('#krSharpBtn');
+const fileInput = $('#fileInput'), fileInfo = $('#fileInfo'), playBtn = $('#playBtn'), testBtn = $('#testBtn');
+const wRange = $('#wRange'), hRange = $('#hRange'), wVal = $('#wVal'), hVal = $('#hVal');
+const segBtns = $$('#pitchSeg button'), wallSizeEl = $('#wallSize');
+const glowRange = $('#glowRange'), glowVal = $('#glowVal');
+const orderSel = $('#orderSel'), startSel = $('#startSel');
+const wireChk = $('#wireChk'), pipChk = $('#pipChk');
+const statPixels = $('#statPixels'), statChannels = $('#statChannels'), statUniv = $('#statUniv'), univList = $('#univList');
+const roPixel = $('#roPixel'), roXY = $('#roXY'), roUniv = $('#roUniv'), roCh = $('#roCh');
+const roRgb = $('#roRgb'), roChDetail = $('#roChDetail'), roSwatch = $('#roSwatch');
+const csvBtn = $('#csvBtn'), csvCount = $('#csvCount'), legendEnd = $('#legendEnd');
+const mediaHost = $('#mediaHost');
+
+/* ================= state ================= */
+const S = {
+  W: 32, H: 16,
+  pitch: 10,
+  glow: 0.80,
+  order: 'zigzag',
+  start: 'tl',
+  source: 'rainbow',
+  text: 'DMX512 미디어파사드',
+  paused: false,
+  test: false,
+  showWire: true,
+  showPip: true,
+  hover: null,
+  pinned: null,
+  fileName: ''
+};
+const TEST_SPEED = 26;          // 검수 모드: 초당 점등 픽셀 수
+const PIXELS_PER_UNIVERSE = 170; // 170 RGB 픽셀 = 510채널
+
+/* ================= canvases ================= */
+const ledCanvas = document.createElement('canvas');
+const ledCtx = ledCanvas.getContext('2d', { willReadFrequently: true });
+const srcCanvas = document.createElement('canvas');
+const srcCtx = srcCanvas.getContext('2d');
+let srcW = 128, srcH = 64, srcImg = null, ledData = null, fwBuf = null, stars = [];
+let cells = new Int32Array(0), orderMap = new Int32Array(0);
+const textStrip = document.createElement('canvas');
+const textStripCtx = textStrip.getContext('2d', { willReadFrequently: true });
+let textMetrics = { P: 1, STRH: 120, win: 1 };
+
+const imgEl = new Image();
+imgEl.decoding = 'async';
+const videoEl = document.createElement('video');
+videoEl.muted = true; videoEl.loop = true; videoEl.playsInline = true;
+videoEl.setAttribute('playsinline',''); videoEl.preload = 'auto';
+mediaHost.appendChild(videoEl);
+let curUrl = null;
+
+/* ================= wiring order ================= */
+function buildOrder(W,H,order,start){
+  const fromTop = start[0] !== 'b';
+  const fromLeft = start[1] !== 'r';
+  const ys = [], xs = [];
+  if(fromTop){ for(let y=0;y<H;y++) ys.push(y); } else { for(let y=H-1;y>=0;y--) ys.push(y); }
+  if(fromLeft){ for(let x=0;x<W;x++) xs.push(x); } else { for(let x=W-1;x>=0;x--) xs.push(x); }
+  const out = new Int32Array(W*H);
+  let k = 0;
+  if(order === 'vertical'){
+    xs.forEach((x, ci)=>{
+      const col = (ci % 2 === 1) ? ys.slice().reverse() : ys;
+      col.forEach(y=>{ out[k++] = y*W + x; });
+    });
+  } else {
+    ys.forEach((y, ri)=>{
+      const row = (order === 'zigzag' && ri % 2 === 1) ? xs.slice().reverse() : xs;
+      row.forEach(x=>{ out[k++] = y*W + x; });
+    });
+  }
+  const map = new Int32Array(W*H);
+  for(let i=0;i<out.length;i++) map[out[i]] = i+1; // 1-based port number
+  cells = out;
+  orderMap = map;
+}
+function addrOf(orderNum){
+  const u = Math.floor((orderNum-1)/PIXELS_PER_UNIVERSE)+1;
+  const ch = ((orderNum-1) % PIXELS_PER_UNIVERSE)*3 + 1;
+  return { u, ch };
+}
+
+/* ================= color helper ================= */
+const hsvOut = [0,0,0];
+function hsv(h,s,v){
+  h = ((h % 1) + 1) % 1;
+  const i = Math.floor(h*6), f = h*6 - i;
+  const p = v*(1-s), q = v*(1-f*s), t = v*(1-(1-f)*s);
+  let r,g,b;
+  switch(i%6){
+    case 0: r=v; g=t; b=p; break;
+    case 1: r=q; g=v; b=p; break;
+    case 2: r=p; g=v; b=t; break;
+    case 3: r=p; g=q; b=v; break;
+    case 4: r=t; g=p; b=v; break;
+    default: r=v; g=p; b=q;
+  }
+  hsvOut[0]=r*255; hsvOut[1]=g*255; hsvOut[2]=b*255;
+}
+
+/* ================= fireworks precompute ================= */
+const FW_CYCLE = 4.8, FW_LIFE = 2.5;
+const FW_BURSTS = (function(){
+  let seed = 20261231;
+  function rnd(){ seed = (seed*1664525 + 1013904223) >>> 0; return seed/4294967296; }
+  const hues = [0.11, 0.90, 0.52, 0.07, 0.77, 0.34, 0.60];
+  const arr = [];
+  for(let k=0;k<7;k++){
+    const hue = hues[k];
+    const b = {
+      uf: 0.15 + rnd()*0.70,
+      vf: 0.16 + rnd()*0.32,
+      hue,
+      off: k*(FW_CYCLE/7) + rnd()*0.18 + 8*FW_CYCLE, // stagger evenly; large offset keeps mod positive
+      ps: []
+    };
+    const n = 34;
+    for(let i=0;i<n;i++){
+      const a = rnd()*TAU;
+      const sp = 0.35 + rnd()*0.78;
+      const h = hue + (rnd()-0.5)*0.06;
+      hsv(h, 0.82, 1);
+      b.ps.push({ a, sp, tw: rnd()*TAU, r: hsvOut[0], g: hsvOut[1], b: hsvOut[2] });
+    }
+    arr.push(b);
+  }
+  return arr;
+})();
+
+/* ================= grid setup ================= */
+function setupGrid(){
+  const W = S.W, H = S.H;
+  ledCanvas.width = W; ledCanvas.height = H;
+  srcW = clamp(W*4, 96, 320);
+  srcH = Math.max(8, Math.round(srcW*H/W));
+  srcCanvas.width = srcW; srcCanvas.height = srcH;
+  srcImg = srcCtx.createImageData(srcW, srcH);
+  fwBuf = new Float32Array(srcW*srcH*3);
+  // deterministic star field for fireworks (snapped to LED cells so they survive downscale)
+  stars = [];
+  const nStars = Math.max(6, Math.round(W*H/22));
+  const cpxW = srcW/W, cpxH = srcH/H;
+  for(let k=0;k<nStars;k++){
+    const ix = Math.floor(hash01(k*1.37+0.11)*W);
+    const iy = Math.floor(hash01(k*2.91+0.57)*H);
+    const tint = k % 3;
+    stars.push({
+      x0: Math.floor(ix*cpxW), x1: Math.max(Math.floor(ix*cpxW)+1, Math.floor((ix+1)*cpxW)),
+      y0: Math.floor(iy*cpxH), y1: Math.max(Math.floor(iy*cpxH)+1, Math.floor((iy+1)*cpxH)),
+      sp: 1.2+hash01(k*4.3)*2.6, ph: hash01(k*7.7)*TAU,
+      c: tint===0 ? [255,214,140] : (tint===1 ? [150,215,255] : [235,165,255])
+    });
+  }
+  buildOrder(W, H, S.order, S.start);
+  rebuildTextStrip();
+  syncPipCanvas();
+  updateStats();
+  roCache = '';
+}
+
+function syncPipCanvas(){
+  const pw = 300;
+  pipCanvas.width = pw;
+  pipCanvas.height = Math.max(20, Math.round(pw*S.H/S.W));
+}
+
+/* ================= text strip ================= */
+function hasHangul(s){ return /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]/.test(s||''); }
+function rebuildTextStrip(){
+  const STRH = 120, fontPx = Math.round(STRH*0.80);
+  const text = (S.text && S.text.trim()) ? S.text.trim().slice(0,30) : ' ';
+  const kr = hasHangul(text);
+  const font = (kr ? '800 ' : '900 ') + fontPx + 'px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif';
+  const meas = rebuildTextStrip.c || (rebuildTextStrip.c = document.createElement('canvas'));
+  const mx = meas.getContext('2d');
+  mx.font = font;
+  const tw = Math.ceil(mx.measureText(text).width);
+  const pad = Math.round(STRH*0.16), gap = Math.round(STRH*0.85);
+  const P = Math.max(40, tw + pad*2 + gap);
+  const win = Math.max(1, Math.round(S.W * (STRH / S.H)));
+  const cw = P + win + 6;
+  textStrip.width = cw; textStrip.height = STRH;
+  textStripCtx.clearRect(0,0,cw,STRH);
+  textStripCtx.font = font;
+  textStripCtx.textBaseline = 'middle';
+  textStripCtx.textAlign = 'left';
+  textStripCtx.fillStyle = '#ffffff';
+  if(kr){
+    // 한글: 굵은 strokeText(뭉침) 없이 bold fillText + 깔끔한 임계값 대비 강조 — ㄱ·ㅏ·받침 속공간 유지
+    for(let x = pad; x < cw; x += P) textStripCtx.fillText(text, x, STRH*0.52);
+    try{
+      const id = textStripCtx.getImageData(0, 0, cw, STRH);
+      const dd = id.data;
+      for(let i=3; i<dd.length; i+=4){
+        const a = dd[i]/255;
+        let t = (a - 0.30) / 0.28;
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        dd[i] = Math.round((t*t*(3-2*t))*255);
+      }
+      textStripCtx.putImageData(id, 0, 0);
+    }catch(e){}
+  } else {
+    textStripCtx.strokeStyle = '#ffffff';
+    textStripCtx.lineWidth = Math.max(2, Math.round(STRH*0.045));
+    textStripCtx.lineJoin = 'round';
+    for(let x = pad; x < cw; x += P){
+      textStripCtx.fillText(text, x, STRH*0.52);
+      textStripCtx.strokeText(text, x, STRH*0.52);
+    }
+    // boost anti-aliased stroke coverage so 1-dot-wide strokes still light LEDs brightly
+    try{
+      const id = textStripCtx.getImageData(0, 0, cw, STRH);
+      const dd = id.data;
+      for(let i=3; i<dd.length; i+=4){
+        const a = dd[i]/255;
+        if(a > 0) dd[i] = Math.min(255, Math.pow(a, 0.5)*255);
+      }
+      textStripCtx.putImageData(id, 0, 0);
+    }catch(e){}
+  }
+  textStripCtx.globalCompositeOperation = 'source-in';
+  const grad = textStripCtx.createLinearGradient(0,0,0,STRH);
+  grad.addColorStop(0,'#ffffff');
+  grad.addColorStop(0.55,'#eaf5ff');
+  grad.addColorStop(1,'#8fd8ff');
+  textStripCtx.fillStyle = grad;
+  textStripCtx.fillRect(0,0,cw,STRH);
+  textStripCtx.globalCompositeOperation = 'source-over';
+  textMetrics = { P, STRH, win };
+}
+
+function drawTextFrame(t){
+  const { P, STRH, win } = textMetrics;
+  const pxPerDot = STRH / S.H;
+  let off = (t * 6.5 * pxPerDot) % P; if(off < 0) off += P;
+  srcCtx.fillStyle = '#04070f';
+  srcCtx.fillRect(0,0,srcW,srcH);
+  srcCtx.imageSmoothingEnabled = true;
+  srcCtx.imageSmoothingQuality = 'high';
+  srcCtx.drawImage(textStrip, off, 0, win, STRH, 0, 0, srcW, srcH);
+}
+
+/* ================= procedural presets ================= */
+function presetRainbow(t){
+  const w = srcW, h = srcH, d = srcImg.data;
+  for(let y=0;y<h;y++){
+    const v = (y+0.5)/h;
+    for(let x=0;x<w;x++){
+      const u = (x+0.5)/w;
+      let hue = u*0.88 + v*0.14 - t*0.10;
+      hue -= Math.floor(hue);
+      const wave = Math.sin(u*9.5 + v*3.2 - t*2.3 + Math.sin(v*6.5 + t*0.9)*1.1);
+      const V = 0.42 + 0.58*(0.5 + 0.5*wave);
+      hsv(hue, 0.94, V);
+      const i = (y*w+x)*4;
+      d[i]=hsvOut[0]; d[i+1]=hsvOut[1]; d[i+2]=hsvOut[2]; d[i+3]=255;
+    }
+  }
+  srcCtx.putImageData(srcImg,0,0);
+}
+
+function presetAurora(t){
+  const w = srcW, h = srcH, d = srcImg.data;
+  for(let y=0;y<h;y++){
+    const v = (y+0.5)/h;
+    for(let x=0;x<w;x++){
+      const u = (x+0.5)/w;
+      // deep night sky
+      let r = 5 + 9*(1-v), g = 9 + 16*(1-v), b = 24 + 30*(1-v);
+      // sparse stars
+      const hs = hash01((x+1)*1.13 + (y+1)*37.7);
+      if(hs > 0.9945){
+        const tw = 0.5 + 0.5*Math.sin(t*2.6 + hs*900.0);
+        const sb = 0.3 + 0.7*tw*tw;
+        r += 120*sb; g += 150*sb; b += 200*sb;
+      }
+      // aurora ribbon 1 (green)
+      const c1 = 0.40 + 0.17*Math.sin(u*5.0 + t*0.55) + 0.07*Math.sin(u*11.0 - t*0.85 + 1.4);
+      let dv = (v - c1)/0.17;
+      const w1 = Math.exp(-dv*dv);
+      const cur1 = 0.55 + 0.45*Math.sin(u*46.0 - t*1.5 + Math.sin(u*8.0 + t*0.6)*2.2);
+      const k1 = w1*cur1;
+      r += 24*k1; g += 232*k1; b += 128*k1;
+      // aurora ribbon 2 (cyan-violet)
+      const c2 = 0.63 + 0.12*Math.sin(u*3.6 - t*0.42 + 2.0) + 0.05*Math.sin(u*9.0 + t*0.7);
+      dv = (v - c2)/0.12;
+      const w2 = Math.exp(-dv*dv);
+      const cur2 = 0.5 + 0.5*Math.sin(u*37.0 + t*1.9 + 2.5);
+      const k2 = w2*cur2*0.82;
+      r += 140*k2; g += 92*k2; b += 255*k2;
+      // low magenta haze
+      dv = (v - 0.86)/0.16;
+      const w3 = Math.exp(-dv*dv) * (0.35 + 0.25*Math.sin(u*6.0 + t*0.5));
+      r += 80*w3; g += 18*w3; b += 120*w3;
+      const i = (y*w+x)*4;
+      d[i]=r; d[i+1]=g; d[i+2]=b; d[i+3]=255;
+    }
+  }
+  srcCtx.putImageData(srcImg,0,0);
+}
+
+function presetFireworks(t){
+  const w = srcW, h = srcH, aspect = w/h, fb = fwBuf;
+  fb.fill(0);
+  const cellW = w/S.W, cellH = h/S.H;
+  const rad = Math.max(2, Math.ceil(cellW*1.2));
+  const rad2 = rad*rad;
+  const sig2 = 2*(cellW*0.62)*(cellW*0.62);
+
+  // bursts
+  for(let bi=0; bi<FW_BURSTS.length; bi++){
+    const b = FW_BURSTS[bi];
+    let age = (t + b.off) % FW_CYCLE; if(age < 0) age += FW_CYCLE;
+    if(age > FW_LIFE) continue;
+    const p = age / FW_LIFE;
+    const R = 0.05 + 0.50*Math.pow(p, 0.62);
+    const fade = Math.pow(1-p, 1.15);
+    const core = Math.max(0, 1 - p/0.25);
+    for(let qi=0; qi<b.ps.length; qi++){
+      const q = b.ps[qi];
+      const uu = b.uf + (Math.cos(q.a)*q.sp*R)/aspect;
+      const vv = b.vf + Math.sin(q.a)*q.sp*R*0.9 + 0.32*p*p;
+      if(uu < 0.01 || uu >= 0.99 || vv < 0.01 || vv >= 0.99) continue;
+      const tw = 0.68 + 0.32*Math.sin(t*20 + q.tw);
+      const alpha = fade*tw;
+      const cr = q.r*alpha*1.9 + 300*core;
+      const cg = q.g*alpha*1.9 + 300*core;
+      const cb = q.b*alpha*1.9 + 300*core;
+      const cx = Math.round(uu*w), cy = Math.round(vv*h);
+      for(let dy=-rad; dy<=rad; dy++){
+        const yy = cy+dy; if(yy<0||yy>=h) continue;
+        for(let dx=-rad; dx<=rad; dx++){
+          const xx = cx+dx; if(xx<0||xx>=w) continue;
+          const d2 = dx*dx + dy*dy; if(d2 > rad2) continue;
+          const wt = Math.exp(-d2/sig2);
+          const o = (yy*w+xx)*3;
+          fb[o] += cr*wt; fb[o+1] += cg*wt; fb[o+2] += cb*wt;
+        }
+      }
+    }
+  }
+
+  // steady twinkling stars (one per LED cell)
+  for(let k=0;k<stars.length;k++){
+    const st = stars[k];
+    const tw = 0.5 + 0.5*Math.sin(t*st.sp + st.ph);
+    const b = 0.18 + 0.82*tw*tw;
+    for(let y=st.y0; y<st.y1 && y<h; y++){
+      for(let x=st.x0; x<st.x1 && x<w; x++){
+        const o = (y*w+x)*3;
+        fb[o] += st.c[0]*b; fb[o+1] += st.c[1]*b; fb[o+2] += st.c[2]*b;
+      }
+    }
+  }
+
+  // transient sparkles (change ~3x per second, snapped to LED cells)
+  const slot = Math.floor(t*3.2);
+  for(let k=0;k<18;k++){
+    const h1 = hash01(k*3.71 + slot*11.37 + 0.5);
+    const h2 = hash01(k*5.13 + slot*7.91 + 1.7);
+    if(h1 + h2*0.7 < 0.66) continue;
+    const ix = Math.min(S.W-1, Math.floor(h1*S.W));
+    const iy = Math.min(S.H-1, Math.floor(h2*S.H));
+    const tw = 0.5 + 0.5*Math.sin(t*11 + k*1.7);
+    const b = 0.45 + 0.55*tw;
+    const col = (k%3===0) ? [255,205,120] : (k%3===1 ? [150,225,255] : [255,160,220]);
+    const x0 = Math.floor(ix*cellW), x1 = Math.max(x0+1, Math.floor((ix+1)*cellW));
+    const y0 = Math.floor(iy*cellH), y1 = Math.max(y0+1, Math.floor((iy+1)*cellH));
+    for(let y=y0; y<y1 && y<h; y++){
+      for(let x=x0; x<x1 && x<w; x++){
+        const o = (y*w+x)*3;
+        fb[o] += col[0]*b; fb[o+1] += col[1]*b; fb[o+2] += col[2]*b;
+      }
+    }
+  }
+
+  const d = srcImg.data;
+  for(let y=0;y<h;y++){
+    for(let x=0;x<w;x++){
+      const i = (y*w+x)*4, o = (y*w+x)*3;
+      d[i] = 3 + fb[o];
+      d[i+1] = 5 + fb[o+1];
+      d[i+2] = 12 + fb[o+2];
+      d[i+3] = 255;
+    }
+  }
+  srcCtx.putImageData(srcImg,0,0);
+}
+
+/* ================= source frame ================= */
+function renderSource(t){
+  if(S.source === 'image' || S.source === 'video'){
+    const el = (S.source === 'image') ? imgEl : videoEl;
+    const nw = (S.source === 'image') ? el.naturalWidth : el.videoWidth;
+    const nh = (S.source === 'image') ? el.naturalHeight : el.videoHeight;
+    srcCtx.fillStyle = '#04070f';
+    srcCtx.fillRect(0,0,srcW,srcH);
+    if(nw > 0 && nh > 0){
+      const k = Math.max(srcW/nw, srcH/nh);
+      const sw = srcW/k, sh = srcH/k;
+      srcCtx.imageSmoothingEnabled = true;
+      srcCtx.imageSmoothingQuality = 'high';
+      srcCtx.drawImage(el, (nw-sw)/2, (nh-sh)/2, sw, sh, 0, 0, srcW, srcH);
+    }
+    return;
+  }
+  switch(S.source){
+    case 'rainbow': presetRainbow(t); break;
+    case 'aurora': presetAurora(t); break;
+    case 'fireworks': presetFireworks(t); break;
+    case 'text': drawTextFrame(t); break;
+  }
+}
+
+function sampleLed(){
+  ledCtx.imageSmoothingEnabled = true;
+  ledCtx.imageSmoothingQuality = 'high';
+  ledCtx.clearRect(0,0,S.W,S.H);
+  ledCtx.drawImage(srcCanvas, 0,0,srcW,srcH, 0,0,S.W,S.H);
+  try{
+    ledData = ledCtx.getImageData(0,0,S.W,S.H).data;
+  }catch(e){
+    if(!sampleLed.warned){
+      sampleLed.warned = true;
+      setFileInfo('⚠️ 보안 정책 때문에 이 파일을 도트로 읽을 수 없어요 — 다른 파일로 시도해 주세요.', true);
+    }
+    ledData = null;
+  }
+}
+
+function drawPip(){
+  if(pipCanvas.width !== 300) syncPipCanvas();
+  pipCtx.imageSmoothingEnabled = true;
+  pipCtx.imageSmoothingQuality = 'high';
+  pipCtx.drawImage(srcCanvas, 0,0,srcW,srcH, 0,0,pipCanvas.width,pipCanvas.height);
+}
+
+/* ================= stage layout ================= */
+const view = { cssW:0, cssH:0, cell:10, wallX:0, wallY:0, wallW:0, wallH:0, dpr:1, PAD:36 };
+function layoutWall(){
+  const cssW = Math.max(220, Math.floor(canvasWrap.clientWidth));
+  const PAD = cssW < 430 ? 26 : 36;
+  const maxH = clamp(Math.round(window.innerHeight*0.58), 220, 560);
+  const cellByW = (cssW - PAD*2)/S.W;
+  const cellByH = (maxH - PAD*2)/S.H;
+  const cell = Math.max(1.5, Math.min(cellByW, cellByH));
+  const wallW = cell*S.W, wallH = cell*S.H;
+  const cssH = Math.round(wallH + PAD*2);
+  const wallX = Math.round((cssW - wallW)/2);
+  const wallY = PAD;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  wall.width = Math.max(1, Math.round(cssW*dpr));
+  wall.height = Math.max(1, Math.round(cssH*dpr));
+  wall.style.height = cssH + 'px';
+  view.cssW = cssW; view.cssH = cssH; view.cell = cell;
+  view.wallX = wallX; view.wallY = wallY; view.wallW = wallW; view.wallH = wallH;
+  view.dpr = dpr; view.PAD = PAD;
+}
+
+/* ================= drawing helpers ================= */
+function pillWidth(ctx, text){
+  ctx.font = '800 10.5px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  return ctx.measureText(text).width + 14;
+}
+function drawPill(ctx, text, x, y, color){
+  const w = pillWidth(ctx, text), h = 17;
+  roundRect(ctx, x, y, w, h, 8.5);
+  ctx.fillStyle = 'rgba(4,8,18,0.88)'; ctx.fill();
+  ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = color; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, x+7, y+h/2+0.5);
+  return w;
+}
+function drawCallout(ctx, cx, cy, text, accent){
+  const { cell, cssW, cssH } = view;
+  ctx.font = '800 11px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  const tw = ctx.measureText(text).width;
+  const bw = tw + 18, bh = 22;
+  // PiP box (top-right overlay) that the callout should avoid
+  let avoid = null;
+  if(S.showPip && pipBox.offsetWidth > 0){
+    avoid = { x: cssW - pipBox.offsetWidth - 8 - 4, y: 8 - 4, w: pipBox.offsetWidth + 8, h: pipBox.offsetHeight + 8 };
+  }
+  const hit = (r)=> avoid && r.x < avoid.x+avoid.w && r.x+r.w > avoid.x && r.y < avoid.y+avoid.h && r.y+r.h > avoid.y;
+  const aboveY = cy - cell*1.2 - bh - 7;
+  const belowY = cy + cell*1.2 + 7;
+  const cands = [
+    [cx - bw/2, aboveY],
+    [cx - bw/2, belowY],
+    [cx - bw/2 - bw*0.6, aboveY],
+    [cx - bw/2 + bw*0.6, aboveY],
+    [cx - bw/2, aboveY - bh - 4],
+    [cx - bw/2, belowY + bh + 4]
+  ];
+  let bx = null, by = null;
+  for(let i=0;i<cands.length;i++){
+    let tx = clamp(cands[i][0], 4, Math.max(4, cssW - bw - 4));
+    let ty = cands[i][1];
+    if(ty < 4 || ty + bh > cssH - 2) continue;
+    const r = { x: tx, y: ty, w: bw, h: bh };
+    if(!hit(r)){ bx = tx; by = ty; break; }
+  }
+  if(bx === null){ bx = clamp(cx - bw/2, 4, Math.max(4, cssW - bw - 4)); by = (aboveY >= 4) ? aboveY : clamp(belowY, 4, cssH - bh - 2); }
+  roundRect(ctx, bx, by, bw, bh, 8);
+  ctx.fillStyle = 'rgba(8,12,26,0.93)'; ctx.fill();
+  ctx.strokeStyle = accent; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = accent; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, bx+9, by+bh/2+0.5);
+  // connector
+  const tx = clamp(cx, bx+8, bx+bw-8);
+  const ty = (by + bh <= cy) ? by+bh : by;
+  ctx.strokeStyle = accent; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(tx, ty); ctx.stroke();
+}
+
+function drawDims(ctx){
+  const { cssW, cell, wallX, wallY, wallW, wallH, PAD } = view;
+  ctx.save();
+  ctx.lineWidth = 1;
+  ctx.font = '700 10.5px "Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // 가로 (bottom center)
+  const wTxt = (S.W*S.pitch/100).toFixed(1) + ' m';
+  const yLine = wallY + wallH + PAD*0.64;
+  const cx = cssW/2;
+  const tw = ctx.measureText(wTxt).width;
+  const half = Math.max(30, tw/2 + 16);
+  ctx.strokeStyle = 'rgba(150,180,235,0.4)';
+  ctx.beginPath();
+  ctx.moveTo(cx-half, yLine); ctx.lineTo(cx - tw/2 - 6, yLine);
+  ctx.moveTo(cx + tw/2 + 6, yLine); ctx.lineTo(cx+half, yLine);
+  // arrowheads
+  ctx.moveTo(cx-half+5, yLine-3); ctx.lineTo(cx-half, yLine); ctx.lineTo(cx-half+5, yLine+3);
+  ctx.moveTo(cx+half-5, yLine-3); ctx.lineTo(cx+half, yLine); ctx.lineTo(cx+half-5, yLine+3);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(195,212,242,0.92)';
+  ctx.fillText(wTxt, cx, yLine+0.5);
+  // 세로 (left, desktop only)
+  if(PAD >= 34 && wallH >= 110){
+    const hTxt = (S.H*S.pitch/100).toFixed(1) + ' m';
+    const xLine = wallX - PAD*0.62;
+    const cy = wallY + wallH/2;
+    const twv = ctx.measureText(hTxt).width;
+    const halfV = clamp(wallH*0.24, twv/2 + 14, wallH/2 - 6);
+    ctx.strokeStyle = 'rgba(150,180,235,0.4)';
+    ctx.beginPath();
+    ctx.moveTo(xLine, cy-halfV); ctx.lineTo(xLine, cy - twv/2 - 6);
+    ctx.moveTo(xLine, cy + twv/2 + 6); ctx.lineTo(xLine, cy+halfV);
+    ctx.moveTo(xLine-3, cy-halfV+5); ctx.lineTo(xLine, cy-halfV); ctx.lineTo(xLine+3, cy-halfV+5);
+    ctx.moveTo(xLine-3, cy+halfV-5); ctx.lineTo(xLine, cy+halfV); ctx.lineTo(xLine+3, cy+halfV-5);
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(xLine, cy);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillStyle = 'rgba(195,212,242,0.92)';
+    ctx.fillText(hTxt, 0, 0.5);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* ================= stage draw ================= */
+function drawWall(t){
+  const { cssW, cssH, cell, wallX, wallY, wallW, wallH, dpr, PAD } = view;
+  const ctx = wallCtx;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+
+  // night backdrop
+  const bg = ctx.createLinearGradient(0,0,0,cssH);
+  bg.addColorStop(0,'#070d1d'); bg.addColorStop(0.55,'#050a17'); bg.addColorStop(1,'#02040a');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,cssW,cssH);
+  // faint distant stars
+  ctx.fillStyle = 'rgba(150,190,255,0.32)';
+  for(let i=0;i<46;i++){
+    const sx = hash01(i*3.17+0.3)*cssW;
+    const sy = hash01(i*7.73+2.1)*cssH*0.92;
+    ctx.fillRect(sx, sy, 1.2, 1.2);
+  }
+
+  // building slab
+  ctx.save();
+  const slabX = wallX - cell*0.55, slabY = wallY - cell*0.55;
+  const slabW = wallW + cell*1.1, slabH = wallH + cell*1.1;
+  const sg = ctx.createLinearGradient(0, slabY, 0, slabY+slabH);
+  sg.addColorStop(0,'#0e1934'); sg.addColorStop(0.5,'#0a1329'); sg.addColorStop(1,'#070c1b');
+  ctx.fillStyle = sg;
+  roundRect(ctx, slabX, slabY, slabW, slabH, Math.min(14, cell*0.9)); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,170,255,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+  // facade seams
+  ctx.strokeStyle = 'rgba(120,170,255,0.06)';
+  ctx.beginPath();
+  for(let gx=4; gx<S.W; gx+=4){ const px = wallX+gx*cell; ctx.moveTo(px, wallY); ctx.lineTo(px, wallY+wallH); }
+  for(let gy=4; gy<S.H; gy+=4){ const py = wallY+gy*cell; ctx.moveTo(wallX, py); ctx.lineTo(wallX+wallW, py); }
+  ctx.stroke();
+  // inner LED panel backing
+  ctx.fillStyle = 'rgba(2,4,10,0.86)';
+  roundRect(ctx, wallX-cell*0.14, wallY-cell*0.14, wallW+cell*0.28, wallH+cell*0.28, Math.min(8, cell*0.5)); ctx.fill();
+  ctx.restore();
+
+  // dot sockets (all in one path)
+  const dotR = Math.max(1.4, cell*0.34);
+  ctx.fillStyle = '#0b1428';
+  ctx.beginPath();
+  for(let y=0;y<S.H;y++){
+    const cy = wallY + (y+0.5)*cell;
+    for(let x=0;x<S.W;x++){
+      const cx = wallX + (x+0.5)*cell;
+      ctx.moveTo(cx+dotR, cy);
+      ctx.arc(cx, cy, dotR, 0, TAU);
+    }
+  }
+  ctx.fill();
+
+  // bloom (night glow)
+  const glow = S.glow;
+  if(glow > 0.01 && ledData){
+    const dimTest = S.test ? 0.3 : 1;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.filter = 'blur('+Math.max(2, cell*1.25)+'px)';
+    ctx.globalAlpha = 0.62*glow*dimTest;
+    ctx.drawImage(ledCanvas, 0,0,S.W,S.H, wallX, wallY, wallW, wallH);
+    ctx.filter = 'blur('+Math.max(1.2, cell*0.5)+'px)';
+    ctx.globalAlpha = 0.5*glow*dimTest;
+    ctx.drawImage(ledCanvas, 0,0,S.W,S.H, wallX, wallY, wallW, wallH);
+    ctx.restore();
+  }
+
+  // crisp LED dots
+  if(ledData){
+    const intensity = S.test ? 0.3 : (0.16 + 0.84*glow);
+    const d = ledData;
+    for(let y=0;y<S.H;y++){
+      const cy = wallY + (y+0.5)*cell;
+      for(let x=0;x<S.W;x++){
+        const i = (y*S.W+x)*4;
+        const r = (d[i]*intensity)|0, g = (d[i+1]*intensity)|0, b = (d[i+2]*intensity)|0;
+        if(r+g+b === 0) continue;
+        const cx = wallX + (x+0.5)*cell;
+        ctx.fillStyle = 'rgb('+r+','+g+','+b+')';
+        ctx.beginPath();
+        ctx.arc(cx, cy, dotR, 0, TAU);
+        ctx.fill();
+      }
+    }
+  }
+
+  // wiring path
+  const N = cells.length;
+  if((S.showWire || S.test) && N > 0){
+    ctx.save();
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = S.test ? 'rgba(120,220,255,0.55)' : 'rgba(120,220,255,0.25)';
+    ctx.lineWidth = Math.max(1, cell*0.075);
+    ctx.beginPath();
+    for(let i=0;i<N;i++){
+      const p = cells[i];
+      const x = p % S.W, y = (p/S.W)|0;
+      const cx = wallX + (x+0.5)*cell, cy = wallY + (y+0.5)*cell;
+      if(i === 0) ctx.moveTo(cx,cy); else ctx.lineTo(cx,cy);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // start / end pills
+    const p0 = cells[0], x0 = p0 % S.W, y0 = (p0/S.W)|0;
+    const sx = wallX + (x0+0.5)*cell, sy = wallY + (y0+0.5)*cell;
+    const pe = cells[N-1], xe = pe % S.W, ye = (pe/S.W)|0;
+    const ex = wallX + (xe+0.5)*cell, ey = wallY + (ye+0.5)*cell;
+    // rings
+    ctx.save();
+    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = '#63f2a8';
+    ctx.beginPath(); ctx.arc(sx, sy, Math.max(dotR+2.2, cell*0.56), 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#ff7a9c';
+    ctx.beginPath(); ctx.arc(ex, ey, Math.max(dotR+2.2, cell*0.56), 0, TAU); ctx.stroke();
+    // pills above/below wall at the corner side
+    const startTxt = '#1 시작', endTxt = '끝 #'+N;
+    const pillYTop = Math.max(3, wallY - 17 - Math.round((PAD-17)/2));
+    const pillYBot = wallY + wallH + Math.round((PAD-17)/2);
+    const syPill = (y0 < S.H/2) ? pillYTop : pillYBot;
+    const eyPill = (ye < S.H/2) ? pillYTop : pillYBot;
+    let sxPill = (x0 < S.W/2) ? wallX : wallX + wallW - pillWidth(ctx, startTxt);
+    let exPill = (xe < S.W/2) ? wallX : wallX + wallW - pillWidth(ctx, endTxt);
+    // avoid overlap if both pills end up on the same side/row
+    if(syPill === eyPill && Math.abs(sxPill - exPill) < 80){
+      if(sxPill <= exPill) exPill = Math.min(wallX + wallW - pillWidth(ctx, endTxt), sxPill + pillWidth(ctx, startTxt) + 6);
+      else sxPill = Math.min(wallX + wallW - pillWidth(ctx, startTxt), exPill + pillWidth(ctx, endTxt) + 6);
+    }
+    drawPill(ctx, startTxt, sxPill, syPill, '#63f2a8');
+    drawPill(ctx, endTxt, exPill, eyPill, '#ff7a9c');
+    ctx.restore();
+  }
+
+  // test-mode sweep comet
+  if(S.test && N > 0){
+    const posF = (t*TEST_SPEED) % N;
+    const head = Math.floor(posF);
+    const trailLen = Math.min(30, N);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for(let k=trailLen; k>=0; k--){
+      const idx = ((head - k) % N + N) % N;
+      const p = cells[idx];
+      const x = p % S.W, y = (p/S.W)|0;
+      const cx = wallX + (x+0.5)*cell, cy = wallY + (y+0.5)*cell;
+      const a = Math.pow(1 - k/trailLen, 2.2);
+      const rad = dotR*(k===0 ? 2.4 : (0.9 + 1.1*a));
+      const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad*2);
+      if(k === 0){
+        grd.addColorStop(0,'rgba(255,255,255,1)');
+        grd.addColorStop(0.4,'rgba(255,214,130,0.95)');
+        grd.addColorStop(1,'rgba(255,170,60,0)');
+      } else {
+        grd.addColorStop(0,'rgba(255,214,130,'+a.toFixed(3)+')');
+        grd.addColorStop(1,'rgba(255,160,40,0)');
+      }
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(cx, cy, rad*2, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+    // ring + callout
+    const hp = cells[head];
+    const hx = hp % S.W, hy = (hp/S.W)|0;
+    const hcx = wallX + (hx+0.5)*cell, hcy = wallY + (hy+0.5)*cell;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,225,160,0.95)'; ctx.lineWidth = 1.8;
+    ctx.shadowColor = 'rgba(255,190,90,0.9)'; ctx.shadowBlur = 10;
+    ctx.beginPath(); ctx.arc(hcx, hcy, Math.max(dotR+3, cell*0.64), 0, TAU); ctx.stroke();
+    ctx.restore();
+    const hn = head+1;
+    const ad = addrOf(hn);
+    drawCallout(ctx, hcx, hcy, '#'+hn+' · U'+ad.u+' CH '+ad.ch, '#ffc766');
+  }
+
+  // hover / pinned ring
+  const sel = (S.hover != null) ? S.hover : S.pinned;
+  if(sel != null){
+    const x = sel % S.W, y = (sel/S.W)|0;
+    const cx = wallX + (x+0.5)*cell, cy = wallY + (y+0.5)*cell;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 1.6;
+    ctx.shadowColor = '#9fe0ff'; ctx.shadowBlur = 8;
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(dotR+2.4, cell*0.58), 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+
+  drawDims(ctx);
+}
+
+/* ================= readout ================= */
+let roCache = '';
+function updateReadout(){
+  const N = cells.length; if(!N) return;
+  let p;
+  if(S.hover != null) p = S.hover;
+  else if(S.pinned != null) p = S.pinned;
+  else if(S.test) p = cells[Math.floor((T*TEST_SPEED) % N)];
+  else p = cells[0];
+  const orderNum = orderMap[p];
+  const x = p % S.W, y = (p/S.W)|0;
+  const ad = addrOf(orderNum);
+  let r=0,g=0,b=0;
+  if(ledData){ const i = p*4; r = ledData[i]; g = ledData[i+1]; b = ledData[i+2]; }
+  const key = p+'|'+orderNum+'|'+r+','+g+','+b;
+  if(key === roCache) return;
+  roCache = key;
+  roPixel.textContent = '#'+orderNum;
+  roXY.textContent = '('+(x+1)+', '+(y+1)+')';
+  roUniv.textContent = 'U'+ad.u;
+  roCh.textContent = 'CH '+ad.ch;
+  roRgb.textContent = 'RGB '+r+', '+g+', '+b;
+  roChDetail.textContent = 'R '+ad.ch+' · G '+(ad.ch+1)+' · B '+(ad.ch+2);
+  roSwatch.style.background = 'rgb('+r+','+g+','+b+')';
+  roSwatch.style.color = 'rgb('+r+','+g+','+b+')';
+}
+
+/* ================= stats ================= */
+function wallSizeText(){
+  return (S.W*S.pitch/100).toFixed(1)+'m × '+(S.H*S.pitch/100).toFixed(1)+'m';
+}
+function updateStats(){
+  const N = S.W*S.H;
+  const U = Math.ceil(N/PIXELS_PER_UNIVERSE);
+  statPixels.textContent = fmt(N);
+  statChannels.textContent = fmt(N*3);
+  statUniv.textContent = fmt(U);
+  let html = '';
+  for(let u=1; u<=U; u++){
+    const a = (u-1)*PIXELS_PER_UNIVERSE + 1;
+    const b = Math.min(N, u*PIXELS_PER_UNIVERSE);
+    const cnt = b - a + 1;
+    html += '<div class="univ-row"><span class="u">U'+u+'</span><span class="r">#'+a+'–#'+b+'</span><span class="c">CH 1–'+(cnt*3)+'</span></div>';
+  }
+  univList.innerHTML = html;
+  csvCount.textContent = '('+fmt(N)+'행)';
+  legendEnd.textContent = '끝 #'+N;
+  wVal.textContent = S.W;
+  hVal.textContent = S.H;
+  wallSizeEl.textContent = wallSizeText();
+  stageMeta.textContent = S.W+' × '+S.H+' 도트 · 도트 간격 '+S.pitch+'cm · '+wallSizeText();
+  updateKrSharp();
+}
+function updateKrSharp(){
+  krSharpBtn.hidden = !(hasHangul(S.text) && S.H < 20);
+}
+
+/* ================= CSV ================= */
+function makeCsv(){
+  const N = S.W*S.H;
+  const lines = ['픽셀번호(포트),X좌표,Y좌표,Universe,시작CH,R_CH,G_CH,B_CH'];
+  for(let i=0;i<N;i++){
+    const p = cells[i];
+    const x = (p % S.W)+1, y = ((p/S.W)|0)+1;
+    const u = Math.floor(i/PIXELS_PER_UNIVERSE)+1;
+    const ch = (i % PIXELS_PER_UNIVERSE)*3 + 1;
+    lines.push((i+1)+','+x+','+y+','+u+','+ch+','+ch+','+(ch+1)+','+(ch+2));
+  }
+  return lines.join('\r\n');
+}
+let csvFlashTimer = 0;
+function downloadCsv(){
+  const csv = '\uFEFF' + makeCsv() + '\r\n';
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const orderName = { zigzag:'지그재그', oneway:'단방향', vertical:'상하S자' }[S.order];
+  const startName = { tl:'좌상', bl:'좌하', tr:'우상', br:'우하' }[S.start];
+  const fname = 'DMX512_주소표_'+S.W+'x'+S.H+'_'+orderName+'_'+startName+'.csv';
+  const a = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+  // button feedback
+  const orig = csvBtn.getAttribute('data-orig') || csvBtn.innerHTML;
+  csvBtn.setAttribute('data-orig', orig);
+  csvBtn.innerHTML = '✅ CSV 저장 시작됨 <small>('+fmt(S.W*S.H)+'행)</small>';
+  clearTimeout(csvFlashTimer);
+  csvFlashTimer = setTimeout(()=>{ csvBtn.innerHTML = orig; }, 1600);
+}
+
+/* ================= UI sync ================= */
+function updatePlayBtn(){
+  playBtn.textContent = S.paused ? '▶' : '⏸';
+  playBtn.title = S.paused ? '재생' : '일시정지';
+  playBtn.setAttribute('aria-label', S.paused ? '재생' : '일시정지');
+}
+function updatePresetButtons(){
+  presetBtns.forEach(b=>{
+    const on = (b.dataset.preset === S.source);
+    b.classList.toggle('active', on);
+  });
+}
+function setFileInfo(txt, isErr){
+  fileInfo.textContent = txt;
+  fileInfo.classList.toggle('err', !!isErr);
+  fileInfo.title = txt;
+}
+function updateChip(){
+  stageChip.classList.toggle('test', S.test);
+  let txt;
+  if(S.test){
+    txt = '📍 검수 모드 · 포트/픽셀 번호 순서대로 점등';
+  } else {
+    const names = { rainbow:'🌈 무지개 파도', aurora:'🌌 오로라', fireworks:'🎆 불꽃·스파클', text:'🔤 흘러가는 글자' };
+    if(S.source === 'image') txt = '🖼️ ' + S.fileName;
+    else if(S.source === 'video') txt = '🎬 ' + S.fileName;
+    else if(S.source === 'text') txt = '🔤 “' + ((S.text||'').trim() || '글자') + '”';
+    else txt = names[S.source] || '';
+    if(S.paused) txt += ' · ⏸ 정지';
+  }
+  if(stageChip.textContent !== txt) stageChip.textContent = txt;
+}
+function updatePitchUI(){
+  segBtns.forEach(b=>b.classList.toggle('active', +b.dataset.pitch === S.pitch));
+}
+
+/* ================= actions ================= */
+function setPreset(name){
+  if(!name) return;
+  if(S.source === 'video'){ try{ videoEl.pause(); }catch(e){} }
+  S.source = name;
+  S.paused = false;
+  updatePlayBtn();
+  updatePresetButtons();
+  textRow.hidden = (name !== 'text');
+  if(name === 'text'){ rebuildTextStrip(); updateKrSharp(); }
+  setFileInfo('기본 프리셋 재생 중 · 파일 없이 바로 체험', false);
+  updateChip();
+}
+function togglePaused(){
+  S.paused = !S.paused;
+  if(S.source === 'video'){
+    if(S.paused){ try{ videoEl.pause(); }catch(e){} }
+    else { const pr = videoEl.play(); if(pr && pr.catch) pr.catch(()=>{}); }
+  }
+  updatePlayBtn();
+  updateChip();
+}
+function toggleTest(){
+  S.test = !S.test;
+  testBtn.setAttribute('aria-pressed', String(S.test));
+  testBtn.textContent = S.test ? '📍 검수 모드 켜짐 — 누르면 끄기' : '📍 포트/픽셀 번호 순서대로 점등';
+  if(S.test) S.pinned = null;
+  roCache = '';
+  updateChip();
+}
+function loadFile(file){
+  const name = file.name || '파일';
+  const isVideo = (file.type && file.type.startsWith('video/')) || /\.(mp4|webm|ogv|mov|m4v)$/i.test(name);
+  const isImage = (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|gif|webp|bmp|avif)$/i.test(name);
+  if(!isVideo && !isImage){
+    setFileInfo('⚠️ 지원하지 않는 파일 형식이에요 — MP4·WebM 영상, PNG·JPG·GIF 이미지를 열어 주세요.', true);
+    return;
+  }
+  if(curUrl){ try{ URL.revokeObjectURL(curUrl); }catch(e){} }
+  curUrl = URL.createObjectURL(file);
+  S.fileName = name;
+  sampleLed.warned = false;
+  S.paused = false;
+  updatePlayBtn();
+  textRow.hidden = true;
+  if(isVideo){
+    imgEl.removeAttribute('src');
+    videoEl.src = curUrl;
+    S.source = 'video';
+    const pr = videoEl.play(); if(pr && pr.catch) pr.catch(()=>{});
+    setFileInfo('🎬 ' + name + ' · 반복 재생 · 도트에 실시간 샘플링 중', false);
+  } else {
+    try{ videoEl.pause(); }catch(e){}
+    videoEl.removeAttribute('src');
+    imgEl.src = curUrl;
+    S.source = 'image';
+    setFileInfo('🖼️ ' + name + ' · 이미지를 도트에 표시 중', false);
+  }
+  updatePresetButtons();
+  updateChip();
+}
+function pickPixel(e){
+  const r = wall.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  const gx = Math.floor((x - view.wallX)/view.cell);
+  const gy = Math.floor((y - view.wallY)/view.cell);
+  if(gx < 0 || gy < 0 || gx >= S.W || gy >= S.H) return null;
+  return gy*S.W + gx;
+}
+
+/* ================= events ================= */
+presetBtns.forEach(b=>{
+  b.addEventListener('click', ()=> setPreset(b.dataset.preset));
+});
+function applyTextInput(){
+  S.text = textInput.value;
+  if(S.source !== 'text') setPreset('text');
+  rebuildTextStrip();
+  updateChip();
+  updateKrSharp();
+  roCache = '';
+}
+let composing = false;
+textInput.addEventListener('compositionstart', ()=>{ composing = true; });
+textInput.addEventListener('compositionend', ()=>{ composing = false; applyTextInput(); });
+textInput.addEventListener('input', (ev)=>{
+  if(composing || ev.isComposing) return;
+  applyTextInput();
+});
+krSharpBtn.addEventListener('click', ()=>{
+  S.W = 64; S.H = 24;
+  wRange.value = 64; hRange.value = 24;
+  setupGrid(); layoutWall();
+});
+fileInput.addEventListener('change', ()=>{
+  const f = fileInput.files && fileInput.files[0];
+  if(f) loadFile(f);
+  fileInput.value = '';
+});
+playBtn.addEventListener('click', togglePaused);
+testBtn.addEventListener('click', toggleTest);
+
+wRange.addEventListener('input', ()=>{ S.W = +wRange.value; setupGrid(); layoutWall(); });
+hRange.addEventListener('input', ()=>{ S.H = +hRange.value; setupGrid(); layoutWall(); });
+segBtns.forEach(b=>{
+  b.addEventListener('click', ()=>{
+    S.pitch = +b.dataset.pitch;
+    updatePitchUI();
+    updateStats();
+  });
+});
+glowRange.addEventListener('input', ()=>{
+  S.glow = (+glowRange.value)/100;
+  glowVal.textContent = glowRange.value + '%';
+});
+orderSel.addEventListener('change', ()=>{
+  S.order = orderSel.value;
+  buildOrder(S.W, S.H, S.order, S.start);
+  roCache = '';
+});
+startSel.addEventListener('change', ()=>{
+  S.start = startSel.value;
+  buildOrder(S.W, S.H, S.order, S.start);
+  roCache = '';
+});
+wireChk.addEventListener('change', ()=>{ S.showWire = wireChk.checked; });
+pipChk.addEventListener('change', ()=>{ S.showPip = pipChk.checked; pipBox.hidden = !S.showPip; });
+csvBtn.addEventListener('click', downloadCsv);
+
+wall.addEventListener('pointermove', (e)=>{
+  if(e.pointerType === 'mouse' || e.pointerType === 'pen'){
+    S.hover = pickPixel(e);
+  }
+});
+wall.addEventListener('pointerleave', ()=>{ S.hover = null; });
+wall.addEventListener('pointerdown', (e)=>{
+  const p = pickPixel(e);
+  if(p == null) return;
+  S.pinned = (S.pinned === p) ? null : p;
+  if(e.pointerType === 'mouse' || e.pointerType === 'pen') S.hover = p;
+});
+
+// drag & drop on stage
+['dragenter','dragover'].forEach(ev=>{
+  canvasWrap.addEventListener(ev, e=>{ e.preventDefault(); });
+});
+canvasWrap.addEventListener('drop', e=>{
+  e.preventDefault();
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f) loadFile(f);
+});
+
+videoEl.addEventListener('error', ()=>{
+  if(S.source === 'video' && videoEl.getAttribute('src')){
+    setFileInfo('⚠️ 이 영상은 브라우저 코덱에서 재생되지 않아요. MP4(H.264) 또는 WebM 파일을 써 보세요.', true);
+  }
+});
+
+window.addEventListener('resize', ()=>{ layoutWall(); });
+
+/* ================= main loop ================= */
+let lastTs = performance.now();
+let T = 0;
+function frame(now){
+  const dt = Math.min(0.05, Math.max(0, (now - lastTs)/1000));
+  lastTs = now;
+  if(!S.paused) T += dt;
+  if(view.cssW > 0){
+    renderSource(T);
+    sampleLed();
+    drawWall(T);
+    updateReadout();
+    if(S.showPip) drawPip();
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ================= init ================= */
+setupGrid();
+updatePitchUI();
+updatePresetButtons();
+updatePlayBtn();
+updateChip();
+layoutWall();
+if(typeof ResizeObserver !== 'undefined'){
+  const ro = new ResizeObserver(()=>{ layoutWall(); });
+  ro.observe(canvasWrap);
+}
+requestAnimationFrame(frame);
+
+// small debug/testing hook (no external effects)
+window.DMXSIM = {
+  state: S,
+  view,
+  getCells: ()=>cells,
+  getOrderMap: ()=>orderMap,
+  addrOf,
+  makeCsv,
+  getTime: ()=>T
+};
+})();
+</script>
+</body>
+</html>

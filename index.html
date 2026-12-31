@@ -3067,8 +3067,8 @@
       <p class="head-sub" id="headSub">101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)</p>
     </div>
     <div class="head-actions">
-      <button type="button" class="head-report head-map" id="mapBtn" data-act="map-open" aria-haspopup="dialog" aria-controls="nmapModal" title="🗺️ 전국 야간 관제 맵 — 전국 현장 야간 점등 현황을 한눈에 (초경량 SVG · 시연)"><span class="head-report-ico" aria-hidden="true">🗺️</span>전국 맵</button>
-      <button type="button" class="head-report head-admin" id="adminBtn" data-act="admin-open" aria-haspopup="dialog" aria-controls="adminModal" title="🏢 마스터 관리자 — 관리 단지 현황·KPI·새 단지 생성·단지 전환 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🏢</span>관리자</button>
+      <button type="button" class="head-report head-map" id="mapBtn" hidden data-act="map-open" aria-haspopup="dialog" aria-controls="nmapModal" title="🗺️ 전국 야간 관제 맵 — 전국 현장 야간 점등 현황을 한눈에 (초경량 SVG · 시연)"><span class="head-report-ico" aria-hidden="true">🗺️</span>전국 맵</button>
+      <button type="button" class="head-report head-admin" id="adminBtn" hidden data-act="admin-open" aria-haspopup="dialog" aria-controls="adminModal" title="🏢 마스터 관리자 — 관리 단지 현황·KPI·새 단지 생성·단지 전환 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🏢</span>관리자</button>
       <button type="button" class="head-report head-as" id="asBtn" data-act="as-open" aria-haspopup="dialog" aria-controls="asModal" title="A/S 타임라인 — 접수·점검·완료 이력 관리 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🛠️</span>A/S</button>
       <button type="button" class="head-report head-timer" id="timerBtn" data-act="timer-open" aria-haspopup="dialog" aria-controls="timerModal" title="천문 타이머 · 전기요금 절감 계산기"><span class="head-report-ico" aria-hidden="true">⏱️</span>타이머</button>
       <button type="button" class="head-report" id="reportBtn" data-act="report-open" aria-haspopup="dialog" aria-controls="reportModal" title="월간 운영 리포트 (A4) 미리보기 · PDF 저장"><span class="head-report-ico" aria-hidden="true">📄</span>리포트</button>
@@ -8308,7 +8308,6 @@
     window.print();
   }
 
-  /* ---------- v4.3: astronomical timer (DS3231 RTC backup concept) & energy savings calculator ---------- */
   var timerModal = null, timerLastFocus = null, timerOpen = false;
   var TIMER_LAT = 37.41, TIMER_LNG = 126.68, TIMER_CO2 = 0.459;
   var TM_KEYS = {
@@ -9300,9 +9299,6 @@
   }
   function adStatusCls(st) { return st === '정상' ? 'ok' : (st === '주의' ? 'warn' : 'bad'); }
 
-  /* ---------- v4.7: 🏢 관리자 전용 — 현장별 담당자 연락처 · 문서함 (rooftop.admin.contacts.* / rooftop.admin.docs.*) ----------
-     · 이 정보는 🏢 관리자 모달 안에서만 표시 — 🗺️ 전국 맵·본체 화면에는 절대 노출하지 않음
-     · 실제 파일 업로드 대신 초경량 메타데이터 + https 링크/메모만 저장 (실전 배포 시 중앙 DB·클라우드 드라이브 연동) */
   var ADMIN_CONTACT_PREFIX = 'rooftop.admin.contacts.';
   var ADMIN_DOCS_PREFIX = 'rooftop.admin.docs.';
   var ADMIN_DOC_CATS = ['견적서', '도면', '계약서', '기타'];
@@ -10744,7 +10740,6 @@
     if (p) { ev.preventDefault(); slSelectPole(parseInt(p.getAttribute('data-sl-pole'), 10)); }
   });
 
-  /* ---------- views & tabs (main <-> DMX studio <-> lightning control <-> rooftop panel <-> landscape panel) ---------- */
   function applyView() {
     var vm = document.getElementById('viewMain');
     var vd = document.getElementById('viewDmx');
@@ -11071,6 +11066,9 @@
     slInit();
     window.setInterval(tickHeartbeat, 5000);
     loadLive();
+    var qs=location.search,showExt=/[?&](demo=1|view=map)(&|$)/.test(qs);
+    if(showExt){document.getElementById('mapBtn').hidden=false;document.getElementById('adminBtn').hidden=false;}
+    if(/[?&]view=map(&|$)/.test(qs))openMap();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

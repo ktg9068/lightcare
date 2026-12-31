@@ -776,6 +776,8 @@
   .hq-links a.tv:hover { background: rgba(167, 139, 250, .26); color: #DDD6FE; }
   .hq-links a.seclight { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .4); }
   .hq-links a.seclight:hover { background: rgba(16, 185, 129, .26); color: #A7F3D0; }
+  .hq-links a.dmx { background: rgba(244, 114, 182, .14); color: #F9A8D4; box-shadow: inset 0 0 0 1px rgba(244, 114, 182, .45); }
+  .hq-links a.dmx:hover { background: rgba(244, 114, 182, .26); color: #FCE7F3; }
   .v4-quick { display: flex; flex-wrap: wrap; gap: 6px; }
   .v4-qbtn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--quiet); background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); }
   .v4-qbtn:hover { color: var(--text); background: var(--fill-2); }
@@ -862,8 +864,9 @@
       <a class="crew" href="../crew/">👷 기술자 앱</a>
       <a class="tv" href="../tv/">📺 로비 TV 뷰</a>
       <a class="seclight" href="../seclight/">🚨 스마트 보안등·V2X</a>
-      <a href="../" target="_blank" rel="noopener noreferrer">🗺️ 전국 맵</a>
-      <a href="../" target="_blank" rel="noopener noreferrer">🖥️ 현장 화면</a>
+      <a class="dmx" href="../dmx-media/">🌈 DMX 미디어파사드</a>
+      <a href="../?demo=1&view=map" target="_blank" rel="noopener noreferrer">🗺️ 전국 맵</a>
+      <a href="../" target="_blank" rel="noopener noreferrer">🖥️ 관리실 화면</a>
     </nav>
   </header>
   <div class="hq-note"><span>💾 <b>현재 브라우저 시연 저장</b> (localStorage · <code>rooftop.hq.*</code> · <code>lightcare.hq.v2.*</code>) — 실전 배포 시 중앙 DB(Supabase) 연동</span></div>
@@ -3385,7 +3388,7 @@
     h += '</div>';
 
     h += drawingBoxHtml(site);
-    h += '<div class="v2-actions"><a class="btn primary" href="../" target="_blank" rel="noopener noreferrer">→ 관제 앱(lightcare) 보기</a></div>';
+    h += '<div class="v2-actions"><a class="btn primary" href="../?demo=1" target="_blank" rel="noopener noreferrer">→ 관제 앱(lightcare) 보기</a></div>';
     h += '</article>';
     return h;
   }
@@ -4522,7 +4525,7 @@
       '<a class="v4-qbtn hl" href="../crew/">👷 기술자 앱</a>' +
       '<a class="v4-qbtn hl" href="../tv/">📺 로비 TV 뷰</a>' +
       '<a class="v4-qbtn hl" href="../seclight/">🚨 스마트 보안등·V2X</a>' +
-      '<a class="v4-qbtn" href="../" target="_blank" rel="noopener noreferrer">🖥️ 현장 관제 화면</a>' +
+      '<a class="v4-qbtn" href="../?demo=1" target="_blank" rel="noopener noreferrer">🖥️ 현장 관제 화면</a>' +
       '</div>';
 
     /* ---------- Section A ---------- */
