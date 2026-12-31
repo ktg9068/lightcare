@@ -14,9 +14,9 @@
       "error": null
     }
   },
-  "generatedAt": "2026-12-31T12:35:51+09:00",
-  "generatedAtKst": "2026-12-31 12:35 KST",
-  "generatedAtUtc": "2026-12-31T03:35:51Z",
+  "generatedAt": "2026-12-31T12:40:59+09:00",
+  "generatedAtKst": "2026-12-31 12:40 KST",
+  "generatedAtUtc": "2026-12-31T03:40:59Z",
   "source": {
     "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (stations: 송도, 동춘, 새솔동, 검단)",
     "lightning": "KMA getLgt (lgtType=1, ground strikes)"
@@ -316,8 +316,8 @@
     ]
   },
   "lightning": {
-    "queryTime": "2026-12-31 12:15",
-    "timeLabel": "12:15",
+    "queryTime": "2026-12-31 12:20",
+    "timeLabel": "12:20",
     "lgtType": 1,
     "resultCode": "03",
     "noData": true,
@@ -499,8 +499,8 @@
         ]
       },
       "lightning": {
-        "queryTime": "2026-12-31 12:15",
-        "timeLabel": "12:15",
+        "queryTime": "2026-12-31 12:20",
+        "timeLabel": "12:20",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
@@ -682,8 +682,8 @@
         ]
       },
       "lightning": {
-        "queryTime": "2026-12-31 12:15",
-        "timeLabel": "12:15",
+        "queryTime": "2026-12-31 12:20",
+        "timeLabel": "12:20",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
@@ -865,8 +865,8 @@
         ]
       },
       "lightning": {
-        "queryTime": "2026-12-31 12:15",
-        "timeLabel": "12:15",
+        "queryTime": "2026-12-31 12:20",
+        "timeLabel": "12:20",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
@@ -1048,8 +1048,8 @@
         ]
       },
       "lightning": {
-        "queryTime": "2026-12-31 12:15",
-        "timeLabel": "12:15",
+        "queryTime": "2026-12-31 12:20",
+        "timeLabel": "12:20",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
