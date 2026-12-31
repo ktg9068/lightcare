@@ -198,6 +198,8 @@
   .sea line, .ripples line, .refl { stroke: rgba(150, 215, 255, .15); stroke-width: 1.4; stroke-linecap: round; animation: shimmer 6s ease-in-out infinite; }
   .refl { stroke: rgba(215, 240, 255, .45); stroke-width: 2; }
   .wrefl { stroke-linecap: round; animation: shimmer 5s ease-in-out infinite; }
+  .stage[data-mode="show"] .wrefl-g { animation: wreflHue 6.6s linear infinite; }
+  @keyframes wreflHue { 0% { filter: hue-rotate(-155deg); } 18% { filter: hue-rotate(0deg); } 36% { filter: hue-rotate(70deg); } 52% { filter: hue-rotate(110deg); } 66% { filter: hue-rotate(0deg); } 84% { filter: hue-rotate(-155deg); } 100% { filter: hue-rotate(-155deg); } }
   @keyframes shimmer { 0%, 100% { opacity: .12; } 50% { opacity: .55; } }
   .ripple { fill: none; stroke: rgba(150, 225, 255, .45); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ripple 6s ease-out infinite; }
   @keyframes ripple { 0% { transform: scale(.35); opacity: .7; } 100% { transform: scale(1.25); opacity: 0; } }
@@ -751,7 +753,7 @@
     var ci = idx * 3;
     g += '<g class="tower">';
     g += '<rect x="' + x + '" y="' + (top + 16) + '" width="' + w + '" height="' + (base - top - 16) + '" fill="url(#' + p + '-facade)"/>';
-    g += '<rect x="' + (x + 12) + '" y="' + (top + 18) + '" width="' + (w - 24) + '" height="150" fill="url(#' + p + '-wash-warm)"/>';
+    g += '<rect x="' + (x + 12) + '" y="' + (top + 18) + '" width="' + (w - 24) + '" height="132" fill="url(#' + p + '-wash-warm)" opacity=".85"/>';
     g += windows(t.seed, x + 16, top + 40, w - 32, base - (top + 40) - 16, { cellW: 19, cellH: 24, ww: 11, wh: 14, lit: .13, pal: ['#ffc87c', '#f2ac5f', '#ffd08c', '#e59a52'] });
     // 코너 필라스터
     g += '<rect x="' + x + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#12111a"/>';
@@ -934,12 +936,15 @@
     S += '</g>';
     // 수면 반사 — 보행교 LED가 검은 물 위로 세로로 번짐
     var wr = rng(949);
+    S += '<g class="wrefl-g">';
     for (i = 0; i < 16; i++) {
       var wxs = 626 + i * 23 + (i % 3) * 4;
       var wys = 452 + (i % 4) * 9 + wr() * 8;
       var wlen = 46 + wr() * 78;
-      S += '<line class="wrefl" x1="' + wxs.toFixed(0) + '" y1="' + wys.toFixed(0) + '" x2="' + wxs.toFixed(0) + '" y2="' + (wys + wlen).toFixed(0) + '" stroke="url(#hs-streak)" stroke-width="' + (i % 3 === 0 ? 3.2 : 2).toFixed(1) + '" style="animation-duration:' + (3.6 + (i % 4) * 0.9).toFixed(1) + 's;animation-delay:' + (-(i * 0.45)).toFixed(1) + 's"/>';
+      // 세로선은 bbox 폭이 0이라 objectBoundingBox 그라디언트가 그려지지 않으므로 x2를 0.02만 어긋나게 둠
+      S += '<line class="wrefl" x1="' + wxs.toFixed(1) + '" y1="' + wys.toFixed(0) + '" x2="' + (wxs + 0.02).toFixed(2) + '" y2="' + (wys + wlen).toFixed(0) + '" stroke="url(#hs-streak)" stroke-width="' + (i % 3 === 0 ? 3.4 : 2.2).toFixed(1) + '" style="animation-duration:' + (3.6 + (i % 4) * 0.9).toFixed(1) + 's;animation-delay:' + (-(i * 0.45)).toFixed(1) + 's"/>';
     }
+    S += '</g>';
 
     // ---- 수변 산책로
     var promD = linePath(curve) + ' L1620 900 L-20 900 Z';
