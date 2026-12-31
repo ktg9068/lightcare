@@ -1,16 +1,26 @@
 #!/usr/bin/env python3
-"""Fetch live AirKorea (동춘 측정소) + KMA lightning data for LightCare.
+"""Fetch live AirKorea dust + KMA lightning data for every LightCare site.
 
+- Per-site AirKorea stations (verified against the live API):
+    songdo    → 송도     (인천 연수구 송도동)
+    cheonghak → 동춘     (인천 연수구 동춘/청학 권역)
+    hwaseong  → 새솔동   (경기 화성시 새솔동)
+    geomdan   → 검단     (인천 서구 검단)
+- KMA getLgt is a national feed; each site gets its own strike list counted
+  from that site's neighborhood-center coordinates.
 - Reads the public-data portal key from the DATA_GO_KR_API_KEY environment
   variable only. The key is never printed, logged, or written to a file.
 - Zero third-party dependencies (Python 3 standard library only).
-- Writes data/live.json next to the repository root.
-- Each source (AirKorea dust / KMA lightning) is fetched independently. If one
-  side fails after retries, the previous valid block from data/live.json is
-  kept (marked stale=true) while the other side refreshes normally; the result
-  records status="partial" and warnings=[...] and still exits 0 so the workflow
-  commits the good half. Exit code 1 only when both sources fail, or when a
-  failed side has no valid cached block to preserve.
+- Writes data/live.json next to the repository root. Schema 2 adds a `sites`
+  map while keeping the legacy top-level `air`/`dust`/`lightning` fields
+  (cheonghak = default) so older pages never break.
+- Each site's air section and the shared lightning section are isolated: if
+  one fails after retries, the previous valid block for that site from
+  data/live.json is kept (marked stale=true) while the rest refreshes; the
+  result records status="partial" and warnings=[...] and still exits 0 so the
+  workflow commits the good data. Exit code 1 only when everything fails, or
+  when the default (cheonghak) block has no usable data to keep the legacy
+  top-level fields intact.
 """
 
 import datetime
@@ -30,12 +40,45 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(SCRIPT_DIR)
 OUT_PATH = os.path.join(REPO_ROOT, "data", "live.json")
 
-# Public monitoring station reference (Dongchun station area, Yeonsu-gu, Incheon).
-# Deliberately NOT the user's home address / exact home coordinates.
-STATION_NAME = "동춘"
-STATION_LABEL = "인천 연수구(동춘 권역)"
-STATION_LAT = 37.4105
-STATION_LON = 126.6780
+# Per-site public monitoring references. Coordinates are neighborhood-level
+# centers for the lightning radius rings — NOT the user's home address / exact
+# home coordinates. Station names were verified against the live AirKorea
+# getMsrstnAcctoRltmMesureDnsty response.
+SITES = [
+    {
+        "id": "songdo",
+        "label": "송도 더샵 센트럴",
+        "station": "송도",
+        "stationLabel": "인천 연수구(송도 측정소)",
+        "lat": 37.386,
+        "lon": 126.643,
+    },
+    {
+        "id": "cheonghak",
+        "label": "청학 롯데캐슬",
+        "station": "동춘",
+        "stationLabel": "인천 연수구(동춘 권역)",
+        "lat": 37.422,
+        "lon": 126.670,
+    },
+    {
+        "id": "hwaseong",
+        "label": "화성 별솔공원",
+        "station": "새솔동",
+        "stationLabel": "경기 화성시(새솔동 측정소)",
+        "lat": 37.285,
+        "lon": 126.815,
+    },
+    {
+        "id": "geomdan",
+        "label": "검단 호반써밋",
+        "station": "검단",
+        "stationLabel": "인천 서구(검단 측정소)",
+        "lat": 37.595,
+        "lon": 126.673,
+    },
+]
+DEFAULT_SITE_ID = "cheonghak"
 
 AIR_URL = "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty"
 LGT_URL = "https://apis.data.go.kr/1360000/LgtInfoService/getLgt"
@@ -192,7 +235,7 @@ def parse_air_item(it):
     return rec
 
 
-def fetch_dust(service_key, deadline=None):
+def fetch_dust(service_key, station_name, station_label, deadline=None):
     data = http_get_json(
         AIR_URL,
         {
@@ -200,7 +243,7 @@ def fetch_dust(service_key, deadline=None):
             "returnType": "json",
             "numOfRows": 24,
             "pageNo": 1,
-            "stationName": STATION_NAME,
+            "stationName": station_name,
             "dataTerm": "DAILY",
             "ver": "1.3",
         },
@@ -210,7 +253,9 @@ def fetch_dust(service_key, deadline=None):
     header = resp.get("header") or {}
     code = str(header.get("resultCode", ""))
     if code != "00":
-        raise RuntimeError("AirKorea resultCode=%s resultMsg=%s" % (code, clean_text(header.get("resultMsg"))))
+        raise RuntimeError(
+            "AirKorea[%s] resultCode=%s resultMsg=%s" % (station_name, code, clean_text(header.get("resultMsg")))
+        )
 
     body = resp.get("body") or {}
     items = body.get("items")
@@ -228,7 +273,7 @@ def fetch_dust(service_key, deadline=None):
             if r:
                 recs.append(r)
     if not recs:
-        raise RuntimeError("AirKorea returned no measurement records")
+        raise RuntimeError("AirKorea[%s] returned no measurement records" % station_name)
 
     recs.sort(key=lambda r: r["dataTime"])  # chronological: oldest -> newest
     latest = recs[-1]
@@ -251,8 +296,8 @@ def fetch_dust(service_key, deadline=None):
     time_label = data_time.split(" ")[-1] if " " in data_time else data_time
 
     return {
-        "station": STATION_NAME,
-        "stationLabel": STATION_LABEL,
+        "station": station_name,
+        "stationLabel": station_label,
         "dataTime": data_time,
         "timeLabel": time_label,
         "pm10": pm10,
@@ -322,7 +367,7 @@ def _parse_strike_time(v, fallback_dt):
     return fallback_dt
 
 
-def enumerate_strikes(items, ref_dt):
+def enumerate_strikes(items, ref_dt, center_lat, center_lon):
     out = []
     for it in items:
         if not isinstance(it, dict):
@@ -333,8 +378,8 @@ def enumerate_strikes(items, ref_dt):
             continue
         if not (-90 <= lat <= 90 and -180 <= lon <= 180):
             continue
-        km = haversine_km(STATION_LAT, STATION_LON, lat, lon)
-        brg = bearing_deg(STATION_LAT, STATION_LON, lat, lon)
+        km = haversine_km(center_lat, center_lon, lat, lon)
+        brg = bearing_deg(center_lat, center_lon, lat, lon)
         inten = clean_number(_first(it, ("intensity", "lgtIntens", "intensityKaj", "ka")))
         raw_type = str(_first(it, ("lgtType", "type", "lgtTypeNm")) or "").strip().upper()
         stype = "ic" if ("IC" in raw_type or raw_type == "2") else "cg"
@@ -356,7 +401,8 @@ def enumerate_strikes(items, ref_dt):
     return out
 
 
-def fetch_lightning(service_key, now_kst, deadline=None):
+def fetch_lightning_raw(service_key, now_kst, deadline=None):
+    """Fetch the national KMA getLgt feed once; returns raw strikes + ref time."""
     # The KMA getLgt feed is published with a short lag; try a few recent
     # observation timestamps (20 min ago first) and take the newest with data.
     offsets = (20, 15, 25, 10, 30, 5)
@@ -410,7 +456,20 @@ def fetch_lightning(service_key, now_kst, deadline=None):
         break
 
     ref_dt = ref_dt.replace(second=0, microsecond=0)
-    strikes = enumerate_strikes(body_items, ref_dt) if got_any else []
+    return {
+        "ref_dt": ref_dt,
+        "result_code": result_code,
+        "got_any": got_any,
+        "items": body_items,
+        "total_count": total_count,
+    }
+
+
+def summarize_lightning(raw, center_lat, center_lon):
+    """Count strikes within 50/30/10 km of one site center from the raw feed."""
+    ref_dt = raw["ref_dt"]
+    got_any = raw["got_any"]
+    strikes = enumerate_strikes(raw["items"], ref_dt, center_lat, center_lon) if got_any else []
     within50 = [s for s in strikes if s["km"] <= 50.0]
     within30 = [s for s in within50 if s["km"] <= 30.0]
     within10 = [s for s in within50 if s["km"] <= 10.0]
@@ -433,7 +492,7 @@ def fetch_lightning(service_key, now_kst, deadline=None):
         "queryTime": ref_dt.strftime("%Y-%m-%d %H:%M"),
         "timeLabel": ref_dt.strftime("%H:%M"),
         "lgtType": 1,
-        "resultCode": result_code,
+        "resultCode": raw["result_code"],
         "noData": not got_any,
         "count": len(within50),
         "within50kmCount": len(within50),
@@ -444,8 +503,16 @@ def fetch_lightning(service_key, now_kst, deadline=None):
         "statusText": status_text,
         "message": message,
         "strikes": within50[:40],
-        "totalCount": total_count,
+        "totalCount": raw["total_count"],
     }
+
+
+def fetch_lightning(service_key, now_kst, deadline=None, center_lat=None, center_lon=None):
+    """Backward-compatible single-site wrapper (defaults to the cheonghak center)."""
+    default_site = next(s for s in SITES if s["id"] == DEFAULT_SITE_ID)
+    lat = default_site["lat"] if center_lat is None else center_lat
+    lon = default_site["lon"] if center_lon is None else center_lon
+    return summarize_lightning(fetch_lightning_raw(service_key, now_kst, deadline=deadline), lat, lon)
 
 
 # ---------------------------------------------------------------------------
@@ -481,6 +548,15 @@ def _valid_lightning(l):
     return isinstance(l, dict) and str(l.get("queryTime") or "") not in ("", "-")
 
 
+def _site_station_dict(site):
+    return {
+        "name": site["station"],
+        "label": site["stationLabel"],
+        "lat": site["lat"],
+        "lon": site["lon"],
+    }
+
+
 def main():
     key = os.environ.get("DATA_GO_KR_API_KEY", "").strip()
     if not key:
@@ -488,126 +564,227 @@ def main():
         return 2
 
     now_kst = datetime.datetime.now(KST)
-    prev = read_existing()
-    prev_dust = prev.get("dust") if isinstance(prev, dict) else None
-    prev_lgt = prev.get("lightning") if isinstance(prev, dict) else None
+    prev_raw = read_existing()
+    prev = prev_raw if isinstance(prev_raw, dict) else {}
+    prev_sites = prev.get("sites") if isinstance(prev.get("sites"), dict) else {}
+    # Legacy top-level block (cheonghak). Older live.json files only had `dust`.
+    prev_legacy_dust = prev.get("air") if isinstance(prev.get("air"), dict) else prev.get("dust")
+    prev_legacy_lgt = prev.get("lightning") if isinstance(prev.get("lightning"), dict) else None
 
-    # Each source is fetched independently: one upstream timeout must never
-    # prevent the other source from being refreshed.
-    dust = None
-    dust_ok = False
-    dust_err = None
-    try:
-        dust = fetch_dust(key, deadline=time.monotonic() + SECTION_BUDGET_SEC)
-        dust_ok = True
-        log(
-            "AirKorea %s — PM10 %s / PM2.5 %s (%s), KHAI %s (%s), hourly=%d"
-            % (
-                dust["dataTime"],
-                dust["pm10"],
-                dust["pm25"],
-                dust["grade"],
-                dust["khai"],
-                dust["khaiGradeText"],
-                len(dust["hourly"]),
-            )
-        )
-    except Exception as e:
-        dust_err = _mask(str(e))
-        warn("AirKorea dust fetch failed (%s)" % dust_err)
-
-    lightning = None
-    lgt_ok = False
+    # Fetch every site's AirKorea station in parallel and the KMA feed once.
+    # One upstream timeout must never prevent the others from refreshing.
+    air_results = {}
+    raw_lgt = None
     lgt_err = None
     try:
-        lightning = fetch_lightning(key, now_kst, deadline=time.monotonic() + SECTION_BUDGET_SEC)
-        lgt_ok = True
-        log(
-            "KMA lightning %s — within50km=%d nearest=%s status=%s (%s)"
-            % (
-                lightning["queryTime"],
-                lightning["within50kmCount"],
-                lightning["nearestKm"],
-                lightning["status"],
-                lightning["resultCode"],
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+
+        with ThreadPoolExecutor(max_workers=len(SITES) + 1) as ex:
+            air_futs = {
+                ex.submit(
+                    fetch_dust,
+                    key,
+                    s["station"],
+                    s["stationLabel"],
+                    time.monotonic() + SECTION_BUDGET_SEC,
+                ): s
+                for s in SITES
+            }
+            lgt_fut = ex.submit(
+                fetch_lightning_raw, key, now_kst, time.monotonic() + SECTION_BUDGET_SEC
             )
-        )
-    except Exception as e:
-        lgt_err = _mask(str(e))
-        warn("KMA lightning fetch failed (%s)" % lgt_err)
+            for fut in as_completed(air_futs):
+                s = air_futs[fut]
+                try:
+                    air_results[s["id"]] = (fut.result(), None)
+                except Exception as e:  # noqa: BLE001 — isolate one station
+                    air_results[s["id"]] = (None, _mask(str(e)))
+            try:
+                raw_lgt = lgt_fut.result()
+            except Exception as e:  # noqa: BLE001 — isolate lightning
+                lgt_err = _mask(str(e))
+    except Exception as e:  # noqa: BLE001 — thread pool setup failure: fall back to sequential
+        warn("parallel fetch failed (%s) — retrying sequentially" % _mask(str(e)))
+        for s in SITES:
+            if s["id"] in air_results:
+                continue
+            try:
+                air_results[s["id"]] = (
+                    fetch_dust(key, s["station"], s["stationLabel"], time.monotonic() + SECTION_BUDGET_SEC),
+                    None,
+                )
+            except Exception as e2:  # noqa: BLE001
+                air_results[s["id"]] = (None, _mask(str(e2)))
+        if raw_lgt is None and lgt_err is None:
+            try:
+                raw_lgt = fetch_lightning_raw(key, now_kst, time.monotonic() + SECTION_BUDGET_SEC)
+            except Exception as e3:  # noqa: BLE001
+                lgt_err = _mask(str(e3))
 
     warnings = []
-    if not dust_ok:
-        warnings.append("dust: " + (dust_err or "fetch failed"))
+    lgt_ok = raw_lgt is not None
     if not lgt_ok:
+        warn("KMA lightning fetch failed (%s)" % (lgt_err or "fetch failed"))
         warnings.append("lightning: " + (lgt_err or "fetch failed"))
 
-    # Preserve the last valid block from data/live.json for whichever side failed.
-    dust_stale = False
-    if not dust_ok and _valid_dust(prev_dust):
-        dust = dict(prev_dust)
-        dust["stale"] = True
-        dust_stale = True
-        warn("preserving previous dust block from existing live.json (stale=true)")
-    lgt_stale = False
-    if not lgt_ok and _valid_lightning(prev_lgt):
-        lightning = dict(prev_lgt)
-        lightning["stale"] = True
-        lgt_stale = True
-        warn("preserving previous lightning block from existing live.json (stale=true)")
+    air_ok_count = 0
+    sites_out = {}
 
-    fresh = int(dust_ok) + int(lgt_ok)
-    if fresh == 0:
-        warn("both sources failed — existing data/live.json left untouched")
+    for s in SITES:
+        sid = s["id"]
+        air, air_err = air_results.get(sid, (None, "not fetched"))
+        prev_site = prev_sites.get(sid) if isinstance(prev_sites.get(sid), dict) else {}
+
+        # ---- air (AirKorea) ----
+        air_ok = air is not None
+        air_stale = False
+        if air_ok:
+            air_ok_count += 1
+            log(
+                "AirKorea %s [%s] — %s PM10 %s / PM2.5 %s (%s), KHAI %s (%s), hourly=%d"
+                % (
+                    s["label"],
+                    s["station"],
+                    air["dataTime"],
+                    air["pm10"],
+                    air["pm25"],
+                    air["grade"],
+                    air["khai"],
+                    air["khaiGradeText"],
+                    len(air["hourly"]),
+                )
+            )
+        else:
+            warnings.append("%s.air: %s" % (sid, air_err or "fetch failed"))
+            cached = prev_site.get("air") if isinstance(prev_site.get("air"), dict) else None
+            if sid == DEFAULT_SITE_ID and not _valid_dust(cached):
+                cached = prev_legacy_dust
+            if _valid_dust(cached):
+                air = dict(cached)
+                air["stale"] = True
+                air_stale = True
+                warn("%s air failed — preserving previous air block (stale=true)" % sid)
+            else:
+                air = None
+                warn("%s air failed with no cached block" % sid)
+
+        # ---- lightning (shared KMA feed, per-site distance rings) ----
+        lgt_stale = False
+        lgt = None
+        if lgt_ok:
+            lgt = summarize_lightning(raw_lgt, s["lat"], s["lon"])
+            log(
+                "KMA lightning %s — %s within50km=%d nearest=%s status=%s (%s)"
+                % (
+                    s["label"],
+                    lgt["queryTime"],
+                    lgt["within50kmCount"],
+                    lgt["nearestKm"],
+                    lgt["status"],
+                    lgt["resultCode"],
+                )
+            )
+        else:
+            cached = prev_site.get("lightning") if isinstance(prev_site.get("lightning"), dict) else None
+            if sid == DEFAULT_SITE_ID and not _valid_lightning(cached):
+                cached = prev_legacy_lgt
+            if _valid_lightning(cached):
+                lgt = dict(cached)
+                lgt["stale"] = True
+                lgt_stale = True
+                warn("%s lightning failed — preserving previous lightning block (stale=true)" % sid)
+            else:
+                lgt = None
+
+        sites_out[sid] = {
+            "id": sid,
+            "label": s["label"],
+            "station": _site_station_dict(s),
+            "sections": {
+                "air": {"ok": air_ok, "stale": air_stale, "error": None if air_ok else air_err},
+                "lightning": {
+                    "ok": lgt_ok,
+                    "stale": lgt_stale,
+                    "error": None if lgt_ok else lgt_err,
+                },
+            },
+            "air": air,
+            "lightning": lgt,
+        }
+
+    default = sites_out.get(DEFAULT_SITE_ID) or {}
+    legacy_air = default.get("air")
+    legacy_lgt = default.get("lightning")
+    legacy_air_ok = default.get("sections", {}).get("air", {}).get("ok", False)
+    legacy_lgt_ok = default.get("sections", {}).get("lightning", {}).get("ok", False)
+
+    fresh_any = air_ok_count + (1 if lgt_ok else 0)
+    if fresh_any == 0:
+        warn("all sources failed — existing data/live.json left untouched")
         return 1
 
-    if dust is None or lightning is None:
+    if legacy_air is None or legacy_lgt is None:
         missing = []
-        if dust is None:
-            missing.append("dust")
-        if lightning is None:
-            missing.append("lightning")
+        if legacy_air is None:
+            missing.append("default(%s).air" % DEFAULT_SITE_ID)
+        if legacy_lgt is None:
+            missing.append("default(%s).lightning" % DEFAULT_SITE_ID)
         warn(
             "no usable %s data (fresh fetch failed and no valid cached block) — "
             "existing data/live.json left untouched" % "/".join(missing)
         )
         return 1
 
-    status = "ok" if fresh == 2 else "partial"
+    all_ok = all(
+        (v.get("sections", {}).get("air", {}).get("ok", False))
+        and (v.get("sections", {}).get("lightning", {}).get("ok", False))
+        for v in sites_out.values()
+    )
+    status = "ok" if all_ok else "partial"
 
+    default_site = next(s for s in SITES if s["id"] == DEFAULT_SITE_ID)
     payload = {
-        "schema": 1,
+        "schema": 2,
         "status": status,
         "warnings": warnings,
         "sections": {
-            "dust": {"ok": dust_ok, "stale": dust_stale, "error": dust_err},
-            "lightning": {"ok": lgt_ok, "stale": lgt_stale, "error": lgt_err},
+            "dust": {
+                "ok": legacy_air_ok,
+                "stale": bool(legacy_air.get("stale")),
+                "error": default.get("sections", {}).get("air", {}).get("error"),
+            },
+            "lightning": {
+                "ok": legacy_lgt_ok,
+                "stale": bool(legacy_lgt.get("stale")),
+                "error": default.get("sections", {}).get("lightning", {}).get("error"),
+            },
         },
         "generatedAt": now_kst.isoformat(timespec="seconds"),
         "generatedAtKst": now_kst.strftime("%Y-%m-%d %H:%M KST"),
         "generatedAtUtc": now_kst.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": {
-            "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (station: 동춘)",
+            "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (stations: "
+            + ", ".join(s["station"] for s in SITES)
+            + ")",
             "lightning": "KMA getLgt (lgtType=1, ground strikes)",
         },
-        "station": {
-            "name": STATION_NAME,
-            "label": STATION_LABEL,
-            "lat": STATION_LAT,
-            "lon": STATION_LON,
-        },
-        "dust": dust,
-        "lightning": lightning,
+        # Legacy top-level block = default site (cheonghak) so older pages keep working.
+        "station": _site_station_dict(default_site),
+        "air": legacy_air,
+        "dust": legacy_air,
+        "lightning": legacy_lgt,
+        "sites": sites_out,
     }
 
     write_atomic(OUT_PATH, payload)
     log(
-        "wrote %s (status=%s, dust=%s, lightning=%s)"
+        "wrote %s (status=%s, sites=%d/%d air fresh, lightning=%s)"
         % (
             OUT_PATH,
             status,
-            ("fresh:" + dust["gradeKey"]) if dust_ok else "stale",
-            ("fresh:" + lightning["status"]) if lgt_ok else "stale",
+            air_ok_count,
+            len(SITES),
+            "fresh" if lgt_ok else "stale",
         )
     )
     if warnings:

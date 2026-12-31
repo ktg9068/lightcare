@@ -1126,8 +1126,14 @@
   var MODE_ORDER = ['night', 'show', 'dim'];
 
   var SAMPLE = {
-    dust: { station: '동춘', stationLabel: '연수구(동춘 권역)', timeLabel: '04:00', pm10: 30, pm25: 18, pm10GradeText: '좋음', pm25GradeText: '보통', khai: 79, khaiGradeText: '보통' },
-    lightning: { timeLabel: '04:06', within50kmCount: 0, status: 'safe', statusText: '안전' }
+    air: { station: '동춘', stationLabel: '인천 연수구(동춘 권역)', timeLabel: '04:00', pm10: 30, pm25: 18, pm10GradeText: '좋음', pm25GradeText: '보통', khai: 79, khaiGradeText: '보통' },
+    lightning: { timeLabel: '04:06', within50kmCount: 0, status: 'safe', statusText: '안전' },
+    sites: {
+      songdo: { station: '송도', stationLabel: '인천 연수구(송도 측정소)' },
+      cheonghak: { station: '동춘', stationLabel: '인천 연수구(동춘 권역)' },
+      hwaseong: { station: '새솔동', stationLabel: '경기 화성시(새솔동 측정소)' },
+      geomdan: { station: '검단', stationLabel: '인천 서구(검단 측정소)' }
+    }
   };
 
   var ST = { site: 0, mode: 'night', cycle: false, live: null, liveOk: false, tickerIdx: 0, ticks: TICKERS.slice(), toastTimer: null, kiosk: false };
@@ -1193,6 +1199,8 @@
     ST.tickerIdx = 0;
     showTicker(true);
     hideToast();
+    $('stage').setAttribute('data-site', s.id);
+    renderLive();
     if (ST.kiosk) document.title = s.name + ' · LIGHTCARE TV';
   }
 
@@ -1216,13 +1224,34 @@
     if (d && d.khai != null && !isNaN(k)) return k <= 50 ? 'good' : (k <= 100 ? 'mod' : (k <= 250 ? 'bad' : 'vbad'));
     return 'mod';
   }
+  function currentSiteId() {
+    return (SITES[ST.site] && SITES[ST.site].id) || 'cheonghak';
+  }
+  function siteLive(j) {
+    var id = currentSiteId();
+    var s = (j && j.sites && j.sites[id]) || null;
+    var air = (s && s.air) || (j && (j.air || j.dust)) || null;
+    var lgt = (s && s.lightning) || (j && j.lightning) || null;
+    return { air: air, lightning: lgt, site: s };
+  }
   function renderLive() {
     var j = ST.live || {};
-    var d = j.dust || SAMPLE.dust;
-    var l = j.lightning || SAMPLE.lightning;
-    var tag = ST.liveOk ? '실측' : '샘플';
+    var id = currentSiteId();
+    var sd = siteLive(j);
+    var d = sd.air;
+    if (!d) {
+      var base = SAMPLE.air, ss = SAMPLE.sites[id] || {};
+      d = {
+        station: ss.station || base.station, stationLabel: ss.stationLabel || base.stationLabel,
+        timeLabel: base.timeLabel, pm10: base.pm10, pm25: base.pm25,
+        pm10GradeText: base.pm10GradeText, pm25GradeText: base.pm25GradeText,
+        khai: base.khai, khaiGradeText: base.khaiGradeText
+      };
+    }
+    var l = sd.lightning || SAMPLE.lightning;
+    var tag = ST.liveOk ? (d.stale ? '실측(지연)' : '실측') : '샘플';
     $('dustTag').textContent = tag;
-    $('lgtTag').textContent = tag;
+    $('lgtTag').textContent = ST.liveOk ? (l.stale ? '실측(지연)' : '실측') : '샘플';
     $('dustTime').textContent = (d.station || '동춘') + ' ' + (d.timeLabel || d.dataTime || '—');
     $('pm10Val').textContent = d.pm10 == null ? '—' : String(d.pm10);
     $('pm25Val').textContent = d.pm25 == null ? '—' : String(d.pm25);
@@ -1235,13 +1264,15 @@
     var cnt = Number(l.within50kmCount != null ? l.within50kmCount : (l.count || 0));
     var safe = (l.status === 'safe') || (l.status == null && cnt === 0);
     var big = $('lgtBig');
-    big.textContent = safe ? '안전' : '주의';
+    big.textContent = safe ? '안전' : (l.statusText || '주의');
     big.className = 'kv ' + (safe ? 'ok' : 'warn');
     $('lgtSub').textContent = '반경 50km 내 낙뢰 ' + cnt + '건 — ' + (l.statusText || (safe ? '안전' : '주의'));
     $('lgtTime').textContent = '기상청 ' + (l.timeLabel || l.queryTime || '—');
 
     $('stage').setAttribute('data-lt', safe ? 'safe' : 'warn');
     $('stage').setAttribute('data-air', airKey(d));
+    $('stage').setAttribute('data-air-station', d.station || '');
+    $('stage').setAttribute('data-air-site', id);
   }
   function loadLive() {
     if (!window.fetch) { ST.liveOk = false; renderLive(); return; }
