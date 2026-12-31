@@ -3617,6 +3617,12 @@
   }
   function uid3(prefix) { return prefix + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); }
   function safeImg(u) { return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || '')) ? u : ''; }
+  function fmtStamp(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).replace('T', ' ').slice(0, 16);
+    return dstr(d) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
   function toast3(msg) {
     var el = document.getElementById('toast');
     if (!el) return;
@@ -3891,7 +3897,7 @@
     if (r.photo) h += '<div class="v3-insp-photo"><img src="' + esc(r.photo) + '" alt="' + esc(r.siteName + ' 점검 사진') + '" loading="lazy"></div>';
 
     h += '<div class="v3-insp-foot">';
-    h += '<span class="hint">' + (r.ack ? '확인 완료' + (r.ackAt ? ' · ' + esc(String(r.ackAt).replace('T', ' ').slice(0, 16)) : '') : (hasBad ? '불량 항목 조치 후 확인 완료로 표시하세요' : '이상 없음 — 확인 완료로 표시하세요')) + '</span>';
+    h += '<span class="hint">' + (r.ack ? '확인 완료' + (r.ackAt ? ' · ' + esc(fmtStamp(r.ackAt)) : '') : (hasBad ? '불량 항목 조치 후 확인 완료로 표시하세요' : '이상 없음 — 확인 완료로 표시하세요')) + '</span>';
     h += '<button type="button" class="btn sm ' + (r.ack ? 'ok saved' : 'primary') + '" data-v3="ack" data-id="' + esc(r.id) + '" aria-pressed="' + (r.ack ? 'true' : 'false') + '">' + (r.ack ? '✅ 확인 완료 (해제)' : '✓ 확인 완료로 표시') + '</button>';
     h += '</div></article>';
     return h;
