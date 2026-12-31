@@ -217,9 +217,9 @@
   .ledg { animation: ledBreath 5.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.32s); }
   @keyframes ledBreath { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
   .led-far, .led-halo, .led { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
-  .led-far { stroke-width: 26; opacity: .10; }
-  .led-halo { stroke-width: 11; opacity: .30; }
-  .led { stroke-width: 3; }
+  .led-far { stroke-width: 18; opacity: .07; }
+  .led-halo { stroke-width: 8; opacity: .24; }
+  .led { stroke-width: 2.6; }
   .lamp { fill: currentColor; stroke: none; }
   .lamphalo { fill: currentColor; stroke: none; opacity: .22; }
   .ledg.twinkle { animation: twk 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.53s); }
@@ -246,7 +246,7 @@
   .pin-core { fill: #F2FFF9; stroke: currentColor; stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .25s ease; }
   .pin.warn .pin-core { fill: #FFF3C4; }
   .pin-label rect { fill: rgba(5, 12, 24, .62); stroke: rgba(255, 255, 255, .14); stroke-width: 1; transition: fill .25s ease, stroke .25s ease; }
-  .pin-label text { fill: #EAF4FF; font-size: 19px; font-weight: 700; }
+  .pin-label text { fill: #EAF4FF; font-size: 15.5px; font-weight: 700; }
   .pin.warn .pin-label text { fill: #FDE68A; }
   .pin:hover .pin-label rect, .pin.active .pin-label rect { fill: rgba(8, 20, 38, .9); stroke: currentColor; }
   .pin:hover .pin-core, .pin.active .pin-core { transform: scale(1.3); }
@@ -460,7 +460,7 @@
     for (i = 0; i <= rows; i++) gd += 'M' + gx.toFixed(1) + ' ' + (gy + i * cellH).toFixed(1) + 'h' + (cols * cellW).toFixed(1);
     for (i = 0; i <= cols; i++) gd += 'M' + (gx + i * cellW).toFixed(1) + ' ' + gy.toFixed(1) + 'v' + (rows * cellH).toFixed(1);
     var out = '<path class="mull" d="' + gd + '"/>';
-    var pal = o.pal || ['#ffd58a', '#ffc774', '#ffe0a6', '#ffcf8a', '#bfe4ff', '#9fe8dc'];
+    var pal = o.pal || ['#ffd58a', '#ffc774', '#ffe0a6', '#ffcf8a', '#ffd58a', '#ffc774', '#bfe4ff', '#9fe8dc'];
     var prob = o.lit == null ? 0.42 : o.lit;
     var oxO = (cellW - ww) / 2, oyO = (cellH - wh) / 2;
     var wins = '', rr, cc;
@@ -526,15 +526,15 @@
     for (i = 0; i < list.length; i++) {
       var q = list[i];
       var tone = q.warn ? 'warn' : 'ok';
-      var w = Math.round(q.label.length * 19.5 + 34);
-      var lx = q.left ? -(w + 14) : 18;
+      var w = Math.round(q.label.length * 16.4 + 30);
+      var lx = q.left ? -(w + 12) : 16;
       o += '<g class="pin ' + tone + '" data-pin="' + esc(q.label) + '" data-detail="' + esc(q.detail) + '" transform="translate(' + q.x + ',' + q.y + ')" role="button">'
-        + '<circle class="pin-pulse" r="14"/>'
-        + '<circle class="pin-ring" r="10"/>'
-        + '<circle class="pin-core" r="4.2"/>'
-        + '<g class="pin-label" transform="translate(' + lx + ',-19)">'
-        + '<rect x="0" y="0" width="' + w + '" height="36" rx="18"/>'
-        + '<text x="17" y="25">' + esc(q.label) + '</text>'
+        + '<circle class="pin-pulse" r="12"/>'
+        + '<circle class="pin-ring" r="8"/>'
+        + '<circle class="pin-core" r="3.4"/>'
+        + '<g class="pin-label" transform="translate(' + lx + ',-16)">'
+        + '<rect x="0" y="0" width="' + w + '" height="31" rx="15.5"/>'
+        + '<text x="14" y="21">' + esc(q.label) + '</text>'
         + '</g>'
         + '</g>';
     }
@@ -578,7 +578,7 @@
     g += '<rect x="' + (x - 10) + '" y="' + (base - 4) + '" width="' + (w + 20) + '" height="10" rx="2" fill="#0a1626"/>';
     g += '<path d="M' + x + ' ' + base + ' L' + x + ' ' + (top + cham) + ' L' + (x + cham) + ' ' + top + ' L' + (x + w - cham) + ' ' + top + ' L' + (x + w) + ' ' + (top + cham) + ' L' + (x + w) + ' ' + base + ' Z" fill="url(#' + p + '-facade)"/>';
     g += '<path d="M' + (x + w * 0.52).toFixed(0) + ' ' + base + ' L' + (x + w) + ' ' + base + ' L' + (x + w) + ' ' + (top + cham) + ' L' + (x + w - cham) + ' ' + top + ' L' + (x + w * 0.74).toFixed(0) + ' ' + top + ' Z" fill="url(#' + p + '-sheen)" opacity=".55"/>';
-    g += windows(t.seed, x + 7, top + 48, w - 14, base - (top + 48) - 14, { cellW: 23, cellH: 27, ww: 12, wh: 14, lit: t.lit });
+    g += windows(t.seed, x + 7, top + 48, w - 14, base - (top + 48) - 14, { cellW: 15, cellH: 18, ww: 8.5, wh: 10, lit: t.lit });
     g += '<path class="fin" d="M' + (x + 3) + ' ' + base + ' V' + (top + cham + 2) + ' M' + (x + w - 3) + ' ' + base + ' V' + (top + cham + 2) + '"/>';
     // 옥탑 아래 워시(상향 조명)
     g += '<rect x="' + (x + 5) + '" y="' + (top + cham - 4) + '" width="' + (w - 10) + '" height="88" fill="url(#' + p + '-wash-' + name + ')"/>';
@@ -611,8 +611,8 @@
 
     S += '<rect width="1600" height="900" fill="url(#sd-sky)"/>';
     S += '<ellipse cx="800" cy="470" rx="980" ry="300" fill="url(#sd-aura)"/>';
-    S += starField(101, 170, 8, 430, 0, 1600);
-    S += moon(p, 1345, 118, 24);
+    S += starField(101, 170, 8, 460, 0, 1600);
+    S += moon(p, 1345, 176, 24);
 
     // ---- 바다 horizon 470
     S += '<rect x="0" y="470" width="1600" height="150" fill="url(#sd-sea)"/>';
@@ -643,11 +643,11 @@
     // ---- 5개동 타워
     var base = 612;
     var towers = [
-      { x: 140, w: 170, top: 290, seed: 1011, tone: 'tn-gold', lit: .40 },
-      { x: 370, w: 190, top: 178, seed: 1022, tone: 'tn-cyan', lit: .46 },
-      { x: 625, w: 205, top: 235, seed: 1033, tone: 'tn-gold', lit: .44 },
-      { x: 895, w: 185, top: 148, seed: 1044, tone: 'tn-cyan', lit: .48, tall: true },
-      { x: 1150, w: 190, top: 265, seed: 1055, tone: 'tn-gold', lit: .42 }
+      { x: 140, w: 170, top: 300, seed: 1011, tone: 'tn-gold', lit: .40 },
+      { x: 370, w: 190, top: 200, seed: 1022, tone: 'tn-cyan', lit: .46 },
+      { x: 625, w: 205, top: 250, seed: 1033, tone: 'tn-gold', lit: .44 },
+      { x: 895, w: 185, top: 186, seed: 1044, tone: 'tn-cyan', lit: .48, tall: true },
+      { x: 1150, w: 190, top: 282, seed: 1055, tone: 'tn-gold', lit: .42 }
     ];
     for (i = 0; i < towers.length; i++) S += songdoTower(p, towers[i], i, base);
 
@@ -690,10 +690,10 @@
 
     // ---- 상태 핀
     S += pins([
-      { x: 465, y: 170, label: '102동 옥탑 정상', detail: '102동 옥탑 LED 라인 조명 · 정상 · LoRa KR920 수신 −78 dBm · 최근 점검 12-28' },
-      { x: 1040, y: 160, label: '104동 옥탑 정상', detail: '104동 옥탑 LED 라인 조명 · 정상 · LoRa KR920 수신 −81 dBm · 최근 점검 12-28' },
-      { x: 760, y: 642, label: '중앙 광장 분수 정상', detail: '중앙 광장 음악분수 LED 6회로 · 정상 · 22:00 자동 디밍' },
-      { x: 205, y: 678, label: '스마트 볼라드 정상', detail: '스마트 볼라드 20개 · LoRa 메시 정상 · 배터리 평균 92%' }
+      { x: 465, y: 186, label: '102동 옥탑 정상', detail: '102동 옥탑 LED 라인 조명 · 정상 · LoRa KR920 수신 −78 dBm · 최근 점검 12-28' },
+      { x: 1040, y: 190, label: '104동 옥탑 정상', detail: '104동 옥탑 LED 라인 조명 · 정상 · LoRa KR920 수신 −81 dBm · 최근 점검 12-28' },
+      { x: 760, y: 620, label: '중앙 광장 분수 정상', detail: '중앙 광장 음악분수 LED 6회로 · 정상 · 22:00 자동 디밍' },
+      { x: 322, y: 660, label: '스마트 볼라드 정상', detail: '스마트 볼라드 20개 · LoRa 메시 정상 · 배터리 평균 92%' }
     ]);
 
     return defs + S;
@@ -708,7 +708,7 @@
     g += '<g class="tower">';
     g += '<rect x="' + x + '" y="' + (top + 16) + '" width="' + w + '" height="' + (base - top - 16) + '" fill="url(#' + p + '-facade)"/>';
     g += '<rect x="' + (x + 12) + '" y="' + (top + 18) + '" width="' + (w - 24) + '" height="126" fill="url(#' + p + '-wash-warm)"/>';
-    g += windows(t.seed, x + 16, top + 40, w - 32, base - (top + 40) - 16, { cellW: 27, cellH: 33, ww: 15, wh: 19, lit: .43, pal: ['#ffd48a', '#ffc470', '#ffe2ab', '#f7b96a'] });
+    g += windows(t.seed, x + 16, top + 40, w - 32, base - (top + 40) - 16, { cellW: 19, cellH: 24, ww: 11, wh: 14, lit: .44, pal: ['#ffd48a', '#ffc470', '#ffe2ab', '#f7b96a'] });
     // 코너 필라스터
     g += '<rect x="' + x + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#232230"/>';
     g += '<rect x="' + (x + w - 14) + '" y="' + (top + 16) + '" width="14" height="' + (base - top - 16) + '" fill="#232230"/>';
@@ -739,8 +739,8 @@
 
     S += '<rect width="1600" height="900" fill="url(#ch-sky)"/>';
     S += '<ellipse cx="800" cy="460" rx="980" ry="300" fill="url(#ch-aura)"/>';
-    S += starField(202, 130, 8, 400, 0, 1600);
-    S += moon(p, 250, 112, 22);
+    S += starField(202, 130, 8, 430, 0, 1600);
+    S += moon(p, 250, 168, 22);
     // 먼 능선 실루엣
     S += '<path class="sil" d="M0 600 L0 505 Q 120 474 240 500 T 480 505 T 760 498 T 1050 502 T 1330 494 T 1600 500 L1600 600 Z" opacity=".75"/>';
 
@@ -750,10 +750,10 @@
     // ---- 4개동 클래식 타워
     var base = 600;
     var towers = [
-      { x: 170, w: 210, top: 282, seed: 211 },
-      { x: 455, w: 220, top: 172, seed: 222 },
-      { x: 770, w: 220, top: 206, seed: 233 },
-      { x: 1140, w: 210, top: 270, seed: 244 }
+      { x: 170, w: 210, top: 292, seed: 211 },
+      { x: 455, w: 220, top: 194, seed: 222 },
+      { x: 770, w: 220, top: 224, seed: 233 },
+      { x: 1140, w: 210, top: 284, seed: 244 }
     ];
     for (i = 0; i < towers.length; i++) S += classicTower(p, towers[i], i, base);
 
@@ -776,9 +776,9 @@
     }
 
     // ---- 정문 아치 게이트하우스
-    S += '<g class="gate">';
+    S += '<g class="gate" transform="translate(0,-46)">';
     S += '<ellipse cx="800" cy="642" rx="190" ry="84" fill="url(#ch-glow-warm)" opacity=".9"/>';
-    S += '<path d="M700 700 L900 700 L1010 900 L590 900 Z" fill="url(#ch-walkway)"/>';
+    S += '<path d="M700 700 L900 700 L1010 950 L590 950 Z" fill="url(#ch-walkway)"/>';
     S += '<path d="M706 700 V646 Q 800 574 894 646 V700 Z" fill="url(#ch-arch)"/>';
     S += '<path d="M706 700 V646 Q 800 574 894 646 V700" fill="none" stroke="#332f3d" stroke-width="9"/>';
     S += '<rect x="642" y="600" width="64" height="100" rx="2" fill="#242230"/>';
@@ -797,10 +797,10 @@
 
     // ---- 상태 핀
     S += pins([
-      { x: 565, y: 146, label: '102동 옥탑 정상', detail: '102동 옥탑 코니스 골드 라인 조명 · 정상 · LoRa KR920 −79 dBm · 최근 점검 12-27' },
-      { x: 800, y: 528, label: '정문 아치 게이트 정상', detail: '정문 아치 게이트하우스 경관 조명 · 정상 · 일몰 17:23 자동 점등' },
-      { x: 252, y: 586, label: '중앙 정원 업라이트 정상', detail: '중앙 정원 수목 업라이트 18등 · 정상 · 22:00 디밍 50%' },
-      { x: 1314, y: 682, label: '조경 볼라드 정상', detail: '조경 볼라드 24개 · 정상 · LoRa 메시 정상 · 배터리 평균 94%' }
+      { x: 565, y: 166, label: '102동 옥탑 정상', detail: '102동 옥탑 코니스 골드 라인 조명 · 정상 · LoRa KR920 −79 dBm · 최근 점검 12-27' },
+      { x: 800, y: 482, label: '정문 아치 게이트 정상', detail: '정문 아치 게이트하우스 경관 조명 · 정상 · 일몰 17:23 자동 점등' },
+      { x: 252, y: 560, label: '중앙 정원 업라이트 정상', detail: '중앙 정원 수목 업라이트 18등 · 정상 · 22:00 디밍 50%' },
+      { x: 1184, y: 672, label: '조경 볼라드 정상', detail: '조경 볼라드 24개 · 정상 · LoRa 메시 정상 · 배터리 평균 94%' }
     ]);
 
     return defs + S;
@@ -818,8 +818,8 @@
 
     S += '<rect width="1600" height="900" fill="url(#hs-sky)"/>';
     S += '<ellipse cx="760" cy="400" rx="1000" ry="290" fill="url(#hs-aura)"/>';
-    S += starField(303, 200, 8, 372, 0, 1600);
-    S += moon(p, 1270, 108, 24);
+    S += starField(303, 200, 8, 380, 0, 1600);
+    S += moon(p, 1268, 172, 24);
     // 먼 산 능선
     S += '<path class="sil" d="M0 404 L0 372 Q 150 352 320 370 T 680 362 T 1040 374 T 1380 358 T 1600 372 L1600 404 Z" opacity=".9"/>';
     // 호수
@@ -851,8 +851,8 @@
     }
     S += '</g>';
     // 달빛 반사
-    S += '<ellipse cx="1270" cy="470" rx="46" ry="74" fill="url(#hs-glow-white)" opacity=".4"/>';
-    for (i = 0; i < 5; i++) S += '<line class="refl" x1="' + (1230 + i * 16) + '" y1="' + (428 + i * 16) + '" x2="' + (1310 - i * 16) + '" y2="' + (428 + i * 16) + '" style="animation-duration:' + (4 + i) + 's;animation-delay:' + (-i) + 's"/>';
+    S += '<ellipse cx="1268" cy="470" rx="46" ry="74" fill="url(#hs-glow-white)" opacity=".4"/>';
+    for (i = 0; i < 5; i++) S += '<line class="refl" x1="' + (1228 + i * 16) + '" y1="' + (428 + i * 16) + '" x2="' + (1308 - i * 16) + '" y2="' + (428 + i * 16) + '" style="animation-duration:' + (4 + i) + 's;animation-delay:' + (-i) + 's"/>';
 
     // ---- 작은 섬
     S += '<ellipse cx="360" cy="520" rx="92" ry="16" fill="#0a1c2c"/>';
@@ -867,9 +867,9 @@
 
     // ---- 보행교 (아치 + 케이블 + 데크 LED)
     var ep = cpt(0.62);
-    var b0 = ep, b1 = [850, 438], b2 = [618, 406];
+    var b0 = ep, b1 = [850, 470], b2 = [618, 406];
     var deck = quadPts(b0, b1, b2, 16);
-    var a0 = [b0[0], b0[1] - 2], a1 = [806, 296], a2 = [b2[0], b2[1] - 2];
+    var a0 = [b0[0], b0[1] - 2], a1 = [806, 262], a2 = [b2[0], b2[1] - 2];
     var arch = quadPts(a0, a1, a2, 16);
     var hang = '';
     for (k = 1; k < 16; k += 3) hang += 'M' + arch[k][0].toFixed(0) + ' ' + arch[k][1].toFixed(0) + ' L' + deck[k][0].toFixed(0) + ' ' + deck[k][1].toFixed(0) + ' ';
@@ -917,8 +917,8 @@
     S += pins([
       { x: 603, y: 628, warn: true, label: '3구역 LED바 점검 중', detail: '3구역 LED바 1개소 · 점검 예정 · 1/2(금) 방문 · SMPS 1대 출력 저하' },
       { x: 781, y: 598, label: '호수 산책로 정상', detail: '호수 산책로 엣지 LED 320m · 정상 · 22:00 디밍 50%' },
-      { x: 806, y: 386, label: '보행교 LED 정상', detail: '보행교 아치·데크 LED 라인 · 정상 · 일몰 17:23 자동 점등' },
-      { x: 1408, y: 500, left: true, label: '조경 볼라드 정상', detail: '조경 볼라드 18개 · 정상 · LoRa 메시 정상 · 배터리 평균 93%' }
+      { x: 806, y: 366, label: '보행교 LED 정상', detail: '보행교 아치·데크 LED 라인 · 정상 · 일몰 17:23 자동 점등' },
+      { x: 1408, y: 498, left: true, label: '조경 볼라드 정상', detail: '조경 볼라드 18개 · 정상 · LoRa 메시 정상 · 배터리 평균 93%' }
     ]);
 
     return defs + S;
@@ -939,7 +939,7 @@
       var bot = (i === 0) ? base : tiers[i - 1][2];
       g += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + (bot - top) + '" fill="url(#' + p + '-facade)"/>';
       g += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="9" fill="#0a1930" opacity=".9"/>';
-      g += windows(b.seed + i * 7, x + 5, top + 16, w - 10, bot - top - 22, { cellW: 22, cellH: 27, ww: 11, wh: 14, lit: .42 });
+      g += windows(b.seed + i * 7, x + 5, top + 16, w - 10, bot - top - 22, { cellW: 14, cellH: 17, ww: 8, wh: 10, lit: .43 });
     }
     // 상부 워시
     g += '<rect x="' + (x2 + 4) + '" y="' + (top2 + 8) + '" width="' + (w2 - 8) + '" height="62" fill="url(#' + p + '-wash-cyan)"/>';
@@ -965,8 +965,8 @@
 
     S += '<rect width="1600" height="900" fill="url(#gd-sky)"/>';
     S += '<ellipse cx="800" cy="440" rx="980" ry="290" fill="url(#gd-aura)"/>';
-    S += starField(404, 150, 8, 420, 0, 1600);
-    S += moon(p, 330, 120, 22);
+    S += starField(404, 150, 8, 450, 0, 1600);
+    S += moon(p, 330, 172, 22);
     // 뒤편 저층 실루엣
     S += '<g class="backsil"><rect x="40" y="500" width="80" height="120"/><rect x="360" y="520" width="70" height="100"/><rect x="700" y="505" width="80" height="115"/><rect x="1060" y="520" width="70" height="100"/><rect x="1440" y="500" width="80" height="120"/></g>';
 
@@ -978,9 +978,9 @@
     var base = 620;
     var blds = [
       { t: [[110, 230, 400], [145, 160, 300], [185, 80, 228]], seed: 411 },
-      { t: [[448, 240, 368], [483, 170, 250], [520, 96, 162]], seed: 422 },
-      { t: [[800, 240, 386], [835, 170, 272], [872, 96, 198]], seed: 433 },
-      { t: [[1195, 234, 360], [1229, 166, 248], [1265, 94, 172]], seed: 444 }
+      { t: [[448, 240, 368], [483, 170, 250], [520, 96, 188]], seed: 422 },
+      { t: [[800, 240, 386], [835, 170, 272], [872, 96, 214]], seed: 433 },
+      { t: [[1195, 234, 360], [1229, 166, 248], [1265, 94, 194]], seed: 444 }
     ];
     for (i = 0; i < blds.length; i++) S += geomdanBuilding(p, blds[i], i, base);
 
@@ -1018,7 +1018,7 @@
     // ---- 상태 핀
     S += pins([
       { x: 225, y: 212, label: 'L-1 조경 정상', detail: 'L-1 조경부 옥상 스트립 LED · 정상 · LTE 판넬 정상' },
-      { x: 568, y: 146, label: 'L-2 조경 정상', detail: 'L-2 조경부 듀얼톤 스트립 LED · 정상 · LTE 판넬 정상' },
+      { x: 568, y: 172, label: 'L-2 조경 정상', detail: 'L-2 조경부 듀얼톤 스트립 LED · 정상 · LTE 판넬 정상' },
       { x: 980, y: 642, label: '러닝트랙 정상', detail: '러닝트랙 1.2km 가이드 조명 · 정상 · 22:00 디밍 40%' },
       { x: 186, y: 534, label: '포켓파크 퍼걸러 정상', detail: '포켓파크 퍼걸러 스트링 조명 14등 · 정상 · 23:00 소등' }
     ]);
