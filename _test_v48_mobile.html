@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>v48 mobile harness (temp)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; }
+  iframe { display: block; width: 390px; height: 844px; border: 0; background: #000; }
+</style>
+</head><body>
+<iframe id="f" width="390" height="844" title="v48 mobile 390"></iframe>
+<script>
+(function () {
+  var f = document.getElementById('f');
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function loadFrame(src) {
+    return new Promise(function (res) {
+      f.addEventListener('load', function () { setTimeout(res, 1300); }, { once: true });
+      f.src = src;
+    });
+  }
+  var R = {};
+  (async function () {
+    try {
+      await loadFrame('_test_v48_frame.html?a=1');
+      var w = f.contentWindow, d = f.contentDocument;
+      R.initialHeadSite = (d.getElementById('headSite') || {}).textContent;
+      R.initialDustSub = (d.getElementById('dustSub') || {}).textContent;
+      R.initialKpiWx = (d.getElementById('kpiWxVal') || {}).textContent + ' / ' + (d.getElementById('kpiWxSub') || {}).textContent;
+      R.initialErrs = (w.__errs || []).slice();
+
+      var tab = d.querySelector('#appNav [data-view="seclight"]');
+      tab.click();
+      await wait(500);
+      R.viewVisible = !d.getElementById('viewSeclight').hidden;
+      R.viewMainHidden = d.getElementById('viewMain').hidden;
+      R.headView = (d.getElementById('headView') || {}).textContent;
+      R.kpis = ['slKpiPoles', 'slKpiSave', 'slKpiEvents', 'slKpiV2x'].map(function (id) {
+        return d.getElementById(id + 'Val').textContent + ' | ' + d.getElementById(id + 'Sub').textContent;
+      });
+      R.poles = d.querySelectorAll('#slPoles .sl-pole').length;
+      R.cards = d.querySelectorAll('#slPoleCards .sl-pcard').length;
+      R.cardStatus = Array.prototype.map.call(d.querySelectorAll('#slPoleCards .sl-pcard-status'), function (e) { return e.textContent; });
+
+      d.querySelector('[data-sl-scen="ped"]').click();
+      await wait(350);
+      R.jsonEventPed = JSON.parse(d.getElementById('slJsonPre').textContent).eventType;
+      R.logCount = d.querySelectorAll('#slEventLog .sl-ev').length;
+      R.kpiEventsAfterPed = d.getElementById('slKpiEventsVal').textContent + ' | ' + d.getElementById('slKpiEventsSub').textContent;
+      R.kpiV2xAfterPed = d.getElementById('slKpiV2xVal').textContent + ' | ' + d.getElementById('slKpiV2xSub').textContent;
+      R.cardAfterPed = Array.prototype.map.call(d.querySelectorAll('#slPoleCards .sl-pcard-status'), function (e) { return e.textContent; });
+
+      d.querySelector('[data-sl="sl-copy-json"]').click();
+      await wait(350);
+      R.toastAfterCopy = (d.getElementById('toast') || {}).textContent;
+
+      d.querySelector('#slPoleCards [data-sl="sl-pole-fault"][data-pole="1"]').click();
+      await wait(250);
+      R.card1AfterFault = d.querySelector('#slPoleCards .sl-pcard-status').textContent;
+      R.jsonEventFault = JSON.parse(d.getElementById('slJsonPre').textContent).eventType;
+      R.cardAfterFault = Array.prototype.map.call(d.querySelectorAll('#slPoleCards .sl-pcard-status'), function (e) { return e.textContent; });
+
+      R.iw = w.innerWidth;
+      R.docSW = d.documentElement.scrollWidth;
+      R.bodySW = d.body.scrollWidth;
+      var over = [];
+      var all = d.querySelectorAll('body *');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+        var cs = w.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        var r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        if (r.right > w.innerWidth + 0.6 && !el.closest('#appNav')) {
+          var cls = el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className;
+          over.push(el.tagName.toLowerCase() + (cls ? '.' + String(cls).split(' ')[0] : '') + '[' + r.left.toFixed(0) + '..' + r.right.toFixed(0) + ']');
+          if (over.length >= 10) break;
+        }
+      }
+      R.overflow = over;
+      var nav = d.getElementById('appNav');
+      R.navSW = nav.scrollWidth; R.navCW = nav.clientWidth;
+      R.navTabs = d.querySelectorAll('#appNav .app-tab').length;
+      R.seclightErrs = (w.__errs || []).slice();
+
+      // --- site switch to 화성 별솔공원 (ad-seed-hwaseong) ---
+      localStorage.setItem('rooftop.admin.current', 'ad-seed-hwaseong');
+      await loadFrame('_test_v48_frame.html?b=2');
+      var w2 = f.contentWindow, d2 = f.contentDocument;
+      R.hwHeadSite = (d2.getElementById('headSite') || {}).textContent;
+      R.hwDustSub = (d2.getElementById('dustSub') || {}).textContent;
+      R.hwKpiWx = (d2.getElementById('kpiWxVal') || {}).textContent + ' / ' + (d2.getElementById('kpiWxSub') || {}).textContent;
+      R.hwDustBodyHas60 = (d2.getElementById('dustBody') || {}).textContent.indexOf('60') >= 0;
+      d2.querySelector('#appNav [data-view="dust"]').click();
+      await wait(450);
+      R.hwDsScnNow = (d2.getElementById('dsScnNow') || {}).textContent;
+      R.hwDsGaugeSub = (d2.getElementById('dsGaugeSub') || {}).textContent;
+      R.hwDsPoll = ((d2.getElementById('dsPoll') || {}).textContent || '').replace(/\s+/g, ' ').slice(0, 140);
+      R.hwDsTrendNote = ((d2.querySelector('#dsTrend .ds-tr-note') || {}).textContent || '');
+      R.hwErrs = (w2.__errs || []).slice();
+      // restore default (first seed) state
+      localStorage.removeItem('rooftop.admin.current');
+      // 390px view check on main after switch? keep seclight screenshot state: reload to seclight view default
+      await loadFrame('_test_v48_frame.html?c=3');
+      var d3 = f.contentDocument;
+      d3.querySelector('#appNav [data-view="seclight"]').click();
+      await wait(400);
+      R.finalOverflow = (function () {
+        var o = [], a = d3.querySelectorAll('body *');
+        for (var i = 0; i < a.length; i++) {
+          var el = a[i];
+          if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+          var cs = f.contentWindow.getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+          var r = el.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (r.right > f.contentWindow.innerWidth + 0.6 && !el.closest('#appNav')) { o.push(el.tagName.toLowerCase()); if (o.length >= 5) break; }
+        }
+        return o;
+      })();
+      R.finalDocSW = d3.documentElement.scrollWidth;
+      R.finalIW = f.contentWindow.innerWidth;
+    } catch (e) { R.error = String(e && e.stack || e); }
+    window.__TEST_RESULT = R;
+    var pre = document.createElement('pre');
+    pre.id = 'out'; pre.hidden = true; pre.textContent = JSON.stringify(R, null, 2);
+    document.body.appendChild(pre);
+    document.title = 'DONE v48';
+  })();
+})();
+</script>
+</body></html>

@@ -2853,6 +2853,201 @@
     .km-sweep, .np-ring, .np-core, .km-live i { animation: none !important; }
   }
   @media print { .nmap-modal { display: none !important; } }
+
+  /* ---------- v4.8: 🚨 스마트 보안등 · V2X 통합 뷰 (#viewSeclight · seclight 병합) ---------- */
+  #viewSeclight { min-width: 0; }
+  #viewSeclight .sl-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 600px) { #viewSeclight .sl-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+  #viewSeclight .sl-kpi { background: var(--card); border-radius: 20px; padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; min-height: 92px; box-shadow: var(--card-shadow); }
+  #viewSeclight .sl-kpi-label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  #viewSeclight .sl-kpi-val { margin-top: 5px; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1px; }
+  #viewSeclight .sl-kpi-val.txt { font-size: clamp(16px, 4.4vw, 21px); line-height: 1.2; letter-spacing: -.01em; }
+  #viewSeclight .sl-kpi-val .unit { font-size: .5em; font-weight: 600; color: var(--quiet); margin-left: 2px; }
+  #viewSeclight .sl-kpi[data-tone="bad"] .sl-kpi-val { color: var(--red); }
+  #viewSeclight .sl-kpi[data-tone="warn"] .sl-kpi-val { color: var(--amber); }
+  #viewSeclight .sl-kpi[data-tone="ok"] .sl-kpi-val { color: var(--green); }
+  #viewSeclight .sl-kpi-sub { margin-top: auto; padding-top: 5px; font-size: 11.5px; line-height: 1.4; color: var(--quiet); }
+  #viewSeclight .sl-grid { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  #viewSeclight .sl-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (min-width: 1020px) {
+    #viewSeclight .sl-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+    #viewSeclight .sl-col { gap: 10px; }
+    #viewSeclight .sl-kpi { padding: 9px 14px; min-height: 78px; border-radius: 16px; }
+    #viewSeclight .sl-kpi-val { font-size: 24px; }
+    #viewSeclight .sl-kpi-sub { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+
+  #viewSeclight .sl-scene-wrap { border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--hair-soft); background: #040810; }
+  #viewSeclight .sl-svg { display: block; width: 100%; height: auto; }
+  #viewSeclight .sl-svg text { font-family: inherit; }
+  #viewSeclight .sl-pole { cursor: pointer; outline: none; }
+  #viewSeclight .sl-pole .sl-halo, #viewSeclight .sl-pole .sl-pool, #viewSeclight .sl-pole .sl-ring,
+  #viewSeclight .sl-pole .sl-selring, #viewSeclight .sl-pole .sl-faultmark,
+  #viewSeclight .sl-pole .sl-plabel, #viewSeclight .sl-pole .sl-plabel-pct { pointer-events: none; }
+  #viewSeclight .sl-pole .sl-hitzone { fill: transparent; pointer-events: all; }
+  #viewSeclight .sl-pole:focus-visible .sl-selring { opacity: .9; stroke: #93C5FD; }
+  #viewSeclight .sl-pole .sl-halo, #viewSeclight .sl-pole .sl-pool { transition: opacity .75s ease, r .75s ease; }
+  #viewSeclight .sl-pole .sl-post, #viewSeclight .sl-pole .sl-arm { fill: #475569; transition: fill .3s; }
+  #viewSeclight .sl-pole .sl-head { fill: #334155; }
+  #viewSeclight .sl-pole .sl-bulb { fill: #FFE6B0; transition: fill .3s; }
+  #viewSeclight .sl-pole .sl-ring { fill: none; stroke: transparent; stroke-width: 3; opacity: 0; transition: opacity .3s; }
+  #viewSeclight .sl-pole .sl-selring { fill: none; stroke: #38BDF8; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: 0; transition: opacity .2s; }
+  #viewSeclight .sl-pole.selected .sl-selring { opacity: .9; }
+  #viewSeclight .sl-pole .sl-plabel { font-size: 12px; font-weight: 800; fill: #CBD5E1; paint-order: stroke; stroke: #0B1424; stroke-width: 3px; }
+  #viewSeclight .sl-pole .sl-plabel-pct { font-size: 10.5px; font-weight: 700; fill: #7DD3FC; paint-order: stroke; stroke: #0B1424; stroke-width: 3px; }
+  #viewSeclight .sl-pole.fault .sl-halo, #viewSeclight .sl-pole.fault .sl-pool { opacity: 0 !important; }
+  #viewSeclight .sl-pole.fault .sl-bulb { fill: #F43F5E; }
+  #viewSeclight .sl-pole.fault .sl-post, #viewSeclight .sl-pole.fault .sl-arm { fill: #7F1D1D; }
+  #viewSeclight .sl-pole.fault .sl-plabel-pct { fill: #FB7185; }
+  #viewSeclight .sl-pole .sl-faultmark { opacity: 0; transition: opacity .3s; }
+  #viewSeclight .sl-pole.fault .sl-faultmark { opacity: 1; }
+  #viewSeclight .sl-pole .sl-faultmark circle { fill: #F43F5E; }
+  #viewSeclight .sl-pole .sl-faultmark text { font-size: 14px; font-weight: 900; fill: #fff; }
+  #viewSeclight .sl-pole.override .sl-post, #viewSeclight .sl-pole.override .sl-arm { fill: #64748B; }
+  #viewSeclight .sl-pole.ring-cyan .sl-ring { stroke: #38BDF8; opacity: 1; animation: slRingPulse 1.4s ease-in-out infinite; }
+  #viewSeclight .sl-pole.ring-amber .sl-ring { stroke: #FBBF24; opacity: 1; animation: slRingPulse .9s ease-in-out infinite; }
+  @keyframes slRingPulse { 0%, 100% { stroke-width: 2.5; opacity: .95; } 50% { stroke-width: 5.5; opacity: .32; } }
+  #viewSeclight .sl-fog-layer, #viewSeclight .sl-ice-layer, #viewSeclight .sl-flash,
+  #viewSeclight .sl-bolt, #viewSeclight .sl-rain, #viewSeclight .sl-ped, #viewSeclight .sl-car { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  #viewSeclight .sl-ped circle, #viewSeclight .sl-ped rect { fill: #FDE68A; }
+  #viewSeclight .sl-car .sl-body { fill: #1E293B; stroke: #38BDF8; stroke-width: 1.4; }
+  #viewSeclight .sl-car .sl-wheel { fill: #0F172A; stroke: #64748B; stroke-width: 2; }
+  #viewSeclight .sl-car .sl-headlight { fill: url(#slBeamGrad); }
+  #viewSeclight .sl-car .sl-hl { fill: #FFF7CC; }
+  #viewSeclight .sl-bolt path { fill: #FDE68A; }
+  #viewSeclight .sl-scene.sc-ped .sl-ped { opacity: 1; animation: slPedWalk 3.2s linear infinite; }
+  #viewSeclight .sl-scene.sc-ped .sl-crosswalk rect { opacity: .78; }
+  #viewSeclight .sl-scene.sc-car .sl-car { opacity: 1; animation: slCarDrive 4.6s linear infinite; }
+  #viewSeclight .sl-scene.sc-fog .sl-fog-layer { opacity: 1; }
+  #viewSeclight .sl-scene.sc-fog .sl-rain { opacity: .55; animation: slRainFall .8s linear infinite; }
+  #viewSeclight .sl-scene.sc-ice .sl-ice-layer { opacity: 1; }
+  #viewSeclight .sl-scene.sc-lightning .sl-bolt { opacity: 1; animation: slBoltFlash 1.2s ease-out 2; }
+  #viewSeclight .sl-scene.sc-lightning .sl-flash { animation: slFlashAnim 1.2s ease-out 2; }
+  @keyframes slPedWalk { from { transform: translateY(-62px); } to { transform: translateY(56px); } }
+  @keyframes slCarDrive { from { transform: translateX(-160px); } to { transform: translateX(1010px); } }
+  @keyframes slRainFall { from { transform: translateY(-26px); } to { transform: translateY(26px); } }
+  @keyframes slFlashAnim { 0% { opacity: 0; } 8% { opacity: .5; } 24% { opacity: 0; } 38% { opacity: .34; } 60% { opacity: 0; } 100% { opacity: 0; } }
+  @keyframes slBoltFlash { 0%, 100% { opacity: 0; } 8% { opacity: 1; } 20% { opacity: .25; } 34% { opacity: 1; } 62% { opacity: 0; } }
+
+  #viewSeclight .sl-ctrl { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  #viewSeclight .sl-dim { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+  #viewSeclight .sl-dim label { font-size: 12px; font-weight: 700; color: var(--quiet); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  #viewSeclight .sl-dim label b { font-size: 15px; color: var(--key); }
+  #viewSeclight .sl-dim input[type="range"] { width: 100%; accent-color: #38BDF8; height: 22px; cursor: pointer; }
+  #viewSeclight .sl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  #viewSeclight .sl-group > span { font-size: 11.5px; color: var(--faint); font-weight: 700; margin-right: 2px; }
+  #viewSeclight .sl-group .btn { min-height: 36px; padding: 0 10px; font-size: 12px; border-radius: 10px; }
+  #viewSeclight .sl-scens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+  @media (min-width: 720px) { #viewSeclight .sl-scens { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  #viewSeclight .sl-scen-btn { padding: 10px 8px; border-radius: 11px; border: 0; cursor: pointer; font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--text); background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); transition: background .15s, box-shadow .15s, transform .05s; white-space: normal; }
+  #viewSeclight .sl-scen-btn:hover { background: var(--fill-2); }
+  #viewSeclight .sl-scen-btn:active { transform: scale(.985); }
+  #viewSeclight .sl-scen-btn.ped.active { background: rgba(251, 191, 36, .2); color: #FDE68A; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .65); }
+  #viewSeclight .sl-scen-btn.car.active { background: rgba(125, 211, 252, .18); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .6); }
+  #viewSeclight .sl-scen-btn.fog.active { background: rgba(148, 197, 255, .18); color: #DBEAFE; box-shadow: inset 0 0 0 1px rgba(148, 197, 255, .6); }
+  #viewSeclight .sl-scen-btn.ice.active { background: rgba(56, 189, 248, .22); color: #7DD3FC; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .75); }
+  #viewSeclight .sl-scen-btn.lightning.active { background: rgba(244, 63, 94, .18); color: #FDE68A; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .75); }
+  #viewSeclight .sl-scen-btn[data-sl-scen="ped"] { grid-column: span 2; }
+  #viewSeclight .sl-scen-btn[data-sl-scen="car"] { grid-column: span 2; }
+  #viewSeclight .sl-scen-btn[data-sl-scen="fog"] { grid-column: span 2; }
+  @media (min-width: 720px) { #viewSeclight .sl-scen-btn[data-sl-scen] { grid-column: auto; } }
+  #viewSeclight .sl-hint { font-size: 11.5px; color: var(--faint); line-height: 1.5; margin-top: 8px; }
+  #viewSeclight .sl-hint b { color: var(--quiet); }
+  #viewSeclight .sl-pole-panel { margin-top: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(12, 20, 34, .72); box-shadow: inset 0 0 0 1px var(--hair-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+  #viewSeclight .sl-pole-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  #viewSeclight .sl-pole-info b { font-size: 13.5px; color: var(--text); font-weight: 800; }
+  #viewSeclight .sl-pole-info span { font-size: 12px; color: var(--quiet); }
+  #viewSeclight .sl-pole-info span b { display: inline; font-size: 12.5px; color: var(--key); }
+  #viewSeclight .sl-pole-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  #viewSeclight .sl-pole-btns .btn { min-height: 34px; padding: 0 9px; font-size: 11.5px; border-radius: 9px; }
+  #viewSeclight .sl-pole-btns .btn.active { background: var(--blue-bg); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .5); }
+  #viewSeclight .sl-pole-btns .btn.danger.active { background: var(--red-bg); color: var(--red); }
+
+  #viewSeclight .sl-pole-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { #viewSeclight .sl-pole-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  #viewSeclight .sl-pcard { min-width: 0; background: var(--fill); border-radius: 13px; padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; box-shadow: inset 0 0 0 1px var(--hair-soft); transition: background .15s, box-shadow .15s; }
+  #viewSeclight .sl-pcard.selected { box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, .75); background: rgba(56, 189, 248, .10); }
+  #viewSeclight .sl-pcard-main { appearance: none; border: 0; background: transparent; padding: 0; margin: 0; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit; display: flex; flex-direction: column; gap: 4px; }
+  #viewSeclight .sl-pcard-main:focus-visible { outline: 2px solid var(--blue-dot); outline-offset: 2px; border-radius: 8px; }
+  #viewSeclight .sl-pcard-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  #viewSeclight .sl-pcard-id { font-size: 12px; font-weight: 800; color: var(--text); letter-spacing: .01em; }
+  #viewSeclight .sl-pcard-id em { font-style: normal; color: var(--faint); font-weight: 600; font-size: 10.5px; margin-left: 3px; }
+  #viewSeclight .sl-pcard-pct { font-size: 11px; font-weight: 800; color: var(--key); background: var(--blue-bg); border-radius: 999px; padding: 2px 7px; line-height: 1.2; }
+  #viewSeclight .sl-pcard-status { font-size: 13px; font-weight: 800; line-height: 1.3; color: var(--text); }
+  #viewSeclight .sl-pcard-sub { font-size: 10.5px; color: var(--faint); line-height: 1.35; }
+  #viewSeclight .sl-pcard.tone-ped { box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .45); }
+  #viewSeclight .sl-pcard.tone-ped .sl-pcard-status { color: #FDE68A; }
+  #viewSeclight .sl-pcard.tone-car { box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .45); }
+  #viewSeclight .sl-pcard.tone-car .sl-pcard-status { color: #BAE6FD; }
+  #viewSeclight .sl-pcard.tone-fog { box-shadow: inset 0 0 0 1px rgba(148, 197, 255, .45); }
+  #viewSeclight .sl-pcard.tone-fog .sl-pcard-status { color: #DBEAFE; }
+  #viewSeclight .sl-pcard.tone-caution { box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .55); }
+  #viewSeclight .sl-pcard.tone-caution .sl-pcard-status { color: var(--amber); animation: slBlink 1s ease-in-out infinite; }
+  #viewSeclight .sl-pcard.tone-fault { box-shadow: inset 0 0 0 1px rgba(251, 113, 133, .55); background: rgba(244, 63, 94, .08); }
+  #viewSeclight .sl-pcard.tone-fault .sl-pcard-status { color: var(--red); }
+  #viewSeclight .sl-pcard.tone-on .sl-pcard-status { color: var(--key); }
+  #viewSeclight .sl-pcard.tone-on .sl-pcard-pct { color: var(--on-key); background: var(--key); }
+  #viewSeclight .sl-pcard.tone-fault .sl-pcard-pct { color: var(--red); background: var(--red-bg); }
+  @keyframes slBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  #viewSeclight .sl-pcard-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+  #viewSeclight .sl-pcard-actions .btn { min-height: 30px; padding: 0 7px; font-size: 10.5px; border-radius: 8px; }
+
+  #viewSeclight .sl-calc-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 640px) { #viewSeclight .sl-calc-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  #viewSeclight .sl-fld { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  #viewSeclight .sl-fld > span { font-size: 11px; color: var(--quiet); font-weight: 600; }
+  #viewSeclight .sl-fld input { width: 100%; min-width: 0; background: rgba(5, 10, 20, .7); color: var(--text); border: 1px solid var(--hair); border-radius: 9px; padding: 8px 9px; font-size: 13.5px; font-weight: 700; }
+  #viewSeclight .sl-calc-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  @media (min-width: 640px) { #viewSeclight .sl-calc-out { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  #viewSeclight .sl-calc-cell { background: var(--fill); border-radius: 11px; padding: 8px 9px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  #viewSeclight .sl-calc-cell span { font-size: 10.5px; color: var(--faint); font-weight: 600; }
+  #viewSeclight .sl-calc-cell b { font-size: 16px; font-weight: 800; line-height: 1.25; }
+  #viewSeclight .sl-calc-cell small { font-size: 10.5px; color: var(--quiet); }
+  #viewSeclight .sl-calc-cell.hl b { color: var(--green); }
+  #viewSeclight .sl-calc-bar { display: flex; flex-direction: column; gap: 5px; margin-top: 8px; }
+  #viewSeclight .sl-calc-bar-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--quiet); }
+  #viewSeclight .sl-calc-bar-row > span { width: 86px; flex-shrink: 0; font-weight: 700; }
+  #viewSeclight .sl-calc-bar-track { flex: 1 1 auto; height: 9px; border-radius: 999px; background: var(--fill-2); overflow: hidden; }
+  #viewSeclight .sl-calc-bar-track i { display: block; height: 100%; border-radius: inherit; transition: width .3s ease; }
+  #viewSeclight .sl-calc-bar-row.base i { background: #94A3B8; }
+  #viewSeclight .sl-calc-bar-row.smart i { background: linear-gradient(90deg, #10B981, #34D399); }
+  #viewSeclight .sl-calc-bar-row b { width: 64px; text-align: right; color: var(--text); font-weight: 800; flex-shrink: 0; }
+  #viewSeclight .sl-calc-foot { margin-top: 8px; font-size: 11.5px; color: var(--faint); line-height: 1.55; }
+
+  #viewSeclight .sl-json-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  #viewSeclight .sl-json-actions .btn { min-height: 38px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
+  #viewSeclight .sl-pre { margin: 0; padding: 11px 12px; border-radius: 12px; overflow: auto; max-height: 320px; background: #060D19; box-shadow: inset 0 0 0 1px var(--hair-soft); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 11.5px; line-height: 1.55; color: #BAE6FD; white-space: pre-wrap; overflow-wrap: anywhere; -webkit-overflow-scrolling: touch; }
+  #viewSeclight .sl-log { display: flex; flex-direction: column; gap: 4px; max-height: 300px; overflow-y: auto; }
+  #viewSeclight .sl-ev { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; padding: 6px 8px; border-radius: 9px; background: var(--fill); font-size: 11.5px; }
+  #viewSeclight .sl-ev-t { color: var(--faint); font-weight: 700; font-variant-numeric: tabular-nums; }
+  #viewSeclight .sl-ev-type { font-weight: 800; font-size: 10.5px; padding: 2px 6px; border-radius: 6px; letter-spacing: .01em; white-space: nowrap; }
+  #viewSeclight .sl-ev-pole { color: var(--quiet); font-weight: 700; white-space: nowrap; }
+  #viewSeclight .sl-ev-sev { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+  #viewSeclight .sl-ev-msg { width: 100%; color: var(--quiet); line-height: 1.4; }
+  #viewSeclight .t-ped { background: rgba(251, 191, 36, .2); color: #FDE68A; }
+  #viewSeclight .t-car { background: rgba(125, 211, 252, .18); color: #BAE6FD; }
+  #viewSeclight .t-fog { background: rgba(148, 197, 255, .18); color: #DBEAFE; }
+  #viewSeclight .t-ice { background: rgba(56, 189, 248, .22); color: #7DD3FC; }
+  #viewSeclight .t-lightning { background: rgba(244, 63, 94, .2); color: #FDE68A; }
+  #viewSeclight .t-fault { background: rgba(244, 63, 94, .2); color: #FDA4AF; }
+  #viewSeclight .t-standby { background: var(--fill-2); color: var(--quiet); }
+  #viewSeclight .sev-INFO { background: var(--fill-2); color: var(--quiet); }
+  #viewSeclight .sev-MEDIUM { background: var(--blue-bg); color: var(--blue); }
+  #viewSeclight .sev-HIGH { background: var(--amber-bg); color: var(--amber); }
+  #viewSeclight .sev-CRITICAL { background: var(--red-bg); color: var(--red); }
+  #viewSeclight .sl-empty { padding: 16px 12px; text-align: center; font-size: 12.5px; color: var(--faint); border-radius: 11px; border: 1px dashed var(--hair); }
+  #viewSeclight .sl-feed-note { margin-top: 8px; font-size: 11.5px; color: var(--faint); line-height: 1.55; }
+  #viewSeclight .sl-retro { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 12px; border-radius: 12px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); font-size: 11.5px; line-height: 1.55; color: var(--quiet); }
+  #viewSeclight .sl-retro b { color: var(--text); font-weight: 800; }
+  #viewSeclight .sl-retro code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.8px; padding: 1px 5px; border-radius: 6px; background: rgba(5, 10, 20, .6); color: #BAE6FD; }
+  #viewSeclight .sl-retro-note { margin-top: 8px; font-size: 11px; color: var(--faint); line-height: 1.55; }
+  #viewSeclight .foot { padding: 0 8px; font-size: 11.5px; line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) {
+    #viewSeclight .sl-pole .sl-ring, #viewSeclight .sl-pcard.tone-caution .sl-pcard-status,
+    #viewSeclight .sl-scene .sl-ped, #viewSeclight .sl-scene .sl-car,
+    #viewSeclight .sl-scene .sl-bolt, #viewSeclight .sl-scene .sl-flash,
+    #viewSeclight .sl-scene .sl-rain { animation: none !important; }
+  }
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -2889,6 +3084,7 @@
       <button type="button" class="app-tab" data-act="view" data-view="dmx">🎨 DMX 스튜디오</button>
       <button type="button" class="app-tab" data-act="view" data-view="lightning">⚡ 낙뢰·SPD</button>
       <button type="button" class="app-tab" data-act="view" data-view="dust">🌫️ 미세먼지</button>
+      <button type="button" class="app-tab" data-act="view" data-view="seclight">🚨 보안등·V2X</button>
     </nav>
     <section class="pkg-bar" aria-labelledby="pkgTitle">
       <h2 id="pkgTitle" class="pkg-kicker">패키지 구성 선택</h2>
@@ -3729,6 +3925,277 @@
   </footer>
 </div>
 
+<div class="wrap studio sl-view" id="viewSeclight" hidden>
+
+  <section class="sl-kpis" id="slKpis" aria-label="스마트 보안등 요약 지표">
+    <div class="sl-kpi" id="slKpiPoles" data-tone="">
+      <div class="sl-kpi-label"><i class="dot info" id="slKpiPolesDot"></i>보안등 총 6기</div>
+      <div class="sl-kpi-val" id="slKpiPolesVal">6<span class="unit">기</span></div>
+      <div class="sl-kpi-sub" id="slKpiPolesSub">정상 6기 · 점검 중 0기 · SL-01~06</div>
+    </div>
+    <div class="sl-kpi" id="slKpiSave" data-tone="ok">
+      <div class="sl-kpi-label"><i class="dot ok" id="slKpiSaveDot"></i>디밍 절감률</div>
+      <div class="sl-kpi-val" id="slKpiSaveVal">58.3<span class="unit">%</span></div>
+      <div class="sl-kpi-sub" id="slKpiSaveSub">상시 100% 대비 · 대기 디밍 30%</div>
+    </div>
+    <div class="sl-kpi" id="slKpiEvents" data-tone="">
+      <div class="sl-kpi-label"><i class="dot info" id="slKpiEventsDot"></i>감지 이벤트</div>
+      <div class="sl-kpi-val" id="slKpiEventsVal">0<span class="unit">건</span></div>
+      <div class="sl-kpi-sub" id="slKpiEventsSub">시나리오를 눌러 감지 이벤트를 발행하세요</div>
+    </div>
+    <div class="sl-kpi" id="slKpiV2x" data-tone="">
+      <div class="sl-kpi-label"><i class="dot info" id="slKpiV2xDot"></i>V2X 송신 상태</div>
+      <div class="sl-kpi-val txt" id="slKpiV2xVal">대기</div>
+      <div class="sl-kpi-sub" id="slKpiV2xSub">대기 디밍 30% · I2V/V2X 피드 준비 완료</div>
+    </div>
+  </section>
+
+  <div class="sl-grid">
+    <div class="sl-col">
+      <!-- 야간 스마트 보안등 장면 -->
+      <section class="sec sl-scene-sec" id="slSceneSec" aria-label="야간 스마트 보안등 거리 시연">
+        <div class="sec-head">
+          <div>
+            <h2>🌃 야간 스마트 보안등 #1~#6</h2>
+            <p class="sec-sub">등주를 클릭(탭)해 개별 제어 · 아래 시나리오 버튼으로 감지 이벤트를 시뮬레이션</p>
+          </div>
+          <span class="tag info" id="slModeTag">대기 디밍 30%</span>
+        </div>
+
+        <div class="sl-scene-wrap">
+          <svg id="slSceneSvg" class="sl-svg sl-scene" viewBox="0 0 900 430" role="img" aria-label="스마트 보안등 6기가 설치된 야간 횡단보도 거리 시연 화면">
+            <defs>
+              <linearGradient id="slSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#040810"/>
+                <stop offset="0.55" stop-color="#0A1526"/>
+                <stop offset="1" stop-color="#0F1D34"/>
+              </linearGradient>
+              <linearGradient id="slRoadGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1C2738"/>
+                <stop offset="0.45" stop-color="#121A28"/>
+                <stop offset="1" stop-color="#0A101B"/>
+              </linearGradient>
+              <radialGradient id="slHaloWarm" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFE6B0" stop-opacity="0.62"/>
+                <stop offset="0.4" stop-color="#FFC96B" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#FFC96B" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="slPoolWarm" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFD58A" stop-opacity="0.46"/>
+                <stop offset="1" stop-color="#FFD58A" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="slBeamGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#FFF3C4" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="slFogGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#BFE3F7" stop-opacity="0.10"/>
+                <stop offset="0.5" stop-color="#DBF1FF" stop-opacity="0.26"/>
+                <stop offset="1" stop-color="#BFE3F7" stop-opacity="0.10"/>
+              </linearGradient>
+              <linearGradient id="slIceGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7DD3FC" stop-opacity="0.5"/>
+                <stop offset="0.5" stop-color="#BAE6FD" stop-opacity="0.18"/>
+                <stop offset="1" stop-color="#38BDF8" stop-opacity="0.42"/>
+              </linearGradient>
+            </defs>
+
+            <rect x="0" y="0" width="900" height="430" fill="url(#slSkyGrad)"/>
+            <g fill="#CBD5E1" opacity="0.55">
+              <circle cx="60" cy="34" r="1.2"/><circle cx="130" cy="58" r="1"/><circle cx="210" cy="30" r="1.3"/>
+              <circle cx="300" cy="66" r="1"/><circle cx="388" cy="36" r="1.2"/><circle cx="470" cy="60" r="1"/>
+              <circle cx="560" cy="28" r="1.3"/><circle cx="640" cy="54" r="1"/><circle cx="726" cy="32" r="1.2"/>
+              <circle cx="810" cy="60" r="1"/><circle cx="862" cy="28" r="1.2"/><circle cx="250" cy="90" r="0.9"/>
+              <circle cx="520" cy="88" r="0.9"/><circle cx="760" cy="92" r="0.9"/>
+            </g>
+
+            <g fill="#0C1729" stroke="rgba(56,189,248,.10)" stroke-width="1">
+              <rect x="18" y="118" width="70" height="97"/>
+              <rect x="100" y="86" width="54" height="129"/>
+              <rect x="166" y="140" width="78" height="75"/>
+              <rect x="256" y="102" width="62" height="113"/>
+              <rect x="330" y="132" width="56" height="83"/>
+              <rect x="566" y="118" width="64" height="97"/>
+              <rect x="642" y="84" width="52" height="131"/>
+              <rect x="706" y="138" width="68" height="77"/>
+              <rect x="786" y="106" width="52" height="109"/>
+              <rect x="848" y="142" width="44" height="73"/>
+            </g>
+            <g fill="#FBBF24" opacity="0.55">
+              <rect x="110" y="100" width="7" height="9"/><rect x="128" y="100" width="7" height="9"/><rect x="110" y="126" width="7" height="9"/>
+              <rect x="268" y="118" width="7" height="9"/><rect x="292" y="118" width="7" height="9"/><rect x="268" y="146" width="7" height="9"/>
+              <rect x="654" y="98" width="7" height="9"/><rect x="672" y="98" width="7" height="9"/><rect x="654" y="128" width="7" height="9"/>
+              <rect x="796" y="122" width="7" height="9"/><rect x="816" y="150" width="7" height="9"/>
+              <rect x="30" y="132" width="7" height="9"/><rect x="52" y="160" width="7" height="9"/>
+              <rect x="716" y="152" width="7" height="9"/><rect x="742" y="170" width="7" height="9"/>
+            </g>
+
+            <rect x="0" y="215" width="900" height="49" fill="#0E1726"/>
+            <line x1="0" y1="215" x2="900" y2="215" stroke="rgba(148,163,184,.18)" stroke-width="1"/>
+            <rect x="0" y="264" width="900" height="118" fill="url(#slRoadGrad)"/>
+            <line x1="0" y1="323" x2="900" y2="323" stroke="#E2E8F0" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="18 16"/>
+            <line x1="0" y1="264" x2="900" y2="264" stroke="#334155" stroke-width="2"/>
+            <line x1="0" y1="382" x2="900" y2="382" stroke="#334155" stroke-width="2"/>
+            <rect x="0" y="382" width="900" height="48" fill="#0D1626"/>
+
+            <g class="sl-crosswalk">
+              <rect x="404" y="268" width="14" height="110" fill="#E2E8F0" opacity="0.38"/>
+              <rect x="426" y="268" width="14" height="110" fill="#E2E8F0" opacity="0.38"/>
+              <rect x="448" y="268" width="14" height="110" fill="#E2E8F0" opacity="0.38"/>
+              <rect x="470" y="268" width="14" height="110" fill="#E2E8F0" opacity="0.38"/>
+              <rect x="492" y="268" width="14" height="110" fill="#E2E8F0" opacity="0.38"/>
+            </g>
+
+            <rect class="sl-fog-layer" x="0" y="120" width="900" height="310" fill="url(#slFogGrad)"/>
+            <g class="sl-rain" stroke="#BAE6FD" stroke-width="1.4" stroke-linecap="round" opacity="0.55">
+              <line x1="40" y1="20" x2="28" y2="62"/><line x1="110" y1="80" x2="98" y2="122"/>
+              <line x1="180" y1="10" x2="168" y2="52"/><line x1="250" y1="70" x2="238" y2="112"/>
+              <line x1="320" y1="30" x2="308" y2="72"/><line x1="392" y1="90" x2="380" y2="132"/>
+              <line x1="460" y1="18" x2="448" y2="60"/><line x1="532" y1="74" x2="520" y2="116"/>
+              <line x1="604" y1="28" x2="592" y2="70"/><line x1="676" y1="86" x2="664" y2="128"/>
+              <line x1="748" y1="16" x2="736" y2="58"/><line x1="820" y1="72" x2="808" y2="114"/>
+              <line x1="876" y1="26" x2="864" y2="68"/><line x1="70" y1="150" x2="58" y2="192"/>
+              <line x1="210" y1="160" x2="198" y2="202"/><line x1="350" y1="146" x2="338" y2="188"/>
+              <line x1="500" y1="158" x2="488" y2="200"/><line x1="640" y1="148" x2="628" y2="190"/>
+              <line x1="790" y1="162" x2="778" y2="204"/><line x1="860" y1="144" x2="848" y2="186"/>
+            </g>
+
+            <g class="sl-bolt"><path d="M150 36 L126 98 L148 98 L130 158 L180 82 L156 82 L174 36 Z"/></g>
+            <rect class="sl-flash" x="0" y="0" width="900" height="430" fill="#DBEAFE"/>
+
+            <g class="sl-ice-layer">
+              <polygon points="392,268 512,268 530,378 374,378" fill="url(#slIceGrad)"/>
+              <path d="M408 296 l36 -10 M420 318 l42 -12 M406 342 l48 -14 M430 362 l40 -10" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              <text x="452" y="398" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7DD3FC">⚠ 블랙아이스 위험 구간</text>
+            </g>
+
+            <g class="sl-ped" aria-hidden="true">
+              <circle cx="452" cy="306" r="7"/>
+              <rect x="446" y="314" width="12" height="24" rx="5"/>
+              <rect x="447" y="338" width="4" height="16" rx="2"/>
+              <rect x="453" y="338" width="4" height="16" rx="2"/>
+            </g>
+
+            <g class="sl-car" aria-hidden="true">
+              <polygon class="sl-headlight" points="84,334 196,314 196,366 84,348"/>
+              <rect class="sl-body" x="0" y="326" width="84" height="28" rx="9"/>
+              <rect class="sl-body" x="14" y="314" width="50" height="18" rx="7"/>
+              <circle class="sl-wheel" cx="20" cy="356" r="7"/>
+              <circle class="sl-wheel" cx="64" cy="356" r="7"/>
+              <circle class="sl-hl" cx="80" cy="335" r="3.6"/>
+              <circle class="sl-hl" cx="80" cy="346" r="3.6"/>
+            </g>
+
+            <g id="slPoles"></g>
+          </svg>
+        </div>
+
+        <div class="sl-ctrl">
+          <div class="sl-dim">
+            <label for="slDimRange">🌙 저조도 대기 디밍 <b id="slDimVal">30%</b></label>
+            <input type="range" id="slDimRange" min="10" max="100" step="5" value="30" aria-label="저조도 대기 디밍 비율 (%)">
+          </div>
+          <div class="sl-group" role="group" aria-label="그룹 제어">
+            <span>그룹 제어</span>
+            <button type="button" class="btn secondary" data-sl="sl-group-on">⚡ 전체 100%</button>
+            <button type="button" class="btn ghost" data-sl="sl-group-off">↩ 대기 복귀</button>
+            <button type="button" class="btn danger " data-sl="sl-group-clear-fault">⛑ 점검 해제</button>
+          </div>
+        </div>
+
+        <div class="sl-scens" role="group" aria-label="상황 시나리오">
+          <button type="button" class="sl-scen-btn ped" data-sl-scen="ped" aria-pressed="false">🚶 보행자 접근 시뮬레이션</button>
+          <button type="button" class="sl-scen-btn car" data-sl-scen="car" aria-pressed="false">🚗 차량 접근 시뮬레이션</button>
+          <button type="button" class="sl-scen-btn fog" data-sl-scen="fog" aria-pressed="false">🌧 폭우·안개 경고</button>
+          <button type="button" class="sl-scen-btn ice" data-sl-scen="ice" aria-pressed="false">❄ 노면 결빙(블랙아이스) 위험</button>
+          <button type="button" class="sl-scen-btn lightning" data-sl-scen="lightning" aria-pressed="false">⚡ 근접 낙뢰</button>
+        </div>
+        <p class="sl-hint">시나리오는 8초 뒤 자동으로 대기 디밍으로 복귀합니다 (버튼을 다시 누르면 즉시 해제). 감지된 상황은 아래 <b>I2V/V2X 이벤트 JSON</b>으로 즉시 발행됩니다.</p>
+
+        <div id="slPolePanel" class="sl-pole-panel"></div>
+      </section>
+
+      <!-- 6기 개별 상태 카드 -->
+      <section class="sec" id="slCardsSec" aria-label="보안등 6기 개별 상태 카드">
+        <div class="sec-head">
+          <div>
+            <h2>🚨 보안등 6기 개별 상태</h2>
+            <p class="sec-sub">평상시 디밍 30% · 감지 시 100% 상향 · ⚠ 점검 중은 출력 0% (LIGHT_OUTAGE 발행)</p>
+          </div>
+          <span class="tag info" id="slCardsTag"><i class="dot"></i>6기 정상</span>
+        </div>
+        <div class="sl-pole-cards" id="slPoleCards" role="group" aria-label="보안등 6기 개별 상태 카드 — 카드를 눌러 선택, ⚡ 100% · ⚠ 점검 · ↩ 대기 제어"></div>
+      </section>
+
+      <!-- 에너지 절감 계산기 -->
+      <section class="sec" id="slCalcSec" aria-label="에너지 절감 계산기">
+        <div class="sec-head">
+          <div>
+            <h2>🔌 에너지 절감 계산기</h2>
+            <p class="sec-sub">상시 100% vs 스마트 디밍 — 대기 디밍 슬라이더 연동</p>
+          </div>
+          <span class="tag ok" id="slCalcSaveTag">절감 58.3%</span>
+        </div>
+        <div class="sl-calc-inputs">
+          <label class="sl-fld"><span>등주 수 (기)</span><input id="slCPoles" type="number" min="1" max="50" step="1" value="6"></label>
+          <label class="sl-fld"><span>등주당 소비전력 (W)</span><input id="slCWatt" type="number" min="1" max="300" step="1" value="60"></label>
+          <label class="sl-fld"><span>일 점등 시간 (h)</span><input id="slCHours" type="number" min="1" max="24" step="1" value="12"></label>
+          <label class="sl-fld"><span>감지 시 100% 가동 (h/일)</span><input id="slCActive" type="number" min="0" max="24" step="0.5" value="2"></label>
+        </div>
+        <div class="sl-calc-out" id="slCalcOut"></div>
+        <div class="sl-calc-bar" id="slCalcBar"></div>
+        <p class="sl-calc-foot">참고: ETRI 스마트조명 리빙랩 실증 사례(야외 차고지 66.8% 절감 등) — 본 계산은 시연용 가정치(대기 디밍 슬라이더 연동 · 전기요금 130원/kWh · CO₂ 0.46kg/kWh) 기준입니다.</p>
+      </section>
+    </div>
+
+    <div class="sl-col">
+      <!-- V2X JSON 피드 -->
+      <section class="sec" id="slFeedSec" aria-label="자율주행차 I2V / V2X 위험알림 데이터 피드">
+        <div class="sec-head">
+          <div>
+            <h2>📡 자율주행차 I2V / V2X 위험알림 피드</h2>
+            <p class="sec-sub">시나리오·등주 조작 시 실시간 JSON 갱신 · 표준 이벤트 규격</p>
+          </div>
+          <span class="tag info" id="slFeedCount">이벤트 0건</span>
+        </div>
+        <div class="sl-json-actions">
+          <button type="button" class="btn primary" data-sl="sl-copy-json">📋 JSON 복사</button>
+          <button type="button" class="btn secondary" data-sl="sl-download-json">⬇ JSON 다운로드</button>
+          <button type="button" class="btn ghost" data-sl="sl-clear-events">🗑 이벤트 로그 초기화</button>
+        </div>
+        <pre id="slJsonPre" class="sl-pre" tabindex="0" aria-label="최신 I2V 이벤트 JSON"></pre>
+        <p class="sl-feed-note">시연용 I2V/V2X 이벤트 규격 예시 — 추후 지자체 C-ITS·내비·자율주행 플랫폼 연계 시 표준 프로토콜(MQTT/REST) 변환 적용 예정</p>
+      </section>
+
+      <!-- 이벤트 로그 -->
+      <section class="sec" id="slLogSec" aria-label="이벤트 로그">
+        <div class="sec-head">
+          <div>
+            <h2>🗂 이벤트 로그</h2>
+            <p class="sec-sub">최신순 · 최대 20건 표시</p>
+          </div>
+        </div>
+        <div id="slEventLog" class="sl-log"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 레트로핏 하드웨어 안내 -->
+  <section class="sec sl-retro-sec" id="slRetroSec" aria-label="레트로핏 하드웨어 준비">
+    <div class="sl-retro">
+      <span>🔧 <b>레트로핏 준비 완료</b></span>
+      <span><code>ESP32</code> + <code>LoRa E220</code> (920MHz KR920) + <code>PZEM-004T</code> (전력·전류 계측) + <code>24GHz 레이더</code> (보행자·차량 감지)</span>
+      <span><b>기존 등주 교체 0원</b> — 기존 등주에 모듈 부착 방식</span>
+    </div>
+    <p class="sl-retro-note">※ 모든 등주·좌표·이벤트는 100% 시연용 가상 데이터입니다(가상 좌표 · 실제 개인 정보 없음). 외부 API·CDN 없이 단일 페이지로 동작하며, 실전 배포 시 LoRa KR920 / LTE 통신과 지자체 C-ITS 연계 프로토콜로 대체됩니다.</p>
+  </section>
+
+  <footer class="foot" id="slFoot">
+    <b>스마트 보안등 · V2X/C-ITS 위험알림</b> · 스마트 보안등 6기 디밍·감지 + I2V/V2X JSON 피드 (ETRI 스마트조명 리빙랩 영감 · 시연)<br>
+    기존 등주에 ESP32 · LoRa E220 · PZEM-004T · 24GHz 레이더 모듈 부착 — 등주 교체 0원
+  </footer>
+</div>
+
   </main>
 </div>
 
@@ -4122,7 +4589,8 @@
     dmx:       { label: 'DMX 스튜디오', sub: '101~104동 경관조명 · DMX OUT CH 1–12 · 에어코리아 미세먼지 연동' },
     lightning: { label: '낙뢰·SPD',     sub: '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점' },
     dust:      { label: '미세먼지',      sub: '에어코리아 동춘 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터' },
-    beacon:    { label: 'BLE 비콘',     sub: 'L-1~L-4 스마트 볼라드 24대 BLE Advertising 수신 · 2단계 프라이버시 구조 · 시연용 가상 데이터' }
+    beacon:    { label: 'BLE 비콘',     sub: 'L-1~L-4 스마트 볼라드 24대 BLE Advertising 수신 · 2단계 프라이버시 구조 · 시연용 가상 데이터' },
+    seclight:  { label: '보안등·V2X',   sub: '스마트 보안등 6기 디밍·감지 시뮬레이션 · I2V/V2X 위험알림 JSON 피드 · ESP32 + LoRa E220 + PZEM-004T + 24GHz 레이더 레트로핏' }
   };
 
   function esc(v) {
@@ -4447,12 +4915,64 @@
   var live = null;         // parsed ./data/live.json (null when unavailable: file:// or single-file mini-app)
   var liveActive = true;   // true = real measurements, false = demo preview while live data exists
 
+  /* v4.8: active site → data/live.json schema 2 sites[siteId] (fallback: top-level air/dust/lightning) */
+  function liveSiteKey() {
+    try {
+      if (typeof adminState === 'undefined' || !adminState || !adminState.sites) return '';
+      var id = adminCurrentId();
+      if (!id) return '';
+      if (live && live.sites && live.sites[id]) return id;
+      var m = /^ad-seed-([a-z0-9]+)$/i.exec(id);
+      if (m) return m[1].toLowerCase();
+      var st = adminFind(id);
+      var txt = ((st && st.name) || '') + ' ' + ((st && st.region) || '');
+      if (/송도/.test(txt)) return 'songdo';
+      if (/청학|동춘/.test(txt)) return 'cheonghak';
+      if (/화성|별솔|새솔/.test(txt)) return 'hwaseong';
+      if (/검단/.test(txt)) return 'geomdan';
+    } catch (e) {}
+    return '';
+  }
+  function liveSite() {
+    if (!live || !live.sites) return null;
+    var k = liveSiteKey();
+    return (k && live.sites[k]) ? live.sites[k] : null;
+  }
+  function liveAir() {
+    if (!live) return null;
+    var s = liveSite();
+    if (s) {
+      if (s.air) return s.air;
+      if (s.dust) return s.dust;
+    }
+    return live.dust || live.air || null;
+  }
+  function liveLightning() {
+    if (!live) return null;
+    var s = liveSite();
+    if (s && s.lightning) return s.lightning;
+    return live.lightning || null;
+  }
+  function liveStationName() {
+    var a = liveAir();
+    if (a && a.station) return a.station;
+    var s = liveSite();
+    if (s && s.station && s.station.name) return s.station.name;
+    return (live && live.station && live.station.name) || '동춘';
+  }
+  function liveStationLabel() {
+    var a = liveAir();
+    if (a && a.stationLabel) return a.stationLabel;
+    var s = liveSite();
+    if (s && s.station && s.station.label) return s.station.label;
+    return (live && live.station && live.station.label) || '';
+  }
   function liveMode() {
-    if (!live || !live.dust) return 'none';
+    if (!live || !liveAir()) return 'none';
     return liveActive ? 'live' : 'demo';
   }
   function liveDust() {
-    return (liveActive && live && live.dust) ? live.dust : null;
+    return (liveActive && live) ? liveAir() : null;
   }
   function curDustKey() {
     var ld = liveDust();
@@ -4472,7 +4992,7 @@
     return out;
   }
   function liveLtScenario() {
-    var L = (live && live.lightning) ? live.lightning : {};
+    var L = liveLightning() || {};
     var strikes = [];
     var src = L.strikes || [];
     for (var i = 0; i < src.length; i++) {
@@ -4496,10 +5016,10 @@
     return { id: 'live', label: '실측 (KMA ' + (L.timeLabel || '-') + ')', cloud: null, move: null, buckets: buckets, strikes: strikes, live: true };
   }
   function curLtKey() {
-    return (liveActive && live && live.lightning) ? 'live' : state.lightning;
+    return (liveActive && liveLightning()) ? 'live' : state.lightning;
   }
   function curLt() {
-    if (liveActive && live && live.lightning) return liveLtScenario();
+    if (liveActive && liveLightning()) return liveLtScenario();
     return LIGHTNING[state.lightning] || LIGHTNING.calm;
   }
 
@@ -4514,8 +5034,9 @@
   var MAIN_FOOT_DEMO = '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)';
 
   function liveBadgeHtml() {
-    var st = (live && live.station && live.station.name) || '동춘';
-    var tl = (live && live.dust && live.dust.timeLabel) || '-';
+    var st = liveStationName();
+    var a = liveAir();
+    var tl = (a && a.timeLabel) || '-';
     return '<span class="live-badge"><i></i>LIVE · 실측 연동 (' + esc(st) + ' ' + esc(tl) + ')</span>';
   }
   function liveReturnHtml() {
@@ -4524,7 +5045,9 @@
 
   function updateLiveChrome() {
     var mode = liveMode();
-    var L = (live && live.lightning) ? live.lightning : null;
+    var A = liveAir();
+    var L = liveLightning();
+    var STN = liveStationName();
     var badge = mode === 'live' ? liveBadgeHtml() : '';
     var ret = mode === 'demo' ? liveReturnHtml() : '';
 
@@ -4550,12 +5073,12 @@
     if (aqSrc) {
       if (mode === 'live') aqSrc.innerHTML = liveBadgeHtml();
       else if (mode === 'demo') aqSrc.innerHTML = '<button type="button" class="live-return" data-act="live-return">↩ LIVE 복귀</button>';
-      else aqSrc.textContent = '에어코리아 · 동춘 측정소 (시연 예시값)';
+      else aqSrc.textContent = '에어코리아 · ' + STN + ' 측정소 (시연 예시값)';
     }
 
     var dsGaugeSub = document.getElementById('dsGaugeSub');
     if (dsGaugeSub) dsGaugeSub.textContent = mode === 'live'
-      ? ('에어코리아 동춘 측정소 · 매시간 정시 갱신 · 실측 ' + live.dust.dataTime + ' 기준 (LIVE)')
+      ? ('에어코리아 ' + STN + ' 측정소 · 매시간 정시 갱신 · 실측 ' + (A ? A.dataTime : '-') + ' 기준 (LIVE)')
       : DS_GAUGE_SUB_DEMO;
     var dsTrendTag = document.getElementById('dsTrendTag');
     if (dsTrendTag) {
@@ -4574,11 +5097,11 @@
         : KMA_NOTE_DEMO;
     }
     var ltRadarSub = document.getElementById('ltRadarSub');
-    if (ltRadarSub) ltRadarSub.textContent = mode === 'live' ? '동춘 관측 기준점(인천 연수구) · 반경 50km · 10km 간격 동심원 · 실측' : LT_RADAR_SUB_DEMO;
+    if (ltRadarSub) ltRadarSub.textContent = mode === 'live' ? (STN + ' 인근 기준점 · 반경 50km · 10km 간격 동심원 · 실측') : LT_RADAR_SUB_DEMO;
     var dustFoot = document.getElementById('dustFoot');
     if (dustFoot) {
       dustFoot.innerHTML = mode === 'live'
-        ? ('<b>에어코리아 미세먼지 신호등</b> · 동춘 측정소 실측 연동 (기준 ' + esc(live.dust.dataTime) + ', 매시간 자동 갱신) · 4단계(좋음·보통·나쁨·매우 나쁨) · DMX512 색상 자동 연동<br>PM10 · PM2.5 · O₃ · NO₂ · CO · SO₂ · KHAI 실측값 · 24시간 추이 실측 데이터')
+        ? ('<b>에어코리아 미세먼지 신호등</b> · ' + esc(STN) + ' 측정소 실측 연동 (기준 ' + esc(A ? A.dataTime : '-') + ', 매시간 자동 갱신) · 4단계(좋음·보통·나쁨·매우 나쁨) · DMX512 색상 자동 연동<br>PM10 · PM2.5 · O₃ · NO₂ · CO · SO₂ · KHAI 실측값 · 24시간 추이 실측 데이터')
         : DUST_FOOT_DEMO;
     }
     var ltFoot = document.getElementById('ltFoot');
@@ -4595,12 +5118,12 @@
     }
     var db = document.getElementById('demoBadge');
     if (db) {
-      if (mode === 'live') { db.className = 'demo-badge live'; db.innerHTML = '<i></i>실측 연동 중 · ' + esc(live.dust.dataTime) + ' 기준'; }
+      if (mode === 'live') { db.className = 'demo-badge live'; db.innerHTML = '<i></i>실측 연동 중 · ' + esc(A ? A.dataTime : '-') + ' 기준'; }
       else { db.className = 'demo-badge'; db.innerHTML = '<i></i>' + HEAD_BADGE_DEMO; }
     }
     VIEW_META.dust.sub = mode === 'live'
-      ? ('에어코리아 동춘 측정소 실측 연동 · 기준 ' + live.dust.dataTime + ' · DMX512 색상 자동 연동')
-      : '에어코리아 동춘 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터';
+      ? ('에어코리아 ' + STN + ' 측정소 실측 연동 · 기준 ' + (A ? A.dataTime : '-') + ' · DMX512 색상 자동 연동')
+      : ('에어코리아 ' + STN + ' 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터');
     VIEW_META.lightning.sub = mode === 'live'
       ? ('기상청 낙뢰관측자료 실측 연동 · 기준 ' + ((L && L.queryTime) || '-') + ' KST · 101~104동 KS 2P SPD 원격 접점')
       : '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점';
@@ -4620,7 +5143,7 @@
     if (!live) return;
     liveActive = true;
     applyLive();
-    toast('LIVE 실측 데이터로 복귀 — 동춘 ' + (live.dust.timeLabel || '') + ' 기준');
+    toast('LIVE 실측 데이터로 복귀 — ' + liveStationName() + ' ' + ((liveAir() && liveAir().timeLabel) || '') + ' 기준');
   }
   function loadLive() {
     if (typeof fetch !== 'function') return;
@@ -5954,8 +6477,8 @@
   function lightningStage() {
     var sp = spdStats();
     if (sp.tripped) return { label: 'SPD 트립', tone: 'bad', badge: 'SPD 트립' };
-    if (liveActive && live && live.lightning) {
-      var lst = live.lightning.status;
+    if (liveActive && liveLightning()) {
+      var lst = liveLightning().status;
       if (lst === 'alarm') return { label: '경보', tone: 'bad', badge: '경보 · 실측' };
       if (lst === 'warn') return { label: '주의', tone: 'warn', badge: '주의 · 실측' };
       if (lst === 'unknown') return { label: '확인 중', tone: '', badge: '확인 중' };
@@ -5972,8 +6495,8 @@
     var lk = curLtKey();
     var scn = curLt();
     var nearest = scnNearest(scn);
-    if (liveActive && live && live.lightning) {
-      var L = live.lightning;
+    if (liveActive && liveLightning()) {
+      var L = liveLightning();
       if (sp.tripped) {
         return { label: 'SPD 트립', sub: '반경 50km 낙뢰 ' + (L.within50kmCount || 0) + '건 · ' + sp.rep.join('·') + ' 교체 필요', tone: 'bad', dot: 'bad' };
       }
@@ -6181,8 +6704,8 @@
   }
 
   function stageSubText(scn, stage) {
-    if (liveActive && live && live.lightning) {
-      var L = live.lightning;
+    if (liveActive && liveLightning()) {
+      var L = liveLightning();
       var repL = spdReplaceList();
       if (L.status === 'alarm') return '10km 내 낙뢰 ' + (L.within10kmCount || 0) + '건 · 최근접 ' + L.nearestKm + 'km';
       if (L.status === 'warn') return '반경 50km 낙뢰 ' + (L.within50kmCount || 0) + '건 · 최근접 ' + L.nearestKm + 'km';
@@ -6204,7 +6727,7 @@
   function renderLightning() {
     var scn = curLt();
     var lk = curLtKey();
-    var liveNow = !!(liveActive && live && live.lightning);
+    var liveNow = !!(liveActive && liveLightning());
     var stage = lightningStage();
     var btns = document.querySelectorAll('#ltScenarios [data-scn]');
     for (var i = 0; i < btns.length; i++) {
@@ -6212,7 +6735,7 @@
     }
     var nowEl = document.getElementById('ltScnNow');
     if (nowEl) nowEl.textContent = liveNow
-      ? ('현재: 실측 연동 · KMA 낙뢰 ' + (live.lightning.within50kmCount || 0) + '건 (' + (live.lightning.timeLabel || '-') + ' 기준)')
+      ? ('현재: 실측 연동 · KMA 낙뢰 ' + ((liveLightning() && liveLightning().within50kmCount) || 0) + '건 (' + ((liveLightning() && liveLightning().timeLabel) || '-') + ' 기준)')
       : '현재 시나리오: ' + scn.label;
     var rt = document.getElementById('ltRadarTag');
     if (rt) { rt.className = 'tag ' + stage.tone; rt.textContent = stage.label; }
@@ -6238,7 +6761,7 @@
     var mv = document.getElementById('ltMove');
     if (mv) {
       if (scn.live) {
-        mv.textContent = (live.lightning.message || '반경 50km 내 지면 낙뢰 없음') + ' · 기준 ' + (live.lightning.queryTime || '-') + ' KST';
+        mv.textContent = ((liveLightning() && liveLightning().message) || '반경 50km 내 지면 낙뢰 없음') + ' · 기준 ' + ((liveLightning() && liveLightning().queryTime) || '-') + ' KST';
       } else {
         mv.textContent = scn.cloud
           ? ('뇌운 ' + brgName(scn.cloud.brg) + ' ' + scn.cloud.km + 'km 지점 · 이동 ' + scn.move.text + ' ' + scn.move.speed + 'km/h (' + scn.move.state + ')')
@@ -6411,7 +6934,7 @@
     '</div>';
   }
 
-  function dsTrendHtml(d, key, hourly) {
+  function dsTrendHtml(d, key, hourly, station) {
     var L = 44, R = 588, T = 16, B = 188;
     var pm10 = [], pm25 = [], xlabels = [];
     var hasReal = !!(hourly && hourly.length);
@@ -6495,7 +7018,7 @@
     }
     s += '</svg>';
     s += '<div class="ds-tr-legend"><span><i class="bar" style="background:' + d.hex + '"></i>PM10 막대</span><span><i class="line" style="background:' + DUST_TEXT[key] + '"></i>PM2.5 선</span><span class="ds-tr-now">' + (hasReal ? ('실측 <b>' + d.pm10 + '</b> · <b>' + d.pm25 + '</b> ㎍/㎥') : ('지금 <b>' + d.pm10 + '</b> · <b>' + d.pm25 + '</b> ㎍/㎥')) + '</span></div>';
-    s += '<p class="ds-tr-note">가로축: 최근 24시간(매시간 정시) · 세로축: 농도 ㎍/㎥ · ' + (hasReal ? ('에어코리아 동춘 측정소 실측 (' + d.dataTime + ' 기준)') : '시연용 가상 데이터') + '</p>';
+    s += '<p class="ds-tr-note">가로축: 최근 24시간(매시간 정시) · 세로축: 농도 ㎍/㎥ · ' + (hasReal ? ('에어코리아 ' + esc(station || '동춘') + ' 측정소 실측 (' + d.dataTime + ' 기준)') : '시연용 가상 데이터') + '</p>';
     return s;
   }
 
@@ -6514,7 +7037,7 @@
 
     var now = document.getElementById('dsScnNow');
     if (now) now.textContent = ldNow
-      ? ('현재: 실측 ' + d.label + ' (' + d.colorName + ') · PM10 ' + d.pm10 + ' · PM2.5 ' + d.pm25 + ' ㎍/㎥ · 동춘 ' + (ldNow.timeLabel || '-') + ' 기준')
+      ? ('현재: 실측 ' + d.label + ' (' + d.colorName + ') · PM10 ' + d.pm10 + ' · PM2.5 ' + d.pm25 + ' ㎍/㎥ · ' + (ldNow.station || liveStationName()) + ' ' + (ldNow.timeLabel || '-') + ' 기준')
       : ('현재: ' + d.label + ' (' + d.colorName + ') · PM10 ' + d.pm10 + ' · PM2.5 ' + d.pm25 + ' ㎍/㎥');
     var stBtns = document.querySelectorAll('#dsStages [data-grade]');
     for (var i = 0; i < stBtns.length; i++) stBtns[i].setAttribute('aria-pressed', stBtns[i].getAttribute('data-grade') === key ? 'true' : 'false');
@@ -6536,7 +7059,7 @@
           ph += '<div class="ds-poll-item"><span class="ds-poll-k">' + m.k + ' <small>' + m.name + '</small></span><b class="ds-poll-v">' + esc(lv[j]) + '<small> ' + m.u + '</small></b></div>';
         });
         ph += '<div class="ds-poll-item"><span class="ds-poll-k">KHAI <small>통합대기환경지수</small></span><b class="ds-poll-v">' + (ldNow.khai != null ? ldNow.khai : '-') + '<small> ' + esc(ldNow.khaiGradeText || '-') + '</small></b></div>';
-        pEl.innerHTML = '<div class="ds-poll-head"><h3>대기오염물질 4종 · KHAI</h3><span>동춘 측정소 실측 · ' + esc(ldNow.dataTime || '-') + ' 기준 · 매시간 정시 갱신</span></div><div class="ds-poll-grid five">' + ph + '</div>';
+        pEl.innerHTML = '<div class="ds-poll-head"><h3>대기오염물질 4종 · KHAI</h3><span>' + esc(ldNow.station || liveStationName()) + ' 측정소 실측 · ' + esc(ldNow.dataTime || '-') + ' 기준 · 매시간 정시 갱신</span></div><div class="ds-poll-grid five">' + ph + '</div>';
       } else {
         var pv = DS_POLL_VAL[key];
         DS_POLL_META.forEach(function (m, j) {
@@ -6547,7 +7070,7 @@
     }
 
     var tEl = document.getElementById('dsTrend');
-    if (tEl) tEl.innerHTML = dsTrendHtml(d, key, (ldNow && ldNow.hourly && ldNow.hourly.length) ? ldNow.hourly : null);
+    if (tEl) tEl.innerHTML = dsTrendHtml(d, key, (ldNow && ldNow.hourly && ldNow.hourly.length) ? ldNow.hourly : null, (ldNow && ldNow.station) || liveStationName());
 
     var mTag = document.getElementById('dsDmxTag');
     if (mTag) { mTag.className = 'tag ' + (manual ? 'warn' : 'info'); mTag.textContent = manual ? '수동 제어 중' : '자동 연동 중'; }
@@ -7512,10 +8035,10 @@
   }
   function reportWeather() {
     var d = curDust();
-    var liveOn = !!(liveActive && live && live.dust);
-    var ld = liveOn ? live.dust : null;
-    var L = (liveOn && live && live.lightning) ? live.lightning : null;
-    var station = (live && live.station && live.station.name) || '동춘';
+    var liveOn = !!(liveActive && liveAir());
+    var ld = liveOn ? liveAir() : null;
+    var L = liveOn ? liveLightning() : null;
+    var station = liveStationName();
     if (liveOn) {
       var ltCount = L ? (typeof L.within50kmCount === 'number' ? L.within50kmCount : (L.strikes ? L.strikes.length : 0)) : 0;
       var ltStatus = L ? (L.statusText || (L.status === 'alarm' ? '경보' : (L.status === 'warn' ? '주의' : '안전'))) : '안전';
@@ -7533,7 +8056,7 @@
       live: false, station: '동춘', timeText: '시연 기준',
       pm10: d.pm10, grade: d.label, pm25: d.pm25, grade25: d.label,
       khai: null, khaiText: '', ltCount: scn.strikes.length, ltStatus: scn.strikes.length ? '주의' : '안전', ltTime: '',
-      note: '실측 데이터 미연결 — 에어코리아 동춘 측정소 · 기상청 낙뢰 시연값 기준'
+      note: '실측 데이터 미연결 — 에어코리아 ' + station + ' 측정소 · 기상청 낙뢰 시연값 기준'
     };
   }
   function reportActionsData() {
@@ -8784,7 +9307,7 @@
     if (!site) return;
     try { sSet(ADMIN_CURRENT_KEY, id); } catch (e) {}
     adminSyncHeader();
-    applyView();
+    if (typeof applyLive === 'function') applyLive(); else applyView();
   }
   function adStatusCls(st) { return st === '정상' ? 'ok' : (st === '주의' ? 'warn' : 'bad'); }
 
@@ -9211,7 +9734,7 @@
     adminState.sites = next;
     try { if (sGet(ADMIN_CURRENT_KEY) === id) sRemove(ADMIN_CURRENT_KEY); } catch (e) {}
     adminSyncHeader();
-    applyView();
+    if (typeof applyLive === 'function') applyLive(); else applyView();
     renderAdmin();
     toast('단지 삭제 — ' + site.name);
   }
@@ -9704,14 +10227,527 @@
   }
   function ltCheckLiveAlarm() {
     if (!ltSoundOn) return;
-    if (!(liveActive && live && live.lightning)) return;
-    var L = live.lightning;
+    if (!(liveActive && liveLightning())) return;
+    var L = liveLightning();
     if (L.status !== 'alarm') return;
     var key = 'live:' + (L.queryTime || L.timeLabel || 'alarm');
     if (ltLastLiveAlarmKey === key) return;
     ltLastLiveAlarmKey = key;
     ltPlayAlarm('live');
   }
+
+  /* ---------- v4.8: 🚨 스마트 보안등 · V2X (통합 관제 탭 · seclight 병합) ---------- */
+  var SL_POLE_X = [78, 222, 366, 534, 678, 822];
+  var SL_POLE_ARM = [1, 1, 1, -1, -1, -1];
+  var SL_BASE_LAT = 37.4245, SL_BASE_LNG = 126.6636;
+  var SL_LNG_STEP = 0.00045;
+  var SL_SCEN_DURATION = 8000;
+  var SL_KWH_WON = 130;
+  var SL_CO2_KG = 0.46;
+  var SL_PROTOCOL = 'I2V-JSON-DEMO/0.1';
+  var SL_SCEN = {
+    ped: {
+      tag: '보행자 감지 · 100% 상향', tagCls: 'warn',
+      poles: [2, 3, 4, 5], eventType: 'PEDESTRIAN_CROSSING', poleId: 'SL-03', anchor: 3,
+      severity: 'HIGH', ttl: 30, speed: 20, radius: 30,
+      msg: function () { return '보행자 접근 감지 — 횡단보도 주변 등주 100% 상향 (대기 ' + SL.dim + '%)'; }
+    },
+    car: {
+      tag: '차량 감지 · 100% 상향', tagCls: 'info',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'VEHICLE_APPROACH', poleId: 'SL-01', anchor: 1,
+      severity: 'MEDIUM', ttl: 20, speed: 30, radius: 40,
+      msg: function () { return '차량 접근 감지 — 진행 방향 전 등주 100% 상향 (대기 ' + SL.dim + '%)'; }
+    },
+    fog: {
+      tag: '폭우·안개 · 100% 상향', tagCls: 'info',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'FOG_LOW_VISIBILITY', poleId: 'SL-ALL', anchor: 0,
+      severity: 'HIGH', ttl: 300, speed: 30, radius: 100,
+      msg: function () { return '폭우·안개 감지 — 전 구간 100% 상향 및 시인성 확보'; }
+    },
+    ice: {
+      tag: '사고·장애 주의 · 100% 점멸', tagCls: 'info',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'BLACK_ICE_RISK', poleId: 'SL-04', anchor: 4,
+      severity: 'CRITICAL', ttl: 600, speed: 20, radius: 60,
+      msg: function () { return '노면 결빙(블랙아이스) 위험 — 횡단보도 앞 감속·주의'; }
+    },
+    lightning: {
+      tag: '사고·장애 주의 · 100% 점멸', tagCls: 'bad',
+      poles: [1, 2, 3, 4, 5, 6], eventType: 'LIGHTNING_ALERT', poleId: 'SL-ALL', anchor: 0,
+      severity: 'CRITICAL', ttl: 600, speed: 30, radius: 50,
+      msg: function () { return '근접 낙뢰 감지(반경 15km) — 야간 시인성 확보·SPD 상태 확인'; }
+    }
+  };
+  var SL = {
+    dim: 30, selected: null, manualOn: {}, faults: {}, groupOn: false,
+    scenario: null, timer: null, events: [], seq: 0, built: false
+  };
+
+  function slFix(v, d) {
+    var m = Math.pow(10, d);
+    var r = Math.round((Number(v) || 0) * m) / m;
+    var p = r.toFixed(d).split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return p.length > 1 ? p[0] + '.' + p[1] : p[0];
+  }
+  function slClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function slKstIso(d) {
+    var k = new Date(d.getTime() + 9 * 3600000);
+    return k.getUTCFullYear() + '-' + pad2(k.getUTCMonth() + 1) + '-' + pad2(k.getUTCDate()) + 'T' +
+      pad2(k.getUTCHours()) + ':' + pad2(k.getUTCMinutes()) + ':' + pad2(k.getUTCSeconds()) + '+09:00';
+  }
+  function slKstHms(iso) { return String(iso || '').slice(11, 19); }
+  function slPolePos(i) { return { lat: SL_BASE_LAT, lng: SL_BASE_LNG + (i - 3.5) * SL_LNG_STEP }; }
+
+  function slBuildPoles() {
+    var host = document.getElementById('slPoles');
+    if (!host) return;
+    var out = '';
+    for (var i = 0; i < 6; i++) {
+      var n = i + 1;
+      var x = SL_POLE_X[i], arm = SL_POLE_ARM[i], lx = x + arm * 30;
+      var ax = Math.min(x, lx);
+      out += '<g class="sl-pole" data-sl-pole="' + n + '" tabindex="0" role="button" aria-label="스마트 보안등 #' + n + ' 개별 제어">';
+      out += '<circle class="sl-halo" cx="' + lx + '" cy="150" r="114" fill="url(#slHaloWarm)"></circle>';
+      out += '<ellipse class="sl-pool" cx="' + lx + '" cy="305" rx="80" ry="24" fill="url(#slPoolWarm)"></ellipse>';
+      out += '<rect class="sl-hitzone" x="' + (Math.min(x, lx) - 14) + '" y="108" width="' + (Math.abs(lx - x) + 28) + '" height="160"></rect>';
+      out += '<rect class="sl-post" x="' + (x - 3) + '" y="124" width="6" height="140" rx="3"></rect>';
+      out += '<rect class="sl-arm" x="' + ax + '" y="119" width="30" height="5" rx="2.5"></rect>';
+      out += '<rect class="sl-head" x="' + (lx - 13) + '" y="116" width="26" height="10" rx="5"></rect>';
+      out += '<circle class="sl-bulb" cx="' + lx + '" cy="126" r="4.2"></circle>';
+      out += '<circle class="sl-ring" cx="' + lx + '" cy="122" r="24"></circle>';
+      out += '<circle class="sl-selring" cx="' + x + '" cy="196" r="58"></circle>';
+      out += '<text class="sl-plabel" x="' + x + '" y="246" text-anchor="middle">#' + n + '</text>';
+      out += '<text class="sl-plabel-pct" x="' + x + '" y="259" text-anchor="middle">' + SL.dim + '%</text>';
+      out += '<g class="sl-faultmark"><circle cx="' + x + '" cy="98" r="11"></circle><text x="' + x + '" y="103" text-anchor="middle">!</text></g>';
+      out += '</g>';
+    }
+    host.innerHTML = out;
+  }
+
+  function slLevelOf(i) {
+    if (SL.faults[i]) return 0;
+    if (SL.scenario && SL_SCEN[SL.scenario].poles.indexOf(i) >= 0) return 100;
+    if (SL.groupOn || SL.manualOn[i]) return 100;
+    return SL.dim;
+  }
+  function slPoleStatus(i) {
+    if (SL.faults[i]) return { key: 'fault', label: '점검 중', sub: '점등 불가 · LIGHT_OUTAGE 발행', pct: 0 };
+    var sc = SL.scenario;
+    if (sc && SL_SCEN[sc].poles.indexOf(i) >= 0) {
+      if (sc === 'ped') return { key: 'ped', label: '보행자 감지 100%', sub: '횡단보도 레이더 감지', pct: 100 };
+      if (sc === 'car') return { key: 'car', label: '차량 접근 100%', sub: '차량 접근 레이더 감지', pct: 100 };
+      if (sc === 'fog') return { key: 'fog', label: '폭우·안개 감지 100%', sub: '시인성 확보 상향', pct: 100 };
+      if (sc === 'ice' || sc === 'lightning') return { key: 'caution', label: '사고·장애 주의 100% 점멸', sub: '주의 점멸 · 감속 안내', pct: 100 };
+    }
+    if (SL.groupOn || SL.manualOn[i]) return { key: 'on', label: '강제 점등 100%', sub: '수동 100% 유지', pct: 100 };
+    return { key: 'normal', label: '평상시 디밍 ' + SL.dim + '%', sub: '레이더 감지 대기 · LoRa 연결', pct: SL.dim };
+  }
+
+  function slApplyPoles() {
+    var sc = SL.scenario;
+    for (var i = 1; i <= 6; i++) {
+      var g = document.querySelector('#slPoles [data-sl-pole="' + i + '"]');
+      if (!g) continue;
+      var lvl = slLevelOf(i);
+      var halo = g.querySelector('.sl-halo');
+      var pool = g.querySelector('.sl-pool');
+      var op = lvl === 0 ? 0 : Math.max(0.10, lvl / 100);
+      if (halo) { halo.style.opacity = op; halo.setAttribute('r', (88 + (lvl / 100) * 86).toFixed(0)); }
+      if (pool) pool.style.opacity = op;
+      g.classList.toggle('fault', !!SL.faults[i]);
+      g.classList.toggle('selected', SL.selected === i);
+      g.classList.toggle('override', !!(SL.groupOn || SL.manualOn[i]));
+      g.classList.remove('ring-cyan', 'ring-amber');
+      if (sc === 'ice') g.classList.add('ring-cyan');
+      if (sc === 'lightning') g.classList.add('ring-amber');
+      var pct = g.querySelector('.sl-plabel-pct');
+      if (pct) pct.textContent = SL.faults[i] ? '점검' : lvl + '%';
+    }
+    var scene = document.getElementById('slSceneSvg');
+    if (scene) {
+      scene.classList.toggle('sc-ped', sc === 'ped');
+      scene.classList.toggle('sc-car', sc === 'car');
+      scene.classList.toggle('sc-fog', sc === 'fog');
+      scene.classList.toggle('sc-ice', sc === 'ice');
+      scene.classList.toggle('sc-lightning', sc === 'lightning');
+    }
+    var btns = document.querySelectorAll('#viewSeclight [data-sl-scen]');
+    for (var b = 0; b < btns.length; b++) {
+      var on = btns[b].getAttribute('data-sl-scen') === sc;
+      btns[b].classList.toggle('active', on);
+      btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var tag = document.getElementById('slModeTag');
+    if (tag) {
+      if (!sc) { tag.textContent = '대기 디밍 ' + SL.dim + '%'; tag.className = 'tag info'; }
+      else { tag.textContent = SL_SCEN[sc].tag; tag.className = 'tag ' + SL_SCEN[sc].tagCls; }
+    }
+    slRenderPolePanel();
+    slRenderPoleCards();
+    slRenderKpis();
+  }
+
+  function slRenderPolePanel() {
+    var host = document.getElementById('slPolePanel');
+    if (!host) return;
+    var i = SL.selected;
+    if (!i) {
+      host.innerHTML = '<span class="sl-hint">👉 등주 <b>#1~#6</b>을 클릭(탭)하면 개별 제어 — <b>100% 강제 점등</b> · <b>대기 복귀</b> · <b>⚠ 점검 중 시뮬레이션(LIGHT_OUTAGE)</b></span>';
+      return;
+    }
+    var lvl = slLevelOf(i);
+    var st = slPoleStatus(i);
+    var html = '<div class="sl-pole-info"><b>💡 스마트 보안등 #' + i + '</b><span>SL-0' + i + ' · 현재 <b>' + lvl + '%</b> · ' + st.label + '</span></div>';
+    html += '<div class="sl-pole-btns">';
+    html += '<button type="button" class="btn ' + (SL.manualOn[i] ? 'primary' : 'secondary') + (SL.manualOn[i] ? ' active' : '') + '" data-sl="sl-pole-on" data-pole="' + i + '" aria-pressed="' + (!!SL.manualOn[i]) + '">⚡ 100% 강제 점등</button>';
+    html += '<button type="button" class="btn ghost" data-sl="sl-pole-reset" data-pole="' + i + '">↩ 대기 복귀</button>';
+    html += '<button type="button" class="btn ' + (SL.faults[i] ? 'danger' : 'ghost') + (SL.faults[i] ? ' active' : '') + '" data-sl="sl-pole-fault" data-pole="' + i + '" aria-pressed="' + (!!SL.faults[i]) + '">⚠ 점검 중 ' + (SL.faults[i] ? '해제' : '시뮬레이션') + '</button>';
+    html += '<button type="button" class="btn ghost" data-sl="sl-pole-close">선택 해제 ✕</button>';
+    html += '</div>';
+    host.innerHTML = html;
+  }
+
+  function slRenderPoleCards() {
+    var host = document.getElementById('slPoleCards');
+    if (!host) return;
+    var html = '';
+    var faultN = 0;
+    for (var i = 1; i <= 6; i++) {
+      if (SL.faults[i]) faultN++;
+      var st = slPoleStatus(i);
+      var lvl = slLevelOf(i);
+      var sel = SL.selected === i;
+      html += '<div class="sl-pcard tone-' + st.key + (sel ? ' selected' : '') + '">';
+      html += '<button type="button" class="sl-pcard-main" data-sl-card="' + i + '" aria-pressed="' + (sel ? 'true' : 'false') + '" aria-label="스마트 보안등 #' + i + ' — ' + st.label + ' (눌러서 선택)">';
+      html += '<span class="sl-pcard-head"><span class="sl-pcard-id">#' + i + '<em>SL-0' + i + '</em></span><span class="sl-pcard-pct">' + lvl + '%</span></span>';
+      html += '<span class="sl-pcard-status">' + st.label + '</span>';
+      html += '<span class="sl-pcard-sub">' + (st.key === 'fault' ? '점검 필요 · 출력 0%' : st.sub) + '</span>';
+      html += '</button>';
+      html += '<div class="sl-pcard-actions">';
+      html += '<button type="button" class="btn ' + (SL.manualOn[i] ? 'primary' : 'secondary') + '" data-sl="sl-pole-on" data-pole="' + i + '">⚡ 100%</button>';
+      html += '<button type="button" class="btn ' + (SL.faults[i] ? 'danger' : 'ghost') + '" data-sl="sl-pole-fault" data-pole="' + i + '">' + (SL.faults[i] ? '✓ 점검 해제' : '⚠ 점검') + '</button>';
+      html += '<button type="button" class="btn ghost" data-sl="sl-pole-reset" data-pole="' + i + '">↩ 대기</button>';
+      html += '</div>';
+      html += '</div>';
+    }
+    host.innerHTML = html;
+    var tagEl = document.getElementById('slCardsTag');
+    if (tagEl) {
+      if (faultN) { tagEl.className = 'tag bad'; tagEl.innerHTML = '<i class="dot"></i>점검 중 ' + faultN + '기 · 정상 ' + (6 - faultN) + '기'; }
+      else { tagEl.className = 'tag info'; tagEl.innerHTML = '<i class="dot"></i>6기 정상'; }
+    }
+  }
+
+  function slCalcData() {
+    var pe = document.getElementById('slCPoles'), we = document.getElementById('slCWatt'), he = document.getElementById('slCHours'), ae = document.getElementById('slCActive');
+    var poles = slClamp(Math.round(Number(pe && pe.value) || 0), 1, 50);
+    var watt = slClamp(Number(we && we.value) || 0, 1, 300);
+    var hours = slClamp(Number(he && he.value) || 0, 1, 24);
+    var active = slClamp(Number(ae && ae.value) || 0, 0, hours);
+    var dim = SL.dim / 100;
+    var baseDay = poles * watt * hours / 1000;
+    var smartDay = poles * watt * ((hours - active) * dim + active) / 1000;
+    var savePct = baseDay > 0 ? (1 - smartDay / baseDay) * 100 : 0;
+    var saveDay = baseDay - smartDay;
+    var saveYearKwh = saveDay * 365;
+    var saveYearWon = Math.round(saveYearKwh * SL_KWH_WON);
+    var co2 = saveYearKwh * SL_CO2_KG;
+    return { poles: poles, watt: watt, hours: hours, active: active, baseDay: baseDay, smartDay: smartDay, savePct: savePct, saveDay: saveDay, saveYearKwh: saveYearKwh, saveYearWon: saveYearWon, co2: co2 };
+  }
+
+  function slSetKpi(id, valHtml, sub, tone, isText, dotTone) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute('data-tone', tone || '');
+    var v = document.getElementById(id + 'Val');
+    if (v) { v.className = 'sl-kpi-val' + (isText ? ' txt' : ''); v.innerHTML = valHtml; }
+    var s = document.getElementById(id + 'Sub');
+    if (s) s.textContent = sub;
+    var d = document.getElementById(id + 'Dot');
+    if (d) d.className = 'dot' + (dotTone ? ' ' + dotTone : '');
+  }
+
+  function slRenderKpis() {
+    if (SL.built === false) return;
+    var faultN = 0, boostN = 0;
+    for (var i = 1; i <= 6; i++) {
+      if (SL.faults[i]) faultN++;
+      else if (slLevelOf(i) > SL.dim) boostN++;
+    }
+    slSetKpi('slKpiPoles', '6<span class="unit">기</span>', '정상 ' + (6 - faultN) + '기 · 점검 중 ' + faultN + '기' + (boostN ? ' · 상향 ' + boostN + '기' : ''), faultN ? 'warn' : '', false, faultN ? 'warn' : 'info');
+
+    var c = slCalcData();
+    slSetKpi('slKpiSave', slFix(c.savePct, 1) + '<span class="unit">%</span>', '연 ' + fmtW(Math.round(c.saveYearKwh)) + 'kWh · ' + fmtW(c.saveYearWon) + '원 절감 · 대기 ' + SL.dim + '%', 'ok', false, 'ok');
+
+    var detectN = 0, latestDetect = null;
+    for (var e = 0; e < SL.events.length; e++) {
+      if (SL.events[e].eventType !== 'NIGHT_DIMMING_STANDBY') { detectN++; if (!latestDetect) latestDetect = SL.events[e]; }
+    }
+    slSetKpi('slKpiEvents', detectN + '<span class="unit">건</span>', latestDetect ? ('최신 ' + latestDetect.eventType + ' · ' + slKstHms(latestDetect.timestampKst)) : '시나리오를 눌러 감지 이벤트를 발행하세요', '', false, detectN ? 'warn' : 'info');
+
+    var latest = SL.events[0];
+    if (latest && latest.eventType !== 'NIGHT_DIMMING_STANDBY') {
+      slSetKpi('slKpiV2x', '송신 중', '최신 ' + latest.eventType + ' · ' + slKstHms(latest.timestampKst) + ' · ' + latest.severity, 'ok', true, 'ok');
+    } else {
+      slSetKpi('slKpiV2x', '대기', '대기 디밍 ' + SL.dim + '% · I2V/V2X 피드 준비 완료', '', true, 'info');
+    }
+  }
+
+  function slRenderCalc() {
+    var c = slCalcData();
+    var out = document.getElementById('slCalcOut');
+    if (out) {
+      out.innerHTML =
+        '<div class="sl-calc-cell"><span>기존 상시 100%</span><b>' + slFix(c.baseDay, 2) + '</b><small>kWh / 일</small></div>' +
+        '<div class="sl-calc-cell"><span>스마트 디밍 (' + SL.dim + '% 대기)</span><b>' + slFix(c.smartDay, 2) + '</b><small>kWh / 일</small></div>' +
+        '<div class="sl-calc-cell hl"><span>절감률</span><b>' + slFix(c.savePct, 1) + '%</b><small>일 ' + slFix(c.saveDay, 2) + ' kWh 절감</small></div>' +
+        '<div class="sl-calc-cell hl"><span>연간 절감</span><b>' + fmtW(c.saveYearWon) + '원</b><small>' + fmtW(Math.round(c.saveYearKwh)) + ' kWh · CO₂ ' + fmtW(Math.round(c.co2)) + ' kg</small></div>';
+    }
+    var tag = document.getElementById('slCalcSaveTag');
+    if (tag) { tag.className = 'tag ok'; tag.textContent = '절감 ' + slFix(c.savePct, 1) + '%'; }
+    var bar = document.getElementById('slCalcBar');
+    if (bar) {
+      var wSmart = c.baseDay > 0 ? slClamp((c.smartDay / c.baseDay) * 100, 0, 100) : 0;
+      bar.innerHTML =
+        '<div class="sl-calc-bar-row base"><span>기존 상시 100%</span><div class="sl-calc-bar-track"><i style="width:100%"></i></div><b>' + slFix(c.baseDay, 2) + ' kWh</b></div>' +
+        '<div class="sl-calc-bar-row smart"><span>스마트 디밍</span><div class="sl-calc-bar-track"><i style="width:' + wSmart.toFixed(1) + '%"></i></div><b>' + slFix(c.smartDay, 2) + ' kWh</b></div>';
+    }
+    slRenderKpis();
+  }
+
+  function slEmit(type, o) {
+    SL.seq += 1;
+    var iso = slKstIso(new Date());
+    var ev = {
+      eventType: type,
+      poleId: o.poleId || 'SL-ALL',
+      lat: Number((o.lat != null ? o.lat : SL_BASE_LAT).toFixed(6)),
+      lng: Number((o.lng != null ? o.lng : SL_BASE_LNG).toFixed(6)),
+      radiusMeters: o.radiusMeters || 30,
+      severity: o.severity || 'MEDIUM',
+      ttlSeconds: o.ttlSeconds || 60,
+      timestampKst: iso,
+      recommendedSpeedKph: o.recommendedSpeedKph || 30,
+      protocol: SL_PROTOCOL,
+      eventId: 'evt-' + iso.slice(0, 10).replace(/-/g, '') + '-' + iso.slice(11, 19).replace(/:/g, '') + '-' + pad2(SL.seq % 100),
+      dimLevelPct: o.dimLevelPct != null ? o.dimLevelPct : 100,
+      message: o.message || ''
+    };
+    SL.events.unshift(ev);
+    if (SL.events.length > 30) SL.events.length = 30;
+    slRenderFeed();
+    slRenderKpis();
+    return ev;
+  }
+
+  function slEmitStandby() {
+    slEmit('NIGHT_DIMMING_STANDBY', {
+      poleId: 'SL-ALL', severity: 'INFO', ttlSeconds: 60, recommendedSpeedKph: 30, radiusMeters: 30,
+      dimLevelPct: SL.dim,
+      message: '야간 저조도 대기 디밍 ' + SL.dim + '% 운영 중 — 보행자·차량·기상 감지 시 자동 100% 상향'
+    });
+  }
+
+  function slClearScenario() {
+    clearTimeout(SL.timer);
+    SL.timer = null;
+    SL.scenario = null;
+    slApplyPoles();
+  }
+  function slRunScenario(key) {
+    if (!SL_SCEN[key]) return;
+    if (SL.scenario === key) { slClearScenario(); toast('시나리오를 해제했습니다 — 대기 디밍 ' + SL.dim + '%'); return; }
+    clearTimeout(SL.timer);
+    SL.scenario = key;
+    slApplyPoles();
+    var c = SL_SCEN[key];
+    var pos = c.anchor ? slPolePos(c.anchor) : { lat: SL_BASE_LAT, lng: SL_BASE_LNG };
+    slEmit(c.eventType, {
+      poleId: c.poleId, lat: pos.lat, lng: pos.lng, radiusMeters: c.radius,
+      severity: c.severity, ttlSeconds: c.ttl, recommendedSpeedKph: c.speed,
+      dimLevelPct: 100, message: c.msg()
+    });
+    toast('📡 ' + c.eventType + ' 이벤트 발행 — ' + c.tag);
+    SL.timer = setTimeout(function () {
+      SL.scenario = null;
+      SL.timer = null;
+      slApplyPoles();
+    }, SL_SCEN_DURATION);
+  }
+
+  function slSelectPole(i) {
+    SL.selected = (SL.selected === i) ? null : i;
+    slApplyPoles();
+  }
+  function slTogglePoleOn(i) {
+    if (SL.manualOn[i]) delete SL.manualOn[i]; else SL.manualOn[i] = true;
+    slApplyPoles();
+    toast(SL.manualOn[i] ? '⚡ #' + i + ' 등주 100% 강제 점등' : '↩ #' + i + ' 등주 대기 디밍 복귀');
+  }
+  function slResetPole(i) {
+    delete SL.manualOn[i];
+    delete SL.faults[i];
+    slApplyPoles();
+    toast('↩ #' + i + ' 등주를 대기 디밍(' + SL.dim + '%)으로 되돌렸습니다');
+  }
+  function slToggleFault(i) {
+    if (SL.faults[i]) {
+      delete SL.faults[i];
+      slApplyPoles();
+      toast('✅ #' + i + ' 등주 점검 해제 — 정상 복귀');
+      return;
+    }
+    SL.faults[i] = true;
+    slApplyPoles();
+    var pos = slPolePos(i);
+    slEmit('LIGHT_OUTAGE', {
+      poleId: 'SL-0' + i, lat: pos.lat, lng: pos.lng, radiusMeters: 30,
+      severity: 'HIGH', ttlSeconds: 300, recommendedSpeedKph: 30, dimLevelPct: 0,
+      message: '등주 #' + i + ' 점검 중 — 점등 불가(출력 0%), 야간 시인성 저하 주의'
+    });
+    toast('⚠ #' + i + ' 등주 점검 중 — LIGHT_OUTAGE 이벤트 발행');
+  }
+
+  function slTypeCls(t) {
+    if (t === 'PEDESTRIAN_CROSSING') return 'ped';
+    if (t === 'VEHICLE_APPROACH') return 'car';
+    if (t === 'FOG_LOW_VISIBILITY') return 'fog';
+    if (t === 'BLACK_ICE_RISK') return 'ice';
+    if (t === 'LIGHTNING_ALERT') return 'lightning';
+    if (t === 'LIGHT_OUTAGE') return 'fault';
+    return 'standby';
+  }
+  function slRenderFeed() {
+    var pre = document.getElementById('slJsonPre');
+    var latest = SL.events[0];
+    if (pre) pre.textContent = latest ? JSON.stringify(latest, null, 2) : '// 아직 발생한 이벤트가 없습니다.\n// 시나리오 버튼이나 등주를 눌러 등주가 발행한 I2V/V2X 이벤트 JSON을 확인하세요.';
+    var fc = document.getElementById('slFeedCount');
+    if (fc) fc.textContent = '이벤트 ' + SL.events.length + '건' + (latest ? ' · 최신 ' + latest.eventType : '');
+    slRenderLog();
+  }
+  function slRenderLog() {
+    var host = document.getElementById('slEventLog');
+    if (!host) return;
+    if (!SL.events.length) {
+      host.innerHTML = '<div class="sl-empty">발행된 이벤트가 없습니다 — 시나리오 버튼을 눌러 보세요.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < SL.events.length && i < 20; i++) {
+      var e = SL.events[i];
+      html += '<div class="sl-ev">' +
+        '<span class="sl-ev-t">' + esc(slKstHms(e.timestampKst)) + '</span>' +
+        '<span class="sl-ev-type t-' + slTypeCls(e.eventType) + '">' + esc(e.eventType) + '</span>' +
+        '<span class="sl-ev-pole">' + esc(e.poleId) + '</span>' +
+        '<span class="sl-ev-sev sev-' + esc(e.severity) + '">' + esc(e.severity) + '</span>' +
+        '<span class="sl-ev-msg">' + esc(e.message) + '</span>' +
+        '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function slLegacyCopy(txt) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function slCopyJson() {
+    var latest = SL.events[0];
+    if (!latest) { toast('복사할 이벤트가 없습니다 — 먼저 시나리오를 실행하세요'); return; }
+    var txt = JSON.stringify(latest, null, 2);
+    function ok() { toast('📋 최신 이벤트 JSON을 클립보드에 복사했습니다 (' + latest.eventType + ')'); }
+    function fail() { toast('복사에 실패했습니다 — JSON 영역을 직접 선택해 복사하세요'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(ok).catch(function () { if (slLegacyCopy(txt)) ok(); else fail(); });
+    } else {
+      if (slLegacyCopy(txt)) ok(); else fail();
+    }
+  }
+  function slDownloadJson() {
+    var latest = SL.events[0];
+    if (!latest) { toast('다운로드할 이벤트가 없습니다 — 먼저 시나리오를 실행하세요'); return; }
+    var txt = JSON.stringify(latest, null, 2) + '\n';
+    var blob = new Blob([txt], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'i2v-' + latest.eventType.toLowerCase().replace(/_/g, '-') + '-' + slKstHms(latest.timestampKst).replace(/:/g, '') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('⬇ ' + a.download + ' 파일을 저장했습니다');
+  }
+  function slClearEvents() {
+    SL.events = [];
+    SL.seq = 0;
+    slRenderFeed();
+    slRenderKpis();
+    toast('🗑 이벤트 로그를 초기화했습니다');
+  }
+
+  function slInit() {
+    if (SL.built) return;
+    SL.built = true;
+    slBuildPoles();
+    slApplyPoles();
+    slRenderCalc();
+    slRenderFeed();
+    slEmitStandby();
+    var r = document.getElementById('slDimRange');
+    if (r) {
+      r.addEventListener('input', function () {
+        SL.dim = slClamp(parseInt(this.value, 10) || 30, 10, 100);
+        var dv = document.getElementById('slDimVal');
+        if (dv) dv.textContent = SL.dim + '%';
+        slApplyPoles();
+        slRenderCalc();
+      });
+      r.addEventListener('change', function () { slEmitStandby(); });
+    }
+    ['slCPoles', 'slCWatt', 'slCHours', 'slCActive'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', slRenderCalc);
+      el.addEventListener('change', slRenderCalc);
+    });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('#viewSeclight [data-sl], #viewSeclight [data-sl-scen], #viewSeclight [data-sl-pole], #viewSeclight [data-sl-card]') : null;
+    if (!el) return;
+    var scen = el.getAttribute('data-sl-scen');
+    if (scen) { slRunScenario(scen); return; }
+    var act = el.getAttribute('data-sl');
+    if (act) {
+      var pi = parseInt(el.getAttribute('data-pole'), 10);
+      if (act === 'sl-pole-on' && pi) { slTogglePoleOn(pi); return; }
+      if (act === 'sl-pole-reset' && pi) { slResetPole(pi); return; }
+      if (act === 'sl-pole-fault' && pi) { slToggleFault(pi); return; }
+      if (act === 'sl-pole-close') { SL.selected = null; slApplyPoles(); return; }
+      if (act === 'sl-group-on') { SL.groupOn = true; slApplyPoles(); toast('⚡ 그룹 제어 — 전체 등주 100% 강제 점등'); return; }
+      if (act === 'sl-group-off') { SL.groupOn = false; SL.manualOn = {}; slApplyPoles(); toast('↩ 그룹 제어 — 전체 대기 디밍(' + SL.dim + '%) 복귀'); return; }
+      if (act === 'sl-group-clear-fault') { SL.faults = {}; slApplyPoles(); toast('⛑ 전체 등주 점검 해제 — 정상 상태로 복귀'); return; }
+      if (act === 'sl-copy-json') { slCopyJson(); return; }
+      if (act === 'sl-download-json') { slDownloadJson(); return; }
+      if (act === 'sl-clear-events') { slClearEvents(); return; }
+    }
+    var pole = el.getAttribute('data-sl-pole') || el.getAttribute('data-sl-card');
+    if (pole) { slSelectPole(parseInt(pole, 10)); return; }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var p = ev.target && ev.target.closest ? ev.target.closest('#slPoles [data-sl-pole]') : null;
+    if (p) { ev.preventDefault(); slSelectPole(parseInt(p.getAttribute('data-sl-pole'), 10)); }
+  });
 
   /* ---------- views & tabs (main <-> DMX studio <-> lightning control <-> rooftop panel <-> landscape panel) ---------- */
   function applyView() {
@@ -9722,6 +10758,7 @@
     var vld = document.getElementById('viewLandscape');
     var vds = document.getElementById('viewDust');
     var vb = document.getElementById('viewBeacon');
+    var vsl = document.getElementById('viewSeclight');
     if (vm) vm.hidden = view !== 'main';
     if (vd) vd.hidden = view !== 'dmx';
     if (vl) vl.hidden = view !== 'lightning';
@@ -9729,6 +10766,7 @@
     if (vld) vld.hidden = view !== 'landscape';
     if (vds) vds.hidden = view !== 'dust';
     if (vb) vb.hidden = view !== 'beacon';
+    if (vsl) vsl.hidden = view !== 'seclight';
     document.body.setAttribute('data-view', view);
     var meta = VIEW_META[view] || VIEW_META.main;
     var chip = document.getElementById('headView');
@@ -9756,10 +10794,11 @@
     }
   }
   function setView(v) {
-    if (v !== 'main' && v !== 'dmx' && v !== 'lightning' && v !== 'panel' && v !== 'landscape' && v !== 'dust' && v !== 'beacon') return;
+    if (v !== 'main' && v !== 'dmx' && v !== 'lightning' && v !== 'panel' && v !== 'landscape' && v !== 'dust' && v !== 'beacon' && v !== 'seclight') return;
     if (v === 'dmx' && state.pkg !== 'premium') { toast('DMX512 제어는 프리미엄 구성에 포함돼요'); return; }
     if (v === 'dust' && state.pkg !== 'premium') { toast('미세먼지 상세 관제는 프리미엄 구성에 포함돼요'); return; }
     if (v === 'lightning' && state.pkg === 'basic') { toast('낙뢰·SPD 상세 관제는 스탠다드 구성부터 포함돼요'); return; }
+    if (v === 'seclight') slInit();
     if (view !== v) {
       view = v;
       ssSet(VIEW_KEY, v);
@@ -10004,6 +11043,7 @@
     else if (savedView === 'landscape') view = 'landscape';
     else if (savedView === 'dust') view = 'dust';
     else if (savedView === 'beacon') view = 'beacon';
+    else if (savedView === 'seclight') view = 'seclight';
     var savedDong = ssGet(PANEL_KEY);
     if (savedDong && byId(savedDong)) panelDong = savedDong;
     var savedLand = ssGet(LAND_PANEL_KEY);
@@ -10025,6 +11065,7 @@
     renderDmx();
     renderDustCard();
     renderHistory();
+    slInit();
     window.setInterval(tickHeartbeat, 5000);
     loadLive();
   }
