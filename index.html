@@ -3063,6 +3063,158 @@
     #viewSeclight .sl-scene .sl-bolt, #viewSeclight .sl-scene .sl-flash,
     #viewSeclight .sl-scene .sl-rain { animation: none !important; }
   }
+  /* ---------- v5.1: 경량 공용 뷰 스타일 (🔆 볼라드 · 🏙️ 옥탑·코어) ---------- */
+  #viewBollard, #viewRooftop { min-width: 0; }
+  #viewBollard .sm-intro, #viewRooftop .sm-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; padding: 10px 14px; border-radius: 16px; background: var(--card); box-shadow: var(--card-shadow); }
+  #viewBollard .sm-intro h2, #viewRooftop .sm-intro h2 { margin: 0; width: 100%; font-size: clamp(14.5px, 2.3vw, 16.5px); font-weight: 800; letter-spacing: -.01em; line-height: 1.35; color: var(--text); }
+  #viewBollard .sm-intro h2 span, #viewRooftop .sm-intro h2 span { color: var(--quiet); font-weight: 700; }
+  #viewBollard .sm-intro-side, #viewRooftop .sm-intro-side { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; min-width: 0; }
+  #viewBollard .sm-note, #viewRooftop .sm-note { font-size: 11px; color: var(--faint); line-height: 1.4; }
+  #viewBollard .sm-kpis, #viewRooftop .sm-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 600px) { #viewBollard .sm-kpis, #viewRooftop .sm-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; } }
+  #viewBollard .sm-kpi, #viewRooftop .sm-kpi { background: var(--card); border-radius: 20px; padding: 12px 14px; min-width: 0; display: flex; flex-direction: column; min-height: 92px; box-shadow: var(--card-shadow); }
+  #viewBollard .sm-kpi-label, #viewRooftop .sm-kpi-label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  #viewBollard .sm-kpi-val, #viewRooftop .sm-kpi-val { margin-top: 5px; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1px; }
+  #viewBollard .sm-kpi-val.txt, #viewRooftop .sm-kpi-val.txt { font-size: clamp(14.5px, 4.1vw, 19px); line-height: 1.2; letter-spacing: -.01em; }
+  #viewBollard .sm-kpi-val .unit, #viewRooftop .sm-kpi-val .unit { font-size: .5em; font-weight: 600; color: var(--quiet); margin-left: 2px; }
+  #viewBollard .sm-kpi[data-tone="bad"] .sm-kpi-val, #viewRooftop .sm-kpi[data-tone="bad"] .sm-kpi-val { color: var(--red); }
+  #viewBollard .sm-kpi[data-tone="warn"] .sm-kpi-val, #viewRooftop .sm-kpi[data-tone="warn"] .sm-kpi-val { color: var(--amber); }
+  #viewBollard .sm-kpi[data-tone="ok"] .sm-kpi-val, #viewRooftop .sm-kpi[data-tone="ok"] .sm-kpi-val { color: var(--green); }
+  #viewBollard .sm-kpi-sub, #viewRooftop .sm-kpi-sub { margin-top: auto; padding-top: 5px; font-size: 11.5px; line-height: 1.4; color: var(--quiet); }
+  #viewBollard .sm-grid, #viewRooftop .sm-grid { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  #viewBollard .sm-col, #viewRooftop .sm-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (min-width: 1020px) {
+    #viewBollard .sm-grid, #viewRooftop .sm-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 10px; align-items: start; }
+    #viewBollard .sm-col, #viewRooftop .sm-col { gap: 10px; }
+    #viewBollard .sm-kpi, #viewRooftop .sm-kpi { padding: 9px 14px; min-height: 78px; border-radius: 16px; }
+    #viewBollard .sm-kpi-val, #viewRooftop .sm-kpi-val { font-size: 24px; }
+    #viewBollard .sm-kpi-sub, #viewRooftop .sm-kpi-sub { font-size: 10.5px; }
+  }
+  #viewBollard .sm-scens, #viewRooftop .sm-scens { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 10px; }
+  @media (min-width: 640px) { #viewBollard .sm-scens, #viewRooftop .sm-scens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  #viewBollard .sm-scen-btn, #viewRooftop .sm-scen-btn { padding: 10px 8px; border-radius: 11px; border: 0; cursor: pointer; font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--text); background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); transition: background .15s, box-shadow .15s, transform .05s; white-space: normal; }
+  #viewBollard .sm-scen-btn small, #viewRooftop .sm-scen-btn small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--quiet); }
+  #viewBollard .sm-scen-btn:hover, #viewRooftop .sm-scen-btn:hover { background: var(--fill-2); }
+  #viewBollard .sm-scen-btn:active, #viewRooftop .sm-scen-btn:active { transform: scale(.985); }
+  #viewBollard .sm-scen-btn.normal.active { background: rgba(52, 211, 153, .18); color: #A7F3D0; box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .65); }
+  #viewBollard .sm-scen-btn.escort.active { background: rgba(251, 191, 36, .2); color: #FDE68A; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .65); }
+  #viewBollard .sm-scen-btn.emrg.active { background: rgba(244, 63, 94, .2); color: #FECDD3; box-shadow: inset 0 0 0 1px rgba(244, 63, 94, .7); }
+  #viewRooftop .sm-scen-btn.night.active { background: rgba(251, 191, 36, .2); color: #FDE68A; box-shadow: inset 0 0 0 1px rgba(251, 191, 36, .65); }
+  #viewRooftop .sm-scen-btn.dim.active { background: rgba(56, 189, 248, .2); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .65); }
+  #viewRooftop .sm-scen-btn.off.active { background: rgba(148, 163, 184, .22); color: #CBD5E1; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, .55); }
+  #viewBollard .sm-scen-btn.active small, #viewRooftop .sm-scen-btn.active small { color: inherit; opacity: .82; }
+  #viewBollard .sm-ctrl-row, #viewRooftop .sm-ctrl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+  #viewBollard .sm-save-chip { appearance: none; border: 0; cursor: pointer; padding: 7px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: var(--quiet); background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft); transition: background .15s, color .15s, box-shadow .15s; }
+  #viewBollard .sm-save-chip[aria-pressed="true"] { background: rgba(56, 189, 248, .2); color: #BAE6FD; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .65); }
+  #viewBollard .sm-hint, #viewRooftop .sm-hint { margin: 0; flex: 1 1 220px; font-size: 11.5px; color: var(--faint); line-height: 1.5; }
+  #viewBollard .sm-hint b, #viewRooftop .sm-hint b { color: var(--quiet); }
+  #viewBollard .sm-readout, #viewRooftop .sm-readout { margin-top: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(12, 20, 34, .72); box-shadow: inset 0 0 0 1px var(--hair-soft); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--quiet); }
+  #viewBollard .sm-readout-info, #viewRooftop .sm-readout-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  #viewBollard .sm-readout-info b, #viewRooftop .sm-readout-info b { font-size: 13.5px; color: var(--text); font-weight: 800; }
+  #viewBollard .sm-readout-info span, #viewRooftop .sm-readout-info span { font-size: 12px; color: var(--quiet); line-height: 1.45; }
+  #viewBollard .sm-readout-info span b, #viewRooftop .sm-readout-info span b { display: inline; font-size: 12.5px; color: var(--key); }
+  #viewBollard .sm-readout .btn, #viewRooftop .sm-readout .btn { min-height: 32px; padding: 0 10px; font-size: 11.5px; border-radius: 9px; }
+  #viewBollard .sm-log, #viewRooftop .sm-log { display: flex; flex-direction: column; gap: 4px; max-height: 420px; overflow-y: auto; }
+  #viewBollard .sm-ev, #viewRooftop .sm-ev { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; padding: 6px 8px; border-radius: 9px; background: var(--fill); font-size: 11.5px; }
+  #viewBollard .sm-ev-t, #viewRooftop .sm-ev-t { color: var(--faint); font-weight: 700; font-variant-numeric: tabular-nums; }
+  #viewBollard .sm-ev-type, #viewRooftop .sm-ev-type { font-weight: 800; font-size: 10.5px; padding: 2px 6px; border-radius: 6px; letter-spacing: .01em; white-space: nowrap; }
+  #viewBollard .sm-ev-id, #viewRooftop .sm-ev-id { color: var(--quiet); font-weight: 700; white-space: nowrap; }
+  #viewBollard .sm-ev-sev, #viewRooftop .sm-ev-sev { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; white-space: nowrap; }
+  #viewBollard .sm-ev-msg, #viewRooftop .sm-ev-msg { width: 100%; color: var(--quiet); line-height: 1.4; }
+  #viewBollard .t-standby, #viewRooftop .t-standby { background: var(--fill-2); color: var(--quiet); }
+  #viewBollard .t-escort, #viewRooftop .t-night { background: rgba(251, 191, 36, .2); color: #FDE68A; }
+  #viewBollard .t-emrg { background: rgba(244, 63, 94, .2); color: #FECDD3; }
+  #viewBollard .t-save, #viewRooftop .t-dim { background: rgba(56, 189, 248, .22); color: #7DD3FC; }
+  #viewRooftop .t-off { background: rgba(148, 163, 184, .22); color: #CBD5E1; }
+  #viewBollard .sev-INFO, #viewRooftop .sev-INFO { background: var(--fill-2); color: var(--quiet); }
+  #viewBollard .sev-MEDIUM, #viewRooftop .sev-MEDIUM { background: var(--blue-bg); color: var(--blue); }
+  #viewBollard .sev-HIGH, #viewRooftop .sev-HIGH { background: var(--amber-bg); color: var(--amber); }
+  #viewBollard .sev-CRITICAL, #viewRooftop .sev-CRITICAL { background: var(--red-bg); color: var(--red); }
+  #viewBollard .sm-empty, #viewRooftop .sm-empty { padding: 16px 12px; text-align: center; font-size: 12.5px; color: var(--faint); border-radius: 11px; border: 1px dashed var(--hair); }
+  #viewBollard .sm-feed-note, #viewRooftop .sm-feed-note { margin-top: 8px; font-size: 11.5px; color: var(--faint); line-height: 1.55; }
+  #viewBollard .foot, #viewRooftop .foot { padding: 0 8px; font-size: 11.5px; line-height: 1.5; }
+
+  /* 🔆 볼라드 SVG */
+  #viewBollard .bl-scene-wrap { border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--hair-soft); background: #040810; }
+  #viewBollard .bl-svg { display: block; width: 100%; height: auto; }
+  #viewBollard .bl-svg text { font-family: inherit; }
+  #viewBollard .bl-bollard { cursor: pointer; outline: none; }
+  #viewBollard .bl-bollard .bl-halo, #viewBollard .bl-bollard .bl-pool, #viewBollard .bl-bollard .bl-ring,
+  #viewBollard .bl-bollard .bl-selring, #viewBollard .bl-bollard .bl-label, #viewBollard .bl-bollard .bl-pct,
+  #viewBollard .bl-bollard .bl-gwchip, #viewBollard .bl-bollard .bl-gwtext { pointer-events: none; }
+  #viewBollard .bl-bollard .bl-hitzone { fill: transparent; pointer-events: all; }
+  #viewBollard .bl-bollard:focus-visible .bl-selring { opacity: .9; stroke: #93C5FD; }
+  #viewBollard .bl-bollard .bl-halo, #viewBollard .bl-bollard .bl-pool { transition: opacity .55s ease, r .55s ease; }
+  #viewBollard .bl-bollard .bl-post { fill: #475569; transition: fill .3s; }
+  #viewBollard .bl-bollard .bl-band { fill: #64748B; }
+  #viewBollard .bl-bollard .bl-cap { fill: #FFE6B0; transition: fill .3s; }
+  #viewBollard .bl-bollard:hover .bl-post { fill: #64748B; }
+  #viewBollard .bl-bollard .bl-ring { fill: none; stroke: transparent; stroke-width: 3; opacity: 0; transition: opacity .3s; }
+  #viewBollard .bl-bollard .bl-selring { fill: none; stroke: #38BDF8; stroke-width: 1.6; stroke-dasharray: 5 5; opacity: 0; transition: opacity .2s; }
+  #viewBollard .bl-bollard.selected .bl-selring { opacity: .9; }
+  #viewBollard .bl-bollard .bl-label { font-size: 11.5px; font-weight: 800; fill: #CBD5E1; paint-order: stroke; stroke: #0B1424; stroke-width: 3px; }
+  #viewBollard .bl-bollard .bl-pct { font-size: 10px; font-weight: 700; fill: #7DD3FC; paint-order: stroke; stroke: #0B1424; stroke-width: 3px; }
+  #viewBollard .bl-bollard.escort .bl-pct { fill: #FDE68A; }
+  #viewBollard .bl-bollard .bl-gwchip { fill: rgba(56, 189, 248, .16); stroke: rgba(56, 189, 248, .55); stroke-width: 1; }
+  #viewBollard .bl-bollard .bl-gwtext { font-size: 8.6px; font-weight: 800; fill: #7DD3FC; letter-spacing: .02em; }
+  #viewBollard .bl-link { stroke: rgba(56, 189, 248, .32); stroke-width: 1.3; stroke-dasharray: 4 5; fill: none; transition: stroke .3s; }
+  #viewBollard .bl-lora { fill: none; stroke: #7DD3FC; stroke-width: 1.4; stroke-dasharray: 3 7; opacity: .30; animation: blLora 5s linear infinite; }
+  #viewBollard .bl-loratext { font-size: 9px; font-weight: 700; fill: #7DD3FC; opacity: .55; }
+  #viewBollard .bl-walk-edge { fill: none; stroke: #334155; stroke-width: 2; }
+  #viewBollard .bl-walk-line { fill: none; stroke: #E2E8F0; stroke-opacity: .18; stroke-width: 2; stroke-dasharray: 12 14; }
+  #viewBollard .bl-ped { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+  #viewBollard .bl-emrg-badge { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+  #viewBollard .bl-emrg-badge rect { animation: none; }
+  #viewBollard .bl-scene.sc-escort .bl-ped { opacity: 1; animation: blPedWalk 3.8s ease-in-out infinite; }
+  #viewBollard .bl-scene.sc-escort .bl-link { stroke: rgba(125, 211, 252, .5); }
+  #viewBollard .bl-scene.sc-emrg .bl-emrg-badge { opacity: 1; animation: blBadgePulse .55s ease-in-out infinite; }
+  #viewBollard .bl-scene.sc-emrg .bl-emrg-badge rect { animation: blBadgeStroke .55s ease-in-out infinite; }
+  #viewBollard .bl-scene.sc-emrg .bl-link { stroke: rgba(251, 113, 133, .7); }
+  #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-halo { fill: url(#blHaloRed); animation: blEmrgPulse .55s ease-in-out infinite; }
+  #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-pool { fill: url(#blPoolRed); animation: blEmrgPulse .55s ease-in-out infinite; }
+  #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-cap { fill: #FECACA; }
+  #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-post { fill: #7F1D1D; }
+  #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-ring { opacity: 1; stroke: #F87171; animation: blRingPulse .55s ease-in-out infinite; }
+  #viewBollard .bl-scene.sc-emrg .bl-lora { stroke: #FB7185; opacity: .45; }
+  @keyframes blLora { to { stroke-dashoffset: -40; } }
+  @keyframes blPedWalk { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(82px); } }
+  @keyframes blEmrgPulse { 0%, 100% { opacity: 1; } 50% { opacity: .42; } }
+  @keyframes blBadgePulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  @keyframes blBadgeStroke { 0%, 100% { stroke: #F43F5E; } 50% { stroke: #FBBF24; } }
+  @keyframes blRingPulse { 0%, 100% { opacity: 1; stroke: #F87171; } 50% { opacity: .25; stroke: #FBBF24; } }
+
+  /* 🏙️ 옥탑·코어 SVG */
+  #viewRooftop .rc-scene-wrap { border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--hair-soft); background: #040810; }
+  #viewRooftop .rc-svg { display: block; width: 100%; height: auto; }
+  #viewRooftop .rc-svg text { font-family: inherit; }
+  #viewRooftop .rc-bld { cursor: pointer; outline: none; }
+  #viewRooftop .rc-bld .rc-hitzone { fill: transparent; pointer-events: all; }
+  #viewRooftop .rc-bld > *:not(.rc-hitzone) { pointer-events: none; }
+  #viewRooftop .rc-bld .rc-sel { fill: none; stroke: #38BDF8; stroke-width: 1.6; stroke-dasharray: 6 5; opacity: 0; transition: opacity .2s; }
+  #viewRooftop .rc-bld.selected .rc-sel { opacity: .9; }
+  #viewRooftop .rc-bld:focus-visible .rc-sel { opacity: .9; stroke: #93C5FD; }
+  #viewRooftop .rc-crownglow, #viewRooftop .rc-coreglow { transition: opacity .6s ease; }
+  #viewRooftop .rc-crown { fill: #FFD58A; transition: fill .5s ease, opacity .6s ease; }
+  #viewRooftop .rc-core { fill: #FFE6B0; transition: fill .5s ease, opacity .6s ease; }
+  #viewRooftop .rc-win { fill: #FBBF24; transition: opacity .6s ease; }
+  #viewRooftop .rc-standby { fill: #64748B; opacity: 0; transition: opacity .4s ease; }
+  #viewRooftop .rc-bldname { font-size: 12.5px; font-weight: 800; fill: #CBD5E1; paint-order: stroke; stroke: #0B1424; stroke-width: 3px; }
+  #viewRooftop .rc-badge-bg { fill: rgba(16, 185, 129, .16); stroke: rgba(52, 211, 153, .55); stroke-width: 1; }
+  #viewRooftop .rc-badge-tx { font-size: 9.5px; font-weight: 800; fill: #6EE7B7; }
+  #viewRooftop .rc-scene.md-night .rc-crownglow, #viewRooftop .rc-scene.md-night .rc-coreglow { opacity: 1; }
+  #viewRooftop .rc-scene.md-dim .rc-crownglow, #viewRooftop .rc-scene.md-dim .rc-coreglow { opacity: .5; }
+  #viewRooftop .rc-scene.md-dim .rc-crown, #viewRooftop .rc-scene.md-dim .rc-core { opacity: .62; }
+  #viewRooftop .rc-scene.md-dim .rc-win { opacity: .55; }
+  #viewRooftop .rc-scene.md-off .rc-crownglow, #viewRooftop .rc-scene.md-off .rc-coreglow { opacity: 0; }
+  #viewRooftop .rc-scene.md-off .rc-crown, #viewRooftop .rc-scene.md-off .rc-core { fill: #1E293B; }
+  #viewRooftop .rc-scene.md-off .rc-win { opacity: .12; }
+  #viewRooftop .rc-scene.md-off .rc-standby { opacity: 1; }
+  #viewRooftop .rc-legend text { font-size: 9.5px; font-weight: 700; fill: #94A3B8; }
+  @media (prefers-reduced-motion: reduce) {
+    #viewBollard .bl-lora, #viewBollard .bl-scene.sc-escort .bl-ped, #viewBollard .bl-scene.sc-emrg .bl-emrg-badge,
+    #viewBollard .bl-scene.sc-emrg .bl-emrg-badge rect, #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-halo,
+    #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-pool, #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-ring { animation: none !important; }
+  }
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -3096,6 +3248,8 @@
       <button type="button" class="app-tab" data-act="view" data-view="panel">🏢 옥탑 판넬</button>
       <button type="button" class="app-tab" data-act="view" data-view="landscape">🌳 조경부 판넬</button>
       <button type="button" class="app-tab" data-act="view" data-view="seclight">💡 보안등</button>
+      <button type="button" class="app-tab" data-act="view" data-view="bollard">🔆 볼라드</button>
+      <button type="button" class="app-tab" data-act="view" data-view="rooftop">🏙️ 옥탑·코어</button>
       <button type="button" class="app-tab" data-act="view" data-view="lightning">⚡ 낙뢰·SPD</button>
       <button type="button" class="app-tab" data-act="view" data-view="dmx">🎨 DMX 스튜디오</button>
       <button type="button" class="app-tab" data-act="view" data-view="dust">🌫️ 미세먼지</button>
@@ -4205,6 +4359,277 @@
   </footer>
 </div>
 
+<div class="wrap studio bl-view" id="viewBollard" hidden>
+
+  <section class="sm-intro" aria-label="단지 내 스마트 볼라드 소개">
+    <h2>🔆 단지 내 스마트 볼라드 <span>· BLE Mesh 연동 시연</span></h2>
+    <div class="sm-intro-side">
+      <span class="tag warn">시연용 가상 데이터</span>
+      <span class="sm-note">BLE 비콘 · 안전 귀가 연동은 프리미엄 구성에서 열립니다.</span>
+    </div>
+  </section>
+
+  <section class="sm-kpis" id="blKpis" aria-label="스마트 볼라드 요약 지표">
+    <div class="sm-kpi" id="blKpiNorm" data-tone="ok">
+      <div class="sm-kpi-label"><i class="dot ok" id="blKpiNormDot"></i>정상 볼라드</div>
+      <div class="sm-kpi-val" id="blKpiNormVal">12<span class="unit">/12기</span></div>
+      <div class="sm-kpi-sub" id="blKpiNormSub">전체 정상 · 거점 2기(B-01·B-07) · 일반 10기</div>
+    </div>
+    <div class="sm-kpi" id="blKpiMode" data-tone="ok">
+      <div class="sm-kpi-label"><i class="dot ok" id="blKpiModeDot"></i>현재 밝기 모드</div>
+      <div class="sm-kpi-val txt" id="blKpiModeVal">30% 상시</div>
+      <div class="sm-kpi-sub" id="blKpiModeSub">0% 완전 소등 없음 · 야간 보행로 상시 유지</div>
+    </div>
+    <div class="sm-kpi" id="blKpiNet" data-tone="">
+      <div class="sm-kpi-label"><i class="dot info" id="blKpiNetDot"></i>통신 구조</div>
+      <div class="sm-kpi-val txt" id="blKpiNetVal">BLE Mesh · 거점 LoRa 2기</div>
+      <div class="sm-kpi-sub" id="blKpiNetSub">인터넷 끊겨도 현장 즉시 반응</div>
+    </div>
+    <div class="sm-kpi" id="blKpiAlarm" data-tone="ok">
+      <div class="sm-kpi-label"><i class="dot ok" id="blKpiAlarmDot"></i>관리실 경보 상태</div>
+      <div class="sm-kpi-val txt" id="blKpiAlarmVal">정상</div>
+      <div class="sm-kpi-sub" id="blKpiAlarmSub">경보 없음 · 30% 상시 유지</div>
+    </div>
+  </section>
+
+  <div class="sm-grid">
+    <div class="sm-col">
+      <section class="sec" id="blSceneSec" aria-label="야간 보행로 스마트 볼라드 시연">
+        <div class="sec-head">
+          <div>
+            <h2>🌃 야간 보행로 스마트 볼라드 B-01~B-12</h2>
+            <p class="sec-sub">볼라드를 클릭(탭)해 개별 상태 확인 · 아래 시나리오 버튼으로 연동 상황을 시뮬레이션</p>
+          </div>
+          <span class="tag info" id="blModeTag">30% 상시</span>
+        </div>
+
+        <div class="bl-scene-wrap">
+          <svg id="blSceneSvg" class="bl-svg bl-scene sc-normal" viewBox="0 0 900 420" role="img" aria-label="단지 내 스마트 볼라드 B-01부터 B-12까지 12기가 설치된 야간 보행로 시연 화면">
+            <defs>
+              <linearGradient id="blSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#040810"/><stop offset="0.55" stop-color="#0A1526"/><stop offset="1" stop-color="#0F1D34"/>
+              </linearGradient>
+              <radialGradient id="blHaloWarm" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFE6B0" stop-opacity="0.70"/><stop offset="0.4" stop-color="#FFC96B" stop-opacity="0.28"/><stop offset="1" stop-color="#FFC96B" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="blPoolWarm" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFD58A" stop-opacity="0.48"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="blHaloRed" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FCA5A5" stop-opacity="0.8"/><stop offset="0.45" stop-color="#F43F5E" stop-opacity="0.34"/><stop offset="1" stop-color="#F43F5E" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="blPoolRed" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FB7185" stop-opacity="0.55"/><stop offset="1" stop-color="#FB7185" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect x="0" y="0" width="900" height="420" fill="url(#blSkyGrad)"/>
+            <g fill="#CBD5E1" opacity="0.5">
+              <circle cx="54" cy="34" r="1.2"/><circle cx="128" cy="58" r="1"/><circle cx="206" cy="30" r="1.3"/>
+              <circle cx="296" cy="62" r="1"/><circle cx="384" cy="36" r="1.2"/><circle cx="462" cy="58" r="1"/>
+              <circle cx="552" cy="28" r="1.3"/><circle cx="636" cy="54" r="1"/><circle cx="702" cy="30" r="1.2"/>
+              <circle cx="880" cy="44" r="1.1"/><circle cx="244" cy="88" r="0.9"/><circle cx="606" cy="90" r="0.9"/>
+            </g>
+            <g fill="#0C1729" stroke="rgba(56,189,248,.10)" stroke-width="1">
+              <rect x="16" y="132" width="66" height="80"/><rect x="94" y="104" width="52" height="108"/>
+              <rect x="158" y="148" width="72" height="64"/><rect x="244" y="116" width="58" height="96"/>
+              <rect x="316" y="142" width="52" height="70"/><rect x="382" y="100" width="62" height="112"/>
+              <rect x="458" y="136" width="56" height="76"/><rect x="528" y="110" width="60" height="102"/>
+              <rect x="602" y="144" width="56" height="68"/><rect x="668" y="126" width="40" height="86"/>
+            </g>
+            <g fill="#FBBF24" opacity="0.5">
+              <rect x="106" y="116" width="7" height="9"/><rect x="124" y="116" width="7" height="9"/><rect x="106" y="142" width="7" height="9"/>
+              <rect x="256" y="130" width="7" height="9"/><rect x="278" y="130" width="7" height="9"/><rect x="256" y="156" width="7" height="9"/>
+              <rect x="394" y="114" width="7" height="9"/><rect x="416" y="114" width="7" height="9"/><rect x="394" y="142" width="7" height="9"/>
+              <rect x="540" y="124" width="7" height="9"/><rect x="562" y="124" width="7" height="9"/><rect x="540" y="152" width="7" height="9"/>
+              <rect x="28" y="146" width="7" height="9"/><rect x="52" y="170" width="7" height="9"/>
+              <rect x="170" y="160" width="7" height="9"/><rect x="198" y="178" width="7" height="9"/>
+              <rect x="330" y="154" width="7" height="9"/><rect x="472" y="150" width="7" height="9"/>
+              <rect x="614" y="156" width="7" height="9"/><rect x="680" y="140" width="7" height="9"/>
+            </g>
+            <g class="bl-office">
+              <rect x="716" y="54" width="152" height="58" rx="12" fill="#0C1B30" stroke="rgba(125,211,252,.45)" stroke-width="1.2"/>
+              <line x1="740" y1="54" x2="740" y2="28" stroke="#7DD3FC" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="740" cy="26" r="3.4" fill="#7DD3FC"/>
+              <circle cx="740" cy="26" r="8.5" fill="none" stroke="#7DD3FC" stroke-opacity="0.45"/>
+              <text x="756" y="78" font-size="13" font-weight="800" fill="#E2E8F0">🏢 관리실</text>
+              <text x="756" y="96" font-size="9.2" font-weight="600" fill="#7DD3FC">LoRa 920MHz 게이트웨이</text>
+            </g>
+            <g id="blWalk"></g>
+            <g id="blLora"></g>
+            <g id="blMesh"></g>
+            <g class="bl-emrg-badge" id="blAlarmBadge" aria-hidden="true">
+              <rect x="318" y="134" width="264" height="54" rx="14" fill="#2A0E16" stroke="#F43F5E" stroke-width="1.6"/>
+              <text x="450" y="159" text-anchor="middle" font-size="14" font-weight="800" fill="#FECDD3">🚨 보안등 연동 경보</text>
+              <text x="450" y="178" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FDA4AF">패킷 1개 그룹 동시 명령 · 전체 12기 점멸</text>
+            </g>
+            <g class="bl-ped" id="blPed" aria-hidden="true">
+              <circle cx="300" cy="279" r="7" fill="#FDE68A"/>
+              <circle cx="300" cy="279" r="13" fill="none" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="1.4"/>
+              <rect x="294" y="287" width="12" height="18" rx="5" fill="#FDE68A"/>
+              <rect x="295" y="303" width="4" height="12" rx="2" fill="#FDE68A"/>
+              <rect x="301" y="303" width="4" height="12" rx="2" fill="#FDE68A"/>
+            </g>
+            <g id="blBollards"></g>
+          </svg>
+        </div>
+
+        <div class="sm-scens" role="group" aria-label="볼라드 연동 시나리오">
+          <button type="button" class="sm-scen-btn normal active" data-bl-scen="normal" aria-pressed="true">🌙 평상시 <small id="blScenNormalSub">(30% 상시 유지)</small></button>
+          <button type="button" class="sm-scen-btn escort" data-bl-scen="escort" aria-pressed="false">🚶 보행자 접근 <small>(앞 3~5기 100% 에스코트)</small></button>
+          <button type="button" class="sm-scen-btn emrg" data-bl-scen="emrg" aria-pressed="false">🚨 위급 점멸 <small>(전체 동시 연동)</small></button>
+        </div>
+        <div class="sm-ctrl-row">
+          <button type="button" class="sm-save-chip" data-bl="bl-save-toggle" id="blSaveChip" aria-pressed="false" title="심야 시간대 상시 밝기를 30% → 20%로 낮춰 절전합니다">🌙 심야 20% 절전</button>
+          <p class="sm-hint">시나리오를 누르면 상단 지표·보행로 장면·<b>단지 볼라드 이벤트 로그</b>가 바로 갱신됩니다. 볼라드를 누르면 개별 상태를 확인할 수 있어요.</p>
+        </div>
+
+        <div id="blReadout" class="sm-readout" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="sm-col">
+      <section class="sec" id="blLogSec" aria-label="단지 볼라드 이벤트 로그">
+        <div class="sec-head">
+          <div>
+            <h2>📋 단지 볼라드 이벤트 로그</h2>
+            <p class="sec-sub">상시·에스코트·위급 전환 기록 · 최신순 최대 20건 · 시나리오 조작 시 바로 갱신</p>
+          </div>
+          <span class="tag info" id="blLogCount">기록 0건</span>
+        </div>
+        <div id="blEventLog" class="sm-log" role="log" aria-live="polite" aria-label="단지 볼라드 이벤트 기록 목록"></div>
+        <p class="sm-feed-note">시연용 가상 기록입니다 — 외부 전송 없이 이 브라우저 안에서만 생성되며, 실제 도입 시에는 관리실 PC·모바일 알림으로 이어집니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot" id="blFoot">
+    <b>단지 내 스마트 볼라드</b> · B-01~B-12 12기 · BLE Mesh 자율 반응 + 거점 2기 LoRa 920MHz · 시연용 가상 데이터<br>
+    BLE 비콘 · 안전 귀가 연동은 프리미엄 구성에서 열립니다
+  </footer>
+</div>
+
+<div class="wrap studio rc-view" id="viewRooftop" hidden>
+
+  <section class="sm-intro" aria-label="옥탑·코어 라인 조명 소개">
+    <h2>🏙️ 아파트 옥탑·코어 라인 조명 현황 <span>(시연용 가상 데이터)</span></h2>
+    <div class="sm-intro-side">
+      <span class="sm-note">컬러·테마 연출 제어는 프리미엄 DMX 스튜디오에서 열립니다.</span>
+    </div>
+  </section>
+
+  <section class="sm-kpis" id="rcKpis" aria-label="옥탑·코어 라인 조명 요약 지표">
+    <div class="sm-kpi" id="rcKpiNorm" data-tone="ok">
+      <div class="sm-kpi-label"><i class="dot ok" id="rcKpiNormDot"></i>정상 동 수</div>
+      <div class="sm-kpi-val" id="rcKpiNormVal">4<span class="unit">/4동</span></div>
+      <div class="sm-kpi-sub" id="rcKpiNormSub">101~104동 · 옥탑 크라운 + 코어 라인 8회선</div>
+    </div>
+    <div class="sm-kpi" id="rcKpiMode" data-tone="ok">
+      <div class="sm-kpi-label"><i class="dot ok" id="rcKpiModeDot"></i>현재 점등 모드</div>
+      <div class="sm-kpi-val txt" id="rcKpiModeVal">야간 점등 100%</div>
+      <div class="sm-kpi-sub" id="rcKpiModeSub">101~104동 옥탑 크라운 · 코어 라인 100% 출력</div>
+    </div>
+    <div class="sm-kpi" id="rcKpiPower" data-tone="">
+      <div class="sm-kpi-label"><i class="dot info" id="rcKpiPowerDot"></i>코어·옥탑 소비전력</div>
+      <div class="sm-kpi-val" id="rcKpiPowerVal">4.8<span class="unit">kW</span></div>
+      <div class="sm-kpi-sub" id="rcKpiPowerSub">동당 1,200W × 4동 · 8회선</div>
+    </div>
+    <div class="sm-kpi" id="rcKpiSched" data-tone="ok">
+      <div class="sm-kpi-label"><i class="dot ok" id="rcKpiSchedDot"></i>빛공해·스케줄</div>
+      <div class="sm-kpi-val txt" id="rcKpiSchedVal">23:00 자동 디밍</div>
+      <div class="sm-kpi-sub" id="rcKpiSchedSub">관리실 정상 · 빛공해 기준 준수</div>
+    </div>
+  </section>
+
+  <div class="sm-grid">
+    <div class="sm-col">
+      <section class="sec" id="rcSceneSec" aria-label="야간 스카이라인 옥탑·코어 라인 조명 시연">
+        <div class="sec-head">
+          <div>
+            <h2>🌃 야간 스카이라인 · 101~104동 옥탑·코어 라인</h2>
+            <p class="sec-sub">동을 클릭(탭)해 회선·소비전력 확인 · 아래 모드 버튼으로 점등 상황을 시뮬레이션</p>
+          </div>
+          <span class="tag info" id="rcModeTag">야간 점등 100%</span>
+        </div>
+
+        <div class="rc-scene-wrap">
+          <svg id="rcSceneSvg" class="rc-svg rc-scene md-night" viewBox="0 0 900 420" role="img" aria-label="101동부터 104동까지 옥탑 크라운 LED 바와 코어 라인 조명이 켜진 야간 아파트 스카이라인 시연 화면">
+            <defs>
+              <linearGradient id="rcSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#040810"/><stop offset="0.55" stop-color="#0A1526"/><stop offset="1" stop-color="#12213A"/>
+              </linearGradient>
+              <linearGradient id="rcGroundGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0C1B33"/><stop offset="1" stop-color="#060D19"/>
+              </linearGradient>
+              <radialGradient id="rcHorizon" cx="50%" cy="100%" r="62%">
+                <stop offset="0" stop-color="#38BDF8" stop-opacity="0.18"/><stop offset="0.55" stop-color="#1D4ED8" stop-opacity="0.07"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="rcCrownFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFC96B" stop-opacity="0"/><stop offset="0.5" stop-color="#FFD58A" stop-opacity="0.42"/><stop offset="1" stop-color="#FFC96B" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="rcCoreFade" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#FFD58A" stop-opacity="0"/><stop offset="0.5" stop-color="#FFD58A" stop-opacity="0.34"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="900" height="420" fill="url(#rcSkyGrad)"/>
+            <ellipse cx="450" cy="390" rx="470" ry="140" fill="url(#rcHorizon)"/>
+            <g fill="#CBD5E1" opacity="0.55">
+              <circle cx="52" cy="36" r="1.2"/><circle cx="132" cy="62" r="1"/><circle cx="214" cy="30" r="1.3"/>
+              <circle cx="306" cy="66" r="1"/><circle cx="396" cy="34" r="1.2"/><circle cx="478" cy="58" r="1"/>
+              <circle cx="566" cy="28" r="1.3"/><circle cx="650" cy="62" r="1"/><circle cx="722" cy="36" r="1.2"/>
+              <circle cx="858" cy="30" r="1.1"/><circle cx="256" cy="90" r="0.9"/><circle cx="512" cy="86" r="0.9"/><circle cx="670" cy="92" r="0.9"/>
+            </g>
+            <circle cx="808" cy="62" r="17" fill="#FDE68A" opacity="0.9"/>
+            <circle cx="816" cy="55" r="15" fill="#0A1526"/>
+            <g fill="#0B1628" opacity="0.9">
+              <rect x="0" y="330" width="54" height="42"/><rect x="48" y="344" width="40" height="28"/>
+              <rect x="190" y="340" width="58" height="32"/><rect x="250" y="348" width="36" height="24"/>
+              <rect x="412" y="344" width="58" height="28"/><rect x="468" y="350" width="38" height="22"/>
+              <rect x="632" y="338" width="60" height="34"/><rect x="694" y="350" width="34" height="22"/>
+            </g>
+            <rect x="0" y="372" width="900" height="48" fill="url(#rcGroundGrad)"/>
+            <line x1="0" y1="372" x2="900" y2="372" stroke="#334155" stroke-width="2"/>
+            <g id="rcBlds"></g>
+            <g class="rc-legend">
+              <rect x="62" y="393" width="16" height="4" rx="2" fill="#FFD58A"/><text x="84" y="399">옥탑 크라운 LED</text>
+              <rect x="198" y="393" width="16" height="4" rx="2" fill="#FFE6B0"/><text x="220" y="399">코어 라인 스트립</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="sm-scens" role="group" aria-label="옥탑·코어 점등 모드">
+          <button type="button" class="sm-scen-btn night active" data-rc-mode="night" aria-pressed="true">🌆 야간 점등 <small>(100%)</small></button>
+          <button type="button" class="sm-scen-btn dim" data-rc-mode="dim" aria-pressed="false">🌙 심야 절전 <small>(50%)</small></button>
+          <button type="button" class="sm-scen-btn off" data-rc-mode="off" aria-pressed="false">⏻ 일괄 소등 <small>(0%)</small></button>
+        </div>
+        <div class="sm-ctrl-row">
+          <p class="sm-hint">모드를 바꾸면 상단 지표·스카이라인·<b>옥탑·코어 점등 이벤트 로그</b>가 바로 갱신됩니다. 동을 누르면 개별 현황을 확인할 수 있어요.</p>
+        </div>
+
+        <div id="rcReadout" class="sm-readout" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <div class="sm-col">
+      <section class="sec" id="rcLogSec" aria-label="옥탑·코어 점등 이벤트 로그">
+        <div class="sec-head">
+          <div>
+            <h2>📋 옥탑·코어 점등 이벤트 로그</h2>
+            <p class="sec-sub">점등·절전·소등 전환 기록 · 최신순 최대 20건 · 모드 조작 시 바로 갱신</p>
+          </div>
+          <span class="tag info" id="rcLogCount">기록 0건</span>
+        </div>
+        <div id="rcEventLog" class="sm-log" role="log" aria-live="polite" aria-label="옥탑·코어 점등 이벤트 기록 목록"></div>
+        <p class="sm-feed-note">시연용 가상 기록입니다 — 외부 전송 없이 이 브라우저 안에서만 생성되며, 실제 도입 시에는 관리실 PC·모바일 알림으로 이어집니다.</p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot" id="rcFoot">
+    <b>아파트 옥탑·코어 라인 조명</b> · 101~104동 옥탑 크라운 + 코어 라인 8회선 · 야간 100% / 심야 50% / 소등 · 시연용 가상 데이터<br>
+    컬러·테마 연출 제어는 프리미엄 DMX 스튜디오에서 열립니다
+  </footer>
+</div>
+
   </main>
 </div>
 
@@ -4599,7 +5024,9 @@
     lightning: { label: '낙뢰·SPD',     sub: '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점' },
     dust:      { label: '미세먼지',      sub: '에어코리아 동춘 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터' },
     beacon:    { label: 'BLE 비콘',     sub: 'L-1~L-4 스마트 볼라드 24대 BLE Advertising 수신 · 2단계 프라이버시 구조 · 시연용 가상 데이터' },
-    seclight:  { label: '보안등',      sub: '단지 내 보안등 6기 디밍·감지 시뮬레이션 · 관리실 경보 상태·이벤트 로그 · ESP32 + LoRa E220 + PZEM-004T + 24GHz 레이더 레트로핏' }
+    seclight:  { label: '보안등',      sub: '단지 내 보안등 6기 디밍·감지 시뮬레이션 · 관리실 경보 상태·이벤트 로그 · ESP32 + LoRa E220 + PZEM-004T + 24GHz 레이더 레트로핏' },
+    bollard:   { label: '볼라드',      sub: '단지 내 스마트 볼라드 B-01~B-12 12기 · BLE Mesh 자율 반응 + 거점 LoRa 2기 · 30% 상시·100% 에스코트 · 시연용 가상 데이터' },
+    rooftop:   { label: '옥탑·코어',    sub: '101~104동 옥탑 크라운 + 코어 라인 조명 8회선 기본 현황 · 야간 100%·심야 50%·소등 · 컬러 제어는 DMX 스튜디오(프리미엄)' }
   };
 
   function esc(v) {
@@ -5310,7 +5737,7 @@
         : (state.pkg === 'premium');
       secs[j].hidden = !show;
     }
-    if (state.pkg !== 'premium' && (view === 'dmx' || view === 'dust')) view = 'main';
+    if (state.pkg !== 'premium' && (view === 'dmx' || view === 'dust' || view === 'beacon')) view = 'main';
     if (state.pkg === 'basic' && view === 'lightning') view = 'main';
     applyView();
     renderKpis();
@@ -10806,6 +11233,478 @@
     if (p) { ev.preventDefault(); slSelectPole(parseInt(p.getAttribute('data-sl-pole'), 10)); }
   });
 
+  /* ---------- v5.1: 🔆 단지 내 스마트 볼라드 (통합 관제 탭 · #viewBollard) ---------- */
+  var BL_X = [], BL_Y = [];
+  for (var blI = 0; blI < 12; blI++) {
+    BL_X.push(58 + blI * 71);
+    BL_Y.push(Math.round((300 - 16 * Math.sin(Math.PI * blI / 11)) * 10) / 10);
+  }
+  var BL_ESCORT = [4, 5, 6, 7]; /* B-05 ~ B-08: 보행자 전방 4기 100% 에스코트 */
+  var BL_EV = {
+    NORMAL_STANDBY: { label: '상시 점등', cls: 'standby', sev: 'INFO' },
+    PED_ESCORT:     { label: '보행자 에스코트', cls: 'escort', sev: 'HIGH' },
+    EMERGENCY_FLASH:{ label: '위급 점멸', cls: 'emrg', sev: 'CRITICAL' },
+    NIGHT_SAVE:     { label: '심야 절전', cls: 'save', sev: 'INFO' }
+  };
+  var BL = { dim: 30, scenario: 'normal', selected: null, events: [], seq: 0, built: false };
+
+  function blId(i) { var n = i + 1; return 'B-' + (n < 10 ? '0' + n : '' + n); }
+  function blIsGw(i) { return i === 0 || i === 6; }
+  function blRole(i) { return blIsGw(i) ? '거점 마스터' : '일반'; }
+  function blComm(i) { return blIsGw(i) ? 'LoRa 920MHz' : 'BLE Mesh'; }
+  function blInEscort(i) { return BL_ESCORT.indexOf(i) >= 0; }
+  function blCapY(i) { return BL_Y[i] + 18 - 32; }
+  function blLevel(i) {
+    if (BL.scenario === 'emrg') return 100;
+    if (BL.scenario === 'escort' && blInEscort(i)) return 100;
+    return BL.dim;
+  }
+  function blStatus(i) {
+    if (BL.scenario === 'emrg') return '위급 점멸';
+    if (BL.scenario === 'escort' && blInEscort(i)) return '에스코트 100%';
+    return '정상';
+  }
+  function blSevLabel(s) { return s === 'CRITICAL' ? '긴급' : (s === 'HIGH' ? '높음' : (s === 'MEDIUM' ? '주의' : '안내')); }
+  function blStandbyMsg() { return '평상시 ' + BL.dim + '% 상시 점등 유지 — 0% 완전 소등 없음 · BLE Mesh 연결 정상'; }
+
+  function blBuild() {
+    var host = document.getElementById('blBollards');
+    if (!host) return;
+    var d = 'M ' + BL_X[0] + ' ' + BL_Y[0];
+    for (var w = 1; w < 12; w++) d += ' L ' + BL_X[w] + ' ' + BL_Y[w];
+    var walk = document.getElementById('blWalk');
+    if (walk) {
+      walk.innerHTML =
+        '<path d="' + d + '" fill="none" stroke="#16233A" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="' + d + '" fill="none" stroke="#0E1828" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path class="bl-walk-edge" d="' + d + '" transform="translate(0,-27)"/>' +
+        '<path class="bl-walk-edge" d="' + d + '" transform="translate(0,27)"/>' +
+        '<path class="bl-walk-line" d="' + d + '"/>';
+    }
+    var mesh = document.getElementById('blMesh');
+    if (mesh) {
+      var mh = '';
+      for (var m = 0; m < 11; m++) {
+        mh += '<line class="bl-link" x1="' + BL_X[m] + '" y1="' + blCapY(m) + '" x2="' + BL_X[m + 1] + '" y2="' + blCapY(m + 1) + '"></line>';
+      }
+      mesh.innerHTML = mh;
+    }
+    var lora = document.getElementById('blLora');
+    if (lora) {
+      var lh = '';
+      [0, 6].forEach(function (g) {
+        var x0 = BL_X[g], y0 = blCapY(g), ex = 744, ey = 112;
+        var cx = (x0 + ex) / 2, cy = y0 - 340;
+        var mx = Math.round(.25 * x0 + .5 * cx + .25 * ex), my = Math.round(.25 * y0 + .5 * cy + .25 * ey);
+        lh += '<path class="bl-lora" d="M ' + x0 + ' ' + y0 + ' Q ' + Math.round(cx) + ' ' + Math.round(cy) + ' ' + ex + ' ' + ey + '"></path>';
+        lh += '<text class="bl-loratext" x="' + mx + '" y="' + (my - 8) + '" text-anchor="middle">LoRa 920MHz</text>';
+      });
+      lora.innerHTML = lh;
+    }
+    var out = '';
+    for (var i = 0; i < 12; i++) {
+      var x = BL_X[i], baseY = BL_Y[i] + 18, capY = baseY - 32;
+      out += '<g class="bl-bollard" data-bl-bollard="' + i + '" tabindex="0" role="button" aria-label="스마트 볼라드 ' + blId(i) + ' ' + blRole(i) + ' — 눌러서 개별 상태 확인">';
+      out += '<circle class="bl-halo" cx="' + x + '" cy="' + capY + '" r="56" fill="url(#blHaloWarm)"></circle>';
+      out += '<ellipse class="bl-pool" cx="' + x + '" cy="' + (baseY + 2) + '" rx="30" ry="10" fill="url(#blPoolWarm)"></ellipse>';
+      out += '<rect class="bl-hitzone" x="' + (x - 19) + '" y="' + (capY - 30) + '" width="38" height="' + (baseY - capY + 54) + '"></rect>';
+      out += '<rect class="bl-post" x="' + (x - 5) + '" y="' + (baseY - 30) + '" width="10" height="30" rx="5"></rect>';
+      out += '<rect class="bl-band" x="' + (x - 5) + '" y="' + (baseY - 13) + '" width="10" height="3" rx="1.5"></rect>';
+      out += '<circle class="bl-cap" cx="' + x + '" cy="' + capY + '" r="5"></circle>';
+      out += '<circle class="bl-ring" cx="' + x + '" cy="' + capY + '" r="18"></circle>';
+      out += '<circle class="bl-selring" cx="' + x + '" cy="' + capY + '" r="27"></circle>';
+      out += '<text class="bl-label" x="' + x + '" y="' + (baseY + 32) + '" text-anchor="middle">' + blId(i) + '</text>';
+      out += '<text class="bl-pct" x="' + x + '" y="' + (baseY + 45) + '" text-anchor="middle">' + BL.dim + '%</text>';
+      if (blIsGw(i)) {
+        out += '<rect class="bl-gwchip" x="' + (x - 21) + '" y="' + (capY - 45) + '" width="42" height="14" rx="7"></rect>';
+        out += '<text class="bl-gwtext" x="' + x + '" y="' + (capY - 35) + '" text-anchor="middle">LoRa</text>';
+      }
+      out += '</g>';
+    }
+    host.innerHTML = out;
+  }
+
+  function blApply() {
+    if (!BL.built) return;
+    var sc = BL.scenario;
+    var svg = document.getElementById('blSceneSvg');
+    if (svg) {
+      svg.classList.toggle('sc-normal', sc === 'normal');
+      svg.classList.toggle('sc-escort', sc === 'escort');
+      svg.classList.toggle('sc-emrg', sc === 'emrg');
+    }
+    for (var i = 0; i < 12; i++) {
+      var g = document.querySelector('#blBollards [data-bl-bollard="' + i + '"]');
+      if (!g) continue;
+      var lvl = blLevel(i);
+      var halo = g.querySelector('.bl-halo'), pool = g.querySelector('.bl-pool');
+      var op = 0.16 + (lvl / 100) * 0.84;
+      if (halo) { halo.style.opacity = op.toFixed(2); halo.setAttribute('r', (34 + lvl * 0.68).toFixed(0)); }
+      if (pool) pool.style.opacity = Math.min(1, op + 0.08).toFixed(2);
+      g.classList.toggle('selected', BL.selected === i);
+      g.classList.toggle('escort', sc === 'escort' && blInEscort(i));
+      var pct = g.querySelector('.bl-pct');
+      if (pct) pct.textContent = lvl + '%';
+    }
+    var btns = document.querySelectorAll('#viewBollard [data-bl-scen]');
+    for (var b = 0; b < btns.length; b++) {
+      var on = btns[b].getAttribute('data-bl-scen') === sc;
+      btns[b].classList.toggle('active', on);
+      btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var sub = document.getElementById('blScenNormalSub');
+    if (sub) sub.textContent = '(' + BL.dim + '% 상시 유지)';
+    var chip = document.getElementById('blSaveChip');
+    if (chip) chip.setAttribute('aria-pressed', BL.dim === 20 ? 'true' : 'false');
+    var tag = document.getElementById('blModeTag');
+    if (tag) {
+      if (sc === 'escort') { tag.textContent = BL.dim + '→100% 에스코트 · 전방 4기'; tag.className = 'tag warn'; }
+      else if (sc === 'emrg') { tag.textContent = '위급 점멸 · 전체 12기 동시 연동'; tag.className = 'tag bad'; }
+      else { tag.textContent = BL.dim + '% 상시'; tag.className = 'tag info'; }
+    }
+    blRenderReadout();
+    blRenderKpis();
+  }
+
+  function blRenderReadout() {
+    var host = document.getElementById('blReadout');
+    if (!host) return;
+    if (BL.selected == null) {
+      host.innerHTML = '<span class="sm-hint">👉 볼라드 <b>B-01~B-12</b>를 클릭(탭)하면 개별 상태 — <b>ID · 거점/일반 · 밝기 % · 상태 · 통신(BLE Mesh / LoRa)</b>를 확인할 수 있어요.</span>';
+      return;
+    }
+    var i = BL.selected;
+    var html = '<div class="sm-readout-info"><b>🔆 ' + blId(i) + ' · ' + blRole(i) + ' 볼라드</b><span>밝기 <b>' + blLevel(i) + '%</b> · 상태 <b>' + blStatus(i) + '</b> · 통신 <b>' + blComm(i) + '</b></span></div>';
+    html += '<button type="button" class="btn ghost" data-bl="bl-close">선택 해제 ✕</button>';
+    host.innerHTML = html;
+  }
+
+  function blSetKpi(id, valHtml, sub, tone, isTxt, dotTone) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute('data-tone', tone || '');
+    var v = document.getElementById(id + 'Val');
+    if (v) { v.className = 'sm-kpi-val' + (isTxt ? ' txt' : ''); v.innerHTML = valHtml; }
+    var s = document.getElementById(id + 'Sub');
+    if (s) s.textContent = sub;
+    var d = document.getElementById(id + 'Dot');
+    if (d) d.className = 'dot' + (dotTone ? ' ' + dotTone : '');
+  }
+
+  function blRenderKpis() {
+    if (!BL.built) return;
+    var sc = BL.scenario, d = BL.dim;
+    var sub1 = sc === 'emrg' ? '전체 정상 · 위급 점멸 12기 동시 연동'
+      : (sc === 'escort' ? '전체 정상 · 에스코트 ' + BL_ESCORT.length + '기 · 나머지 ' + d + '% 유지'
+      : '전체 정상 · 거점 2기(B-01·B-07) · 일반 10기');
+    blSetKpi('blKpiNorm', '12<span class="unit">/12기</span>', sub1, 'ok', false, 'ok');
+    if (sc === 'escort') {
+      blSetKpi('blKpiMode', d + '→100% 에스코트', '전방 4기(B-05~B-08) 100% · 나머지 ' + d + '% 유지', 'warn', true, 'warn');
+    } else if (sc === 'emrg') {
+      blSetKpi('blKpiMode', '비상 점멸', '전체 12기 100% 동시 점멸 · 보안등 그룹 연동', 'bad', true, 'bad');
+    } else {
+      blSetKpi('blKpiMode', d + '% 상시', '0% 완전 소등 없음 · 야간 보행로 상시 유지', 'ok', true, 'ok');
+    }
+    blSetKpi('blKpiNet', 'BLE Mesh · 거점 LoRa 2기', '인터넷 끊겨도 현장 즉시 반응', '', true, 'info');
+    if (sc === 'emrg') {
+      blSetKpi('blKpiAlarm', '위급 연동 경보', '패킷 1개 그룹 동시 명령 · 보안등 연동', 'bad', true, 'bad');
+    } else if (sc === 'escort') {
+      blSetKpi('blKpiAlarm', '정상', '보행자 에스코트 4기 점등 중 · 경보 없음', 'ok', true, 'ok');
+    } else {
+      blSetKpi('blKpiAlarm', '정상', '경보 없음 · ' + d + '% 상시 유지', 'ok', true, 'ok');
+    }
+  }
+
+  function blEmit(type, id, message) {
+    var m = BL_EV[type] || BL_EV.NORMAL_STANDBY;
+    BL.seq += 1;
+    BL.events.unshift({ no: BL.seq, eventType: type, label: m.label, id: id, severity: m.sev, ts: Date.now(), message: message });
+    if (BL.events.length > 30) BL.events.length = 30;
+    blRenderLog();
+  }
+
+  function blRenderLog() {
+    var host = document.getElementById('blEventLog');
+    var latest = BL.events[0];
+    var cnt = document.getElementById('blLogCount');
+    if (cnt) cnt.textContent = '기록 ' + BL.events.length + '건' + (latest ? ' · 최신 ' + latest.label : '');
+    if (!host) return;
+    if (!BL.events.length) {
+      host.innerHTML = '<div class="sm-empty">아직 기록이 없습니다 — 시나리오 버튼을 눌러 보세요.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < BL.events.length && i < 20; i++) {
+      var e = BL.events[i];
+      var cls = (BL_EV[e.eventType] || BL_EV.NORMAL_STANDBY).cls;
+      html += '<div class="sm-ev">' +
+        '<span class="sm-ev-t">' + esc(fmtHMS(e.ts)) + '</span>' +
+        '<span class="sm-ev-type t-' + cls + '">' + esc(e.label) + '</span>' +
+        '<span class="sm-ev-id">' + esc(e.id) + '</span>' +
+        '<span class="sm-ev-sev sev-' + esc(e.severity) + '">' + esc(blSevLabel(e.severity)) + '</span>' +
+        '<span class="sm-ev-msg">' + esc(e.message) + '</span>' +
+        '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function blSetScenario(key) {
+    if (key !== 'normal' && key !== 'escort' && key !== 'emrg') return;
+    if (BL.scenario === key) { blApply(); return; }
+    BL.scenario = key;
+    blApply();
+    if (key === 'escort') {
+      blEmit('PED_ESCORT', 'B-05~B-08', '보행자 접근 감지 — 전방 4기(B-05~B-08) 100% 에스코트 점등 · 나머지 ' + BL.dim + '% 유지 (패킷 1개 BLE Mesh 전파)');
+      toast('🚶 보행자 접근 — 앞 4기 100% 에스코트 점등 (' + BL.dim + '→100%)');
+    } else if (key === 'emrg') {
+      blEmit('EMERGENCY_FLASH', 'B-01~B-12', '위급 연동 경보 — 전체 12기 동시 점멸 + 보행로 보안등 그룹 연동 (패킷 1개 그룹 동시 명령)');
+      toast('🚨 위급 점멸 — 전체 12기 + 보안등 그룹 동시 연동');
+    } else {
+      blEmit('NORMAL_STANDBY', 'B-01~B-12', blStandbyMsg());
+      toast('🌙 평상시 — 전체 볼라드 ' + BL.dim + '% 상시 유지');
+    }
+  }
+
+  function blToggleSave() {
+    BL.dim = BL.dim === 30 ? 20 : 30;
+    blApply();
+    if (BL.dim === 20) blEmit('NIGHT_SAVE', 'B-01~B-12', '심야 20% 절전 모드 — 상시 밝기를 20%로 낮춰 절전 (완전 소등 없음)');
+    else blEmit('NIGHT_SAVE', 'B-01~B-12', '심야 20% 절전 해제 — 상시 30% 복귀');
+    toast(BL.dim === 20 ? '🌙 심야 20% 절전 — 상시 밝기 20%로 낮춤' : '🌙 심야 절전 해제 — 상시 30% 복귀');
+  }
+
+  function blSelect(i) {
+    BL.selected = (BL.selected === i) ? null : i;
+    blApply();
+  }
+
+  function blInit() {
+    if (BL.built) return;
+    BL.built = true;
+    blBuild();
+    blApply();
+    blEmit('NORMAL_STANDBY', 'B-01~B-12', blStandbyMsg());
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('#viewBollard [data-bl-scen], #viewBollard [data-bl], #viewBollard [data-bl-bollard]') : null;
+    if (!el) return;
+    var scn = el.getAttribute('data-bl-scen');
+    if (scn) { blSetScenario(scn); return; }
+    var act = el.getAttribute('data-bl');
+    if (act === 'bl-save-toggle') { blToggleSave(); return; }
+    if (act === 'bl-close') { BL.selected = null; blApply(); return; }
+    var bi = el.getAttribute('data-bl-bollard');
+    if (bi != null) { blSelect(parseInt(bi, 10)); return; }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var b = ev.target && ev.target.closest ? ev.target.closest('#blBollards [data-bl-bollard]') : null;
+    if (b) { ev.preventDefault(); blSelect(parseInt(b.getAttribute('data-bl-bollard'), 10)); }
+  });
+
+  /* ---------- v5.1: 🏙️ 옥탑·코어 라인 조명 (통합 관제 탭 · #viewRooftop) ---------- */
+  var RC_X = [62, 284, 506, 728], RC_W = 122, RC_BASE = 372;
+  var RC_TOP = [152, 122, 136, 162];
+  var RC_PCT = { night: 100, dim: 50, off: 0 };
+  var RC_MODE_LABEL = { night: '야간 점등 100%', dim: '심야 절전 50%', off: '소등' };
+  var RC_EV = {
+    NIGHT_ON:  { label: '야간 점등', cls: 'night', sev: 'INFO' },
+    NIGHT_DIM: { label: '심야 절전 50%', cls: 'dim', sev: 'INFO' },
+    ALL_OFF:   { label: '일괄 소등', cls: 'off', sev: 'MEDIUM' }
+  };
+  var RC = { mode: 'night', selected: null, events: [], seq: 0, built: false };
+
+  function rcPct() { return RC_PCT[RC.mode] != null ? RC_PCT[RC.mode] : 100; }
+  function rcPowerW(i) { return Math.round(1200 * rcPct() / 100); }
+  function rcTotalKw() { return Math.round(1200 * 4 * rcPct() / 100 / 100) / 10; }
+  function rcModeText() { return RC_MODE_LABEL[RC.mode] || RC_MODE_LABEL.night; }
+
+  function rcBuild() {
+    var host = document.getElementById('rcBlds');
+    if (!host) return;
+    var out = '';
+    for (var i = 0; i < 4; i++) {
+      var x = RC_X[i], top = RC_TOP[i], w = RC_W, h = RC_BASE - top, cx = x + w / 2, name = (101 + i) + '동';
+      out += '<g class="rc-bld" data-rc-bld="' + i + '" tabindex="0" role="button" aria-label="' + name + ' 옥탑·코어 라인 조명 — 눌러서 상태 확인">';
+      out += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="4" fill="#0E1B2E" stroke="rgba(56,189,248,.14)" stroke-width="1.2"></rect>';
+      out += '<line x1="' + x + '" y1="' + (top + 16) + '" x2="' + (x + w) + '" y2="' + (top + 16) + '" stroke="rgba(148,163,184,.16)" stroke-width="1"></line>';
+      var cols = [22, 53, 84];
+      for (var r = 0; r < 8; r++) {
+        var wy = top + 30 + r * 26;
+        if (wy + 10 > RC_BASE - 12) break;
+        for (var c = 0; c < 3; c++) {
+          if (((r * 5 + c * 3 + i * 2 + 1) % 4) === 0) continue;
+          var fo = 0.3 + ((r + c + i) % 3) * 0.16;
+          out += '<rect class="rc-win" x="' + (x + cols[c]) + '" y="' + wy + '" width="16" height="10" rx="2" fill-opacity="' + fo.toFixed(2) + '"></rect>';
+        }
+      }
+      out += '<rect class="rc-crownglow" x="' + (x - 6) + '" y="' + (top - 26) + '" width="' + (w + 12) + '" height="40" fill="url(#rcCrownFade)"></rect>';
+      out += '<rect class="rc-coreglow" x="' + (cx - 13) + '" y="' + (top + 4) + '" width="26" height="' + (h - 4) + '" fill="url(#rcCoreFade)"></rect>';
+      out += '<rect class="rc-core" x="' + (cx - 2.5) + '" y="' + (top + 4) + '" width="5" height="' + (h - 4) + '" rx="2.5"></rect>';
+      out += '<rect class="rc-crown" x="' + x + '" y="' + (top - 8) + '" width="' + w + '" height="5" rx="2.5"></rect>';
+      out += '<rect class="rc-badge-bg" x="' + (cx - 19) + '" y="' + (top - 42) + '" width="38" height="16" rx="8"></rect>';
+      out += '<text class="rc-badge-tx" x="' + cx + '" y="' + (top - 31) + '" text-anchor="middle">정상</text>';
+      out += '<circle class="rc-standby" cx="' + (x + w - 16) + '" cy="' + (top + 26) + '" r="3.2"></circle>';
+      out += '<text class="rc-bldname" x="' + cx + '" y="' + (RC_BASE + 24) + '" text-anchor="middle">' + name + '</text>';
+      out += '<rect class="rc-sel" x="' + (x - 8) + '" y="' + (top - 16) + '" width="' + (w + 16) + '" height="' + (h + 34) + '" rx="12"></rect>';
+      out += '<rect class="rc-hitzone" x="' + (x - 8) + '" y="' + (top - 46) + '" width="' + (w + 16) + '" height="' + (h + 84) + '"></rect>';
+      out += '</g>';
+    }
+    host.innerHTML = out;
+  }
+
+  function rcApply() {
+    if (!RC.built) return;
+    var svg = document.getElementById('rcSceneSvg');
+    if (svg) {
+      svg.classList.toggle('md-night', RC.mode === 'night');
+      svg.classList.toggle('md-dim', RC.mode === 'dim');
+      svg.classList.toggle('md-off', RC.mode === 'off');
+    }
+    for (var i = 0; i < 4; i++) {
+      var g = document.querySelector('#rcBlds [data-rc-bld="' + i + '"]');
+      if (g) g.classList.toggle('selected', RC.selected === i);
+    }
+    var btns = document.querySelectorAll('#viewRooftop [data-rc-mode]');
+    for (var b = 0; b < btns.length; b++) {
+      var on = btns[b].getAttribute('data-rc-mode') === RC.mode;
+      btns[b].classList.toggle('active', on);
+      btns[b].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var tag = document.getElementById('rcModeTag');
+    if (tag) {
+      if (RC.mode === 'off') { tag.textContent = '일괄 소등 0%'; tag.className = 'tag warn'; }
+      else if (RC.mode === 'dim') { tag.textContent = '심야 절전 50%'; tag.className = 'tag info'; }
+      else { tag.textContent = '야간 점등 100%'; tag.className = 'tag info'; }
+    }
+    rcRenderReadout();
+    rcRenderKpis();
+  }
+
+  function rcRenderReadout() {
+    var host = document.getElementById('rcReadout');
+    if (!host) return;
+    if (RC.selected == null) {
+      host.innerHTML = '<span class="sm-hint">👉 <b>101~104동</b>을 클릭(탭)하면 개별 현황 — <b>동 번호 · 회선 수 · SMPS 연동 · 소비전력 W · 모드</b>를 확인할 수 있어요.</span>';
+      return;
+    }
+    var i = RC.selected, name = (101 + i) + '동';
+    var html = '<div class="sm-readout-info"><b>🏙️ ' + name + ' 옥탑·코어 라인 조명</b><span>회선 <b>2회선</b>(옥탑 크라운 · 코어 라인) · SMPS 연동 <b>정상</b> · 소비전력 <b>' + fmtW(rcPowerW(i)) + 'W</b> · 모드 <b>' + rcModeText() + '</b></span></div>';
+    html += '<button type="button" class="btn ghost" data-rc="rc-close">선택 해제 ✕</button>';
+    host.innerHTML = html;
+  }
+
+  function rcSetKpi(id, valHtml, sub, tone, isTxt, dotTone) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.setAttribute('data-tone', tone || '');
+    var v = document.getElementById(id + 'Val');
+    if (v) { v.className = 'sm-kpi-val' + (isTxt ? ' txt' : ''); v.innerHTML = valHtml; }
+    var s = document.getElementById(id + 'Sub');
+    if (s) s.textContent = sub;
+    var d = document.getElementById(id + 'Dot');
+    if (d) d.className = 'dot' + (dotTone ? ' ' + dotTone : '');
+  }
+
+  function rcRenderKpis() {
+    if (!RC.built) return;
+    var kw = rcTotalKw(), per = rcPowerW(0);
+    rcSetKpi('rcKpiNorm', '4<span class="unit">/4동</span>', '101~104동 · 옥탑 크라운 + 코어 라인 8회선', 'ok', false, 'ok');
+    if (RC.mode === 'night') {
+      rcSetKpi('rcKpiMode', '야간 점등 100%', '101~104동 옥탑 크라운 · 코어 라인 100% 출력', 'ok', true, 'ok');
+      rcSetKpi('rcKpiPower', kw.toFixed(1) + '<span class="unit">kW</span>', '동당 ' + fmtW(per) + 'W × 4동 · 8회선', '', false, 'info');
+      rcSetKpi('rcKpiSched', '23:00 자동 디밍', '관리실 정상 · 빛공해 기준 준수', 'ok', true, 'ok');
+    } else if (RC.mode === 'dim') {
+      rcSetKpi('rcKpiMode', '심야 절전 50%', '23:00 자동 디밍 · 빛공해 저감 50%', '', true, 'info');
+      rcSetKpi('rcKpiPower', kw.toFixed(1) + '<span class="unit">kW</span>', '동당 ' + fmtW(per) + 'W × 4동 · 절전 50%', 'ok', false, 'ok');
+      rcSetKpi('rcKpiSched', '23:00 자동 디밍', '관리실 정상 · 23:00~06:00 자동 50%', 'ok', true, 'ok');
+    } else {
+      rcSetKpi('rcKpiMode', '소등', '점검·소등 상태 · 06:00 자동 복귀', '', true, 'warn');
+      rcSetKpi('rcKpiPower', '0<span class="unit">kW</span>', '출력 0W · 대기 전력만 유지', '', false, 'warn');
+      rcSetKpi('rcKpiSched', '소등·점검 상태', '관리실 정상 · 06:00 자동 점등 예약', '', true, 'warn');
+    }
+  }
+
+  function rcEmit(type, message) {
+    var m = RC_EV[type] || RC_EV.NIGHT_ON;
+    RC.seq += 1;
+    RC.events.unshift({ no: RC.seq, eventType: type, label: m.label, id: '101~104동', severity: m.sev, ts: Date.now(), message: message });
+    if (RC.events.length > 30) RC.events.length = 30;
+    rcRenderLog();
+  }
+
+  function rcRenderLog() {
+    var host = document.getElementById('rcEventLog');
+    var latest = RC.events[0];
+    var cnt = document.getElementById('rcLogCount');
+    if (cnt) cnt.textContent = '기록 ' + RC.events.length + '건' + (latest ? ' · 최신 ' + latest.label : '');
+    if (!host) return;
+    if (!RC.events.length) {
+      host.innerHTML = '<div class="sm-empty">아직 기록이 없습니다 — 모드 버튼을 눌러 보세요.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < RC.events.length && i < 20; i++) {
+      var e = RC.events[i];
+      var cls = (RC_EV[e.eventType] || RC_EV.NIGHT_ON).cls;
+      html += '<div class="sm-ev">' +
+        '<span class="sm-ev-t">' + esc(fmtHMS(e.ts)) + '</span>' +
+        '<span class="sm-ev-type t-' + cls + '">' + esc(e.label) + '</span>' +
+        '<span class="sm-ev-id">' + esc(e.id) + '</span>' +
+        '<span class="sm-ev-sev sev-' + esc(e.severity) + '">' + esc(blSevLabel(e.severity)) + '</span>' +
+        '<span class="sm-ev-msg">' + esc(e.message) + '</span>' +
+        '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  function rcSetMode(key) {
+    if (key !== 'night' && key !== 'dim' && key !== 'off') return;
+    if (RC.mode === key) { rcApply(); return; }
+    RC.mode = key;
+    rcApply();
+    if (key === 'night') {
+      rcEmit('NIGHT_ON', '야간 점등 100% — 옥탑 크라운 + 코어 라인 8회선 점등 · 총 4.8kW');
+      toast('🌆 야간 점등 100% — 옥탑 크라운 + 코어 라인 8회선 점등');
+    } else if (key === 'dim') {
+      rcEmit('NIGHT_DIM', '심야 절전 50% — 23:00 자동 디밍 · 빛공해 저감 · 총 2.4kW');
+      toast('🌙 심야 절전 50% — 빛공해 저감 · 총 2.4kW');
+    } else {
+      rcEmit('ALL_OFF', '일괄 소등 0% — 점검·소등 상태 · 06:00 자동 복귀 예약');
+      toast('⏻ 일괄 소등 — 06:00 자동 복귀 예약');
+    }
+  }
+
+  function rcSelect(i) {
+    RC.selected = (RC.selected === i) ? null : i;
+    rcApply();
+  }
+
+  function rcInit() {
+    if (RC.built) return;
+    RC.built = true;
+    rcBuild();
+    rcApply();
+    rcEmit('NIGHT_ON', '야간 점등 100% — 옥탑 크라운 + 코어 라인 8회선 점등 · 총 4.8kW');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var el = ev.target && ev.target.closest ? ev.target.closest('#viewRooftop [data-rc-mode], #viewRooftop [data-rc], #viewRooftop [data-rc-bld]') : null;
+    if (!el) return;
+    var mode = el.getAttribute('data-rc-mode');
+    if (mode) { rcSetMode(mode); return; }
+    var act = el.getAttribute('data-rc');
+    if (act === 'rc-close') { RC.selected = null; rcApply(); return; }
+    var bi = el.getAttribute('data-rc-bld');
+    if (bi != null) { rcSelect(parseInt(bi, 10)); return; }
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var b = ev.target && ev.target.closest ? ev.target.closest('#rcBlds [data-rc-bld]') : null;
+    if (b) { ev.preventDefault(); rcSelect(parseInt(b.getAttribute('data-rc-bld'), 10)); }
+  });
+
   function applyView() {
     var vm = document.getElementById('viewMain');
     var vd = document.getElementById('viewDmx');
@@ -10815,6 +11714,8 @@
     var vds = document.getElementById('viewDust');
     var vb = document.getElementById('viewBeacon');
     var vsl = document.getElementById('viewSeclight');
+    var vbl = document.getElementById('viewBollard');
+    var vrc = document.getElementById('viewRooftop');
     if (vm) vm.hidden = view !== 'main';
     if (vd) vd.hidden = view !== 'dmx';
     if (vl) vl.hidden = view !== 'lightning';
@@ -10823,6 +11724,8 @@
     if (vds) vds.hidden = view !== 'dust';
     if (vb) vb.hidden = view !== 'beacon';
     if (vsl) vsl.hidden = view !== 'seclight';
+    if (vbl) vbl.hidden = view !== 'bollard';
+    if (vrc) vrc.hidden = view !== 'rooftop';
     document.body.setAttribute('data-view', view);
     var meta = VIEW_META[view] || VIEW_META.main;
     var chip = document.getElementById('headView');
@@ -10839,7 +11742,7 @@
       if (tv === 'dmx' && state.pkg !== 'premium') lockMsg = '프리미엄 구성에서 사용할 수 있어요';
       if (tv === 'lightning' && state.pkg === 'basic') lockMsg = '스탠다드 구성부터 사용할 수 있어요';
       if (tv === 'dust' && state.pkg !== 'premium') lockMsg = '프리미엄 구성에서 사용할 수 있어요';
-      if (tv === 'beacon' && state.pkg !== 'premium') lockMsg = '프리미엄 구성에서 전체 기능을 사용할 수 있어요 (지금은 미리보기)';
+      if (tv === 'beacon' && state.pkg !== 'premium') lockMsg = '프리미엄 구성에서 사용할 수 있어요';
       if (lockMsg) {
         tabs[i].classList.add('locked');
         tabs[i].setAttribute('title', lockMsg);
@@ -10858,11 +11761,14 @@
     }
   }
   function setView(v) {
-    if (v !== 'main' && v !== 'dmx' && v !== 'lightning' && v !== 'panel' && v !== 'landscape' && v !== 'dust' && v !== 'beacon' && v !== 'seclight') return;
+    if (v !== 'main' && v !== 'dmx' && v !== 'lightning' && v !== 'panel' && v !== 'landscape' && v !== 'dust' && v !== 'beacon' && v !== 'seclight' && v !== 'bollard' && v !== 'rooftop') return;
     if (v === 'dmx' && state.pkg !== 'premium') { toast('DMX512 제어는 프리미엄 구성에 포함돼요'); return; }
     if (v === 'dust' && state.pkg !== 'premium') { toast('미세먼지 상세 관제는 프리미엄 구성에 포함돼요'); return; }
+    if (v === 'beacon' && state.pkg !== 'premium') { toast('BLE 비콘 관제는 프리미엄 구성에 포함돼요'); return; }
     if (v === 'lightning' && state.pkg === 'basic') { toast('낙뢰·SPD 상세 관제는 스탠다드 구성부터 포함돼요'); return; }
     if (v === 'seclight') slInit();
+    if (v === 'bollard') blInit();
+    if (v === 'rooftop') rcInit();
     if (view !== v) {
       view = v;
       ssSet(VIEW_KEY, v);
@@ -10871,6 +11777,8 @@
       if (v === 'landscape') renderLandscapeDetail();
       if (v === 'dust') renderDustView();
       if (v === 'beacon') renderBeaconView();
+      if (v === 'bollard') blApply();
+      if (v === 'rooftop') rcApply();
     }
     if (window.scrollTo) window.scrollTo(0, 0);
   }
@@ -11109,6 +12017,8 @@
     else if (savedView === 'dust') view = 'dust';
     else if (savedView === 'beacon') view = 'beacon';
     else if (savedView === 'seclight') view = 'seclight';
+    else if (savedView === 'bollard') view = 'bollard';
+    else if (savedView === 'rooftop') view = 'rooftop';
     var savedDong = ssGet(PANEL_KEY);
     if (savedDong && byId(savedDong)) panelDong = savedDong;
     var savedLand = ssGet(LAND_PANEL_KEY);
@@ -11131,6 +12041,8 @@
     renderDustCard();
     renderHistory();
     slInit();
+    blInit();
+    rcInit();
     window.setInterval(tickHeartbeat, 5000);
     loadLive();
     var qs=location.search,showExt=/[?&](demo=1|view=map)(&|$)/.test(qs);
