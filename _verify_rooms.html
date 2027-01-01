@@ -12,13 +12,14 @@
     f.style.width = w + 'px'; f.style.height = h + 'px';
     f.src = 'about:blank';
     await wait(250);
-    f.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+    var stamp = 'v=' + Date.now();
+    f.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + stamp;
     var t0 = Date.now();
     while (Date.now() - t0 < 40000) {
       await wait(250);
       try {
         var d = f.contentDocument;
-        if (d && d.readyState === 'complete' && d.documentElement && d.documentElement.innerHTML.length > 5000) break;
+        if (d && d.URL.indexOf(stamp) >= 0 && d.readyState === 'complete' && d.documentElement && d.documentElement.innerHTML.length > 5000) break;
       } catch (e) {}
     }
     await wait(2000);
