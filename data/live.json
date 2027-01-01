@@ -14,9 +14,9 @@
       "error": null
     }
   },
-  "generatedAt": "2027-01-01T07:37:32+09:00",
-  "generatedAtKst": "2027-01-01 07:37 KST",
-  "generatedAtUtc": "2026-12-31T22:37:32Z",
+  "generatedAt": "2027-01-01T12:44:16+09:00",
+  "generatedAtKst": "2027-01-01 12:44 KST",
+  "generatedAtUtc": "2027-01-01T03:44:16Z",
   "source": {
     "dust": "AirKorea getMsrstnAcctoRltmMesureDnsty (stations: 송도, 동춘, 새솔동, 검단)",
     "lightning": "KMA getLgt (lgtType=1, ground strikes)"
@@ -30,18 +30,18 @@
   "air": {
     "station": "동춘",
     "stationLabel": "인천 연수구(동춘 권역)",
-    "dataTime": "2027-01-01 07:00",
-    "timeLabel": "07:00",
-    "pm10": 47,
-    "pm25": 6,
+    "dataTime": "2027-01-01 12:00",
+    "timeLabel": "12:00",
+    "pm10": 28,
+    "pm25": 4,
     "pm10Grade": 2,
     "pm25Grade": 1,
     "pm10GradeText": "보통",
     "pm25GradeText": "좋음",
     "pm10Value24": 36,
-    "pm25Value24": 5,
-    "o3": 0.031,
-    "o3Text": "0.031",
+    "pm25Value24": 4,
+    "o3": 0.034,
+    "o3Text": "0.034",
     "no2": 0.005,
     "no2Text": "0.005",
     "co": 0.3,
@@ -54,31 +54,6 @@
     "gradeKey": "moderate",
     "grade": "보통",
     "hourly": [
-      {
-        "dataTime": "2026-12-31 09:00",
-        "pm10": 30,
-        "pm25": 21
-      },
-      {
-        "dataTime": "2026-12-31 10:00",
-        "pm10": 29,
-        "pm25": 20
-      },
-      {
-        "dataTime": "2026-12-31 11:00",
-        "pm10": 30,
-        "pm25": 22
-      },
-      {
-        "dataTime": "2026-12-31 12:00",
-        "pm10": 32,
-        "pm25": 21
-      },
-      {
-        "dataTime": "2026-12-31 13:00",
-        "pm10": 37,
-        "pm25": 28
-      },
       {
         "dataTime": "2026-12-31 14:00",
         "pm10": 40,
@@ -168,24 +143,49 @@
         "dataTime": "2027-01-01 07:00",
         "pm10": 47,
         "pm25": 6
+      },
+      {
+        "dataTime": "2027-01-01 08:00",
+        "pm10": 46,
+        "pm25": 5
+      },
+      {
+        "dataTime": "2027-01-01 09:00",
+        "pm10": 41,
+        "pm25": 5
+      },
+      {
+        "dataTime": "2027-01-01 10:00",
+        "pm10": 39,
+        "pm25": 3
+      },
+      {
+        "dataTime": "2027-01-01 11:00",
+        "pm10": 35,
+        "pm25": 3
+      },
+      {
+        "dataTime": "2027-01-01 12:00",
+        "pm10": 28,
+        "pm25": 4
       }
     ]
   },
   "dust": {
     "station": "동춘",
     "stationLabel": "인천 연수구(동춘 권역)",
-    "dataTime": "2027-01-01 07:00",
-    "timeLabel": "07:00",
-    "pm10": 47,
-    "pm25": 6,
+    "dataTime": "2027-01-01 12:00",
+    "timeLabel": "12:00",
+    "pm10": 28,
+    "pm25": 4,
     "pm10Grade": 2,
     "pm25Grade": 1,
     "pm10GradeText": "보통",
     "pm25GradeText": "좋음",
     "pm10Value24": 36,
-    "pm25Value24": 5,
-    "o3": 0.031,
-    "o3Text": "0.031",
+    "pm25Value24": 4,
+    "o3": 0.034,
+    "o3Text": "0.034",
     "no2": 0.005,
     "no2Text": "0.005",
     "co": 0.3,
@@ -198,31 +198,6 @@
     "gradeKey": "moderate",
     "grade": "보통",
     "hourly": [
-      {
-        "dataTime": "2026-12-31 09:00",
-        "pm10": 30,
-        "pm25": 21
-      },
-      {
-        "dataTime": "2026-12-31 10:00",
-        "pm10": 29,
-        "pm25": 20
-      },
-      {
-        "dataTime": "2026-12-31 11:00",
-        "pm10": 30,
-        "pm25": 22
-      },
-      {
-        "dataTime": "2026-12-31 12:00",
-        "pm10": 32,
-        "pm25": 21
-      },
-      {
-        "dataTime": "2026-12-31 13:00",
-        "pm10": 37,
-        "pm25": 28
-      },
       {
         "dataTime": "2026-12-31 14:00",
         "pm10": 40,
@@ -312,12 +287,37 @@
         "dataTime": "2027-01-01 07:00",
         "pm10": 47,
         "pm25": 6
+      },
+      {
+        "dataTime": "2027-01-01 08:00",
+        "pm10": 46,
+        "pm25": 5
+      },
+      {
+        "dataTime": "2027-01-01 09:00",
+        "pm10": 41,
+        "pm25": 5
+      },
+      {
+        "dataTime": "2027-01-01 10:00",
+        "pm10": 39,
+        "pm25": 3
+      },
+      {
+        "dataTime": "2027-01-01 11:00",
+        "pm10": 35,
+        "pm25": 3
+      },
+      {
+        "dataTime": "2027-01-01 12:00",
+        "pm10": 28,
+        "pm25": 4
       }
     ]
   },
   "lightning": {
-    "queryTime": "2027-01-01 07:17",
-    "timeLabel": "07:17",
+    "queryTime": "2027-01-01 12:24",
+    "timeLabel": "12:24",
     "lgtType": 1,
     "resultCode": "03",
     "noData": true,
@@ -357,55 +357,30 @@
       "air": {
         "station": "송도",
         "stationLabel": "인천 연수구(송도 측정소)",
-        "dataTime": "2027-01-01 07:00",
-        "timeLabel": "07:00",
-        "pm10": 66,
-        "pm25": 7,
+        "dataTime": "2027-01-01 12:00",
+        "timeLabel": "12:00",
+        "pm10": 49,
+        "pm25": 6,
         "pm10Grade": 2,
         "pm25Grade": 1,
         "pm10GradeText": "보통",
         "pm25GradeText": "좋음",
-        "pm10Value24": 50,
+        "pm10Value24": 55,
         "pm25Value24": 6,
-        "o3": 0.033,
-        "o3Text": "0.033",
+        "o3": 0.036,
+        "o3Text": "0.036",
         "no2": 0.003,
         "no2Text": "0.003",
         "co": 0.3,
         "coText": "0.3",
         "so2": 0.002,
         "so2Text": "0.002",
-        "khai": 70,
+        "khai": 75,
         "khaiGrade": 2,
         "khaiGradeText": "보통",
         "gradeKey": "moderate",
         "grade": "보통",
         "hourly": [
-          {
-            "dataTime": "2026-12-31 09:00",
-            "pm10": 37,
-            "pm25": 24
-          },
-          {
-            "dataTime": "2026-12-31 10:00",
-            "pm10": 42,
-            "pm25": 25
-          },
-          {
-            "dataTime": "2026-12-31 11:00",
-            "pm10": 50,
-            "pm25": 27
-          },
-          {
-            "dataTime": "2026-12-31 12:00",
-            "pm10": 52,
-            "pm25": 30
-          },
-          {
-            "dataTime": "2026-12-31 13:00",
-            "pm10": 45,
-            "pm25": 27
-          },
           {
             "dataTime": "2026-12-31 14:00",
             "pm10": 48,
@@ -495,12 +470,37 @@
             "dataTime": "2027-01-01 07:00",
             "pm10": 66,
             "pm25": 7
+          },
+          {
+            "dataTime": "2027-01-01 08:00",
+            "pm10": 67,
+            "pm25": 4
+          },
+          {
+            "dataTime": "2027-01-01 09:00",
+            "pm10": 60,
+            "pm25": 5
+          },
+          {
+            "dataTime": "2027-01-01 10:00",
+            "pm10": 58,
+            "pm25": 5
+          },
+          {
+            "dataTime": "2027-01-01 11:00",
+            "pm10": 53,
+            "pm25": 7
+          },
+          {
+            "dataTime": "2027-01-01 12:00",
+            "pm10": 49,
+            "pm25": 6
           }
         ]
       },
       "lightning": {
-        "queryTime": "2027-01-01 07:17",
-        "timeLabel": "07:17",
+        "queryTime": "2027-01-01 12:24",
+        "timeLabel": "12:24",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
@@ -540,18 +540,18 @@
       "air": {
         "station": "동춘",
         "stationLabel": "인천 연수구(동춘 권역)",
-        "dataTime": "2027-01-01 07:00",
-        "timeLabel": "07:00",
-        "pm10": 47,
-        "pm25": 6,
+        "dataTime": "2027-01-01 12:00",
+        "timeLabel": "12:00",
+        "pm10": 28,
+        "pm25": 4,
         "pm10Grade": 2,
         "pm25Grade": 1,
         "pm10GradeText": "보통",
         "pm25GradeText": "좋음",
         "pm10Value24": 36,
-        "pm25Value24": 5,
-        "o3": 0.031,
-        "o3Text": "0.031",
+        "pm25Value24": 4,
+        "o3": 0.034,
+        "o3Text": "0.034",
         "no2": 0.005,
         "no2Text": "0.005",
         "co": 0.3,
@@ -564,31 +564,6 @@
         "gradeKey": "moderate",
         "grade": "보통",
         "hourly": [
-          {
-            "dataTime": "2026-12-31 09:00",
-            "pm10": 30,
-            "pm25": 21
-          },
-          {
-            "dataTime": "2026-12-31 10:00",
-            "pm10": 29,
-            "pm25": 20
-          },
-          {
-            "dataTime": "2026-12-31 11:00",
-            "pm10": 30,
-            "pm25": 22
-          },
-          {
-            "dataTime": "2026-12-31 12:00",
-            "pm10": 32,
-            "pm25": 21
-          },
-          {
-            "dataTime": "2026-12-31 13:00",
-            "pm10": 37,
-            "pm25": 28
-          },
           {
             "dataTime": "2026-12-31 14:00",
             "pm10": 40,
@@ -678,12 +653,37 @@
             "dataTime": "2027-01-01 07:00",
             "pm10": 47,
             "pm25": 6
+          },
+          {
+            "dataTime": "2027-01-01 08:00",
+            "pm10": 46,
+            "pm25": 5
+          },
+          {
+            "dataTime": "2027-01-01 09:00",
+            "pm10": 41,
+            "pm25": 5
+          },
+          {
+            "dataTime": "2027-01-01 10:00",
+            "pm10": 39,
+            "pm25": 3
+          },
+          {
+            "dataTime": "2027-01-01 11:00",
+            "pm10": 35,
+            "pm25": 3
+          },
+          {
+            "dataTime": "2027-01-01 12:00",
+            "pm10": 28,
+            "pm25": 4
           }
         ]
       },
       "lightning": {
-        "queryTime": "2027-01-01 07:17",
-        "timeLabel": "07:17",
+        "queryTime": "2027-01-01 12:24",
+        "timeLabel": "12:24",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
@@ -723,55 +723,30 @@
       "air": {
         "station": "새솔동",
         "stationLabel": "경기 화성시(새솔동 측정소)",
-        "dataTime": "2027-01-01 07:00",
-        "timeLabel": "07:00",
-        "pm10": 65,
-        "pm25": 9,
+        "dataTime": "2027-01-01 12:00",
+        "timeLabel": "12:00",
+        "pm10": 58,
+        "pm25": 6,
         "pm10Grade": 2,
         "pm25Grade": 1,
         "pm10GradeText": "보통",
         "pm25GradeText": "좋음",
-        "pm10Value24": 47,
+        "pm10Value24": 57,
         "pm25Value24": 8,
-        "o3": 0.029,
-        "o3Text": "0.029",
+        "o3": 0.032,
+        "o3Text": "0.032",
         "no2": 0.008,
         "no2Text": "0.008",
-        "co": 0.2,
-        "coText": "0.2",
-        "so2": 0.003,
-        "so2Text": "0.003",
-        "khai": 67,
+        "co": 0.3,
+        "coText": "0.3",
+        "so2": 0.002,
+        "so2Text": "0.002",
+        "khai": 77,
         "khaiGrade": 2,
         "khaiGradeText": "보통",
         "gradeKey": "moderate",
         "grade": "보통",
         "hourly": [
-          {
-            "dataTime": "2026-12-31 09:00",
-            "pm10": 45,
-            "pm25": 26
-          },
-          {
-            "dataTime": "2026-12-31 10:00",
-            "pm10": 48,
-            "pm25": 25
-          },
-          {
-            "dataTime": "2026-12-31 11:00",
-            "pm10": 54,
-            "pm25": 29
-          },
-          {
-            "dataTime": "2026-12-31 12:00",
-            "pm10": 60,
-            "pm25": 27
-          },
-          {
-            "dataTime": "2026-12-31 13:00",
-            "pm10": 53,
-            "pm25": 30
-          },
           {
             "dataTime": "2026-12-31 14:00",
             "pm10": 57,
@@ -861,12 +836,37 @@
             "dataTime": "2027-01-01 07:00",
             "pm10": 65,
             "pm25": 9
+          },
+          {
+            "dataTime": "2027-01-01 08:00",
+            "pm10": 69,
+            "pm25": 10
+          },
+          {
+            "dataTime": "2027-01-01 09:00",
+            "pm10": 62,
+            "pm25": 10
+          },
+          {
+            "dataTime": "2027-01-01 10:00",
+            "pm10": 60,
+            "pm25": 9
+          },
+          {
+            "dataTime": "2027-01-01 11:00",
+            "pm10": 63,
+            "pm25": 8
+          },
+          {
+            "dataTime": "2027-01-01 12:00",
+            "pm10": 58,
+            "pm25": 6
           }
         ]
       },
       "lightning": {
-        "queryTime": "2027-01-01 07:17",
-        "timeLabel": "07:17",
+        "queryTime": "2027-01-01 12:24",
+        "timeLabel": "12:24",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
@@ -906,55 +906,30 @@
       "air": {
         "station": "검단",
         "stationLabel": "인천 서구(검단 측정소)",
-        "dataTime": "2027-01-01 07:00",
-        "timeLabel": "07:00",
-        "pm10": 65,
-        "pm25": 7,
+        "dataTime": "2027-01-01 12:00",
+        "timeLabel": "12:00",
+        "pm10": 52,
+        "pm25": 11,
         "pm10Grade": 2,
         "pm25Grade": 1,
         "pm10GradeText": "보통",
         "pm25GradeText": "좋음",
-        "pm10Value24": 53,
-        "pm25Value24": 8,
-        "o3": 0.029,
-        "o3Text": "0.029",
+        "pm10Value24": 58,
+        "pm25Value24": 7,
+        "o3": 0.032,
+        "o3Text": "0.032",
         "no2": 0.004,
         "no2Text": "0.004",
         "co": 0.3,
         "coText": "0.3",
         "so2": 0.002,
         "so2Text": "0.002",
-        "khai": 73,
+        "khai": 78,
         "khaiGrade": 2,
         "khaiGradeText": "보통",
         "gradeKey": "moderate",
         "grade": "보통",
         "hourly": [
-          {
-            "dataTime": "2026-12-31 09:00",
-            "pm10": 56,
-            "pm25": 33
-          },
-          {
-            "dataTime": "2026-12-31 10:00",
-            "pm10": 63,
-            "pm25": 41
-          },
-          {
-            "dataTime": "2026-12-31 11:00",
-            "pm10": 63,
-            "pm25": 37
-          },
-          {
-            "dataTime": "2026-12-31 12:00",
-            "pm10": 57,
-            "pm25": 33
-          },
-          {
-            "dataTime": "2026-12-31 13:00",
-            "pm10": 52,
-            "pm25": 34
-          },
           {
             "dataTime": "2026-12-31 14:00",
             "pm10": 46,
@@ -1044,12 +1019,37 @@
             "dataTime": "2027-01-01 07:00",
             "pm10": 65,
             "pm25": 7
+          },
+          {
+            "dataTime": "2027-01-01 08:00",
+            "pm10": 65,
+            "pm25": 7
+          },
+          {
+            "dataTime": "2027-01-01 09:00",
+            "pm10": 65,
+            "pm25": 6
+          },
+          {
+            "dataTime": "2027-01-01 10:00",
+            "pm10": 61,
+            "pm25": 6
+          },
+          {
+            "dataTime": "2027-01-01 11:00",
+            "pm10": 58,
+            "pm25": 5
+          },
+          {
+            "dataTime": "2027-01-01 12:00",
+            "pm10": 52,
+            "pm25": 11
           }
         ]
       },
       "lightning": {
-        "queryTime": "2027-01-01 07:17",
-        "timeLabel": "07:17",
+        "queryTime": "2027-01-01 12:24",
+        "timeLabel": "12:24",
         "lgtType": 1,
         "resultCode": "03",
         "noData": true,
