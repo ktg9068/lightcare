@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#090E18">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23090E18%27/%3E%3Cpath d=%27M8 11h16l-1.6 10h-12.8zM12 11V9a4 4 0 0 1 8 0v2%27 fill=%27none%27 stroke=%27%23F5C96B%27 stroke-width=%272%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>🛒 LIGHTCARE 보수자재 발주함 — 도입 단지 관리사무소 전용 (시연)</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: #090E18;
+    --card: rgba(17, 24, 39, .92);
+    --card-2: rgba(15, 23, 42, .7);
+    --hair: rgba(148, 163, 184, .16);
+    --hair-soft: rgba(148, 163, 184, .10);
+    --fill: rgba(148, 163, 184, .08);
+    --fill-2: rgba(148, 163, 184, .15);
+    --text: #F1F5F9;
+    --quiet: #A3B1C6;
+    --faint: #6B7A90;
+    --key: #38BDF8;
+    --key-2: #0EA5E9;
+    --on-key: #04121F;
+    --green: #34D399;
+    --green-bg: rgba(16, 185, 129, .15);
+    --amber: #FBBF24;
+    --amber-bg: rgba(245, 158, 11, .16);
+    --red: #FB7185;
+    --red-bg: rgba(244, 63, 94, .16);
+    --violet: #C4B5FD;
+    --violet-bg: rgba(167, 139, 250, .16);
+    --gold: #F5C96B;
+    --gold-bg: rgba(245, 201, 107, .13);
+    --card-shadow: inset 0 0 0 1px rgba(148, 163, 184, .11), 0 16px 36px -20px rgba(0, 0, 0, .7);
+    --r: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--ground); overflow-y: scroll; }
+  body {
+    margin: 0; min-height: 100vh;
+    background-color: var(--ground);
+    background-image:
+      radial-gradient(1100px 520px at 50% -60px, rgba(16, 26, 46, .95) 0%, rgba(16, 26, 46, 0) 62%),
+      radial-gradient(900px 460px at 92% -40px, rgba(56, 189, 248, .08) 0%, rgba(56, 189, 248, 0) 62%),
+      radial-gradient(820px 420px at 4% -30px, rgba(245, 201, 107, .07) 0%, rgba(245, 201, 107, 0) 62%);
+    background-repeat: no-repeat; background-attachment: fixed;
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size: 14px; line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  h1, h2, h3, h4, p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  em { font-style: normal; }
+  input, select, textarea { font-family: inherit; }
+  :focus-visible { outline: 2px solid #7DD3FC; outline-offset: 2px; }
+
+  /* ---------- header ---------- */
+  .pc-head {
+    max-width: 1280px; margin: 0 auto; padding: 14px 16px 8px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .pc-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .pc-logo {
+    width: 44px; height: 44px; flex-shrink: 0; border-radius: 13px;
+    display: grid; place-items: center; font-size: 21px;
+    background: linear-gradient(140deg, rgba(245, 201, 107, .30), rgba(56, 189, 248, .16) 55%, rgba(16, 24, 39, .9) 100%);
+    box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .5), 0 10px 24px -12px rgba(245, 201, 107, .45);
+  }
+  .pc-brand h1 { font-size: 20px; letter-spacing: .01em; line-height: 1.2; font-weight: 800; }
+  .pc-brand h1 b { color: var(--gold); font-weight: 800; }
+  .pc-brand p { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+  .pc-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pc-links a {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 12px; border-radius: 999px; text-decoration: none;
+    font-size: 12.5px; font-weight: 700; color: var(--quiet);
+    background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair);
+    transition: background .15s, color .15s;
+  }
+  .pc-links a:hover { background: var(--fill-2); color: var(--text); }
+  .pc-links a.hq { background: var(--gold-bg); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .42); }
+  .pc-links a.hq:hover { background: rgba(245, 201, 107, .24); color: #FDE7B0; }
+  .pc-links a.home { background: rgba(56, 189, 248, .14); color: #7DD3FC; box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .42); }
+  .pc-links a.home:hover { background: rgba(56, 189, 248, .25); color: #E0F2FE; }
+
+  .pc-meta { max-width: 1280px; margin: 0 auto; padding: 0 16px 9px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .pc-lock {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 800; color: #FDE7B0;
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--gold-bg); box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .38);
+  }
+  .pc-mode {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 600; color: var(--quiet);
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair-soft);
+  }
+
+  .pc-banner { max-width: 1280px; margin: 0 auto 12px; padding: 0 16px; }
+  .pc-banner-in {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+    padding: 11px 14px; border-radius: 14px;
+    background: linear-gradient(95deg, rgba(245, 201, 107, .16), rgba(56, 189, 248, .07) 60%, rgba(15, 23, 42, .65));
+    box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .34);
+  }
+  .pc-banner-main { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; font-size: 13.5px; font-weight: 800; color: #FDE7B0; min-width: 0; }
+  .pc-banner-main b { color: #FFF7E0; }
+  .pc-banner-main small { font-weight: 600; color: var(--quiet); font-size: 11.5px; }
+  .pc-banner-side { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pc-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: rgba(9, 14, 24, .55); color: var(--quiet); box-shadow: inset 0 0 0 1px var(--hair-soft); white-space: nowrap;
+  }
+  .pc-chip.gold { color: var(--gold); }
+
+  /* prefill banner */
+  .prefill-in {
+    display: flex; align-items: center; gap: 9px;
+    padding: 10px 12px; border-radius: 13px;
+    background: rgba(56, 189, 248, .12); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45);
+    font-size: 12.5px; font-weight: 700; color: #DDF3FF; line-height: 1.45;
+  }
+  .prefill-in b { color: #7DD3FC; }
+  .prefill-in button { margin-left: auto; flex: 0 0 auto; border: 0; background: transparent; color: var(--quiet); cursor: pointer; font-size: 14px; padding: 2px 7px; border-radius: 8px; }
+  .prefill-in button:hover { background: var(--fill); color: var(--text); }
+
+  /* ---------- layout ---------- */
+  .pc-layout {
+    max-width: 1280px; margin: 0 auto;
+    padding: 0 16px calc(44px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 16px; align-items: start;
+  }
+  .cat-col { min-width: 0; }
+  .pc-aside { position: sticky; top: 12px; min-width: 0; }
+
+  /* ---------- catalog toolbar ---------- */
+  .cat-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+  .cat-title-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 12px; }
+  .cat-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: .16em; color: var(--gold); }
+  .cat-title { font-size: 19px; font-weight: 800; letter-spacing: -.01em; margin-top: 1px; }
+  .cat-title em { font-size: 12px; font-weight: 600; color: var(--faint); margin-left: 5px; }
+  .cat-sub { font-size: 12px; color: var(--quiet); margin-top: 3px; }
+  .search-box { position: relative; flex: 1 1 240px; min-width: 0; max-width: 420px; }
+  .search-box input {
+    width: 100%; background: rgba(9, 14, 24, .7); border: 1px solid var(--hair); border-radius: 12px;
+    color: var(--text); font-size: 13.5px; padding: 10px 12px 10px 34px; line-height: 1.35;
+    -webkit-appearance: none; appearance: none;
+  }
+  .search-box input::placeholder { color: var(--faint); opacity: .85; }
+  .search-box input:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; border-color: transparent; }
+  .search-box .sic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .7; pointer-events: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    padding: 7px 12px; border-radius: 999px; border: 0; cursor: pointer;
+    font-size: 12.5px; font-weight: 700; color: var(--quiet);
+    background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .chip em { font-style: normal; opacity: .65; margin-left: 3px; font-size: 11px; }
+  .chip:hover { color: var(--text); }
+  .chip[aria-pressed="true"] { background: rgba(56, 189, 248, .15); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .5); }
+  .chip.gold { color: var(--gold); }
+  .chip.gold[aria-pressed="true"] { background: var(--gold-bg); color: var(--gold); box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .55); }
+
+  .env-note {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    padding: 9px 12px; border-radius: 12px; margin-bottom: 10px;
+    font-size: 12px; font-weight: 700; color: #FDE7B0;
+    background: linear-gradient(95deg, rgba(245, 201, 107, .13), rgba(15, 23, 42, .5));
+    box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .3);
+  }
+  .env-note small { color: var(--quiet); font-weight: 600; }
+
+  /* ---------- catalog cards ---------- */
+  .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .item-card {
+    position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    padding: 13px 13px 12px; border-radius: 16px; background: var(--card); box-shadow: var(--card-shadow);
+    transition: transform .15s ease-out, box-shadow .15s ease-out;
+  }
+  .item-card:hover { transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .28), 0 18px 36px -22px rgba(0, 0, 0, .85); }
+  .item-card.env { box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .22), var(--card-shadow); }
+  .item-card.env:hover { box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .48), 0 18px 36px -22px rgba(0, 0, 0, .85); }
+  .ic-top { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+  .ic-icon {
+    width: 46px; height: 46px; flex: 0 0 46px; border-radius: 13px; display: grid; place-items: center;
+    color: #BAE6FD;
+    background: linear-gradient(140deg, rgba(56, 189, 248, .22), rgba(16, 24, 39, .9) 72%);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .38);
+  }
+  .ic-icon svg { width: 26px; height: 26px; display: block; }
+  .item-card.env .ic-icon {
+    color: var(--gold);
+    background: linear-gradient(140deg, rgba(245, 201, 107, .24), rgba(16, 24, 39, .9) 72%);
+    box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .45);
+  }
+  .ic-head { min-width: 0; flex: 1; }
+  .ic-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
+  .bd {
+    display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; letter-spacing: .01em;
+    padding: 2px 7px; border-radius: 999px; background: var(--fill); color: var(--quiet); white-space: nowrap;
+  }
+  .bd.ac { background: rgba(56, 189, 248, .14); color: #7DD3FC; }
+  .bd.dc { background: rgba(167, 139, 250, .16); color: var(--violet); }
+  .bd.gold { background: var(--gold-bg); color: var(--gold); }
+  .bd.warn { background: var(--amber-bg); color: var(--amber); }
+  .ic-name { font-size: 14.5px; font-weight: 800; line-height: 1.32; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  .ic-name .opt { color: var(--gold); font-weight: 800; }
+  .ic-spec { margin-top: 2px; font-size: 11.5px; color: var(--quiet); font-weight: 600; line-height: 1.4; }
+  .ic-desc { font-size: 12px; color: var(--quiet); line-height: 1.5; }
+  .ic-market {
+    display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+    font-size: 10.5px; font-weight: 700; color: var(--gold);
+    padding: 2px 8px; border-radius: 7px; background: rgba(245, 201, 107, .09);
+    box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .22); line-height: 1.5;
+  }
+  .ic-foot {
+    margin-top: auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px;
+    padding-top: 9px; border-top: 1px solid var(--hair-soft);
+  }
+  .ic-price { display: flex; flex-direction: column; min-width: 0; }
+  .ic-price .lab { font-size: 10.5px; color: var(--faint); font-weight: 700; line-height: 1.3; }
+  .ic-price .val { font-size: 17px; font-weight: 800; color: var(--gold); letter-spacing: -.01em; line-height: 1.25; white-space: nowrap; }
+  .ic-price .vat { font-size: 10px; color: var(--faint); font-weight: 600; line-height: 1.3; }
+  .ic-price .inst { color: var(--amber); font-weight: 700; }
+  .ic-buy { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .qty { display: inline-flex; align-items: center; border-radius: 10px; background: rgba(9, 14, 24, .7); box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; }
+  .qty button { width: 30px; height: 34px; border: 0; background: transparent; color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; line-height: 1; }
+  .qty button:hover { background: var(--fill-2); }
+  .qty span { min-width: 26px; text-align: center; font-size: 13px; font-weight: 800; }
+  .qty.sm button { width: 24px; height: 28px; font-size: 14px; }
+  .qty.sm span { min-width: 20px; font-size: 12px; }
+  .incart { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; color: var(--green); background: var(--green-bg); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+
+  .empty-cat {
+    padding: 28px 14px; text-align: center; font-size: 13px; color: var(--quiet);
+    border-radius: 14px; border: 1px dashed var(--hair); background: var(--card-2); grid-column: 1 / -1;
+  }
+
+  /* ---------- buttons ---------- */
+  .pc-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 12px; border-radius: 10px; border: 0; cursor: pointer;
+    font-size: 12.5px; font-weight: 800; white-space: nowrap; text-decoration: none;
+    background: var(--fill-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--hair);
+    transition: background .15s, transform .05s, filter .15s;
+  }
+  .pc-btn:hover { background: rgba(148, 163, 184, .24); }
+  .pc-btn:active { transform: scale(.98); }
+  .pc-btn.primary { background: var(--key); color: var(--on-key); box-shadow: none; }
+  .pc-btn.primary:hover { background: #67CFFA; }
+  .pc-btn.gold { background: linear-gradient(180deg, #F7D387, #E8B64F); color: #2B1B00; box-shadow: none; }
+  .pc-btn.gold:hover { filter: brightness(1.05); }
+  .pc-btn.ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--hair); color: var(--quiet); }
+  .pc-btn.ghost:hover { color: var(--text); background: var(--fill); }
+  .pc-btn.block { width: 100%; }
+
+  /* ---------- cart / order slip ---------- */
+  .pc-card {
+    background: var(--card); border-radius: 18px; padding: 14px;
+    box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  }
+  .cart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .cart-head h2 { font-size: 16px; font-weight: 800; }
+  .cart-head h2 em { color: var(--key); margin-left: 4px; font-size: 14px; }
+  .cart-head p { font-size: 11.5px; color: var(--quiet); margin-top: 2px; }
+  .cart-clear { border: 0; background: transparent; color: var(--faint); font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 5px 8px; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--hair-soft); white-space: nowrap; }
+  .cart-clear:hover { color: var(--text); background: var(--fill); }
+  .cart-lines { display: flex; flex-direction: column; gap: 6px; }
+  .cl { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 11px; background: rgba(9, 14, 24, .55); box-shadow: inset 0 0 0 1px var(--hair-soft); min-width: 0; }
+  .cl-main { min-width: 0; flex: 1; }
+  .cl-name { font-size: 12.5px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+  .cl-meta { font-size: 10.5px; color: var(--faint); margin-top: 1px; }
+  .cl-right { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+  .cl-sub { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; min-width: 62px; text-align: right; }
+  .cl-rm { width: 22px; height: 22px; border: 0; border-radius: 7px; background: transparent; color: var(--faint); cursor: pointer; font-size: 11px; line-height: 1; }
+  .cl-rm:hover { background: var(--red-bg); color: var(--red); }
+  .cart-empty { padding: 20px 10px; text-align: center; font-size: 12.5px; color: var(--quiet); border-radius: 12px; border: 1px dashed var(--hair); background: var(--card-2); line-height: 1.6; }
+  .sum { display: flex; flex-direction: column; gap: 4px; padding: 10px 11px; border-radius: 12px; background: rgba(9, 14, 24, .55); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .sum-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--quiet); }
+  .sum-row b { color: var(--text); font-weight: 700; }
+  .sum-row.grand { margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--hair-soft); font-size: 12.5px; color: var(--text); font-weight: 800; }
+  .sum-row.grand small { font-weight: 600; color: var(--quiet); font-size: 10.5px; }
+  .sum-row.grand b { font-size: 18px; font-weight: 800; color: var(--gold); letter-spacing: -.01em; }
+  .cart-form { display: flex; flex-direction: column; gap: 7px; }
+  .fld { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .fld > span { font-size: 11px; color: var(--quiet); font-weight: 700; }
+  .fld > span em { color: var(--faint); font-weight: 500; }
+  .fld input, .fld select, .fld textarea {
+    width: 100%; min-width: 0; background: rgba(9, 14, 24, .65); color: var(--text);
+    border: 1px solid var(--hair); border-radius: 9px; padding: 8px 9px;
+    font-size: 13px; line-height: 1.35; -webkit-appearance: none; appearance: none;
+  }
+  .fld select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+    background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 26px;
+  }
+  .fld textarea { resize: vertical; min-height: 46px; }
+  .fld input::placeholder, .fld textarea::placeholder { color: var(--faint); opacity: .8; }
+  .fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid rgba(56, 189, 248, .55); outline-offset: 1px; border-color: transparent; }
+  .fld.invalid input, .fld.invalid select, .fld.invalid textarea { border-color: var(--red); box-shadow: 0 0 0 1px rgba(251, 113, 133, .45); }
+  .fld-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .cart-acts { display: flex; flex-direction: column; gap: 6px; }
+  .cart-note { font-size: 10.5px; color: var(--faint); line-height: 1.5; text-align: center; }
+  .pay-hint { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pay-hint span { font-size: 10.5px; font-weight: 700; color: var(--quiet); padding: 2px 7px; border-radius: 999px; background: var(--fill); }
+
+  /* ---------- history ---------- */
+  .hist-sec { margin-top: 14px; }
+  .hist { background: var(--card); border-radius: 16px; box-shadow: var(--card-shadow); }
+  .hist summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; }
+  .hist summary::-webkit-details-marker { display: none; }
+  .hist summary::before { content: "▸"; color: var(--key); font-size: 12px; }
+  .hist[open] summary::before { content: "▾"; }
+  .hist summary em { color: var(--key); font-size: 12px; font-weight: 700; }
+  .hist-hint { font-size: 11px; color: var(--faint); font-weight: 600; margin-left: auto; }
+  .hist-wrap { padding: 0 12px 12px; overflow-x: auto; }
+  .hist-t { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 660px; }
+  .hist-t th { text-align: left; font-size: 11px; color: var(--faint); font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--hair-soft); white-space: nowrap; }
+  .hist-t td { padding: 8px; border-bottom: 1px solid var(--hair-soft); vertical-align: top; }
+  .hist-t td.r, .hist-t th.r { text-align: right; white-space: nowrap; }
+  .hist-empty { font-size: 12px; color: var(--faint); padding: 6px 4px 2px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; color: #BAE6FD; white-space: nowrap; }
+  .st { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; background: var(--fill); color: var(--quiet); }
+  .st.warn { background: var(--amber-bg); color: var(--amber); }
+  .st.info { background: rgba(56, 189, 248, .15); color: #7DD3FC; }
+  .st.violet { background: var(--violet-bg); color: var(--violet); }
+  .st.ok { background: var(--green-bg); color: var(--green); }
+  .tag-sample { display: inline-flex; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; background: var(--violet-bg); color: var(--violet); white-space: nowrap; }
+
+  /* ---------- footer ---------- */
+  .pc-foot { max-width: 1280px; margin: 0 auto; padding: 0 16px 22px; font-size: 11px; color: var(--faint); line-height: 1.6; }
+
+  /* ---------- mobile bar + drawer ---------- */
+  .mbar { display: none; }
+  .drawer { position: fixed; inset: 0; z-index: 95; display: flex; flex-direction: column; justify-content: flex-end; }
+  .drawer-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 14, .78); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .drawer-sheet {
+    position: relative; z-index: 1; background: var(--ground); border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 50px -12px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(56, 189, 248, .35);
+    max-height: 90vh; display: flex; flex-direction: column; animation: drawerIn 200ms ease-out;
+  }
+  @keyframes drawerIn { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+  .drawer-bar { position: relative; display: flex; align-items: center; gap: 8px; padding: 14px 14px 8px; flex: 0 0 auto; }
+  .drawer-grab { position: absolute; left: 50%; top: 6px; width: 38px; height: 4px; margin-left: -19px; border-radius: 99px; background: var(--fill-2); }
+  .drawer-bar strong { font-size: 14.5px; font-weight: 800; flex: 1; }
+  .drawer-x { width: 30px; height: 30px; border: 0; border-radius: 9px; background: var(--fill); color: var(--quiet); cursor: pointer; }
+  .drawer-scroll { overflow: auto; padding: 0 12px calc(16px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+  .drawer .pc-card { box-shadow: none; background: transparent; padding: 4px 2px 8px; }
+  .drawer .cart-head { display: none; }
+  body.po-open, body.drawer-open { overflow: hidden; }
+
+  @media (max-width: 1000px) {
+    .pc-layout { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(98px + env(safe-area-inset-bottom)); }
+    .pc-aside { display: none; }
+    .mbar {
+      display: flex; align-items: center; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+      background: rgba(9, 14, 24, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(56, 189, 248, .28);
+    }
+    .mbar-txt { flex: 1; min-width: 0; font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mbar-txt b { color: var(--text); }
+    .mbar-txt b.js-grand { color: var(--gold); }
+    .mbar .pc-btn { flex: 0 0 auto; }
+  }
+  @media (max-width: 640px) {
+    .cat-grid { grid-template-columns: minmax(0, 1fr); }
+    .pc-head { padding: 12px 14px 6px; }
+    .pc-meta, .pc-banner, .prefill, .pc-layout, .pc-foot { padding-left: 14px; padding-right: 14px; }
+    .pc-brand h1 { font-size: 18px; }
+    .pc-links a { padding: 7px 10px; font-size: 12px; }
+    .cat-title { font-size: 17.5px; }
+    .search-box { max-width: none; flex-basis: 100%; }
+  }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px); z-index: 130; max-width: min(92vw, 580px);
+    padding: 11px 15px; border-radius: 13px; background: #0F1B2E; color: var(--text);
+    font-size: 12.5px; font-weight: 600; text-align: center; line-height: 1.45;
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .45), 0 18px 40px -12px rgba(0, 0, 0, .8);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.gold { color: #FDE7B0; box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .55), 0 18px 40px -12px rgba(0, 0, 0, .8); }
+  @media (max-width: 1000px) { .toast { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+
+  /* ---------- PO modal (dark chrome + white A4 paper) ---------- */
+  .po-modal { position: fixed; inset: 0; z-index: 110; display: flex; flex-direction: column; }
+  .po-backdrop { position: absolute; inset: 0; background: rgba(2, 6, 14, .84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .po-shell { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+  .po-bar {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    background: rgba(7, 11, 20, .96); box-shadow: inset 0 -1px 0 rgba(56, 189, 248, .22);
+  }
+  .po-bar-t { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .po-bar-t span { font-size: 11px; font-weight: 700; color: #7DD3FC; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .po-bar-t strong { font-size: 15px; font-weight: 800; }
+  .po-bar-a { display: flex; gap: 6px; flex: 0 0 auto; }
+  .po-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 18px 14px calc(30px + env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+
+  .po-paper {
+    background: #FFFFFF; color: #111827; width: 880px; max-width: 100%; margin: 0 auto;
+    border-radius: 6px; padding: 34px 38px 30px;
+    box-shadow: 0 26px 60px -18px rgba(0, 0, 0, .85);
+    font-size: 12.5px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .po-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; border-bottom: 3px solid #0B3B5A; padding-bottom: 12px; }
+  .po-brand { min-width: 0; }
+  .po-logo { font-size: 21px; font-weight: 900; letter-spacing: .07em; color: #0B3B5A; line-height: 1.1; }
+  .po-logo span { color: #D9A441; }
+  .po-brand-sub { font-size: 10.5px; color: #64748B; margin-top: 3px; font-weight: 600; }
+  .po-doctype { text-align: right; flex: 0 0 auto; }
+  .po-doctype h2 { font-size: 25px; letter-spacing: .26em; font-weight: 800; color: #0B1220; margin: 0; line-height: 1.2; padding-right: .1em; }
+  .po-doctype p { font-size: 10px; letter-spacing: .14em; color: #64748B; margin-top: 3px; font-weight: 700; }
+  .po-demo { margin-top: 9px; padding: 5px 9px; border-radius: 4px; background: #FEF3C7; color: #92400E; font-size: 11px; font-weight: 700; }
+  .po-meta { width: 100%; border-collapse: collapse; margin-top: 10px; table-layout: fixed; }
+  .po-meta th { background: #F1F5F9; text-align: left; font-size: 11px; color: #475569; font-weight: 700; padding: 6px 8px; border: 1px solid #CBD5E1; white-space: nowrap; }
+  .po-meta td { padding: 6px 8px; border: 1px solid #CBD5E1; font-size: 12px; color: #111827; }
+  .po-meta td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #0B3B5A; font-weight: 800; font-size: 12px; }
+  .po-items { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .po-items th { background: #0B3B5A; color: #FFFFFF; font-size: 11px; padding: 7px 7px; border: 1px solid #0B3B5A; font-weight: 700; text-align: left; }
+  .po-items td { border: 1px solid #CBD5E1; padding: 7px 7px; vertical-align: top; font-size: 12px; }
+  .po-items .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .po-items .c { text-align: center; white-space: nowrap; }
+  .po-items td.p-name { font-weight: 700; }
+  .po-items td.p-spec { color: #475569; font-size: 10.5px; }
+  .po-sums { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .po-sum { border-collapse: collapse; min-width: 290px; }
+  .po-sum th { text-align: left; font-size: 11.5px; color: #475569; font-weight: 700; padding: 5px 10px; border: 1px solid #CBD5E1; background: #F8FAFC; width: 150px; }
+  .po-sum td { text-align: right; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border: 1px solid #CBD5E1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .po-sum tr.grand th { background: #FEF6E0; color: #7A4A00; font-weight: 800; font-size: 12.5px; border-top: 2px solid #D9A441; }
+  .po-sum tr.grand td { background: #FEF6E0; color: #7A4A00; font-weight: 900; font-size: 15px; border-top: 2px solid #D9A441; }
+  .po-note { margin-top: 9px; font-size: 10.5px; color: #64748B; line-height: 1.55; }
+  .po-sign-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 14px; }
+  .po-terms { min-width: 0; flex: 1; font-size: 10.5px; color: #475569; line-height: 1.6; }
+  .po-terms p { margin: 0 0 2px; }
+  .po-terms b { display: inline-block; min-width: 62px; color: #0B3B5A; font-weight: 800; }
+  .po-sign { border-collapse: collapse; flex: 0 0 auto; }
+  .po-sign th, .po-sign td { border: 1px solid #334155; }
+  .po-sign-k { width: 26px; background: #F1F5F9; color: #0B3B5A; font-size: 11px; font-weight: 800; text-align: center; letter-spacing: .05em; padding: 2px; }
+  .po-sign-h { width: 70px; background: #F1F5F9; color: #334155; font-size: 11px; font-weight: 700; text-align: center; padding: 4px 2px; }
+  .po-sign-b { height: 46px; background: #FFFFFF; }
+  .po-foot { margin-top: 14px; padding-top: 8px; border-top: 1px solid #CBD5E1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 10px; color: #64748B; }
+
+  @media (max-width: 600px) {
+    .po-paper { padding: 20px 14px 18px; font-size: 11.5px; }
+    .po-top { flex-wrap: wrap; gap: 8px; }
+    .po-doctype { text-align: left; }
+    .po-doctype h2 { font-size: 21px; letter-spacing: .18em; }
+    .po-meta th { font-size: 10px; padding: 5px 5px; }
+    .po-meta td { padding: 5px 5px; font-size: 11px; }
+    .po-items th, .po-items td { padding: 5px 4px; font-size: 10.5px; }
+    .po-items td.p-spec { font-size: 9.5px; }
+    .po-sum { min-width: 230px; }
+    .po-sign-row { flex-wrap: wrap; }
+    .po-bar-a .pc-btn { padding: 8px 9px; font-size: 11.5px; }
+  }
+
+  /* ---------- print: only the white A4 PO paper ---------- */
+  @media print {
+    @page { size: A4; margin: 11mm 11mm; }
+    html, body { background: #FFFFFF !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .app, .mbar, .drawer, .toast, .po-bar, .po-backdrop { display: none !important; }
+    .po-modal { position: static !important; display: block !important; }
+    .po-shell { display: block; height: auto; }
+    .po-scroll { display: block; overflow: visible; padding: 0; }
+    .po-paper { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+    .po-paper tr, .po-items thead, .po-sign-row { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="pc-head">
+    <div class="pc-brand">
+      <div class="pc-logo" aria-hidden="true">🛒</div>
+      <div>
+        <h1>LIGHTCARE <b>보수자재 발주함</b></h1>
+        <p>도입 단지 관리사무소 전용 · 스마트 조명 보수자재 B2B 발주 · 견적·세금계산서 품의</p>
+      </div>
+    </div>
+    <nav class="pc-links" aria-label="바로가기">
+      <a class="home" href="../">← 통합 관제</a>
+      <a class="hq" href="../hq/">🏢 본사 /hq/</a>
+    </nav>
+  </header>
+
+  <div class="pc-meta">
+    <span class="pc-lock">🔒 도입 단지 전용 · 시연 모드 (실제 결제·전송되지 않음)</span>
+    <span class="pc-mode">💾 이 브라우저에만 저장 · 본사 /hq/ 와 실시간 공유</span>
+  </div>
+
+  <div class="pc-banner">
+    <div class="pc-banner-in">
+      <div class="pc-banner-main">
+        <span>🧾 월말 전자세금계산서 후불 · 계좌이체 지원</span>
+        <small>— 카드(PG) 결제 없음 · 단가는 참고 단가 · VAT 별도 · 협의 후 확정</small>
+      </div>
+      <div class="pc-banner-side">
+        <span class="pc-chip gold">월말 후불 세금계산서</span>
+        <span class="pc-chip">계좌이체</span>
+        <span class="pc-chip">법인카드 협의</span>
+        <span class="pc-chip">관리사무소 품의용 발주서</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pc-banner" id="prefill" hidden>
+    <div class="prefill-in">
+      <span id="prefillText"></span>
+      <button type="button" data-act="prefill-close" aria-label="연동 안내 닫기">✕</button>
+    </div>
+  </div>
+
+  <div class="pc-layout">
+    <main class="cat-col">
+      <div class="cat-toolbar">
+        <div class="cat-title-row">
+          <div>
+            <p class="cat-kicker">B2B SPARE PARTS · 보수자재 카탈로그</p>
+            <h2 class="cat-title">보수자재 발주 카탈로그 <em id="catCount">13개 품목</em></h2>
+            <p class="cat-sub">단지 옥탑·조경부 판넬 고장 시 바로 교체하는 자재입니다. 수량을 골라 <b>발주함 담기</b> → 오른쪽 발주 요청서로 품의·결재를 올리세요.</p>
+          </div>
+          <div class="search-box">
+            <span class="sic" aria-hidden="true">🔍</span>
+            <input type="search" id="catSearch" placeholder="품목명·모델명 검색 (예: SMPS, PZEM, LoRa, 미세먼지)" aria-label="품목 검색" autocomplete="off">
+          </div>
+        </div>
+        <div class="chips" id="catChips" role="group" aria-label="카테고리 필터"></div>
+      </div>
+
+      <div id="envNote" class="env-note" hidden>
+        🏛️ 환경·전광판 — 입주자대표회의(입대의) 품의용 · 참고 단가 · VAT 별도 · <b>설치/지주 별도</b> · 시중 판매가 참고 표기
+      </div>
+
+      <div class="cat-grid" id="catalog" aria-live="polite"></div>
+
+      <section class="hist-sec" aria-labelledby="histTitle">
+        <details class="hist" id="histBox">
+          <summary id="histTitle">🕘 최근 발주 요청 이력 <em id="histCount">0건</em> <span class="hist-hint">이 브라우저 저장 · 본사 /hq/ 「보수자재 발주」와 실시간 공유</span></summary>
+          <div class="hist-wrap">
+            <table class="hist-t">
+              <thead>
+                <tr><th>발주번호</th><th>일시</th><th>단지</th><th>품목 요약</th><th class="r">합계 (VAT 포함)</th><th>결제 방식</th><th>상태</th></tr>
+              </thead>
+              <tbody id="histBody"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <aside class="pc-aside" id="cartAside" aria-label="발주함 · 발주 요청서">
+      <div class="pc-card" id="cartBody"></div>
+    </aside>
+  </div>
+
+  <footer class="pc-foot">
+    LIGHTCARE 보수자재 발주함 · 도입 단지 관리사무소 전용 B2B 포털 (시연) · 스마트 조명 통합 모니터링 · 문의 김태기 010-3760-9461<br>
+    ※ 표시된 가격은 참고 단가(VAT 별도)이며 최종 단가는 협의 후 확정됩니다. · 환경·전광판 품목은 설치·지주 별도 · 이 페이지는 외부 요청 없이 브라우저에서만 동작합니다.
+  </footer>
+
+</div>
+
+<!-- mobile bottom bar + drawer -->
+<div class="mbar" id="mbar">
+  <span class="mbar-txt">🛒 발주함 <b class="js-count">0</b>품목 · <b class="js-grand">0원</b> <span style="opacity:.7">(VAT 포함)</span></span>
+  <button type="button" class="pc-btn gold" data-act="drawer-open">발주 요청서 작성 ›</button>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-backdrop" data-act="drawer-close" aria-hidden="true"></div>
+  <div class="drawer-sheet" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-bar">
+      <span class="drawer-grab" aria-hidden="true"></span>
+      <strong id="drawerTitle">🛒 발주함 · 발주 요청서</strong>
+      <button type="button" class="drawer-x" data-act="drawer-close" aria-label="발주함 닫기">✕</button>
+    </div>
+    <div class="drawer-scroll"><div id="drawerBody" class="pc-card"></div></div>
+  </div>
+</div>
+
+<!-- printable PO modal -->
+<div class="po-modal" id="poModal" hidden>
+  <div class="po-backdrop" data-act="po-close" aria-hidden="true"></div>
+  <div class="po-shell" role="dialog" aria-modal="true" aria-labelledby="poTitle">
+    <div class="po-bar">
+      <div class="po-bar-t">
+        <span>A4 미리보기 · 관리사무소 품의(결재)용 · 시연 양식</span>
+        <strong id="poTitle">발주 요청서</strong>
+      </div>
+      <div class="po-bar-a">
+        <button type="button" class="pc-btn gold" data-act="po-print">🖨️ 인쇄 / PDF 저장</button>
+        <button type="button" class="pc-btn ghost" data-act="po-close">✕ 닫기</button>
+      </div>
+    </div>
+    <div class="po-scroll"><div id="poPaper"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     공유 저장 키 (본사 /hq/ 와 같은 오리진 → 실시간 공유)
+  ============================================================ */
+  var LS_KEY = 'lc_parts_orders_v1';
+  var PAY = ['월말 전자세금계산서 후불', '계좌이체', '법인카드 협의'];
+  var STATUS = ['접수 대기', '견적 발송', '출고 완료', '세금계산서 발행'];
+  var STATUS_CLS = { '접수 대기': 'warn', '견적 발송': 'info', '출고 완료': 'violet', '세금계산서 발행': 'ok' };
+
+  var CATS = [
+    { id: 'all', label: '전체' },
+    { id: 'power', label: 'SMPS·전원' },
+    { id: 'led', label: 'LED·등기구' },
+    { id: 'measure', label: '계측·통신' },
+    { id: 'protect', label: '보호·부자재' },
+    { id: 'env', label: '환경·전광판', gold: true }
+  ];
+
+  var ITEMS = [
+    { id: 'smps600', cat: 'power', ico: 'smps', name: '600W SMPS', spec: 'DC 24V · 25A · 방수 IP67',
+      desc: '옥탑 판넬 메인 SMPS 1~4번 교체용 · CT 전류 0A·이상 시 우선 교체 품목',
+      price: 145000, badges: [{ t: 'AC 220V', k: 'ac' }, { t: 'DC 24V', k: 'dc' }] },
+    { id: 'smps300', cat: 'power', ico: 'smps', name: '300W SMPS', spec: 'DC 24V · 12.5A · 방수 IP67',
+      desc: '소용량 옥탑·부속 회로용 24V 12.5A SMPS · 동일 규격 방수 IP67',
+      price: 89000, badges: [{ t: 'AC 220V', k: 'ac' }, { t: 'DC 24V', k: 'dc' }] },
+    { id: 'led-bollard', cat: 'led', ico: 'bollard', name: 'LED 볼라드 교체 모듈', spec: '15W · 전구색 · AC 220V',
+      desc: '조경부 볼라드(AC 220V 직결 부하) 교체 모듈 · 내장 드라이버 일체형',
+      price: 38000, badges: [{ t: 'AC 220V', k: 'ac' }, { t: '15W', k: 'n' }] },
+    { id: 'led-bar', cat: 'led', ico: 'bar', name: '옥탑·코어 LED 라인바', spec: '1m · 24V',
+      desc: '옥탑 크라운·코어 라인 조명용 1m 라인바 · DC 24V SMPS 출력 직결',
+      price: 46000, badges: [{ t: 'DC 24V', k: 'dc' }, { t: '1m', k: 'n' }] },
+    { id: 'spd', cat: 'protect', ico: 'spd', name: '국내 KS SPD 서지보호기', spec: '원격 NC 접점 · AC 220V',
+      desc: '낙뢰 서지로부터 판넬 보호 · 원격 NC 접점으로 트립 상태 감시',
+      price: 75000, badges: [{ t: 'AC 220V', k: 'ac' }, { t: 'KS', k: 'n' }] },
+    { id: 'ct-pzem', cat: 'measure', ico: 'ct', name: 'AC 220V 입력 CT 키트', spec: 'PZEM-004T · 비접촉 CT',
+      desc: '판넬 입력 전류·전압·전력·역률 계측 키트 (비접촉 클램프 CT 포함)',
+      price: 35000, badges: [{ t: 'AC 220V', k: 'ac' }, { t: 'CT', k: 'n' }] },
+    { id: 'dc-shunt', cat: 'measure', ico: 'shunt', name: '[정밀 옵션] DC 24V 출력 션트 키트', opt: true, spec: 'FL-2 50A/75mV + INA226 · DC 24V',
+      desc: 'DC 출력 전압·전류·전력 정밀 실측 옵션 · AC 입력 W × 효율 추정값 대체',
+      price: 78000, badges: [{ t: 'DC 24V', k: 'dc' }, { t: '정밀 옵션', k: 'gold' }] },
+    { id: 'dmx', cat: 'measure', ico: 'dmx', name: 'DMX512 인터페이스', spec: 'MAX485 모듈 · RS-485',
+      desc: 'DMX512 미디어파사드 연출용 RS-485 인터페이스 (MAX485 모듈)',
+      price: 22000, badges: [{ t: 'RS-485', k: 'n' }, { t: 'DMX512', k: 'n' }] },
+    { id: 'comm', cat: 'measure', ico: 'comm', name: 'ESP32-S3 + LoRa 920MHz 통신 보드', spec: 'LoRa 920MHz (KR920) · Wi-Fi/BLE',
+      desc: '옥탑·조경부 판넬 메인 컨트롤러 · Heartbeat·계측값을 본사로 전송',
+      price: 58000, badges: [{ t: 'DC 5V', k: 'dc' }, { t: 'LoRa 920MHz', k: 'n' }] },
+    { id: 'wp-kit', cat: 'protect', ico: 'plug', name: 'IP68 방수 커넥터·PG7 글랜드 10개 세트', spec: 'IP68 · PG7 글랜드 10개 세트',
+      desc: '옥외 방수 배선용 IP68 커넥터 · PG7 글랜드 10개 한 세트',
+      price: 18000, badges: [{ t: 'IP68', k: 'n' }] },
+    { id: 'dust-lobby', cat: 'env', ico: 'dustLobby', env: true, inst: '설치·지주 별도',
+      name: '로비·관리실용 미세먼지 알리미 (325×115mm, KC 인증)', spec: '325×115mm · KC 인증 · PM10/PM2.5/온습도',
+      desc: '로비·관리실 벽면 설치형 · 미세먼지 농도와 온습도를 한눈에 · 입대의 품의용',
+      market: '유엔아이미디어 보미 43~45만', price: 450000,
+      badges: [{ t: '실내 · 로비', k: 'n' }, { t: 'KC 인증', k: 'gold' }] },
+    { id: 'dust-light', cat: 'env', ico: 'dustLight', env: true, inst: '설치·지주 별도',
+      name: '옥외 4단 색상 미세먼지 신호등 (놀이터·산책로용)', spec: '야외 IP65 · 4색 LED · 에어코리아 실시간 연동',
+      desc: '놀이터·산책로 입구 4단 색상 신호등 · 에어코리아 실시간 데이터 연동',
+      market: '노아엘이디 S2B 94.5~99.5만', price: 990000,
+      badges: [{ t: '야외 IP65', k: 'n' }, { t: '4색 LED', k: 'n' }] },
+    { id: 'dust-board', cat: 'env', ico: 'dustBoard', env: true, inst: '설치·지주 별도',
+      name: '옥외 벽걸이 미세먼지 LED 전광판 (900×700mm)', spec: '900×700mm · AC 220V · PM10/PM2.5/온습도',
+      desc: '정문·외벽 대형 전광판 · 미세먼지·온습도 표출 · 입대의 예산 품의 대응',
+      market: '인천 해랑에너지 Si-19 S2B 250만', price: 2500000,
+      badges: [{ t: 'AC 220V', k: 'ac' }, { t: '옥외 벽걸이', k: 'n' }] }
+  ];
+
+  var SHORT = {
+    'smps600': '600W SMPS', 'smps300': '300W SMPS', 'led-bollard': 'LED 볼라드 모듈', 'led-bar': 'LED 라인바',
+    'spd': 'KS SPD 서지보호기', 'ct-pzem': 'CT 키트(PZEM)', 'dc-shunt': 'DC 션트 키트', 'dmx': 'DMX512 인터페이스',
+    'comm': 'ESP32-S3 LoRa 보드', 'wp-kit': 'IP68 커넥터·글랜드 세트',
+    'dust-lobby': '미세먼지 알리미', 'dust-light': '미세먼지 신호등', 'dust-board': '미세먼지 LED 전광판'
+  };
+
+  var SV = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  var ICO = {
+    smps: '<svg ' + SV + '><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M12.8 8.8l-2.6 3.4h3.1l-2.4 3.6"/><path d="M5.6 10.2v3.6"/><circle cx="18.4" cy="10.4" r=".8"/><circle cx="18.4" cy="13.6" r=".8"/></svg>',
+    bollard: '<svg ' + SV + '><path d="M9 20.5h6"/><path d="M10 20.5V10.5a2 2 0 0 1 4 0v10"/><path d="M12 3.6v2M7.8 5.4l1.4 1.4M16.2 5.4l-1.4 1.4"/><path d="M10.8 13.4h2.4"/></svg>',
+    bar: '<svg ' + SV + '><rect x="2.5" y="9" width="19" height="6" rx="3"/><path d="M6 12h12"/><path d="M6 5.8l1 1.3M12 3.9v1.7M18 5.8l-1 1.3"/></svg>',
+    spd: '<svg ' + SV + '><path d="M12 3l7.2 2.8v5.4c0 4.4-2.9 7.8-7.2 9.8-4.3-2-7.2-5.4-7.2-9.8V5.8z"/><path d="M12.9 8.2l-2.6 3.6h3l-2.4 3.7"/></svg>',
+    ct: '<svg ' + SV + '><path d="M8 7.2a5 5 0 0 0 0 9.6"/><path d="M16 7.2a5 5 0 0 1 0 9.6"/><path d="M2.5 12h19"/><path d="M18.6 9.4l1.9 1.4-1.9 1.4"/></svg>',
+    shunt: '<svg ' + SV + '><path d="M2.5 12h4M17.5 12h4"/><rect x="6.5" y="8" width="11" height="8" rx="2"/><path d="M13 9.8l-2.2 2.8h2.6l-1.8 2.8"/></svg>',
+    dmx: '<svg ' + SV + '><path d="M3 12h2M19 12h2"/><path d="M7 8v8M11 4.8v14.4M15 8v8"/><circle cx="19" cy="9.4" r=".8"/></svg>',
+    comm: '<svg ' + SV + '><rect x="7" y="9" width="10" height="9.5" rx="2"/><path d="M10 9V7.2M14 9V7.2M10 18.5v1.6M14 18.5v1.6"/><path d="M9 4.6a4 4 0 0 1 6 0"/></svg>',
+    plug: '<svg ' + SV + '><path d="M9 3.5v3M15 3.5v3"/><path d="M6.8 6.5h10.4v4.8a5.2 5.2 0 0 1-10.4 0z"/><path d="M12 16.5v3.5"/><path d="M9.6 20h4.8"/></svg>',
+    dustLobby: '<svg ' + SV + '><rect x="2.5" y="5.5" width="19" height="11" rx="2"/><circle cx="7" cy="11" r="1.4"/><circle cx="11.6" cy="11" r="1.4"/><circle cx="16.2" cy="11" r="1.4"/><path d="M6 13.8h2M10.6 13.8h2M15.2 13.8h2"/><path d="M7 19.5h10"/></svg>',
+    dustLight: '<svg ' + SV + '><rect x="7.5" y="2.8" width="9" height="17" rx="3"/><circle cx="12" cy="7.3" r="1.4"/><circle cx="12" cy="11.3" r="1.4"/><circle cx="12" cy="15.3" r="1.4"/><path d="M12 19.8v1.7"/></svg>',
+    dustBoard: '<svg ' + SV + '><rect x="2.5" y="4.5" width="19" height="13" rx="1.6"/><path d="M5.8 8.6h4.6M5.8 12h3.2"/><path d="M14.4 8.2v3.6M17.8 8.2v3.6M14.4 10h3.4"/><path d="M6.5 17.5v2.7M17.5 17.5v2.7"/></svg>'
+  };
+
+  var state = {
+    cat: 'all',
+    q: '',
+    catalogQty: {},
+    cart: {},
+    form: { site: '송도 더샵 센트럴 (시연)', manager: '', phone: '', payMethod: PAY[0], note: '' },
+    pendingId: null,
+    lastSaved: null,
+    prefToast: ''
+  };
+
+  /* ---------- utils ---------- */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function won(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  function itemById(id) { for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i]; return null; }
+  function shortName(id, fallback) { return SHORT[id] || fallback || id; }
+  function isoLocal(d) {
+    var off = -d.getTimezoneOffset(); var sign = off >= 0 ? '+' : '-'; var a = Math.abs(off);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + 'T' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2) + sign + pad(Math.floor(a / 60), 2) + ':' + pad(a % 60, 2);
+  }
+  function fmtDT(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return String(iso || '—');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + ' ' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2);
+  }
+  function isoDay(iso) { return String(iso || '').slice(0, 10); }
+
+  /* ---------- shared order store (lc_parts_orders_v1) ---------- */
+  function buildSeed() {
+    var d = new Date(Date.now() - 20 * 3600 * 1000);
+    var iso = isoLocal(d);
+    var ymd = iso.slice(0, 10).replace(/-/g, '');
+    var items = [
+      { id: 'smps600', name: '600W SMPS', qty: 1, unitPrice: 145000 },
+      { id: 'led-bollard', name: 'LED 볼라드 교체 모듈', qty: 2, unitPrice: 38000 },
+      { id: 'wp-kit', name: 'IP68 방수 커넥터·PG7 글랜드 10개 세트', qty: 1, unitPrice: 18000 }
+    ];
+    var supply = 145000 + 38000 * 2 + 18000;
+    var vat = Math.round(supply * 0.1);
+    return {
+      id: 'LC-PO-' + ymd + '-001',
+      createdAt: iso,
+      site: '송도 더샵 센트럴 (시연 예시)',
+      manager: '관리과장 김○○',
+      phone: '032-000-0000',
+      payMethod: '월말 전자세금계산서 후불',
+      note: '103동 옥탑 판넬 SMPS 1번 전류 0A 교체용 · 103동 앞 볼라드 2개 · 입고 후 관리소로 연락 주세요',
+      items: items, supplyTotal: supply, vat: vat, grandTotal: supply + vat,
+      status: '접수 대기', sample: true
+    };
+  }
+  /* returns { list, raw } — raw is the stored string (null when never written) */
+  function readOrders() {
+    var raw = null; try { raw = localStorage.getItem(LS_KEY); } catch (e) { return { list: [], raw: null }; }
+    if (raw == null || raw === '') return { list: [], raw: raw };
+    try { var v = JSON.parse(raw); if (Array.isArray(v)) return { list: v, raw: raw }; return { list: [], raw: raw, corrupt: true }; }
+    catch (e) { return { list: [], raw: raw, corrupt: true }; }
+  }
+  function ensureSeed() {
+    var r = readOrders();
+    if (r.list.length) return r.list;
+    if (r.corrupt) return r.list;
+    var seed = buildSeed();
+    try { localStorage.setItem(LS_KEY, JSON.stringify([seed])); } catch (e) {}
+    return [seed];
+  }
+  function nextOrderId(list) {
+    var d = new Date();
+    var prefix = 'LC-PO-' + d.getFullYear() + pad(d.getMonth() + 1, 2) + pad(d.getDate(), 2) + '-';
+    var max = 0;
+    (list || []).forEach(function (o) {
+      if (o && typeof o.id === 'string' && o.id.indexOf(prefix) === 0) {
+        var n = parseInt(o.id.slice(prefix.length), 10);
+        if (n > max) max = n;
+      }
+    });
+    return prefix + pad(max + 1, 3);
+  }
+  function hasOrder(list, id) { for (var i = 0; i < (list || []).length; i++) if (list[i] && list[i].id === id) return true; return false; }
+
+  /* ---------- toast ---------- */
+  var toastT = null;
+  function showToast(msg, gold) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (gold ? ' gold' : '');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.className = 'toast' + (gold ? ' gold' : ''); }, 3400);
+  }
+
+  /* ---------- cart math ---------- */
+  function cartLines() {
+    var out = [];
+    ITEMS.forEach(function (it) { var q = state.cart[it.id]; if (q > 0) out.push({ item: it, qty: q, sub: it.price * q }); });
+    return out;
+  }
+  function calc(lines) {
+    var supply = 0; lines.forEach(function (l) { supply += l.sub; });
+    var vat = Math.round(supply * 0.1);
+    return { supply: supply, vat: vat, grand: supply + vat, count: lines.length, qty: lines.reduce(function (a, l) { return a + l.qty; }, 0) };
+  }
+
+  /* ============================================================
+     CATALOG
+  ============================================================ */
+  function catCount(cat) { var n = 0; ITEMS.forEach(function (it) { if (cat === 'all' || it.cat === cat) n++; }); return n; }
+  function renderChips() {
+    var html = '';
+    CATS.forEach(function (c) {
+      html += '<button type="button" class="chip' + (c.gold ? ' gold' : '') + '" data-act="cat" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id ? 'true' : 'false') + '">' + esc(c.label) + '<em>' + catCount(c.id) + '</em></button>';
+    });
+    document.getElementById('catChips').innerHTML = html;
+  }
+  function matches(it) {
+    if (state.cat !== 'all' && it.cat !== state.cat) return false;
+    var q = state.q.trim().toLowerCase();
+    if (!q) return true;
+    var hay = (it.name + ' ' + it.spec + ' ' + it.desc + ' ' + (it.market || '') + ' ' + it.id + ' ' + it.cat).toLowerCase();
+    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) >= 0; });
+  }
+  function nameHtml(it) {
+    if (it.name.indexOf('[정밀 옵션]') === 0) return '<span class="opt">[정밀 옵션]</span> ' + esc(it.name.slice('[정밀 옵션]'.length).trim());
+    return esc(it.name);
+  }
+  function renderCatalog() {
+    var list = ITEMS.filter(matches);
+    var html = '';
+    list.forEach(function (it) {
+      var inCart = state.cart[it.id] || 0;
+      var q = state.catalogQty[it.id] || 1;
+      var badges = (it.badges || []).map(function (b) { return '<span class="bd ' + b.k + '">' + esc(b.t) + '</span>'; }).join('');
+      if (inCart) badges += '<span class="incart" data-incart="' + it.id + '">발주함 ' + inCart + '개</span>';
+      else badges += '<span class="incart" data-incart="' + it.id + '" hidden></span>';
+      html += '<article class="item-card' + (it.env ? ' env' : '') + '" data-item="' + it.id + '" data-cat="' + it.cat + '">' +
+        '<div class="ic-top">' +
+          '<div class="ic-icon" aria-hidden="true">' + (ICO[it.ico] || '') + '</div>' +
+          '<div class="ic-head">' +
+            '<div class="ic-badges">' + badges + '</div>' +
+            '<h3 class="ic-name">' + nameHtml(it) + '</h3>' +
+            '<p class="ic-spec">' + esc(it.spec) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<p class="ic-desc">' + esc(it.desc) + '</p>' +
+        (it.market ? '<span class="ic-market">🏷️ 시중 참고가: ' + esc(it.market) + '</span>' : '') +
+        '<div class="ic-foot">' +
+          '<div class="ic-price">' +
+            '<span class="lab">참고 단가 (VAT 별도)</span>' +
+            '<span class="val">' + won(it.price) + '</span>' +
+            (it.inst ? '<span class="vat inst">' + esc(it.inst) + '</span>' : '<span class="vat">VAT 별도 · 협의 후 확정</span>') +
+          '</div>' +
+          '<div class="ic-buy">' +
+            '<div class="qty" role="group" aria-label="' + esc(shortName(it.id, it.name)) + ' 수량">' +
+              '<button type="button" data-act="cq" data-id="' + it.id + '" data-d="-1" aria-label="수량 줄이기">−</button>' +
+              '<span data-cqval="' + it.id + '">' + q + '</span>' +
+              '<button type="button" data-act="cq" data-id="' + it.id + '" data-d="1" aria-label="수량 늘리기">+</button>' +
+            '</div>' +
+            '<button type="button" class="pc-btn primary" data-act="add" data-id="' + it.id + '">발주함 담기</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    });
+    if (!list.length) html = '<div class="empty-cat">🔍 조건에 맞는 품목이 없습니다 — 검색어를 지우거나 다른 카테고리를 선택해 주세요.</div>';
+    document.getElementById('catalog').innerHTML = html;
+    document.getElementById('envNote').hidden = (state.cat !== 'env') || !list.length;
+    document.getElementById('catCount').textContent = list.length + '개 품목' + (list.length !== ITEMS.length ? ' / 전체 ' + ITEMS.length : '');
+  }
+  function updateIncartBadges() {
+    var nodes = document.querySelectorAll('[data-incart]');
+    for (var i = 0; i < nodes.length; i++) {
+      var id = nodes[i].getAttribute('data-incart');
+      var q = state.cart[id] || 0;
+      nodes[i].hidden = !q;
+      nodes[i].textContent = q ? ('발주함 ' + q + '개') : '';
+    }
+  }
+
+  /* ============================================================
+     CART + ORDER SLIP (desktop aside / mobile drawer)
+  ============================================================ */
+  function cartHtml() {
+    var lines = cartLines();
+    var t = calc(lines);
+    var h = '';
+    h += '<div class="cart-head">' +
+      '<div><h2>🧾 발주함 <em>' + t.count + '품목</em></h2><p>담은 품목을 확인하고 발주 요청서(품의용)를 만드세요.</p></div>' +
+      '<button type="button" class="cart-clear" data-act="clear">비우기</button>' +
+    '</div>';
+
+    h += '<div class="cart-lines">';
+    if (!lines.length) {
+      h += '<div class="cart-empty">발주함이 비어 있습니다.<br>카탈로그에서 <b>발주함 담기</b>를 눌러 보세요.</div>';
+    } else {
+      lines.forEach(function (l) {
+        var it = l.item;
+        h += '<div class="cl" data-line="' + it.id + '">' +
+          '<div class="cl-main">' +
+            '<p class="cl-name">' + esc(it.name) + '</p>' +
+            '<p class="cl-meta">' + won(it.price) + ' · VAT 별도' + (it.inst ? ' · ' + esc(it.inst) : '') + '</p>' +
+          '</div>' +
+          '<div class="cl-right">' +
+            '<div class="qty sm" role="group" aria-label="' + esc(shortName(it.id, it.name)) + ' 수량">' +
+              '<button type="button" data-act="lq" data-id="' + it.id + '" data-d="-1" aria-label="수량 줄이기">−</button>' +
+              '<span>' + l.qty + '</span>' +
+              '<button type="button" data-act="lq" data-id="' + it.id + '" data-d="1" aria-label="수량 늘리기">+</button>' +
+            '</div>' +
+            '<b class="cl-sub">' + won(l.sub) + '</b>' +
+            '<button type="button" class="cl-rm" data-act="rm" data-id="' + it.id + '" aria-label="' + esc(shortName(it.id, it.name)) + ' 빼기">✕</button>' +
+          '</div>' +
+        '</div>';
+      });
+    }
+    h += '</div>';
+
+    h += '<div class="sum">' +
+      '<div class="sum-row"><span>공급가액</span><b>' + won(t.supply) + '</b></div>' +
+      '<div class="sum-row"><span>부가세 (10%)</span><b>' + won(t.vat) + '</b></div>' +
+      '<div class="sum-row grand"><span>총 합계 <small>(VAT 포함)</small></span><b>' + won(t.grand) + '</b></div>' +
+    '</div>';
+
+    h += '<div class="cart-form">' +
+      '<label class="fld"><span>단지명 <b style="color:#FB7185">*</b></span>' +
+        '<input type="text" data-f="site" maxlength="40" autocomplete="organization" placeholder="예: ○○아파트 관리사무소" value="' + esc(state.form.site) + '"></label>' +
+      '<div class="fld-row">' +
+        '<label class="fld"><span>담당자 <b style="color:#FB7185">*</b></span>' +
+          '<input type="text" data-f="manager" maxlength="20" autocomplete="name" placeholder="예: 관리과장 김○○" value="' + esc(state.form.manager) + '"></label>' +
+        '<label class="fld"><span>연락처</span>' +
+          '<input type="tel" data-f="phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" value="' + esc(state.form.phone) + '"></label>' +
+      '</div>' +
+      '<label class="fld"><span>결제 방식</span>' +
+        '<select data-f="payMethod">' + PAY.map(function (p) { return '<option value="' + esc(p) + '"' + (state.form.payMethod === p ? ' selected' : '') + '>' + esc(p) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="fld"><span>배송·설치 위치 비고</span>' +
+        '<textarea data-f="note" rows="2" maxlength="140" placeholder="예: 103동 옥탑 판넬 SMPS 1번 교체 · 관리소 확인 후 연락">' + esc(state.form.note) + '</textarea></label>' +
+    '</div>';
+
+    h += '<div class="cart-acts">' +
+      '<button type="button" class="pc-btn gold block" data-act="po-open">🧾 발주 요청서 미리보기 / 품의용 인쇄</button>' +
+      '<button type="button" class="pc-btn ghost block" data-act="copy">📋 문자·카톡용 내용 복사</button>' +
+      '<button type="button" class="pc-btn primary block" data-act="save">💾 발주 이력에 저장 (시연)</button>' +
+    '</div>' +
+    '<p class="cart-note">※ 참고 단가 · VAT 별도 · 협의 후 확정 — 시연 모드라 실제 결제·전송은 되지 않습니다.<br>저장한 발주는 본사 /hq/ 「📦 보수자재 발주」에 바로 표시됩니다.</p>';
+
+    return h;
+  }
+
+  function syncFormDom() {
+    var nodes = document.querySelectorAll('[data-f]');
+    for (var i = 0; i < nodes.length; i++) {
+      var f = nodes[i].getAttribute('data-f');
+      var v = state.form[f] == null ? '' : state.form[f];
+      if (nodes[i].value !== v) nodes[i].value = v;
+    }
+  }
+
+  function renderCart() {
+    var lines = cartLines(); var t = calc(lines);
+    var html = cartHtml();
+    document.getElementById('cartBody').innerHTML = html;
+    document.getElementById('drawerBody').innerHTML = html;
+    // mobile bar
+    var mc = document.querySelectorAll('#mbar .js-count'); for (var a = 0; a < mc.length; a++) mc[a].textContent = t.count;
+    var mg = document.querySelectorAll('#mbar .js-grand'); for (var b = 0; b < mg.length; b++) mg[b].textContent = won(t.grand);
+    updateIncartBadges();
+  }
+
+  /* ============================================================
+     ORDER DRAFT / PO PAPER / COPY / SAVE
+  ============================================================ */
+  function draftWith(id) {
+    var lines = cartLines(); var t = calc(lines);
+    return {
+      id: id, createdAt: isoLocal(new Date()),
+      site: state.form.site.trim(), manager: state.form.manager.trim(), phone: state.form.phone.trim(),
+      payMethod: state.form.payMethod, note: state.form.note.trim(),
+      items: lines.map(function (l) { return { id: l.item.id, name: l.item.name, qty: l.qty, unitPrice: l.item.price }; }),
+      supplyTotal: t.supply, vat: t.vat, grandTotal: t.grand, status: '접수 대기'
+    };
+  }
+
+  function validate() {
+    if (!cartLines().length) return { field: null, msg: '발주함이 비어 있습니다 — 카탈로그에서 품목을 먼저 담아 주세요.' };
+    if (!state.form.site.trim()) return { field: 'site', msg: '단지명을 입력해 주세요.' };
+    if (!state.form.manager.trim()) return { field: 'manager', msg: '담당자 성명을 입력해 주세요.' };
+    return null;
+  }
+  function failValidation(v) {
+    showToast(v.msg);
+    if (v.field) {
+      var el = document.querySelector('#cartBody [data-f="' + v.field + '"]') || document.querySelector('[data-f="' + v.field + '"]');
+      if (el && el.offsetParent !== null) { el.focus(); if (el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      var fld = el ? el.closest('.fld') : null;
+      if (fld) { fld.classList.add('invalid'); setTimeout(function () { fld.classList.remove('invalid'); }, 1800); }
+    }
+  }
+
+  function poPaperHtml(o) {
+    var rows = o.items.map(function (it, i) {
+      var meta = itemById(it.id) || {};
+      return '<tr><td class="c">' + (i + 1) + '</td><td class="p-name">' + esc(it.name) + '</td><td class="p-spec">' + esc(meta.spec || '') + '</td>' +
+        '<td class="r">' + it.qty + '</td><td class="r">' + won(it.unitPrice) + '</td><td class="r">' + won(it.unitPrice * it.qty) + '</td></tr>';
+    }).join('');
+    return '<article class="po-paper" id="poPaperDoc">' +
+      '<div class="po-top">' +
+        '<div class="po-brand"><div class="po-logo">LIGHTCARE<span>.</span></div><div class="po-brand-sub">스마트 조명 통합 모니터링 · 보수자재 공급 (B2B)</div></div>' +
+        '<div class="po-doctype"><h2>발주 요청서</h2><p>PURCHASE ORDER · 관리사무소 품의용</p></div>' +
+      '</div>' +
+      '<div class="po-demo">※ 시연용 양식 — 실제 발주·전송·결제 효력이 없습니다. (실제 도입 시 월말 전자세금계산서 발행)</div>' +
+      '<table class="po-meta"><colgroup><col style="width:15%"><col style="width:36%"><col style="width:14%"><col style="width:35%"></colgroup><tbody>' +
+        '<tr><th>발주번호</th><td class="mono">' + esc(o.id) + '</td><th>발주일</th><td>' + esc(isoDay(o.createdAt)) + '</td></tr>' +
+        '<tr><th>수신 (공급)</th><td colspan="3"><b>LightCare</b> · 김태기 &nbsp;|&nbsp; 010-3760-9461</td></tr>' +
+        '<tr><th>단지명</th><td>' + esc(o.site) + '</td><th>담당자</th><td>' + esc(o.manager) + (o.phone ? ' · ' + esc(o.phone) : '') + '</td></tr>' +
+        '<tr><th>결제 방식</th><td>' + esc(o.payMethod) + '</td><th>단가 기준</th><td>참고 단가 · VAT 별도 · 협의 후 확정</td></tr>' +
+        '<tr><th>배송·설치 위치</th><td colspan="3">' + (o.note ? esc(o.note) : '—') + '</td></tr>' +
+      '</tbody></table>' +
+      '<table class="po-items"><thead><tr><th class="c">No.</th><th>품목명</th><th>규격 · 모델</th><th class="r">수량</th><th class="r">참고 단가</th><th class="r">공급가액</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody></table>' +
+      '<div class="po-sums"><table class="po-sum"><tbody>' +
+        '<tr><th>공급가액</th><td>' + won(o.supplyTotal) + '</td></tr>' +
+        '<tr><th>부가세 (10%)</th><td>' + won(o.vat) + '</td></tr>' +
+        '<tr class="grand"><th>총 합계 (VAT 포함)</th><td>' + won(o.grandTotal) + '</td></tr>' +
+      '</tbody></table></div>' +
+      '<p class="po-note">※ 단가는 참고 단가(VAT 별도)이며 최종 단가는 협의 후 확정됩니다. · 환경·전광판 품목은 설치·지주 별도. · 월말 전자세금계산서 후불 · 계좌이체 지원 (카드 PG 결제 없음).</p>' +
+      '<div class="po-sign-row">' +
+        '<div class="po-terms">' +
+          '<p><b>결제 조건</b> 월말 전자세금계산서 후불 · 계좌이체 지원 · 법인카드 별도 협의</p>' +
+          '<p><b>납기·배송</b> 협의 후 확정 — 단지 관리사무소 지정 위치 납품·설치</p>' +
+          '<p><b>유효 안내</b> 본 문서는 시연 모드에서 생성된 품의용 양식이며 실제 발주 효력이 없습니다.</p>' +
+        '</div>' +
+        '<table class="po-sign"><tbody>' +
+          '<tr><th class="po-sign-k" rowspan="2">결<br>재</th><td class="po-sign-h">담당</td><td class="po-sign-h">과장</td><td class="po-sign-h">소장</td></tr>' +
+          '<tr><td class="po-sign-b"></td><td class="po-sign-b"></td><td class="po-sign-b"></td></tr>' +
+        '</tbody></table>' +
+      '</div>' +
+      '<div class="po-foot"><span>LightCare · 스마트 조명 통합 모니터링 · 문의 김태기 010-3760-9461</span><span>ktg9068.github.io/lightcare/parts/ · 시연용 양식</span></div>' +
+    '</article>';
+  }
+
+  function openPo() {
+    var v = validate(); if (v) { failValidation(v); return; }
+    var list = ensureSeed();
+    var id = (state.pendingId && !hasOrder(list, state.pendingId)) ? state.pendingId : nextOrderId(list);
+    state.pendingId = id;
+    var o = draftWith(id);
+    document.getElementById('poPaper').innerHTML = poPaperHtml(o);
+    document.getElementById('poModal').hidden = false;
+    document.body.classList.add('po-open');
+    var sc = document.querySelector('#poModal .po-scroll'); if (sc) sc.scrollTop = 0;
+  }
+  function closePo() {
+    document.getElementById('poModal').hidden = true;
+    document.body.classList.remove('po-open');
+  }
+
+  function copyPlain(text) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(ok ? '📋 문자·카톡용 내용을 복사했습니다 — 문자/카톡에 붙여넣기 하세요.' : '복사가 차단되었어요 — 화면의 내용을 길게 눌러 직접 복사해 주세요.', ok);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('📋 문자·카톡용 내용을 복사했습니다 — 문자/카톡에 붙여넣기 하세요.', true);
+      }, fallback);
+    } else fallback();
+  }
+  function buildCopyText(o) {
+    var L = [];
+    L.push('[LIGHTCARE 보수자재 발주 요청] ' + o.id);
+    L.push('단지: ' + o.site);
+    L.push('담당자: ' + o.manager + (o.phone ? ' / ' + o.phone : ''));
+    L.push('결제: ' + o.payMethod);
+    L.push('');
+    o.items.forEach(function (it, i) { L.push((i + 1) + '. ' + it.name + ' × ' + it.qty + ' — ' + won(it.unitPrice * it.qty)); });
+    L.push('');
+    L.push('공급가액: ' + won(o.supplyTotal));
+    L.push('부가세(10%): ' + won(o.vat));
+    L.push('총 합계(VAT 포함): ' + won(o.grandTotal));
+    if (o.note) { L.push(''); L.push('비고: ' + o.note); }
+    L.push('');
+    L.push('※ 참고 단가 · VAT 별도 · 협의 후 확정 (시연 모드 — 실제 전송·결제 없음)');
+    return L.join('\n');
+  }
+  function copyOrder() {
+    var v = validate(); if (v) { failValidation(v); return; }
+    var list = ensureSeed();
+    var id = (state.pendingId && !hasOrder(list, state.pendingId)) ? state.pendingId : nextOrderId(list);
+    state.pendingId = id;
+    copyPlain(buildCopyText(draftWith(id)));
+  }
+
+  function orderSig() { return JSON.stringify([state.cart, state.form]); }
+  function saveOrder() {
+    var v = validate(); if (v) { failValidation(v); return; }
+    var sig = orderSig();
+    if (state.lastSaved && state.lastSaved.sig === sig) {
+      showToast('이미 발주 이력에 저장된 발주입니다 · ' + state.lastSaved.id, true);
+      return;
+    }
+    var list = ensureSeed();
+    var id = (state.pendingId && !hasOrder(list, state.pendingId)) ? state.pendingId : nextOrderId(list);
+    var order = draftWith(id);
+    list.unshift(order);
+    try { localStorage.setItem(LS_KEY, JSON.stringify(list)); }
+    catch (e) { showToast('저장에 실패했습니다 — 브라우저 저장 공간을 확인해 주세요.'); return; }
+    state.lastSaved = { sig: sig, id: id };
+    state.pendingId = null;
+    renderHistory();
+    showToast('💾 발주 이력에 저장했습니다 · ' + id + ' — 본사 /hq/ 「📦 보수자재 발주」에 실시간 표시됩니다', true);
+  }
+
+  /* ============================================================
+     HISTORY (reads shared lc_parts_orders_v1)
+  ============================================================ */
+  function renderHistory() {
+    var list = ensureSeed();
+    document.getElementById('histCount').textContent = list.length + '건';
+    var body = document.getElementById('histBody');
+    if (!list.length) { body.innerHTML = '<tr><td colspan="7"><p class="hist-empty">저장된 발주 요청이 아직 없습니다.</p></td></tr>'; return; }
+    var rows = list.slice().sort(function (a, b) { return String(b.createdAt || '').localeCompare(String(a.createdAt || '')); }).map(function (o) {
+      var summary = (o.items || []).map(function (it) { return shortName(it.id, it.name) + ' ×' + it.qty; }).join(', ');
+      var sample = o.sample || /\(시연 예시\)/.test(String(o.site || ''));
+      return '<tr>' +
+        '<td><span class="mono">' + esc(o.id) + '</span></td>' +
+        '<td>' + esc(fmtDT(o.createdAt)) + '</td>' +
+        '<td>' + esc(o.site) + (sample ? ' <span class="tag-sample">시연 예시</span>' : '') + '</td>' +
+        '<td>' + esc(summary) + '</td>' +
+        '<td class="r"><b>' + won(o.grandTotal) + '</b></td>' +
+        '<td>' + esc(o.payMethod) + '</td>' +
+        '<td><span class="st ' + (STATUS_CLS[o.status] || 'warn') + '">' + esc(o.status || '접수 대기') + '</span></td>' +
+      '</tr>';
+    }).join('');
+    body.innerHTML = rows;
+  }
+
+  /* ============================================================
+     URL QUERY PRE-FILL  ?item=smps600&dong=103동
+  ============================================================ */
+  function applyQuery() {
+    var qs;
+    try { qs = new URLSearchParams(location.search); } catch (e) { return; }
+    if (!qs) return;
+    var dong = String(qs.get('dong') || '').trim();
+    var added = [];
+    qs.getAll('item').forEach(function (raw) {
+      String(raw || '').split(',').forEach(function (tok) {
+        tok = tok.trim(); if (!tok) return;
+        var parts = tok.split(':');
+        var id = parts[0]; var qty = parseInt(parts[1], 10); if (!(qty >= 1 && qty <= 99)) qty = 1;
+        var it = itemById(id); if (!it) return;
+        state.cart[id] = Math.min(99, (state.cart[id] || 0) + qty);
+        var hit = null;
+        for (var i = 0; i < added.length; i++) if (added[i].it.id === id) hit = added[i];
+        if (hit) hit.qty += qty; else added.push({ it: it, qty: qty });
+      });
+    });
+    if (dong) state.form.note = dong + ' 교체용';
+    if (!added.length && !dong) return;
+    var parts2 = [];
+    if (added.length) parts2.push(added.map(function (a) { return a.it.name + ' × ' + a.qty; }).join(', ') + ' 발주함에 자동 담김');
+    if (dong) parts2.push('비고 「' + dong + ' 교체용」 자동 입력');
+    var txt = parts2.join(' · ');
+    document.getElementById('prefillText').innerHTML = '🔗 <b>현장 연동</b> — ' + esc(txt) + '. 수량을 확인한 뒤 발주 요청서를 확인하세요.';
+    document.getElementById('prefill').hidden = false;
+    state.prefToast = '🛒 ' + txt;
+    if (added.length) { state.cat = 'all'; state.q = ''; var si = document.getElementById('catSearch'); if (si) si.value = ''; }
+  }
+
+  /* ============================================================
+     DRAWER
+  ============================================================ */
+  function openDrawer() { document.getElementById('drawer').hidden = false; document.body.classList.add('drawer-open'); var d = document.getElementById('drawerBody'); if (d) d.scrollTop = 0; var sc = document.querySelector('#drawer .drawer-scroll'); if (sc) sc.scrollTop = 0; }
+  function closeDrawer() { document.getElementById('drawer').hidden = true; document.body.classList.remove('drawer-open'); }
+
+  /* ============================================================
+     EVENTS
+  ============================================================ */
+  function onInputLike(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var f = t.getAttribute('data-f');
+    if (!f) return;
+    state.form[f] = t.value;
+    var twins = document.querySelectorAll('[data-f="' + f + '"]');
+    for (var i = 0; i < twins.length; i++) if (twins[i] !== t && twins[i].value !== t.value) twins[i].value = t.value;
+    var fld = t.closest ? t.closest('.fld') : null;
+    if (fld) fld.classList.remove('invalid');
+  }
+
+  document.addEventListener('input', onInputLike);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-f')) onInputLike(e);
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    var id = t.getAttribute('data-id');
+
+    if (act === 'cat') { state.cat = t.getAttribute('data-cat'); renderChips(); renderCatalog(); return; }
+    if (act === 'cq') {
+      if (!itemById(id)) return;
+      var d = parseInt(t.getAttribute('data-d'), 10) || 0;
+      var cur = state.catalogQty[id] || 1;
+      var nxt = Math.min(99, Math.max(1, cur + d));
+      state.catalogQty[id] = nxt;
+      var sp = document.querySelector('[data-cqval="' + id + '"]'); if (sp) sp.textContent = nxt;
+      return;
+    }
+    if (act === 'add') {
+      var it = itemById(id); if (!it) return;
+      var q = state.catalogQty[id] || 1;
+      state.cart[id] = Math.min(99, (state.cart[id] || 0) + q);
+      state.catalogQty[id] = 1;
+      state.pendingId = null; state.lastSaved = null;
+      var sp2 = document.querySelector('[data-cqval="' + id + '"]'); if (sp2) sp2.textContent = 1;
+      renderCart();
+      showToast('🛒 ' + it.name + ' × ' + q + '을 발주함에 담았습니다 · 합계 ' + won(calc(cartLines()).grand) + ' (VAT 포함)');
+      return;
+    }
+    if (act === 'lq') {
+      if (!state.cart[id]) return;
+      var dd = parseInt(t.getAttribute('data-d'), 10) || 0;
+      var nq = state.cart[id] + dd;
+      var nm = (itemById(id) || {}).name || id;
+      if (nq <= 0) { delete state.cart[id]; showToast('🗑️ ' + nm + '을(를) 발주함에서 뺐습니다.'); }
+      else state.cart[id] = Math.min(99, nq);
+      state.pendingId = null; state.lastSaved = null;
+      renderCart(); return;
+    }
+    if (act === 'rm') {
+      if (!state.cart[id]) return;
+      var nm2 = (itemById(id) || {}).name || id;
+      delete state.cart[id];
+      state.pendingId = null; state.lastSaved = null;
+      renderCart(); showToast('🗑️ ' + nm2 + '을(를) 발주함에서 뺐습니다.'); return;
+    }
+    if (act === 'clear') {
+      if (!cartLines().length) { showToast('발주함이 이미 비어 있습니다.'); return; }
+      state.cart = {}; state.pendingId = null; state.lastSaved = null;
+      renderCart(); showToast('발주함을 비웠습니다.'); return;
+    }
+    if (act === 'po-open') { openPo(); return; }
+    if (act === 'po-close') { closePo(); return; }
+    if (act === 'po-print') { try { window.print(); } catch (err) {} return; }
+    if (act === 'copy') { copyOrder(); return; }
+    if (act === 'save') { saveOrder(); return; }
+    if (act === 'drawer-open') { openDrawer(); return; }
+    if (act === 'drawer-close') { closeDrawer(); return; }
+    if (act === 'prefill-close') { document.getElementById('prefill').hidden = true; return; }
+  });
+
+  document.getElementById('catSearch').addEventListener('input', function (e) {
+    state.q = e.target.value || '';
+    renderCatalog();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!document.getElementById('poModal').hidden) { closePo(); return; }
+    if (!document.getElementById('drawer').hidden) closeDrawer();
+  });
+
+  /* live sync: /hq/ 에서 발주 상태를 바꾸면 이력·상태에 바로 반영 */
+  window.addEventListener('storage', function (ev) {
+    if (ev.key && ev.key !== LS_KEY) return;
+    renderHistory();
+  });
+
+  /* ---------- init ---------- */
+  ensureSeed();
+  applyQuery();
+  renderChips();
+  renderCatalog();
+  renderCart();
+  renderHistory();
+  if (state.prefToast) showToast(state.prefToast, true);
+
+  /* small debug hook (read-only) for verification */
+  window.LC_PARTS = {
+    items: ITEMS,
+    getCart: function () { return JSON.parse(JSON.stringify(state.cart)); },
+    getForm: function () { return JSON.parse(JSON.stringify(state.form)); },
+    totals: function () { return calc(cartLines()); },
+    orders: function () { return readOrders().list; }
+  };
+})();
+</script>
+</body>
+</html>

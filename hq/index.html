@@ -848,6 +848,48 @@
     .v4-rule-dur::before { content: "지속시간"; font-size: 11px; color: var(--faint); font-weight: 600; }
     .v4-rule-chan { order: 5; flex: 1 1 132px; }
   }
+
+  /* ---------- v5 : 📦 보수자재 발주 접수 (/parts/ 발주함 공유 · localStorage lc_parts_orders_v1) ---------- */
+  .hq-links a.parts { background: rgba(245, 201, 107, .14); color: #F5C96B; box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .45); }
+  .hq-links a.parts:hover { background: rgba(245, 201, 107, .26); color: #FEF3C7; }
+  .v5-order { position: relative; background: var(--card); border-radius: 14px; padding: 12px 13px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 9px; min-width: 0; border-left: 3px solid var(--amber-dot); }
+  .v5-order[data-st="0"] { border-left-color: var(--amber-dot); }
+  .v5-order[data-st="1"] { border-left-color: var(--key); }
+  .v5-order[data-st="2"] { border-left-color: #A78BFA; }
+  .v5-order[data-st="3"] { border-left-color: var(--green-dot); }
+  .v5-order.sample { background: linear-gradient(180deg, rgba(167, 139, 250, .09), var(--card) 46%); }
+  .v5-list { display: flex; flex-direction: column; gap: 10px; }
+  .v5-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; justify-content: space-between; }
+  .v5-idrow { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; min-width: 0; }
+  .v5-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 800; color: var(--key); letter-spacing: .01em; white-space: nowrap; }
+  .v5-when { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+  .v5-site { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+  .v5-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; font-size: 12px; color: var(--quiet); }
+  .v5-meta b { color: var(--text); font-weight: 700; }
+  .v5-pay { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #FDE7B0; padding: 2px 8px; border-radius: 999px; background: rgba(245, 201, 107, .12); box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .3); white-space: nowrap; }
+  .v5-items { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: 10px; background: rgba(9, 14, 24, .55); box-shadow: inset 0 0 0 1px var(--hair-soft); }
+  .v5-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; line-height: 1.45; }
+  .v5-item b { font-weight: 700; color: var(--text); min-width: 0; }
+  .v5-item b small { font-weight: 700; color: var(--key); margin-left: 3px; white-space: nowrap; }
+  .v5-item span { color: var(--quiet); white-space: nowrap; }
+  .v5-tot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; font-size: 12px; color: var(--quiet); }
+  .v5-tot b { color: var(--text); font-weight: 700; }
+  .v5-grand { font-size: 16px; font-weight: 800; color: #FDE7B0; letter-spacing: -.01em; white-space: nowrap; }
+  .v5-grand small { font-size: 10.5px; color: var(--quiet); font-weight: 600; }
+  .v5-note { font-size: 12px; color: var(--quiet); line-height: 1.5; padding: 7px 10px; border-radius: 9px; background: var(--fill); }
+  .v5-note b { color: var(--text); }
+  .v5-steps-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .v5-steps-lab { font-size: 11px; color: var(--faint); font-weight: 600; }
+  .v5-steps { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v5-step { display: inline-flex; align-items: center; gap: 4px; padding: 6px 9px; border-radius: 999px; border: 0; cursor: pointer; font-size: 11.5px; font-weight: 700; color: var(--quiet); background: var(--fill); box-shadow: inset 0 0 0 1px var(--hair); white-space: nowrap; transition: background .15s, color .15s; }
+  .v5-step .v5-n { font-size: 10px; opacity: .7; font-weight: 800; }
+  .v5-step:hover { color: var(--text); background: var(--fill-2); }
+  .v5-step.done { color: var(--green); }
+  .v5-step.on { background: var(--blue-bg); color: var(--key); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, .55); }
+  .v5-step.on.done { background: var(--green-bg); color: var(--green); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .55); }
+  .v5-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .v5-live { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; color: var(--faint); line-height: 1.55; }
+  @media (max-width: 719px) { .v5-site { font-size: 14px; } .v5-item { flex-wrap: wrap; gap: 1px 10px; } }
 </style>
 </head>
 <body>
@@ -867,6 +909,7 @@
       <a class="dmx" href="../dmx-media/">🌈 DMX 미디어파사드</a>
       <a href="../?demo=1&view=map" target="_blank" rel="noopener noreferrer">🗺️ 전국 맵</a>
       <a href="../" target="_blank" rel="noopener noreferrer">🖥️ 관리실 화면</a>
+      <a class="parts" href="../parts/" target="_blank" rel="noopener noreferrer">🛒 보수자재 발주함</a>
     </nav>
   </header>
   <div class="hq-note"><span>💾 <b>현재 브라우저 시연 저장</b> (localStorage · <code>rooftop.hq.*</code> · <code>lightcare.hq.v2.*</code>) — 실전 배포 시 중앙 DB(Supabase) 연동</span></div>
@@ -878,6 +921,7 @@
     <button type="button" role="tab" id="tabBtnBuild" data-act="tab" data-val="build" aria-selected="false" aria-controls="tabBuild">🚧 시공 관리</button>
     <button type="button" role="tab" id="tabBtnMaint" data-act="tab" data-val="maint" aria-selected="false" aria-controls="tabMaint">🛡️ 소모품·점검<span class="tab-badge" id="maintTabBadge" hidden>0</span></button>
     <button type="button" role="tab" id="tabBtnEnergy" data-act="tab" data-val="energy" aria-selected="false" aria-controls="tabEnergy">📊 에너지·경보</button>
+    <button type="button" role="tab" id="tabBtnParts" data-act="tab" data-val="parts" aria-selected="false" aria-controls="tabParts">📦 보수자재 발주<span class="tab-badge" id="partsTabBadge" hidden>0</span></button>
   </nav>
 
   <!-- ================= TAB 1 : 시공 단지 ================= -->
@@ -986,6 +1030,9 @@
 
   <!-- ================= TAB 6 : 에너지·경보 (v4) ================= -->
   <section id="tabEnergy" class="page" role="tabpanel" aria-labelledby="tabBtnEnergy" hidden></section>
+
+  <!-- ================= TAB 7 : 보수자재 발주 접수 (v5 · /parts/ 발주함 공유) ================= -->
+  <section id="tabParts" class="page" role="tabpanel" aria-labelledby="tabBtnParts" hidden></section>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -2405,10 +2452,10 @@
      탭 전환
   ============================================================ */
   function showTab(name) {
-    if (['sites', 'quote', 'crm', 'build', 'maint', 'energy'].indexOf(name) < 0) name = 'sites';
+    if (['sites', 'quote', 'crm', 'build', 'maint', 'energy', 'parts'].indexOf(name) < 0) name = 'sites';
     S.tab = name;
-    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild', maint: 'tabMaint', energy: 'tabEnergy' };
-    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild', maint: 'tabBtnMaint', energy: 'tabBtnEnergy' };
+    var map = { sites: 'tabSites', quote: 'tabQuote', crm: 'tabCrm', build: 'tabBuild', maint: 'tabMaint', energy: 'tabEnergy', parts: 'tabParts' };
+    var btnMap = { sites: 'tabBtnSites', quote: 'tabBtnQuote', crm: 'tabBtnCrm', build: 'tabBtnBuild', maint: 'tabBtnMaint', energy: 'tabBtnEnergy', parts: 'tabBtnParts' };
     for (var k in map) {
       var sec = document.getElementById(map[k]);
       if (sec) sec.hidden = (k !== name);
@@ -2421,6 +2468,7 @@
     if (name === 'build' && window.LC_V2) window.LC_V2.render();
     if (name === 'maint' && window.LC_V3) window.LC_V3.render();
     if (name === 'energy' && window.LC_V4) window.LC_V4.render();
+    if (name === 'parts' && window.LC_V5) window.LC_V5.render();
   }
 
   /* ============================================================
@@ -4681,6 +4729,186 @@
 
   getRules();
   window.LC_V4 = { render: render };
+})();
+</script>
+
+<!-- ============================================================
+     HQ v5 : 📦 보수자재 발주 접수 — /parts/ 발주함 공유
+     저장 키: lc_parts_orders_v1 (같은 오리진 ktg9068.github.io → /parts/ 와 실시간 공유)
+============================================================ -->
+<script>
+(function () {
+  'use strict';
+
+  var K_ORDERS = 'lc_parts_orders_v1';
+  var STATUS = ['접수 대기', '견적 발송', '출고 완료', '세금계산서 발행'];
+  var STATUS_TAG = { '접수 대기': 'warn', '견적 발송': 'info', '출고 완료': 'demo', '세금계산서 발행': 'ok' };
+  var S5 = { filter: 'all' };
+
+  /* ---------- 유틸 ---------- */
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function won(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function isoLocal(d) {
+    var off = -d.getTimezoneOffset(); var sign = off >= 0 ? '+' : '-'; var a = Math.abs(off);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + 'T' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2) + sign + pad(Math.floor(a / 60), 2) + ':' + pad(a % 60, 2);
+  }
+  function fmtDT(iso) {
+    var d = new Date(iso); if (isNaN(d.getTime())) return String(iso || '—');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + ' ' + pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2);
+  }
+  function toast5(msg) {
+    var el = document.createElement('div');
+    el.className = 'toast'; el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+  }
+
+  /* ---------- 공유 저장소 (lc_parts_orders_v1) ---------- */
+  function buildSeed() {
+    var d = new Date(Date.now() - 20 * 3600 * 1000);
+    var iso = isoLocal(d);
+    var ymd = iso.slice(0, 10).replace(/-/g, '');
+    var items = [
+      { id: 'smps600', name: '600W SMPS', qty: 1, unitPrice: 145000 },
+      { id: 'led-bollard', name: 'LED 볼라드 교체 모듈', qty: 2, unitPrice: 38000 },
+      { id: 'wp-kit', name: 'IP68 방수 커넥터·PG7 글랜드 10개 세트', qty: 1, unitPrice: 18000 }
+    ];
+    var supply = 145000 + 38000 * 2 + 18000;
+    var vat = Math.round(supply * 0.1);
+    return {
+      id: 'LC-PO-' + ymd + '-001', createdAt: iso,
+      site: '송도 더샵 센트럴 (시연 예시)', manager: '관리과장 김○○', phone: '032-000-0000',
+      payMethod: '월말 전자세금계산서 후불',
+      note: '103동 옥탑 판넬 SMPS 1번 전류 0A 교체용 · 103동 앞 볼라드 2개 · 입고 후 관리소로 연락 주세요',
+      items: items, supplyTotal: supply, vat: vat, grandTotal: supply + vat, status: '접수 대기', sample: true
+    };
+  }
+  function readOrders() {
+    var raw = lsGet(K_ORDERS);
+    if (raw == null || raw === '') return { list: [], empty: true };
+    try { var v = JSON.parse(raw); if (Array.isArray(v)) return { list: v, empty: v.length === 0 }; return { list: [], empty: true, corrupt: true }; }
+    catch (e) { return { list: [], empty: false, corrupt: true }; }
+  }
+  function ensureSeed() {
+    var r = readOrders();
+    if (r.list.length) return r.list;
+    if (r.corrupt) return r.list;
+    var seed = buildSeed();
+    lsSet(K_ORDERS, JSON.stringify([seed]));
+    return [seed];
+  }
+  function statusOf(o) { return o && STATUS.indexOf(o.status) >= 0 ? o.status : '접수 대기'; }
+
+  /* ---------- 렌더 ---------- */
+  function updateBadge(list) {
+    var b = document.getElementById('partsTabBadge'); if (!b) return;
+    var n = 0; (list || []).forEach(function (o) { if (statusOf(o) === '접수 대기') n++; });
+    b.hidden = n <= 0;
+    b.textContent = n > 99 ? '99+' : String(n);
+  }
+
+  function orderCard(o) {
+    var st = statusOf(o); var si = STATUS.indexOf(st);
+    var sample = !!(o.sample || /\(시연 예시\)/.test(String(o.site || '')));
+    var items = Array.isArray(o.items) ? o.items : [];
+    var itemsHtml = items.map(function (it) {
+      var q = Number(it && it.qty) || 0; var up = Number(it && it.unitPrice) || 0;
+      return '<div class="v5-item"><b>' + esc((it && it.name) || '품목') + '<small>×' + q + '</small></b><span>' + won(up * q) + '</span></div>';
+    }).join('') || '<div class="v5-item"><b>품목 없음</b><span>—</span></div>';
+    var steps = STATUS.map(function (s, i) {
+      var on = s === st; var done = i < si;
+      return '<button type="button" class="v5-step' + (on ? ' on' : '') + (done ? ' done' : '') + '" data-v5-status="' + esc(s) + '" data-id="' + esc(o.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(s) + ' (으)로 상태 변경"><span class="v5-n">' + (done ? '✓' : (i + 1)) + '</span>' + esc(s) + '</button>';
+    }).join('');
+    return '<article class="v5-order' + (sample ? ' sample' : '') + '" data-st="' + si + '" data-order="' + esc(o.id) + '">' +
+      '<div class="v5-top">' +
+        '<div class="v5-idrow"><span class="v5-id">' + esc(o.id) + '</span><span class="v5-when">' + esc(fmtDT(o.createdAt)) + '</span>' + (sample ? '<span class="tag demo">시연 예시</span>' : '') + '</div>' +
+        '<span class="tag ' + (STATUS_TAG[st] || 'warn') + '"><i class="dot"></i>' + esc(st) + '</span>' +
+      '</div>' +
+      '<div><div class="v5-site">' + esc(o.site || '단지명 미입력') + '</div>' +
+        '<div class="v5-meta"><span>담당 <b>' + esc(o.manager || '—') + '</b>' + (o.phone ? ' · ' + esc(o.phone) : '') + '</span>' +
+          '<span class="v5-pay">🧾 ' + esc(o.payMethod || '결제 방식 미입력') + '</span></div></div>' +
+      '<div class="v5-items">' + itemsHtml + '</div>' +
+      '<div class="v5-tot"><span>공급가액 <b>' + won(o.supplyTotal) + '</b> · 부가세 <b>' + won(o.vat) + '</b></span><span class="v5-grand">총 합계 ' + won(o.grandTotal) + ' <small>(VAT 포함)</small></span></div>' +
+      (o.note ? '<div class="v5-note"><b>비고</b> · ' + esc(o.note) + '</div>' : '') +
+      '<div class="v5-steps-wrap"><span class="v5-steps-lab">진행 상태 — 한 번 누르면 바로 저장됩니다 (접수 대기 → 견적 발송 → 출고 완료 → 세금계산서 발행)</span><div class="v5-steps">' + steps + '</div></div>' +
+    '</article>';
+  }
+
+  function render(list) {
+    var sec = document.getElementById('tabParts'); if (!sec) return;
+    if (!list) list = ensureSeed();
+    updateBadge(list);
+    var counts = {}; STATUS.forEach(function (s) { counts[s] = 0; });
+    var totalAmt = 0;
+    list.forEach(function (o) { counts[statusOf(o)]++; totalAmt += Number(o && o.grandTotal) || 0; });
+    var sorted = list.slice().sort(function (a, b) { return String((b && b.createdAt) || '').localeCompare(String((a && a.createdAt) || '')); });
+    var shown = sorted.filter(function (o) { return S5.filter === 'all' || statusOf(o) === S5.filter; });
+
+    var h = '';
+    h += '<div class="kpis">' + STATUS.map(function (s, i) {
+      var cls = ['k-amber', 'k-blue', 'k-violet', 'k-green'][i];
+      var sub = ['관리사무소 발주 접수 · 즉시 확인', '견적서·발주확인서 발송 단계', '자재 출고·현장 납품 단계', '월말 전자세금계산서 발행 완료'][i];
+      return '<div class="kpi ' + cls + '" data-v5-kpi="' + esc(s) + '"><span class="k-label">' + esc(s) + '</span><div class="k-val">' + counts[s] + '<small>건</small></div><span class="k-sub">' + sub + '</span></div>';
+    }).join('') + '</div>';
+
+    h += '<div class="toolbar"><div class="toolbar-t"><h2>📦 보수자재 발주 접수 <em>' + list.length + '건 · 합계 ' + won(totalAmt) + ' (VAT 포함)</em></h2>' +
+      '<p>도입 단지 관리사무소가 <b>/parts/</b> 보수자재 발주함에서 올린 발주 요청입니다. 「접수 대기 → 견적 발송 → 출고 완료 → 세금계산서 발행」 중 원하는 단계를 한 번 누르면 바로 저장되고, 발주함 이력에도 즉시 반영됩니다.</p></div>' +
+      '<div class="v5-bar"><a class="btn primary" href="../parts/" target="_blank" rel="noopener noreferrer">🛒 발주함(/parts/) 열기</a>' +
+      '<button type="button" class="btn ghost" data-v5-act="refresh" title="발주함 저장값 다시 불러오기">↻ 새로고침</button></div></div>';
+
+    var fchips = '<button type="button" class="chip' + (S5.filter === 'all' ? ' active' : '') + '" data-v5-filter="all" aria-pressed="' + (S5.filter === 'all' ? 'true' : 'false') + '">전체 <em>' + list.length + '</em></button>';
+    STATUS.forEach(function (s) {
+      fchips += '<button type="button" class="chip' + (S5.filter === s ? ' active' : '') + '" data-v5-filter="' + esc(s) + '" aria-pressed="' + (S5.filter === s ? 'true' : 'false') + '">' + esc(s) + ' <em>' + counts[s] + '</em></button>';
+    });
+    h += '<div class="crm-filters" role="group" aria-label="발주 상태 필터">' + fchips + '</div>';
+
+    h += '<div class="v5-list" id="v5Orders">';
+    if (!shown.length) h += '<div class="empty">' + (list.length ? '「' + esc(S5.filter) + '」 상태의 발주가 없습니다.' : '아직 접수된 보수자재 발주가 없습니다 — 발주함(/parts/)에서 발주 요청서를 저장해 보세요.') + '</div>';
+    else shown.forEach(function (o) { h += orderCard(o); });
+    h += '</div>';
+
+    h += '<p class="foot-note">※ 시연 모드: 같은 브라우저 localStorage 실시간 연동 (2단계 Supabase 중앙 DB 연결 시 관리실·본사 기기 간 실시간 수신) — 발주함 <a href="../parts/" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC">/parts/</a> 와 같은 키(<code>lc_parts_orders_v1</code>)를 공유합니다. · 가격은 참고 단가(VAT 별도 · 협의 후 확정)</p>';
+
+    sec.innerHTML = h;
+  }
+
+  function refresh() {
+    var list = ensureSeed();
+    updateBadge(list);
+    render(list);
+  }
+
+  function setStatus(id, st) {
+    if (STATUS.indexOf(st) < 0) return;
+    var list = ensureSeed(); var hit = null;
+    list.forEach(function (o) { if (o && o.id === id) { o.status = st; hit = o; } });
+    if (!hit) return;
+    if (!lsSet(K_ORDERS, JSON.stringify(list))) { toast5('저장 실패 — 브라우저 저장 공간을 확인해 주세요'); return; }
+    render(list);
+    toast5('📦 ' + id + ' 상태를 「' + st + '」(으)로 변경했습니다 — 발주함(/parts/) 이력에도 바로 반영됩니다');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-v5-status],[data-v5-filter],[data-v5-act]') : null;
+    if (!t) return;
+    if (t.getAttribute('data-v5-status') != null) { setStatus(t.getAttribute('data-id'), t.getAttribute('data-v5-status')); return; }
+    if (t.getAttribute('data-v5-filter') != null) { S5.filter = t.getAttribute('data-v5-filter'); render(); return; }
+    if (t.getAttribute('data-v5-act') === 'refresh') { refresh(); toast5('🔄 발주함(/parts/) 저장값을 다시 불러왔습니다'); }
+  });
+
+  window.addEventListener('storage', function (ev) {
+    if (ev.key && ev.key !== K_ORDERS) return;
+    var list = ensureSeed();
+    updateBadge(list);
+    render(list);
+  });
+
+  window.LC_V5 = { render: render, refresh: refresh, setStatus: setStatus, orders: function () { return ensureSeed(); } };
+
+  refresh();
 })();
 </script>
 </body>

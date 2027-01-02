@@ -3253,6 +3253,15 @@
     #viewBollard .bl-scene.sc-emrg .bl-emrg-badge rect, #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-halo,
     #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-pool, #viewBollard .bl-scene.sc-emrg .bl-bollard .bl-ring { animation: none !important; }
   }
+
+  /* ---------- v5: 🛒 보수자재 발주함(/parts/) 헤더 링크 · 고장 진단 [교체 자재 발주] ---------- */
+  .head-actions .head-parts { text-decoration: none; color: #FDE7B0; box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .52), 0 10px 24px -14px rgba(0, 0, 0, .9); }
+  .head-actions .head-parts:hover { background: rgba(245, 201, 107, .24); color: #FFF7E0; }
+  .btn.parts-link { text-decoration: none; color: #FDE7B0; background: rgba(245, 201, 107, .12); box-shadow: inset 0 0 0 1px rgba(245, 201, 107, .5); }
+  .btn.parts-link:hover { background: rgba(245, 201, 107, .24); color: #FFF7E0; }
+  @media (max-width: 420px) {
+    .head-actions .head-parts { padding: 0 6px; font-size: 11.5px; gap: 2px; min-height: 36px; border-radius: 10px; }
+  }
 </style>
 </head>
 <body data-pkg="premium" data-view="main">
@@ -3277,6 +3286,7 @@
       <button type="button" class="head-report head-as" id="asBtn" data-act="as-open" aria-haspopup="dialog" aria-controls="asModal" title="A/S 타임라인 — 접수·점검·완료 이력 관리 (시연 데이터)"><span class="head-report-ico" aria-hidden="true">🛠️</span>A/S</button>
       <button type="button" class="head-report head-timer" id="timerBtn" data-act="timer-open" aria-haspopup="dialog" aria-controls="timerModal" title="천문 타이머 · 전기요금 절감 계산기"><span class="head-report-ico" aria-hidden="true">⏱️</span>타이머</button>
       <button type="button" class="head-report" id="reportBtn" data-act="report-open" aria-haspopup="dialog" aria-controls="reportModal" title="월간 운영 리포트 (A4) 미리보기 · PDF 저장"><span class="head-report-ico" aria-hidden="true">📄</span>리포트</button>
+      <a class="head-report head-parts" id="partsBtn" href="./parts/" title="🛒 보수자재 발주함 — 도입 단지 관리사무소 전용 B2B 발주 (시연)"><span class="head-report-ico" aria-hidden="true">🛒</span>자재 발주</a>
     </div>
   </header>
 
@@ -6139,7 +6149,8 @@
         : 'AC 입력 전류(CT ' + u.n + ' 실측)가 정상 범위(2.5~2.8A) 안에서 안정적으로 흐릅니다. DC 출력 V·A·W는 션트 옵션(FL-2 50A/75mV + INA226) 실측 기준이며, 옵션 미설치 시 AC 입력 W × 효율 ' + effPct + '% 추정값입니다.');
     var bigCls = 'metric big' + (lvl === 'ok' ? '' : ' ' + lvl);
     var actHtml = !u.ok
-      ? '<button type="button" class="btn primary block" data-act="fix" data-id="' + u.id + '">조치 복구 (점검 완료 · 정상 복구)</button>'
+      ? '<button type="button" class="btn primary block" data-act="fix" data-id="' + u.id + '">조치 복구 (점검 완료 · 정상 복구)</button>' +
+        '<a class="btn parts-link block" data-parts-link="panel" href="./parts/?item=smps600&dong=' + encodeURIComponent(bi.name) + '" title="교체 자재 발주함으로 이동 — 600W SMPS × 1 자동 담김 · 비고에 ' + esc(bi.name) + ' 교체용 입력">🛒 교체 자재 발주</a>'
       : '<button type="button" class="btn danger block" data-act="simfault" data-id="' + u.id + '">고장 시연 (전류 0.0A)</button>';
     box.innerHTML =
       '<div class="pn-diag-head">' +
@@ -6547,8 +6558,10 @@
     var note = !ci.ok
       ? 'AC 입력 220V는 정상이지만 CT ' + ci.mcbNo + ' 전류가 0.00A입니다 — ' + ci.name + ' 등기구 단선·결선 이탈 또는 누전 차단 의심. Heartbeat는 제어함 독립 5V로 계속 수신 중입니다.'
       : ci.name + ' ' + ci.count + '등(' + LAND_WATT[ci.c] + 'W LED · AC 220V 직결 부하 내장 드라이버)이 정상 점등 중입니다 — CT ' + ci.mcbNo + ' 실측 ' + ci.a.toFixed(2) + 'A · ' + fmtW(ci.w) + 'W · PF ' + pfTxt + ', MCB ' + ci.mcbLabel + ' 부하율 ' + ci.pct + '%. DC 출력 션트는 외장 SMPS 회로 전용으로 이 회로에는 해당되지 않습니다.';
+    var landPartsHref = './parts/?dong=' + encodeURIComponent(pi.id + ' ' + pi.name) + (ci.c === 'bollard' ? '&item=led-bollard' : '');
     var actHtml = !ci.ok
-      ? '<button type="button" class="btn primary block" data-act="land-fix" data-panel="' + pi.id + '" data-c="' + ci.c + '">조치 복구 (점검 완료 · 정상 복구)</button>'
+      ? '<button type="button" class="btn primary block" data-act="land-fix" data-panel="' + pi.id + '" data-c="' + ci.c + '">조치 복구 (점검 완료 · 정상 복구)</button>' +
+        '<a class="btn parts-link block" data-parts-link="land" href="' + landPartsHref + '" title="교체 자재 발주함으로 이동 — 비고에 ' + esc(pi.id + ' ' + pi.name) + ' 교체용 입력' + (ci.c === 'bollard' ? ' · LED 볼라드 교체 모듈 × 1 자동 담김' : '') + '">🛒 교체 자재 발주</a>'
       : '<button type="button" class="btn danger block" data-act="land-fault" data-panel="' + pi.id + '" data-c="' + ci.c + '">고장 시연 (전류 0.00A)</button>';
     box.innerHTML =
       '<div class="pn-diag-head">' +
