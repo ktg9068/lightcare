@@ -942,7 +942,7 @@
   .rt-summary { font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--text); }
   .btn.rt-cta { min-height: 48px; font-size: 15px; }
 
-  /* ---------- panel detail view (v5 속판) ---------- */
+  /* ---------- panel detail view (v6 속판 · AC 입력 CT / DC 출력 션트 옵션) ---------- */
   .pn-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .pn-tab {
     appearance: none; border: 0; background: var(--card); border-radius: 14px;
@@ -1049,6 +1049,41 @@
   .pn-legend i.wl { width: 12px; height: 3px; border-radius: 2px; background: #D08A52; }
   .pn-legend i.wn { width: 12px; height: 3px; border-radius: 2px; background: #60A5FA; }
   .pn-legend i.wpe { width: 12px; height: 3px; border-radius: 2px; background: #A3E635; }
+  /* v6: AC 입력 실측(CT) vs DC 출력 실측(션트 옵션) 구분 */
+  .pn-acband { fill: #0E2238; stroke: #2C6E9E; stroke-width: .8; }
+  .pn-acband-t { fill: #7DD3FC; font-size: 9.2px; font-weight: 800; }
+  .pn-dcband { fill: #1C2134; stroke: #FBBF24; stroke-width: 1; stroke-dasharray: 4 3; }
+  .pn-dcband-t { fill: #FDE68A; font-size: 9.2px; font-weight: 800; }
+  .pn-acblk { fill: #12253D; stroke: #38BDF8; stroke-width: 1.2; }
+  .pn-acblk.bad { stroke: #F87171; fill: #241824; }
+  .pn-ac-t { fill: #7DD3FC; font-size: 8.0px; font-weight: 800; }
+  .pn-ac-v { fill: #F8FAFC; font-size: 10.5px; font-weight: 800; }
+  .pn-ac-v.bad { fill: #FCA5A5; }
+  .pn-ac-w { fill: #BAE6FD; font-size: 9px; font-weight: 700; }
+  .pn-ac-k { fill: #94A3B8; font-size: 8.4px; font-weight: 600; }
+  .pn-dctag { fill: #FCD34D; font-size: 7.8px; font-weight: 800; }
+  .pn-rating { fill: #94A3B8; font-size: 7.8px; font-weight: 700; }
+  .pn-shunt { fill: #1D2236; stroke: #FBBF24; stroke-width: 1.3; stroke-dasharray: 4 3; }
+  .pn-shunt-t { fill: #FDE68A; font-size: 9px; font-weight: 800; }
+  .pn-shunt-s { fill: #FCD34D; font-size: 7.4px; font-weight: 700; }
+  .pn-load { fill: #12283A; stroke: #34D399; stroke-width: 1.2; }
+  .pn-load.bad { stroke: #F87171; fill: #241824; }
+  .pn-load-t { fill: #E2E8F0; font-size: 10.3px; font-weight: 800; }
+  .pn-load-s { fill: #86EFAC; font-size: 8.4px; font-weight: 700; }
+  .pn-w-dcp { stroke: #FB7185; fill: none; }
+  .pn-w-dcn { stroke: #94A3B8; fill: none; }
+  .pn-legend i.wdcp { width: 12px; height: 3px; border-radius: 2px; background: #FB7185; }
+  .pn-legend i.wdcn { width: 12px; height: 3px; border-radius: 2px; background: #94A3B8; }
+  .pn-acdc-leg { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(14, 34, 56, .72); border: 1px solid rgba(44, 110, 158, .45); display: flex; flex-direction: column; gap: 4px; }
+  .pn-acdc-leg .lg-line { margin: 0; display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; font-weight: 600; line-height: 1.45; color: var(--text); }
+  .pn-acdc-leg .lg-line b { font-weight: 800; }
+  .pn-acdc-leg .lg-line.basic b { color: #7DD3FC; }
+  .pn-acdc-leg .lg-line.option b { color: #FDE68A; }
+  .pn-acdc-leg .lg-line i.sw { flex: 0 0 10px; width: 10px; height: 10px; margin-top: 4px; border-radius: 3px; }
+  .pn-acdc-leg .lg-line.basic i.sw { background: #38BDF8; }
+  .pn-acdc-leg .lg-line.option i.sw { border: 1.5px dashed #FBBF24; box-sizing: border-box; }
+  .mgroup { grid-column: 1 / -1; margin-top: 4px; padding: 5px 8px; border-radius: 8px; background: rgba(56, 189, 248, .10); font-size: 11.5px; font-weight: 800; line-height: 1.35; color: #7DD3FC; }
+  .mgroup.dc { background: rgba(251, 191, 36, .10); color: #FDE68A; }
   .pn-hint { margin: 7px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--quiet); }
   .pn-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .pn-sbtn {
@@ -3454,7 +3489,7 @@
   </div>
 
   <footer class="foot" id="mainFoot">
-    <b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>
+    <b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → CT 1~4(AC 입력) → 600W SMPS</b> 구성 기반 시연 페이지<br>
     모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)
   </footer>
 </div>
@@ -3863,7 +3898,7 @@
       <span class="tag ok" id="pnBoardTag">정상</span>
     </div>
     <div class="pn-board">
-      <svg class="pn-board-svg" id="panelBoardSvg" viewBox="0 0 360 486" role="img" aria-label="옥탑 판넬 속판 계통도 — 2P ELB, TB 분배 단자대, MCB 1~4, KS SPD, 600W SMPS 1~4, CT 1~4, ESP32 LoRa 제어함, MAX485 DMX OUT">
+      <svg class="pn-board-svg" id="panelBoardSvg" viewBox="0 0 360 680" role="img" aria-label="옥탑 판넬 속판 계통도 — 2P ELB, TB 분배 단자대, KS SPD, MCB 1~4, AC 입력 CT 1~4(PZEM-004T), 600W SMPS 1~4, [옵션] DC 출력 션트(FL-2 50A/75mV + INA226), LED 부하 1~4(24V DC), ESP32 LoRa 제어함, MAX485 DMX OUT">
         <defs>
           <linearGradient id="pnBoardDepth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#182B49"/><stop offset="1" stop-color="#0A1424"/></linearGradient>
           <linearGradient id="pnBoardSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset=".38" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
@@ -3872,6 +3907,10 @@
         <g id="panelBoardG"></g>
       </svg>
     </div>
+    <div class="pn-acdc-leg" role="note" aria-label="AC 입력 실측과 DC 출력 실측 구분">
+      <p class="lg-line basic"><i class="sw" aria-hidden="true"></i><span><b>기본</b> AC 220V 입력 CT(PZEM-004T) → 입력 전력·고장·트립 감지</span></p>
+      <p class="lg-line option"><i class="sw" aria-hidden="true"></i><span><b>옵션</b> DC 24V 출력 션트(FL-2 50A/75mV + INA226) → 실제 출력 V·A·W·전압강하 정밀 진단</span></p>
+    </div>
     <div class="pn-legend" aria-hidden="true">
       <span><i class="ok"></i>정상</span>
       <span><i class="warn"></i>고부하 78%↑</span>
@@ -3879,9 +3918,11 @@
       <span><i class="flow"></i>전류 흐름</span>
       <span><i class="wl"></i>L (갈색)</span>
       <span><i class="wn"></i>N (청색)</span>
+      <span><i class="wdcp"></i>DC + (출력)</span>
+      <span><i class="wdcn"></i>DC − (출력)</span>
       <span><i class="wpe"></i>PE 접지</span>
     </div>
-    <p class="pn-hint">속판의 SMPS 1~4 블록을 누르면 아래 진단 카드가 바뀝니다 · 고장 난 SMPS 라인은 빨간 끊김(✕)으로 표시됩니다</p>
+    <p class="pn-hint">속판의 SMPS 1~4 블록을 누르면 아래 진단 카드가 바뀝니다 · 고장 난 SMPS 라인은 빨간 끊김(✕)으로 표시됩니다 · AC 입력은 CT 1~4(PZEM-004T), DC 출력 V·A·W는 점선 [옵션] 션트(FL-2 50A/75mV + INA226) 실측값입니다</p>
   </section>
 
   <section class="sec" id="pnDiagSec" aria-labelledby="pnDiagHeading">
@@ -3906,7 +3947,7 @@
   </section>
 
   <footer class="foot">
-    <b>옥탑 판넬 속판 v5</b> · 2P ELB(L·N) → TB → MCB 1~4 → 600W SMPS 1~4 → CT 1~4 → ESP32/LoRa 920MHz · MAX485 DMX OUT<br>
+    <b>옥탑 판넬 속판 v6</b> · 2P ELB(L·N) → TB → MCB 1~4 → CT 1~4 (AC 입력 · PZEM-004T) → 600W SMPS 1~4 → [옵션] FL-2 50A/75mV 션트 + INA226 → LED 부하 1~4 (24V DC) → ESP32/LoRa 920MHz · MAX485 DMX OUT<br>
     모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)
   </footer>
 </div>
@@ -5018,7 +5059,7 @@
   var view = 'main', dmxTab = 'color', panelDong = '101', panelSmps = 1, landPanel = 'L-1', landCircuit = 'pole';
   var VIEW_META = {
     main:      { label: '통합 관제',    sub: '101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)' },
-    panel:     { label: '옥탑 판넬',    sub: '101~104동 옥탑 판넬 상세 · 600W SMPS 1~4 · ELB → MCB → KS SPD → CT → LoRa' },
+    panel:     { label: '옥탑 판넬',    sub: '101~104동 옥탑 판넬 상세 · 600W SMPS 1~4 · ELB → MCB → CT(AC 입력) → SMPS → [옵션] 션트 → LoRa' },
     landscape: { label: '조경부 판넬',  sub: 'L-1~L-4 통합 조경부 판넬 · 보안등 · 볼라드 · 수목투사등 3회로 · 스마트 볼라드 비콘' },
     dmx:       { label: 'DMX 스튜디오', sub: '101~104동 경관조명 · DMX OUT CH 1–12 · 에어코리아 미세먼지 연동' },
     lightning: { label: '낙뢰·SPD',     sub: '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점' },
@@ -5467,7 +5508,7 @@
   var HEAD_BADGE_DEMO = '시연용 가상 데이터 (실물 연결 전)';
   var DUST_FOOT_DEMO = '<b>에어코리아 미세먼지 신호등</b> · 동춘 측정소 · 4단계(좋음·보통·나쁨·매우 나쁨) · DMX512 색상 자동 연동<br>모든 수치는 시연용 가상 데이터입니다 (실물 연동 전)';
   var LT_FOOT_DEMO = '<b>기상청_낙뢰관측자료 조회서비스</b> 규격 기반 시연 · 실제 기상청 API 직접 호출 없음<br>101~104동 KS 2P SPD 원격 접점 · 모든 수치는 시연용 가상 데이터입니다';
-  var MAIN_FOOT_DEMO = '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)';
+  var MAIN_FOOT_DEMO = '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → CT 1~4(AC 입력) → 600W SMPS</b> 구성 기반 시연 페이지<br>모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)';
 
   function liveBadgeHtml() {
     var st = liveStationName();
@@ -5549,7 +5590,7 @@
     var mainFoot = document.getElementById('mainFoot');
     if (mainFoot) {
       mainFoot.innerHTML = mode === 'live'
-        ? '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → SPD → CT 1~4</b> 구성 기반 시연 페이지<br>미세먼지 · 낙뢰는 공공데이터 실측 연동(LIVE), 설비 수치는 시연용 가상 데이터입니다'
+        ? '<b>600W SMPS × 4</b> · <b>2P ELB → TB → MCB → CT 1~4(AC 입력) → 600W SMPS</b> 구성 기반 시연 페이지<br>미세먼지 · 낙뢰는 공공데이터 실측 연동(LIVE), 설비 수치는 시연용 가상 데이터입니다'
         : MAIN_FOOT_DEMO;
     }
     var db = document.getElementById('demoBadge');
@@ -5757,9 +5798,15 @@
     toast(PKG_TOAST[p]);
   }
 
-  /* ---------- SMPS power model (demo, derived from CT base amps) ---------- */
+  /* ---------- SMPS power model (demo) ----------
+     AC 입력 = CT 1~4 (PZEM-004T, 비접촉) 실측값: V · A · W · PF · kWh
+     DC 출력 = [옵션] FL-2 50A/75mV 션트 + INA226 실측값: 24V · A · W
+     (션트 옵션 미설치 시 DC 출력은 AC 입력 W × 효율 88% 추정) ---------- */
   var PN_WARN_LOAD = 78;
   var PN_COLS = [51, 137, 223, 309];
+  var PN_AC_V = 220;
+  var PN_AC_PF = 0.87;
+  var PN_EFF = 0.88;
   function fmtW(v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function spdOn() { return state.pkg !== 'basic'; }
   function smpsInfo(dong, n) {
@@ -5775,7 +5822,11 @@
     var pct = Math.round(w / 600 * 100);
     var temp = ok ? (27 + Math.round(pct * 0.46)) : 25;
     var level = !ok ? 'bad' : (pct >= PN_WARN_LOAD ? 'warn' : 'ok');
-    return { dong: dong, n: n, id: id, ok: ok, v: v, a: a, w: w, pct: pct, temp: temp, level: level, acA: ok ? b.base[n - 1] : 0 };
+    var acA = ok ? b.base[n - 1] : 0;                 // CT 실측 AC 입력 전류
+    var acW = Math.round(PN_AC_V * acA * PN_AC_PF);   // PZEM-004T 실측 AC 입력 전력
+    var kwh = 2260 + bi * 55 + n * 23;                // PZEM-004T 입력 적산 (시연값)
+    return { dong: dong, n: n, id: id, ok: ok, v: v, a: a, w: w, pct: pct, temp: temp, level: level,
+      acV: PN_AC_V, acA: acA, acW: acW, pf: ok ? PN_AC_PF : null, kwh: kwh };
   }
   function buildingInfo(dong) {
     var b = byId(dong);
@@ -5883,7 +5934,7 @@
     el.innerHTML = '<div class="rt-wrap">' + miniRooftopSvg() +
       '<div class="rt-legend" aria-hidden="true"><span><i class="ok"></i>정상</span><span><i class="warn"></i>고부하 ' + PN_WARN_LOAD + '%↑</span><span><i class="bad"></i>고장</span><span>판넬 LED 4칸 = SMPS 1~4</span></div>' +
       '<div class="rt-dongs" id="roofDongs" role="group" aria-label="동 선택 — 옥탑 판넬 상세 관제">' + dongs + '</div>' +
-      '<p class="rt-summary" id="roofSummary">16대 중 ' + s.ok + '대 정상 · 총 부하 약 ' + kw + 'kW · ' + s.active + '개 동 가동 중</p>' +
+      '<p class="rt-summary" id="roofSummary">16대 중 ' + s.ok + '대 정상 · DC 출력 합계 약 ' + kw + 'kW · ' + s.active + '개 동 가동 중</p>' +
       '<button type="button" class="btn primary block rt-cta" data-act="view" data-view="panel">옥탑 판넬 상세 관제 <span class="dmx-cta-arrow" aria-hidden="true">→</span></button>' +
       '</div>';
     var tag = document.getElementById('roofTag');
@@ -5895,7 +5946,7 @@
     }
   }
 
-  /* ---------- panel detail view (v5 속판) ---------- */
+  /* ---------- panel detail view (v6 속판 · AC 입력 CT / DC 출력 션트 옵션) ---------- */
   function pnLine(x1, y1, x2, y2, cls, w) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="' + cls + '" stroke-width="' + (w || 2.4) + '" stroke-linecap="round"/>';
   }
@@ -5905,11 +5956,12 @@
     var spdTxt = spdOff ? '미포함' : (bi.spdBad ? '트립 · 교체 필요' : '정상 · NC 닫힘');
     var spdSub = spdOff ? '스탠다드 구성부터' : (bi.spdBad ? '원격접점 NO 개방' : 'PE 접지 · 원격접점 NC');
     var premium = state.pkg === 'premium';
+    var H = 680;
     var s = '';
-    s += '<rect x="2" y="2" width="356" height="482" rx="14" fill="url(#pnBoardDepth)"/>';
-    s += '<rect x="4" y="4" width="352" height="478" rx="12" fill="url(#pnDots)" pointer-events="none"/>';
-    s += '<rect x="4" y="4" width="352" height="478" rx="12" fill="url(#pnBoardSheen)" pointer-events="none"/>';
-    s += '<rect class="pn-back" x="2" y="2" width="356" height="482" rx="14"/>';
+    s += '<rect x="2" y="2" width="356" height="' + (H - 4) + '" rx="14" fill="url(#pnBoardDepth)"/>';
+    s += '<rect x="4" y="4" width="352" height="' + (H - 8) + '" rx="12" fill="url(#pnDots)" pointer-events="none"/>';
+    s += '<rect x="4" y="4" width="352" height="' + (H - 8) + '" rx="12" fill="url(#pnBoardSheen)" pointer-events="none"/>';
+    s += '<rect class="pn-back" x="2" y="2" width="356" height="' + (H - 4) + '" rx="14"/>';
     s += '<text class="pn-cap" x="350" y="14" text-anchor="end">배전 계통 · 단상 220V 2선</text>';
     // incoming + top wiring
     s += pnLine(30, 4, 30, 18, 'pn-w-l', 2.6) + pnLine(54, 4, 54, 18, 'pn-w-n', 2.6);
@@ -5919,9 +5971,9 @@
     // TB -> L/N bus
     s += pnLine(108, 80, 108, 88, 'pn-w-l', 2.4) + pnLine(142, 80, 142, 100, 'pn-w-n', 2.4);
     s += pnLine(52, 88, 320, 88, 'pn-w-l', 2.2) + pnLine(52, 100, 320, 100, 'pn-w-n', 2.2);
-    // PE from SPD to busbar
-    s += '<path class="pn-w-pe" d="M350 70 H354 V359 H350" fill="none" stroke-width="2.4" stroke-linejoin="round"/>';
-    // static current flow overlay
+    // PE from SPD down the right rail to the PE busbar
+    s += '<path class="pn-w-pe" d="M350 70 H354 V555 H350" fill="none" stroke-width="2.4" stroke-linejoin="round"/>';
+    // static current flow overlay (incoming + AC bus)
     s += '<path class="pn-flow" d="M30 4 V18 M54 4 V18 M74 44 H84 M74 62 H84 M166 44 H246 M166 62 H246 M108 80 V88 M142 80 V100 M56 88 H316 M56 100 H316 M39 90 V106 M63 102 V106 M125 90 V106 M149 102 V106 M211 90 V106 M235 102 V106 M297 90 V106 M321 102 V106"/>';
     // ELB
     s += '<rect class="pn-module elb" x="10" y="18" width="64" height="62" rx="6"/>';
@@ -5943,66 +5995,96 @@
     s += '<rect class="pn-pill ' + spdCls + '" x="251" y="40" width="94" height="16" rx="8"/>';
     s += '<text class="pn-pill-t ' + spdCls + '" x="298" y="51.5" text-anchor="middle">' + spdTxt + '</text>';
     s += '<text class="pn-s" x="298" y="71" text-anchor="middle">' + spdSub + '</text>';
-    // columns (MCB -> CT -> SMPS)
+    // ---- column wiring first (blocks & caption bands are drawn on top) ----
     for (var n = 1; n <= 4; n++) {
       var cx = PN_COLS[n - 1];
       var u = bi.units[n - 1];
+      // AC 220V: bus -> MCB -> CT (PZEM-004T) -> SMPS input
       s += pnLine(cx - 12, 88, cx - 12, 108, 'pn-w-l', 2.2) + pnLine(cx + 12, 100, cx + 12, 108, 'pn-w-n', 2.2);
-      s += pnLine(cx - 12, 138, cx - 12, 190, 'pn-w-l', 2.2) + pnLine(cx + 12, 138, cx + 12, 190, 'pn-w-n', 2.2);
-      s += pnLine(cx - 30, 344, cx - 30, 352, 'pn-w-pe', 2.2);
-      s += '<rect class="pn-module" x="' + (cx - 26) + '" y="108" width="52" height="30" rx="5"/>';
-      s += '<rect x="' + (cx - 23) + '" y="111" width="6" height="5" rx="1.5" fill="#38BDF8"/>';
-      s += '<text class="pn-t" x="' + cx + '" y="128" text-anchor="middle">MCB ' + n + '</text>';
-      s += '<ellipse class="pn-ct' + (u.ok ? '' : ' bad') + '" cx="' + (cx - 12) + '" cy="154" rx="9.5" ry="10.5"/>';
-      s += '<ellipse class="pn-ct-in" cx="' + (cx - 12) + '" cy="154" rx="4" ry="5.5"/>';
-      if (u.ok) {
-        s += '<path class="pn-flow" d="M' + (cx - 12) + ' 140 V188 M' + (cx + 12) + ' 140 V188"/>';
-      } else {
-        s += '<path class="pn-flow off" d="M' + (cx - 12) + ' 140 V164 M' + (cx + 12) + ' 140 V164"/>';
-        s += '<path class="pn-x" d="M' + (cx - 4) + ' 180 L' + (cx + 4) + ' 188 M' + (cx + 4) + ' 180 L' + (cx - 4) + ' 188"/>';
-      }
-      s += '<rect class="pn-chip" x="' + (cx - 15) + '" y="166" width="30" height="12" rx="3"/>';
-      s += '<text class="pn-chip-t" x="' + cx + '" y="175" text-anchor="middle">CT ' + n + '</text>';
-      var sel = n === panelSmps;
-      var bx = cx - 40, by = 190;
-      s += '<g class="pn-smps-g" data-act="panel-smps" data-n="' + n + '" role="button" tabindex="0" aria-label="SMPS ' + n + ' 선택 — ' + (u.ok ? ('정상 ' + u.v.toFixed(1) + '볼트 ' + u.a.toFixed(1) + '암페어 ' + u.w + '와트') : '이상 0볼트 0암페어') + '">';
-      s += '<rect class="pn-smps ' + u.level + (sel ? ' sel' : '') + '" x="' + bx + '" y="' + by + '" width="80" height="154" rx="8"/>';
-      s += '<text class="pn-smps-t" x="' + (cx - 33) + '" y="' + (by + 17) + '">SMPS ' + n + '</text>';
-      s += '<circle class="pn-led ' + u.level + '" cx="' + (cx + 29) + '" cy="' + (by + 12) + '" r="4.5"/>';
-      s += '<text class="pn-v' + (u.ok ? '' : ' bad') + '" x="' + cx + '" y="' + (by + 46) + '" text-anchor="middle">' + u.v.toFixed(1) + 'V</text>';
-      s += '<text class="pn-aw' + (u.ok ? '' : ' bad') + '" x="' + (cx - 19) + '" y="' + (by + 64) + '" text-anchor="middle">' + u.a.toFixed(1) + 'A</text>';
-      s += '<text class="pn-aw' + (u.ok ? '' : ' bad') + '" x="' + (cx + 19) + '" y="' + (by + 64) + '" text-anchor="middle">' + u.w + 'W</text>';
-      s += '<rect class="pn-bar-bg" x="' + (cx - 30) + '" y="' + (by + 76) + '" width="60" height="6" rx="3"/>';
-      var fw = u.ok ? Math.max(3, Math.round(60 * u.pct / 100 * 10) / 10) : 0;
-      if (fw > 0) s += '<rect class="pn-bar ' + u.level + '" x="' + (cx - 30) + '" y="' + (by + 76) + '" width="' + fw + '" height="6" rx="3"/>';
-      s += '<text class="pn-pt" x="' + cx + '" y="' + (by + 95) + '" text-anchor="middle">부하 ' + u.pct + '%</text>';
-      s += '<text class="pn-pt" x="' + cx + '" y="' + (by + 108) + '" text-anchor="middle">추정 ' + u.temp + '°C</text>';
-      s += '<text class="pn-st ' + u.level + '" x="' + cx + '" y="' + (by + 130) + '" text-anchor="middle">' + (u.ok ? (u.level === 'warn' ? '고부하' : '정상') : '이상 · 점검') + '</text>';
+      s += pnLine(cx - 12, 138, cx - 12, 164, 'pn-w-l', 2.2) + pnLine(cx + 12, 138, cx + 12, 164, 'pn-w-n', 2.2);
+      s += pnLine(cx - 12, 232, cx - 12, 242, 'pn-w-l', 2.2) + pnLine(cx + 12, 232, cx + 12, 242, 'pn-w-n', 2.2);
+      s += '<path class="pn-flow' + (u.ok ? '' : ' off') + '" d="M' + (cx - 12) + ' 138 V242 M' + (cx + 12) + ' 138 V242"/>';
+      // DC 24V output: SMPS -> [option shunt] -> LED load
+      s += pnLine(cx - 12, 402, cx - 12, 500, 'pn-w-dcp', 2.2) + pnLine(cx + 12, 402, cx + 12, 500, 'pn-w-dcn', 2.2);
+      s += '<path class="pn-flow' + (u.ok ? '' : ' off') + '" d="M' + (cx - 12) + ' 402 V500 M' + (cx + 12) + ' 402 V500"/>';
+      // SMPS PE bond down to the PE busbar (runs between the option blocks)
+      s += pnLine(cx - 33, 402, cx - 33, 548, 'pn-w-pe', 2.0);
+    }
+    // ---- caption band: AC input measured (basic) ----
+    s += '<rect class="pn-acband" x="8" y="146" width="344" height="16" rx="4"/>';
+    s += '<text class="pn-acband-t" x="180" y="157.4" text-anchor="middle">입력 AC 실측 (V · A · W · PF · kWh) · CT 1~4 (PZEM-004T) 비접촉 → SMPS 1~4 입력</text>';
+    // ---- caption band: DC output measured (option) ----
+    s += '<rect class="pn-dcband" x="8" y="410" width="344" height="18" rx="4"/>';
+    s += '<text class="pn-dcband-t" x="180" y="422.3" text-anchor="middle">출력 DC 실측 (24V · A · W) · [옵션] FL-2 50A/75mV 션트 + INA226 → LED 부하 출력</text>';
+    // ---- per-column blocks ----
+    for (var k = 1; k <= 4; k++) {
+      var kx = PN_COLS[k - 1];
+      var uk = bi.units[k - 1];
+      // MCB
+      s += '<rect class="pn-module" x="' + (kx - 26) + '" y="108" width="52" height="30" rx="5"/>';
+      s += '<rect x="' + (kx - 23) + '" y="111" width="6" height="5" rx="1.5" fill="#38BDF8"/>';
+      s += '<text class="pn-t" x="' + kx + '" y="128" text-anchor="middle">MCB ' + k + '</text>';
+      // AC 220V 입력 CT 계측 블록 (PZEM-004T · 비접촉)
+      s += '<rect class="pn-acblk' + (uk.ok ? '' : ' bad') + '" x="' + (kx - 38) + '" y="164" width="76" height="68" rx="7"/>';
+      s += '<text class="pn-ac-t" x="' + kx + '" y="180" text-anchor="middle">CT ' + k + ' · PZEM-004T</text>';
+      s += '<text class="pn-ac-v' + (uk.ok ? '' : ' bad') + '" x="' + kx + '" y="197" text-anchor="middle">' + uk.acV + 'V · ' + uk.acA.toFixed(1) + 'A</text>';
+      s += '<text class="pn-ac-w" x="' + kx + '" y="211" text-anchor="middle">' + fmtW(uk.acW) + 'W · PF ' + (uk.pf == null ? '—' : uk.pf.toFixed(2)) + '</text>';
+      s += '<text class="pn-ac-k" x="' + kx + '" y="225" text-anchor="middle">누적 ' + fmtW(uk.kwh) + ' kWh</text>';
+      if (!uk.ok) s += '<path class="pn-x" d="M' + (kx - 4) + ' 234 L' + (kx + 4) + ' 241 M' + (kx + 4) + ' 234 L' + (kx - 4) + ' 241"/>';
+      // SMPS block (click to select) — the V·A·W shown here are DC output (shunt option)
+      var sel = k === panelSmps;
+      var bx = kx - 40, by = 242;
+      s += '<g class="pn-smps-g" data-act="panel-smps" data-n="' + k + '" role="button" tabindex="0" aria-label="SMPS ' + k + ' 선택 — DC 출력 ' + (uk.ok ? (uk.v.toFixed(1) + '볼트 ' + uk.a.toFixed(1) + '암페어 ' + uk.w + '와트') : '0볼트 0암페어') + ', AC 입력 ' + uk.acA.toFixed(1) + '암페어">';
+      s += '<rect class="pn-smps ' + uk.level + (sel ? ' sel' : '') + '" x="' + bx + '" y="' + by + '" width="80" height="160" rx="8"/>';
+      s += '<text class="pn-smps-t" x="' + (kx - 33) + '" y="' + (by + 17) + '">SMPS ' + k + '</text>';
+      s += '<circle class="pn-led ' + uk.level + '" cx="' + (kx + 29) + '" cy="' + (by + 12) + '" r="4.5"/>';
+      s += '<text class="pn-rating" x="' + kx + '" y="' + (by + 28) + '" text-anchor="middle">600W · 24V</text>';
+      s += '<text class="pn-dctag" x="' + kx + '" y="' + (by + 40) + '" text-anchor="middle">DC 출력 · 션트 옵션</text>';
+      s += '<text class="pn-v' + (uk.ok ? '' : ' bad') + '" x="' + kx + '" y="' + (by + 60) + '" text-anchor="middle">' + uk.v.toFixed(1) + 'V</text>';
+      s += '<text class="pn-aw' + (uk.ok ? '' : ' bad') + '" x="' + (kx - 19) + '" y="' + (by + 76) + '" text-anchor="middle">' + uk.a.toFixed(1) + 'A</text>';
+      s += '<text class="pn-aw' + (uk.ok ? '' : ' bad') + '" x="' + (kx + 19) + '" y="' + (by + 76) + '" text-anchor="middle">' + uk.w + 'W</text>';
+      s += '<rect class="pn-bar-bg" x="' + (kx - 30) + '" y="' + (by + 87) + '" width="60" height="6" rx="3"/>';
+      var fw = uk.ok ? Math.max(3, Math.round(60 * uk.pct / 100 * 10) / 10) : 0;
+      if (fw > 0) s += '<rect class="pn-bar ' + uk.level + '" x="' + (kx - 30) + '" y="' + (by + 87) + '" width="' + fw + '" height="6" rx="3"/>';
+      s += '<text class="pn-pt" x="' + kx + '" y="' + (by + 105) + '" text-anchor="middle">부하 ' + uk.pct + '%</text>';
+      s += '<text class="pn-pt" x="' + kx + '" y="' + (by + 118) + '" text-anchor="middle">추정 ' + uk.temp + '°C</text>';
+      s += '<text class="pn-st ' + uk.level + '" x="' + kx + '" y="' + (by + 136) + '" text-anchor="middle">' + (uk.ok ? (uk.level === 'warn' ? '고부하' : '정상') : '이상 · 점검') + '</text>';
       if (sel) {
-        s += '<rect class="pn-selchip" x="' + (bx + 10) + '" y="' + (by + 137) + '" width="60" height="12" rx="6"/>';
-        s += '<text class="pn-selchip-t" x="' + cx + '" y="' + (by + 146) + '" text-anchor="middle">선택됨</text>';
+        s += '<rect class="pn-selchip" x="' + (bx + 10) + '" y="' + (by + 143) + '" width="60" height="12" rx="6"/>';
+        s += '<text class="pn-selchip-t" x="' + kx + '" y="' + (by + 152) + '" text-anchor="middle">선택됨</text>';
       }
       s += '</g>';
+      // [옵션] FL-2 50A/75mV 션트 + INA226 — 점선 테두리
+      s += '<rect class="pn-shunt" x="' + (kx - 29) + '" y="436" width="58" height="54" rx="6"/>';
+      s += '<text class="pn-shunt-t" x="' + kx + '" y="452" text-anchor="middle">[옵션] 션트</text>';
+      s += '<text class="pn-shunt-s" x="' + kx + '" y="466" text-anchor="middle">FL-2 50A/75mV</text>';
+      s += '<text class="pn-shunt-s" x="' + kx + '" y="480" text-anchor="middle">INA226 · I²C</text>';
+      // LED 부하 출력 (24V DC)
+      s += '<rect class="pn-load' + (uk.ok ? '' : ' bad') + '" x="' + (kx - 29) + '" y="500" width="58" height="40" rx="6"/>';
+      s += '<text class="pn-load-t" x="' + kx + '" y="517" text-anchor="middle">LED 부하 ' + k + '</text>';
+      s += '<text class="pn-load-s" x="' + kx + '" y="531" text-anchor="middle">24V DC 출력</text>';
     }
     // PE busbar
-    s += '<rect class="pn-busbar" x="10" y="352" width="340" height="14" rx="3"/>';
-    s += '<text class="pn-busbar-t" x="344" y="362.5" text-anchor="end">PE 접지 부스바</text>';
-    // controller
-    s += '<rect class="pn-ctrl" x="10" y="374" width="340" height="100" rx="10"/>';
-    s += '<line class="pn-ant" x1="28" y1="446" x2="28" y2="404"/>';
-    s += '<circle class="pn-ant-dot" cx="28" cy="402" r="2.3"/>';
-    s += '<path class="pn-wave" d="M21 396 Q28 388 35 396"/><path class="pn-wave" d="M17 391 Q28 379 39 391"/>';
-    s += '<text class="pn-pt" x="28" y="462" text-anchor="middle">LoRa</text>';
-    s += '<text class="pn-t pn-t-sm" x="48" y="394">ESP32 / LoRa (920MHz) 제어함</text>';
-    s += '<text class="pn-s" x="48" y="409">CT 1~4 신호 수집 · SPD 원격접점</text>';
-    s += '<text class="pn-s" x="48" y="423">Heartbeat 5초 주기 · 컨트롤러 독립 5V</text>';
-    s += '<text class="pn-s" x="48" y="437">LoRa 4동 연결 · RSSI ' + bi.rssi + ' dBm</text>';
-    s += '<text class="pn-s" x="48" y="451">판넬 규격 150×150×90 · v5</text>';
-    s += '<rect class="pn-dmx ' + (premium ? 'on' : 'off') + '" x="228" y="384" width="114" height="80" rx="8"/>';
-    s += '<text class="pn-t" x="285" y="403" text-anchor="middle">MAX485</text>';
-    s += '<text class="pn-s" x="285" y="417" text-anchor="middle">DMX OUT · CH 1–12</text>';
-    s += '<text class="pn-st ' + (premium ? 'ok' : 'off') + '" x="285" y="440" text-anchor="middle">' + (premium ? '활성 · 시연 중' : '대기') + '</text>';
-    s += '<text class="pn-s" x="285" y="455" text-anchor="middle">' + (premium ? '101~104동 컬러 제어' : '프리미엄 옵션') + '</text>';
+    s += '<rect class="pn-busbar" x="10" y="548" width="340" height="14" rx="3"/>';
+    s += '<text class="pn-busbar-t" x="344" y="558.5" text-anchor="end">PE 접지 부스바</text>';
+    // controller (ESP32 / LoRa) + MAX485
+    var ty = 570;
+    s += '<rect class="pn-ctrl" x="10" y="' + ty + '" width="340" height="100" rx="10"/>';
+    s += '<line class="pn-ant" x1="28" y1="' + (ty + 72) + '" x2="28" y2="' + (ty + 30) + '"/>';
+    s += '<circle class="pn-ant-dot" cx="28" cy="' + (ty + 28) + '" r="2.3"/>';
+    s += '<path class="pn-wave" d="M21 ' + (ty + 22) + ' Q28 ' + (ty + 14) + ' 35 ' + (ty + 22) + '"/><path class="pn-wave" d="M17 ' + (ty + 17) + ' Q28 ' + (ty + 5) + ' 39 ' + (ty + 17) + '"/>';
+    s += '<text class="pn-pt" x="28" y="' + (ty + 88) + '" text-anchor="middle">LoRa</text>';
+    s += '<text class="pn-t pn-t-sm" x="48" y="' + (ty + 20) + '">ESP32 / LoRa (920MHz) 제어함</text>';
+    s += '<text class="pn-s" x="48" y="' + (ty + 35) + '">CT 1~4 (PZEM-004T) AC 입력 실측 수집</text>';
+    s += '<text class="pn-s" x="48" y="' + (ty + 49) + '">[옵션] INA226(I²C) DC 출력 실측 · SPD 접점</text>';
+    s += '<text class="pn-s" x="48" y="' + (ty + 63) + '">Heartbeat 5초 주기 · 컨트롤러 독립 5V</text>';
+    s += '<text class="pn-s" x="48" y="' + (ty + 77) + '">LoRa 4동 연결 · RSSI ' + bi.rssi + ' dBm</text>';
+    s += '<text class="pn-s" x="48" y="' + (ty + 91) + '">판넬 규격 150×150×90 · v6</text>';
+    s += '<rect class="pn-dmx ' + (premium ? 'on' : 'off') + '" x="228" y="' + (ty + 10) + '" width="114" height="80" rx="8"/>';
+    s += '<text class="pn-t" x="285" y="' + (ty + 29) + '" text-anchor="middle">MAX485</text>';
+    s += '<text class="pn-s" x="285" y="' + (ty + 43) + '" text-anchor="middle">DMX OUT · CH 1–12</text>';
+    s += '<text class="pn-st ' + (premium ? 'ok' : 'off') + '" x="285" y="' + (ty + 66) + '" text-anchor="middle">' + (premium ? '활성 · 시연 중' : '대기') + '</text>';
+    s += '<text class="pn-s" x="285" y="' + (ty + 81) + '" text-anchor="middle">' + (premium ? '101~104동 컬러 제어' : '프리미엄 옵션') + '</text>';
     return s;
   }
 
@@ -6039,29 +6121,37 @@
     var lvl = u.level;
     var tagCls = lvl === 'ok' ? 'ok' : (lvl === 'warn' ? 'warn' : 'bad');
     var tagTxt = lvl === 'ok' ? '정상' : (lvl === 'warn' ? '주의 · 고부하' : '이상 · 점검 필요');
-    var acTxt = u.ok ? ('CT ' + u.n + ' 입력 ' + u.acA.toFixed(1) + 'A (220V AC)') : 'CT ' + u.n + ' 입력 0.0A (220V AC)';
+    var pfTxt = u.pf == null ? '—' : u.pf.toFixed(2);
+    var effPct = Math.round(PN_EFF * 100);
     var note = !u.ok
-      ? '입력 220V는 정상이지만 전류가 0.0A입니다. SMPS 입력 단선·고장 또는 부하(LED) 이상 의심 — Heartbeat는 컨트롤러 독립 5V 전원으로 계속 수신 중입니다.'
+      ? 'AC 입력 220V는 정상이지만 CT ' + u.n + ' 전류가 0.0A입니다. SMPS 입력 단선·고장 또는 부하(LED) 이상 의심 — Heartbeat는 컨트롤러 독립 5V 전원으로 계속 수신 중입니다.'
       : (lvl === 'warn'
-        ? '전류가 정상 범위(2.5~2.8A) 안이지만 부하율이 ' + u.pct + '%로 높습니다 — ' + PN_WARN_LOAD + '% 이상은 주의(앰버)로 표시합니다.'
-        : '전류가 정상 범위(2.5~2.8A) 안에서 안정적으로 흐릅니다. 이상 징후 없음.');
+        ? 'AC 입력 전류(CT 실측)가 정상 범위(2.5~2.8A) 안이지만 DC 출력 부하율이 ' + u.pct + '%로 높습니다 — ' + PN_WARN_LOAD + '% 이상은 주의(앰버)로 표시합니다.'
+        : 'AC 입력 전류(CT ' + u.n + ' 실측)가 정상 범위(2.5~2.8A) 안에서 안정적으로 흐릅니다. DC 출력 V·A·W는 션트 옵션(FL-2 50A/75mV + INA226) 실측 기준이며, 옵션 미설치 시 AC 입력 W × 효율 ' + effPct + '% 추정값입니다.');
     var bigCls = 'metric big' + (lvl === 'ok' ? '' : ' ' + lvl);
     var actHtml = !u.ok
       ? '<button type="button" class="btn primary block" data-act="fix" data-id="' + u.id + '">조치 복구 (점검 완료 · 정상 복구)</button>'
       : '<button type="button" class="btn danger block" data-act="simfault" data-id="' + u.id + '">고장 시연 (전류 0.0A)</button>';
     box.innerHTML =
       '<div class="pn-diag-head">' +
-        '<div><p class="pn-diag-kicker">' + bi.name + ' 옥탑 판넬 · CT ' + u.n + '</p>' +
+        '<div><p class="pn-diag-kicker">' + bi.name + ' 옥탑 판넬 · SMPS ' + u.n + ' · CT ' + u.n + ' (AC 입력)</p>' +
         '<h3 class="pn-diag-title" id="pnDiagTitle">SMPS ' + u.n + '</h3></div>' +
         '<span class="tag ' + tagCls + '" id="pnDiagTag"><i class="dot"></i>' + tagTxt + '</span>' +
       '</div>' +
       '<div class="metrics">' +
-        '<div class="' + bigCls + '"><div class="m-label">출력 전압 (DC 24V)</div>' +
-          '<div class="m-val"><span class="m-num">' + u.v.toFixed(1) + '</span><span class="m-unit">V</span></div>' +
-          '<div class="m-sub">정격 24V · 600W SMPS (최대 25A)</div></div>' +
-        '<div class="metric"><div class="m-label">출력 전류</div><div class="m-val">' + u.a.toFixed(1) + ' <span class="m-unit">A</span></div><div class="m-sub">' + acTxt + '</div></div>' +
-        '<div class="metric"><div class="m-label">전력</div><div class="m-val">' + u.w + ' <span class="m-unit">W</span></div><div class="m-sub">600W 정격의 ' + u.pct + '%</div></div>' +
-        '<div class="metric"><div class="m-label">부하율</div><div class="m-val">' + u.pct + ' <span class="m-unit">%</span></div><div class="m-sub">주의 기준 ' + PN_WARN_LOAD + '% 이상</div></div>' +
+        '<div class="mgroup basic">AC 입력 — CT ' + u.n + ' 실측 (PZEM-004T · 비접촉)</div>' +
+        '<div class="' + bigCls + '"><div class="m-label">AC 입력 전류 (CT 실측)</div>' +
+          '<div class="m-val"><span class="m-num">' + u.acA.toFixed(1) + '</span><span class="m-unit">A</span></div>' +
+          '<div class="m-sub">정상 범위 2.5~2.8 A · AC ' + u.acV + 'V · PZEM-004T 비접촉 클램프</div></div>' +
+        '<div class="metric"><div class="m-label">AC 입력 전압</div><div class="m-val">' + u.acV + ' <span class="m-unit">V</span></div><div class="m-sub">PZEM-004T 실측 · 단상 220V</div></div>' +
+        '<div class="metric"><div class="m-label">AC 입력 전력</div><div class="m-val">' + fmtW(u.acW) + ' <span class="m-unit">W</span></div><div class="m-sub">' + u.acV + 'V × ' + u.acA.toFixed(1) + 'A × PF ' + pfTxt + '</div></div>' +
+        '<div class="metric"><div class="m-label">역률 (PF)</div><div class="m-val">' + pfTxt + '</div><div class="m-sub">PZEM-004T 실측</div></div>' +
+        '<div class="metric"><div class="m-label">누적 전력량</div><div class="m-val">' + fmtW(u.kwh) + ' <span class="m-unit">kWh</span></div><div class="m-sub">PZEM-004T 적산 · AC 입력 기준</div></div>' +
+        '<div class="mgroup dc">DC 출력 — 션트 옵션 실측 (FL-2 50A/75mV + INA226)</div>' +
+        '<div class="metric"><div class="m-label">DC 출력 전압</div><div class="m-val">' + u.v.toFixed(1) + ' <span class="m-unit">V</span></div><div class="m-sub">정격 24V · 600W SMPS</div></div>' +
+        '<div class="metric"><div class="m-label">DC 출력 전류</div><div class="m-val">' + u.a.toFixed(1) + ' <span class="m-unit">A</span></div><div class="m-sub">정격 최대 25A · 션트 50A/75mV</div></div>' +
+        '<div class="metric"><div class="m-label">DC 출력 전력</div><div class="m-val">' + u.w + ' <span class="m-unit">W</span></div><div class="m-sub">600W 정격의 ' + u.pct + '% · 미설치 시 AC 입력 W × 효율 ' + effPct + '% 추정</div></div>' +
+        '<div class="metric"><div class="m-label">부하율</div><div class="m-val">' + u.pct + ' <span class="m-unit">%</span></div><div class="m-sub">DC 출력 기준 · 주의 ' + PN_WARN_LOAD + '% 이상</div></div>' +
         '<div class="metric"><div class="m-label">추정 온도</div><div class="m-val">' + u.temp + ' <span class="m-unit">°C</span></div><div class="m-sub">' + (u.ok ? '부하율 기준 추정값' : '출력 정지 · 냉각 중') + '</div></div>' +
       '</div>' +
       '<p class="sheet-note">' + note + '</p>' +
@@ -6089,7 +6179,7 @@
     var cs = document.getElementById('pnChartSub');
     if (cs) {
       var s = siteInfo();
-      cs.textContent = '4개 동 합계 ' + fmtW(s.totalW) + 'W · 막대 기준 2,400W(600W × 4) · 동을 누르면 이동';
+      cs.textContent = '4개 동 DC 출력 합계 ' + fmtW(s.totalW) + 'W · 막대 기준 2,400W(600W × 4) · 동을 누르면 이동';
     }
   }
 
@@ -6100,7 +6190,7 @@
     var h = document.getElementById('pnBoardTitle');
     if (h) h.textContent = bi.name + ' 옥탑 판넬 속판';
     var sub = document.getElementById('pnBoardSub');
-    if (sub) sub.textContent = '단상 2P ELB → TB → MCB → SMPS 1~4 → CT → ESP32/LoRa · LoRa ' + bi.rssi + ' dBm · 합산 ' + fmtW(bi.w) + 'W';
+    if (sub) sub.textContent = '단상 2P ELB → TB → MCB 1~4 → CT 1~4 (AC 입력) → SMPS 1~4 (DC 24V) → [옵션] 션트 → LED 부하 · LoRa ' + bi.rssi + ' dBm · DC 출력 합산 ' + fmtW(bi.w) + 'W';
     var tag = document.getElementById('pnBoardTag');
     if (tag) { tag.className = 'tag ' + bi.level; tag.textContent = bi.label; }
     var bg = document.getElementById('panelBoardG');
@@ -8276,6 +8366,7 @@
     var ok = state.smps[currentSmps] === 'ok';
     var amp = ok ? b.base[n - 1] : 0;
     var hb = HB[b.id];
+    var dcu = smpsInfo(b.id, n);
 
     var offsets = [-0.1, 0.05, 0.0, 0.1, -0.05, 0.05, 0.1, 0.0, -0.1, 0.05, 0.0, 0.0];
     var bars = '';
@@ -8289,7 +8380,7 @@
 
     sheetBody.innerHTML =
       '<div class="sheet-head">' +
-        '<div><p class="sheet-kicker">' + b.name + ' 옥탑 판넬 · CT ' + n + '</p>' +
+        '<div><p class="sheet-kicker">' + b.name + ' 옥탑 판넬 · CT ' + n + ' (AC 입력)</p>' +
         '<h2 class="sheet-title" id="sheetTitle">SMPS ' + n + '</h2></div>' +
         '<button type="button" class="icon-btn" id="sheetClose" data-act="closeSheet" aria-label="닫기">' +
         '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>' +
@@ -8300,13 +8391,19 @@
       '</div>' +
       '<div class="metrics">' +
         '<div class="metric big' + (ok ? '' : ' bad') + '">' +
-          '<div class="m-label">측정 전류 · CT ' + n + ' (입력 220V)</div>' +
+          '<div class="m-label">AC 입력 전류 · CT ' + n + ' 실측 (PZEM-004T)</div>' +
           '<div class="m-val"><span class="m-num">' + amp.toFixed(1) + '</span><span class="m-unit">A</span></div>' +
-          '<div class="m-sub">정상 범위 2.5~2.8 A · 600W SMPS (24V 25A)</div>' +
+          '<div class="m-sub">정상 범위 2.5~2.8 A · 비접촉 CT 클램프 · AC 220V 입력</div>' +
         '</div>' +
-        '<div class="metric"><div class="m-label">공급 전압</div>' +
-          '<div class="m-val">220 <span class="m-unit">V</span></div>' +
-          '<div class="m-sub">입력 AC 220V 정상</div></div>' +
+        '<div class="metric"><div class="m-label">AC 입력 전력</div>' +
+          '<div class="m-val">' + fmtW(Math.round(PN_AC_V * amp * PN_AC_PF)) + ' <span class="m-unit">W</span></div>' +
+          '<div class="m-sub">' + PN_AC_V + 'V × ' + amp.toFixed(1) + 'A × PF ' + PN_AC_PF.toFixed(2) + '</div></div>' +
+        '<div class="metric"><div class="m-label">AC 공급 전압</div>' +
+          '<div class="m-val">' + PN_AC_V + ' <span class="m-unit">V</span></div>' +
+          '<div class="m-sub">PZEM-004T 실측 · 단상 220V</div></div>' +
+        '<div class="metric"><div class="m-label">DC 출력 (션트 옵션)</div>' +
+          '<div class="m-val">' + dcu.w + ' <span class="m-unit">W</span></div>' +
+          '<div class="m-sub">' + dcu.v.toFixed(1) + 'V × ' + dcu.a.toFixed(1) + 'A · FL-2 50A/75mV + INA226 실측</div></div>' +
         '<div class="metric"><div class="m-label">LoRa 수신 세기</div>' +
           '<div class="m-val">' + b.rssi + ' <span class="m-unit">dBm</span></div>' +
           '<div class="m-sub">양호 · KR920 (920~923MHz)</div></div>' +
@@ -8318,12 +8415,12 @@
           '<div class="m-sub">' + b.name + ' 옥탑 · 600W (24V 25A)</div></div>' +
       '</div>' +
       '<div class="trend">' +
-        '<div class="trend-head"><span>최근 15분 전류 추이</span><span>단위 A · 최대 3.0</span></div>' +
+        '<div class="trend-head"><span>최근 15분 AC 입력 전류 추이 (CT ' + n + ')</span><span>단위 A · 최대 3.0</span></div>' +
         '<div class="bars" aria-hidden="true">' + bars + '</div>' +
       '</div>' +
       '<p class="sheet-note">' + (ok
-        ? '전류가 정상 범위(2.5~2.8A) 안에서 안정적으로 흐릅니다. 이상 징후 없음.'
-        : '입력 220V는 정상이지만 전류가 0.0A입니다. SMPS 입력 단선·고장 또는 부하(LED) 이상 의심 — Heartbeat는 컨트롤러 독립 5V 전원으로 계속 수신 중입니다.') + '</p>' +
+        ? 'AC 입력 전류(CT 실측)가 정상 범위(2.5~2.8A) 안에서 안정적으로 흐릅니다. DC 출력은 션트 옵션(FL-2 50A/75mV + INA226) 실측 기준이며, 미설치 시 AC 입력 W × 효율 88% 추정값입니다.'
+        : 'AC 입력 220V는 정상이지만 CT 전류가 0.0A입니다. SMPS 입력 단선·고장 또는 부하(LED) 이상 의심 — Heartbeat는 컨트롤러 독립 5V 전원으로 계속 수신 중입니다.') + '</p>' +
       '<div class="sheet-actions">' +
         (ok
           ? '<button type="button" class="btn danger block" data-act="simfault" data-id="' + currentSmps + '">고장 시뮬레이션</button>'
