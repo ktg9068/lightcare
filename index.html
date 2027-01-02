@@ -1099,6 +1099,7 @@
   .pn-sbtn[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
   .pn-sbtn[aria-pressed="true"] small { color: var(--on-key); opacity: .76; }
   #pnDiag { margin-top: 12px; }
+  #ldDiag { margin-top: 12px; }
   .pn-diag-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .pn-diag-head > div { min-width: 0; }
   .pn-diag-kicker { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
@@ -1187,6 +1188,8 @@
   .ld-circ-w.bad { fill: #FCA5A5; }
   .ld-circ-a { fill: #E2E8F0; font-size: 11px; font-weight: 700; }
   .ld-circ-a.bad { fill: #FCA5A5; }
+  .ld-direct-t { fill: #7DD3FC; font-size: 7.6px; font-weight: 800; }
+  .ld-direct-s { fill: #BAE6FD; font-size: 7.4px; font-weight: 700; }
   .ld-bol-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   @media (min-width: 640px) { .ld-bol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ld-bol-card { background: var(--fill); border-radius: 16px; padding: 12px 13px; min-width: 0; }
@@ -3965,7 +3968,7 @@
       <span class="tag ok" id="ldBoardTag">정상</span>
     </div>
     <div class="pn-board">
-      <svg class="pn-board-svg" id="landBoardSvg" viewBox="0 0 360 420" role="img" aria-label="통합 조경부 판넬 속판 계통도 — 단상 2P ELB, TB 분배 단자대, 보안등·볼라드·수목투사등 MCB 3분기, ESP32 LoRa 제어함">
+      <svg class="pn-board-svg" id="landBoardSvg" viewBox="0 0 360 590" role="img" aria-label="통합 조경부 판넬 속판 계통도 — 단상 2P ELB, TB 분배 단자대, 보안등·볼라드·수목투사등 MCB 1~3, AC 입력 CT 1~3(PZEM-004T), AC 220V 직결 부하 1~3(내장 드라이버), [옵션] DC 24V 출력 션트(FL-2 50A/75mV + INA226), ESP32 LoRa 제어함">
         <defs>
           <pattern id="ldDots" width="12" height="12" patternUnits="userSpaceOnUse">
             <circle cx="2" cy="2" r="0.7" fill="#23385A"/>
@@ -3976,6 +3979,10 @@
         <g id="landBoardG"></g>
       </svg>
     </div>
+    <div class="pn-acdc-leg" role="note" aria-label="AC 입력 실측과 DC 출력 실측 구분">
+      <p class="lg-line basic"><i class="sw" aria-hidden="true"></i><span><b>기본:</b> AC 220V 입력 CT(PZEM-004T) → 입력 전력·고장·누전/트립 감지</span></p>
+      <p class="lg-line option"><i class="sw" aria-hidden="true"></i><span><b>옵션:</b> DC 24V 출력 션트(FL-2 50A/75mV + INA226) → 외장 SMPS 회로 실제 출력 V·A·W 정밀 진단</span></p>
+    </div>
     <div class="pn-legend" aria-hidden="true">
       <span><i class="ok"></i>정상</span>
       <span><i class="bad"></i>고장·단선</span>
@@ -3984,7 +3991,7 @@
       <span><i class="wn"></i>N (청색)</span>
       <span><i class="wpe"></i>PE 접지</span>
     </div>
-    <p class="pn-hint">속판의 보안등·볼라드·수목투사등 회로 블록을 누르면 아래 진단 카드가 바뀝니다 · 고장 난 회로 라인은 빨간 끊김(✕)으로 표시됩니다</p>
+    <p class="pn-hint">속판의 보안등·볼라드·수목투사등 회로 블록을 누르면 아래 진단 카드가 바뀝니다 · 고장 난 회로 라인은 빨간 끊김(✕)으로 표시됩니다 · AC 입력은 CT 1~3(PZEM-004T) 실측이며, 조경부 3회로는 모두 AC 220V 직결 부하(내장 드라이버)로 DC 션트를 사용하지 않습니다</p>
   </section>
 
   <section class="sec" id="ldDiagSec" aria-labelledby="ldDiagHeading">
@@ -4031,8 +4038,8 @@
   </section>
 
   <footer class="foot">
-    <b>통합 조경부 판넬</b> · 단상 2P ELB → TB → MCB 3분기(보안등·볼라드·수목투사등) → ESP32 · LoRa 920MHz<br>
-    모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)
+    <b>통합 조경부 판넬 속판 v6</b> · 단상 2P ELB(L·N) → TB → MCB 1~3 → CT 1~3 (AC 입력 · PZEM-004T) → AC 220V 직결 부하 (내장 드라이버: 보안등·볼라드·수목투사등) → ESP32 · LoRa 920MHz<br>
+    [옵션] DC 24V 출력 션트(FL-2 50A/75mV + INA226)는 외장 SMPS 회로 개조 시에만 적용 · 모든 수치는 시연용 가상 데이터입니다 (실물 연결 전)
   </footer>
 </div>
 
@@ -5060,7 +5067,7 @@
   var VIEW_META = {
     main:      { label: '통합 관제',    sub: '101~104동 옥탑 판넬 · 600W SMPS 16대 · LoRa 920MHz (KR920)' },
     panel:     { label: '옥탑 판넬',    sub: '101~104동 옥탑 판넬 상세 · 600W SMPS 1~4 · ELB → MCB → CT(AC 입력) → SMPS → [옵션] 션트 → LoRa' },
-    landscape: { label: '조경부 판넬',  sub: 'L-1~L-4 통합 조경부 판넬 · 보안등 · 볼라드 · 수목투사등 3회로 · 스마트 볼라드 비콘' },
+    landscape: { label: '조경부 판넬',  sub: 'L-1~L-4 통합 조경부 판넬 · 보안등 · 볼라드 · 수목투사등 AC 220V 직결 3회로 · CT(PZEM-004T) 입력 실측 · 스마트 볼라드 비콘' },
     dmx:       { label: 'DMX 스튜디오', sub: '101~104동 경관조명 · DMX OUT CH 1–12 · 에어코리아 미세먼지 연동' },
     lightning: { label: '낙뢰·SPD',     sub: '기상청 낙뢰관측자료 규격 시연 · 101~104동 KS 2P SPD 원격 접점' },
     dust:      { label: '미세먼지',      sub: '에어코리아 동춘 측정소 · 4단계 색상 신호 · DMX512 색상 자동 연동 · 시연용 가상 데이터' },
@@ -5132,6 +5139,8 @@
   var LAND_NODE_W = 78, LAND_NODE_H = 46;
   var LD_CHART_MAX = 1400;
   var LD_CIRC_CX = [70, 180, 290];
+  var LAND_AC_V = 220;       // 조경부 AC 220V 직결 회로 입력 전압 (PZEM-004T 실측)
+  var LAND_AC_PF = 0.90;     // 내장 드라이버 LED 부하 역률 → W = 220V × A × PF
   var SPD_META = {
     '101': { surges: 14, inspected: '2026-11-18' },
     '102': { surges: 9,  inspected: '2026-11-18' },
@@ -6221,16 +6230,24 @@
     for (var i = 0; i < LANDSCAPE.length; i++) if (LANDSCAPE[i].id === id) return LANDSCAPE[i];
     return null;
   }
+  /* 조경부 회로 계측 모델 (demo)
+     AC 220V 직결 LED 부하(내장 드라이버) = 입력 CT 1~3(PZEM-004T · 비접촉) 실측: V · A · W · PF · kWh
+     W = 220V × A × PF(0.90) → A = W ÷ (220V × PF). DC 출력 션트는 외장 SMPS 회로 전용(조경부 3회로 해당 없음) */
   function landCircuitInfo(lp, c) {
     var count = lp.count[c];
     var baseW = count * LAND_WATT[c];
-    var baseA = Math.round(baseW / 220 * 10) / 10;
+    var baseA = Math.round(baseW / (LAND_AC_V * LAND_AC_PF) * 100) / 100;
     var ok = state.land[lp.id][c] === 'ok';
     var mcb = LAND_MCB[c];
     var a = ok ? baseA : 0;
+    var lpIdx = 0, cIdx = 0;
+    for (var i = 0; i < LANDSCAPE.length; i++) if (LANDSCAPE[i].id === lp.id) lpIdx = i;
+    for (var j = 0; j < LAND_ORDER.length; j++) if (LAND_ORDER[j] === c) cIdx = j;
+    var kwh = 4180 + lpIdx * 365 + cIdx * 240;   // PZEM-004T 누적 적산 (시연값)
     return {
       c: c, name: LAND_LABEL[c], count: count, ok: ok,
       w: ok ? baseW : 0, a: a, baseW: baseW, baseA: baseA,
+      acV: LAND_AC_V, pf: ok ? LAND_AC_PF : null, kwh: kwh,
       mcbNo: mcb.no, mcbLabel: mcb.label, mcbRating: mcb.rating,
       pct: Math.round(a / mcb.rating * 100)
     };
@@ -6245,7 +6262,7 @@
     }
     return {
       id: lp.id, name: lp.name, tab: lp.tab, count: lp.count, beacon: lp.beacon, cam: lp.cam, camZone: lp.camZone, rssi: lp.rssi,
-      circs: circs, okN: okN, faultN: faultN, w: w, a: Math.round(a * 10) / 10,
+      circs: circs, okN: okN, faultN: faultN, w: w, a: Math.round(a * 100) / 100,
       level: faultN ? 'bad' : 'ok', label: faultN ? ('이상 ' + faultN + '회로') : '정상'
     };
   }
@@ -6257,7 +6274,7 @@
       poles += lp.count.pole; bollards += lp.count.bollard; uplights += lp.count.uplight;
       beacons += lp.beacon; cams += lp.cam;
     });
-    return { ok: ok, fault: fault, total: ok + fault, w: w, a: Math.round(a * 10) / 10, poles: poles, bollards: bollards, uplights: uplights, beacons: beacons, cams: cams };
+    return { ok: ok, fault: fault, total: ok + fault, w: w, a: Math.round(a * 100) / 100, poles: poles, bollards: bollards, uplights: uplights, beacons: beacons, cams: cams };
   }
 
   /* main: mini landscape site map (L-1~L-4) */
@@ -6384,14 +6401,15 @@
     if (bj) bj.setAttribute('aria-label', 'BLE 비콘 ' + bt + '개 — BLE 비콘 전용 관제 탭으로 이동');
   }
 
-  /* landscape detail: integrated panel board SVG */
+  /* landscape detail: integrated panel board SVG (v6 · AC 220V 직결 · 입력 CT 실측) */
   function landBoardSvg(pi) {
     var lp = landById(pi.id);
+    var H = 590;
     var s = '';
-    s += '<rect x="2" y="2" width="356" height="416" rx="14" fill="url(#ldBoardDepth)"/>';
-    s += '<rect x="4" y="4" width="352" height="412" rx="12" fill="url(#ldDots)" pointer-events="none"/>';
-    s += '<rect x="4" y="4" width="352" height="412" rx="12" fill="url(#ldBoardSheen)" pointer-events="none"/>';
-    s += '<rect class="pn-back" x="2" y="2" width="356" height="416" rx="14"/>';
+    s += '<rect x="2" y="2" width="356" height="' + (H - 4) + '" rx="14" fill="url(#ldBoardDepth)"/>';
+    s += '<rect x="4" y="4" width="352" height="' + (H - 8) + '" rx="12" fill="url(#ldDots)" pointer-events="none"/>';
+    s += '<rect x="4" y="4" width="352" height="' + (H - 8) + '" rx="12" fill="url(#ldBoardSheen)" pointer-events="none"/>';
+    s += '<rect class="pn-back" x="2" y="2" width="356" height="' + (H - 4) + '" rx="14"/>';
     s += '<text class="pn-cap" x="350" y="14" text-anchor="end">통합 조경부 판넬 · 단상 220V 2선</text>';
     s += pnLine(30, 4, 30, 18, 'pn-w-l', 2.6) + pnLine(54, 4, 54, 18, 'pn-w-n', 2.6);
     s += '<text class="pn-wl" x="35" y="12">L</text><text class="pn-wn" x="59" y="12">N</text>';
@@ -6417,58 +6435,80 @@
     s += '<rect class="ld-pill ok" x="252" y="40" width="92" height="15" rx="7.5"/>';
     s += '<text class="ld-pill-t ok" x="298" y="50.8" text-anchor="middle">920MHz · 정상</text>';
     s += '<text class="pn-s" x="298" y="71" text-anchor="middle">조도·천문 타이머 점등</text>';
+    // ---- column wiring (AC 220V): bus → MCB → CT (PZEM-004T) → AC 220V 직결 부하 ----
+    for (var wi = 0; wi < pi.circs.length; wi++) {
+      var cw = pi.circs[wi];
+      var wx = LD_CIRC_CX[wi];
+      s += pnLine(wx - 12, 88, wx - 12, 108, 'pn-w-l', 2.2) + pnLine(wx + 12, 100, wx + 12, 108, 'pn-w-n', 2.2);
+      if (cw.ok) {
+        s += pnLine(wx - 12, 136, wx - 12, 160, 'pn-w-l', 2.2) + pnLine(wx + 12, 136, wx + 12, 160, 'pn-w-n', 2.2);
+      } else {
+        s += pnLine(wx - 12, 136, wx - 12, 141, 'pn-w-l', 2.2) + pnLine(wx + 12, 136, wx + 12, 141, 'pn-w-n', 2.2);
+        s += pnLine(wx - 12, 154, wx - 12, 160, 'pn-w-l', 2.2) + pnLine(wx + 12, 154, wx + 12, 160, 'pn-w-n', 2.2);
+        s += '<path class="pn-x" d="M' + (wx - 17) + ' 141 L' + (wx - 7) + ' 151 M' + (wx - 7) + ' 141 L' + (wx - 17) + ' 151"/>';
+        s += '<path class="pn-x" d="M' + (wx + 7) + ' 141 L' + (wx + 17) + ' 151 M' + (wx + 17) + ' 141 L' + (wx + 7) + ' 151"/>';
+      }
+      s += pnLine(wx - 12, 228, wx - 12, 238, 'pn-w-l', 2.2) + pnLine(wx + 12, 228, wx + 12, 238, 'pn-w-n', 2.2);
+      s += '<path class="pn-flow' + (cw.ok ? '' : ' off') + '" d="M' + (wx - 12) + ' 88 V' + (cw.ok ? '238' : '141') + ' M' + (wx + 12) + ' 100 V' + (cw.ok ? '238' : '141') + '"/>';
+    }
+    // ---- caption band: AC input measured (basic · non-contact CT) ----
+    s += '<rect class="pn-acband" x="8" y="142" width="344" height="16" rx="4"/>';
+    s += '<text class="pn-acband-t" x="180" y="153.4" text-anchor="middle">입력 AC 실측 (V · A · W · PF · kWh) · CT 1~3 (PZEM-004T) 비접촉</text>';
+    // ---- per-column blocks ----
     for (var i = 0; i < pi.circs.length; i++) {
       var ci = pi.circs[i];
       var cx = LD_CIRC_CX[i];
       var sel = ci.c === landCircuit;
-      s += pnLine(cx - 12, 88, cx - 12, 108, 'pn-w-l', 2.2) + pnLine(cx + 12, 100, cx + 12, 108, 'pn-w-n', 2.2);
-      if (ci.ok) {
-        s += '<path class="pn-flow" d="M' + (cx - 12) + ' 89 V107 M' + (cx + 12) + ' 101 V107"/>';
-      } else {
-        s += '<path class="pn-flow off" d="M' + (cx - 12) + ' 89 V107 M' + (cx + 12) + ' 101 V107"/>';
-      }
+      // MCB
       s += '<rect class="pn-module ld-mcb' + (ci.ok ? '' : ' bad') + '" x="' + (cx - 34) + '" y="108" width="68" height="28" rx="5"/>';
       s += '<rect x="' + (cx - 31) + '" y="111" width="6" height="5" rx="1.5" fill="#38BDF8"/>';
       s += '<text class="pn-t" x="' + cx + '" y="127" text-anchor="middle">MCB ' + ci.mcbNo + ' · ' + ci.mcbLabel + '</text>';
-      if (ci.ok) {
-        s += pnLine(cx - 12, 136, cx - 12, 156, 'pn-w-l', 2.2) + pnLine(cx + 12, 136, cx + 12, 156, 'pn-w-n', 2.2);
-        s += '<path class="pn-flow" d="M' + (cx - 12) + ' 137 V155 M' + (cx + 12) + ' 137 V155"/>';
-      } else {
-        s += pnLine(cx - 12, 136, cx - 12, 141, 'pn-w-l', 2.2) + pnLine(cx + 12, 136, cx + 12, 141, 'pn-w-n', 2.2);
-        s += pnLine(cx - 12, 152, cx - 12, 156, 'pn-w-l', 2.2) + pnLine(cx + 12, 152, cx + 12, 156, 'pn-w-n', 2.2);
-        s += '<path class="pn-flow off" d="M' + (cx - 12) + ' 137 V141 M' + (cx + 12) + ' 137 V141"/>';
-        s += '<path class="pn-x" d="M' + (cx - 17) + ' 141 L' + (cx - 7) + ' 151 M' + (cx - 7) + ' 141 L' + (cx - 17) + ' 151"/>';
-        s += '<path class="pn-x" d="M' + (cx + 7) + ' 141 L' + (cx + 17) + ' 151 M' + (cx + 17) + ' 141 L' + (cx + 7) + ' 151"/>';
-      }
-      s += '<g class="ld-circ-g" data-act="land-circuit" data-c="' + ci.c + '" role="button" tabindex="0" aria-label="' + ci.name + ' 회로 선택 — ' + (ci.ok ? ('정상 ' + ci.count + '등 ' + fmtW(ci.w) + '와트 ' + ci.a.toFixed(1) + '암페어') : '이상 0와트 0암페어') + '">';
-      s += '<rect class="ld-circ ' + (ci.ok ? 'ok' : 'bad') + (sel ? ' sel' : '') + '" x="' + (cx - 48) + '" y="156" width="96" height="132" rx="10"/>';
-      s += '<text class="ld-circ-t" x="' + (cx - 38) + '" y="177">' + ci.name + '</text>';
-      s += '<circle class="pn-led ' + (ci.ok ? 'ok' : 'bad') + '" cx="' + (cx + 36) + '" cy="172" r="4.5"/>';
-      s += '<text class="ld-circ-s" x="' + (cx - 38) + '" y="191">' + ci.count + '등 · ' + LAND_WATT[ci.c] + 'W LED</text>';
-      s += '<text class="ld-circ-w' + (ci.ok ? '' : ' bad') + '" x="' + cx + '" y="218" text-anchor="middle">' + fmtW(ci.w) + 'W</text>';
-      s += '<text class="ld-circ-a' + (ci.ok ? '' : ' bad') + '" x="' + cx + '" y="236" text-anchor="middle">' + ci.a.toFixed(1) + 'A</text>';
-      s += '<text class="ld-circ-s" x="' + cx + '" y="251" text-anchor="middle">MCB ' + ci.mcbLabel + ' · 부하율 ' + ci.pct + '%</text>';
-      s += '<text class="pn-st ' + (ci.ok ? 'ok' : 'bad') + '" x="' + cx + '" y="268" text-anchor="middle">' + (ci.ok ? '정상' : '이상 · 점검') + '</text>';
+      // AC 220V 입력 CT 계측 블록 (PZEM-004T · 비접촉)
+      s += '<rect class="pn-acblk' + (ci.ok ? '' : ' bad') + '" x="' + (cx - 44) + '" y="160" width="88" height="68" rx="7"/>';
+      s += '<text class="pn-ac-t" x="' + cx + '" y="176" text-anchor="middle">CT ' + (i + 1) + ' · PZEM-004T</text>';
+      s += '<text class="pn-ac-v' + (ci.ok ? '' : ' bad') + '" x="' + cx + '" y="194" text-anchor="middle">' + ci.acV + 'V · ' + ci.a.toFixed(2) + 'A</text>';
+      s += '<text class="pn-ac-w" x="' + cx + '" y="209" text-anchor="middle">' + fmtW(ci.w) + 'W · PF ' + (ci.pf == null ? '—' : ci.pf.toFixed(2)) + '</text>';
+      s += '<text class="pn-ac-k" x="' + cx + '" y="223" text-anchor="middle">누적 ' + fmtW(ci.kwh) + ' kWh</text>';
+      // AC 220V 직결 부하 (내장 드라이버) — click to select
+      s += '<g class="ld-circ-g" data-act="land-circuit" data-c="' + ci.c + '" role="button" tabindex="0" aria-label="' + ci.name + ' 회로 선택 — ' + (ci.ok ? ('정상 ' + ci.count + '등 ' + fmtW(ci.w) + '와트 ' + ci.a.toFixed(2) + '암페어') : '이상 0와트 0암페어') + '">';
+      s += '<rect class="ld-circ ' + (ci.ok ? 'ok' : 'bad') + (sel ? ' sel' : '') + '" x="' + (cx - 48) + '" y="238" width="96" height="160" rx="10"/>';
+      s += '<text class="ld-circ-t" x="' + (cx - 40) + '" y="257">' + ci.name + '</text>';
+      s += '<circle class="pn-led ' + (ci.ok ? 'ok' : 'bad') + '" cx="' + (cx + 37) + '" cy="252" r="4.5"/>';
+      s += '<text class="ld-circ-s" x="' + (cx - 40) + '" y="272">' + ci.count + '등 · ' + LAND_WATT[ci.c] + 'W LED</text>';
+      s += '<text class="ld-direct-t" x="' + cx + '" y="289" text-anchor="middle">AC 220V 직결 부하</text>';
+      s += '<text class="ld-direct-s" x="' + cx + '" y="300" text-anchor="middle">(내장 드라이버)</text>';
+      s += '<text class="ld-circ-w' + (ci.ok ? '' : ' bad') + '" x="' + cx + '" y="324" text-anchor="middle">' + fmtW(ci.w) + 'W</text>';
+      s += '<text class="ld-circ-a' + (ci.ok ? '' : ' bad') + '" x="' + cx + '" y="342" text-anchor="middle">' + ci.a.toFixed(2) + 'A</text>';
+      s += '<text class="ld-circ-s" x="' + cx + '" y="357" text-anchor="middle">MCB ' + ci.mcbLabel + ' · 부하율 ' + ci.pct + '%</text>';
+      s += '<text class="pn-st ' + (ci.ok ? 'ok' : 'bad') + '" x="' + cx + '" y="373" text-anchor="middle">' + (ci.ok ? '정상' : '이상 · 점검') + '</text>';
       if (sel) {
-        s += '<rect class="pn-selchip" x="' + (cx - 30) + '" y="271" width="60" height="12" rx="6"/>';
-        s += '<text class="pn-selchip-t" x="' + cx + '" y="280" text-anchor="middle">선택됨</text>';
+        s += '<rect class="pn-selchip" x="' + (cx - 30) + '" y="379" width="60" height="12" rx="6"/>';
+        s += '<text class="pn-selchip-t" x="' + cx + '" y="388" text-anchor="middle">선택됨</text>';
       }
       s += '</g>';
     }
-    for (var k = 0; k < LD_CIRC_CX.length; k++) s += pnLine(LD_CIRC_CX[k], 288, LD_CIRC_CX[k], 298, 'pn-w-pe', 2.2);
-    s += '<rect class="pn-busbar" x="10" y="298" width="340" height="14" rx="3"/>';
-    s += '<text class="pn-busbar-t" x="344" y="308.5" text-anchor="end">PE 접지 부스바</text>';
-    s += '<rect class="pn-ctrl" x="10" y="318" width="340" height="94" rx="10"/>';
-    s += '<line class="pn-ant" x1="26" y1="388" x2="26" y2="350"/>';
-    s += '<circle class="pn-ant-dot" cx="26" cy="348" r="2.3"/>';
-    s += '<path class="pn-wave" d="M19 342 Q26 334 33 342"/><path class="pn-wave" d="M15 337 Q26 325 37 337"/>';
-    s += '<text class="pn-pt" x="26" y="402" text-anchor="middle">LoRa</text>';
-    s += '<text class="pn-t pn-t-sm" x="46" y="335">' + pi.id + ' ' + esc(pi.name) + ' 통합 조경부 판넬</text>';
-    s += '<text class="pn-s" x="46" y="350">보안등 ' + lp.count.pole + '등 · 볼라드 ' + lp.count.bollard + '등 · 수목투사등 ' + lp.count.uplight + '등 — 총 ' + (lp.count.pole + lp.count.bollard + lp.count.uplight) + '등</text>';
-    s += '<text class="pn-s" x="46" y="364">회로 합산 ' + fmtW(pi.w) + 'W · ' + pi.a.toFixed(1) + 'A / ELB 30A · 정상 회로 ' + pi.okN + '/3</text>';
-    s += '<text class="pn-s" x="46" y="378">BLE 비콘 ' + lp.beacon + '대 · 블랙박스 ' + lp.cam + '대 · SD 14일 루프 · 음성 OFF</text>';
-    s += '<text class="pn-s" x="46" y="392">LoRa 920MHz · Heartbeat 5초 · 제어함 독립 5V</text>';
-    s += '<text class="pn-s" x="46" y="406">판넬 규격 300×400×150 (통합형) · 조경부 v1</text>';
+    // PE bond + busbar
+    for (var p = 0; p < LD_CIRC_CX.length; p++) s += pnLine(LD_CIRC_CX[p], 398, LD_CIRC_CX[p], 408, 'pn-w-pe', 2.2);
+    s += '<rect class="pn-busbar" x="10" y="408" width="340" height="14" rx="3"/>';
+    s += '<text class="pn-busbar-t" x="344" y="418.5" text-anchor="end">PE 접지 부스바</text>';
+    // [옵션] DC 24V 출력 션트 — 외장 SMPS 회로 전용 (점선 앰버 · v6)
+    s += '<rect class="pn-shunt" x="8" y="432" width="344" height="48" rx="7"/>';
+    s += '<text class="pn-shunt-t" x="180" y="447" text-anchor="middle">[옵션] DC 24V 출력 션트 (FL-2 50A/75mV + INA226)</text>';
+    s += '<text class="pn-shunt-s" x="180" y="460" text-anchor="middle">외장 SMPS로 개조·증설한 회로 전용 — 실제 출력 V·A·W 정밀 진단</text>';
+    s += '<text class="pn-shunt-s" x="180" y="472" text-anchor="middle">현재 조경부 3회로는 AC 220V 직결 부하(내장 드라이버) · 별도 SMPS 없음</text>';
+    // controller (ESP32 / LoRa)
+    var ty = 488;
+    s += '<rect class="pn-ctrl" x="10" y="' + ty + '" width="340" height="94" rx="10"/>';
+    s += '<line class="pn-ant" x1="26" y1="' + (ty + 70) + '" x2="26" y2="' + (ty + 32) + '"/>';
+    s += '<circle class="pn-ant-dot" cx="26" cy="' + (ty + 30) + '" r="2.3"/>';
+    s += '<path class="pn-wave" d="M19 ' + (ty + 24) + ' Q26 ' + (ty + 16) + ' 33 ' + (ty + 24) + '"/><path class="pn-wave" d="M15 ' + (ty + 19) + ' Q26 ' + (ty + 7) + ' 37 ' + (ty + 19) + '"/>';
+    s += '<text class="pn-pt" x="26" y="' + (ty + 86) + '" text-anchor="middle">LoRa</text>';
+    s += '<text class="pn-t pn-t-sm" x="46" y="' + (ty + 17) + '">' + pi.id + ' ' + esc(pi.name) + ' 통합 조경부 판넬</text>';
+    s += '<text class="pn-s" x="46" y="' + (ty + 32) + '">보안등 ' + lp.count.pole + '등 · 볼라드 ' + lp.count.bollard + '등 · 수목투사등 ' + lp.count.uplight + '등 — 총 ' + (lp.count.pole + lp.count.bollard + lp.count.uplight) + '등 · AC 220V 직결</text>';
+    s += '<text class="pn-s" x="46" y="' + (ty + 46) + '">AC 입력 합산 ' + fmtW(pi.w) + 'W · ' + pi.a.toFixed(2) + 'A · PF 0.90 / ELB 30A · 정상 회로 ' + pi.okN + '/3</text>';
+    s += '<text class="pn-s" x="46" y="' + (ty + 60) + '">CT 1~3 (PZEM-004T) 입력 실측 · [옵션] DC 션트는 외장 SMPS 회로용</text>';
+    s += '<text class="pn-s" x="46" y="' + (ty + 74) + '">BLE 비콘 ' + lp.beacon + '대 · 블랙박스 ' + lp.cam + '대 · SD 14일 루프 · 음성 OFF</text>';
+    s += '<text class="pn-s" x="46" y="' + (ty + 88) + '">LoRa 920MHz · Heartbeat 5초 · 판넬 300×400×150 · 조경부 v6</text>';
     return s;
   }
 
@@ -6503,26 +6543,33 @@
     for (var i = 0; i < pi.circs.length; i++) if (pi.circs[i].c === landCircuit) ci = pi.circs[i];
     var tagCls = ci.ok ? 'ok' : 'bad';
     var tagTxt = ci.ok ? '정상' : '이상 · 점검 필요';
+    var pfTxt = ci.pf == null ? '—' : ci.pf.toFixed(2);
     var note = !ci.ok
-      ? ci.name + ' 회로 전류가 0.0A로 감지되었습니다 — 등기구 단선·결선 이탈 또는 누전 차단 의심. Heartbeat는 제어함 독립 5V로 계속 수신 중입니다.'
-      : ci.name + ' ' + ci.count + '등(' + LAND_WATT[ci.c] + 'W LED)이 정상 점등 중입니다 — ' + ci.a.toFixed(1) + 'A, MCB ' + ci.mcbLabel + ' 부하율 ' + ci.pct + '%.';
+      ? 'AC 입력 220V는 정상이지만 CT ' + ci.mcbNo + ' 전류가 0.00A입니다 — ' + ci.name + ' 등기구 단선·결선 이탈 또는 누전 차단 의심. Heartbeat는 제어함 독립 5V로 계속 수신 중입니다.'
+      : ci.name + ' ' + ci.count + '등(' + LAND_WATT[ci.c] + 'W LED · AC 220V 직결 부하 내장 드라이버)이 정상 점등 중입니다 — CT ' + ci.mcbNo + ' 실측 ' + ci.a.toFixed(2) + 'A · ' + fmtW(ci.w) + 'W · PF ' + pfTxt + ', MCB ' + ci.mcbLabel + ' 부하율 ' + ci.pct + '%. DC 출력 션트는 외장 SMPS 회로 전용으로 이 회로에는 해당되지 않습니다.';
     var actHtml = !ci.ok
       ? '<button type="button" class="btn primary block" data-act="land-fix" data-panel="' + pi.id + '" data-c="' + ci.c + '">조치 복구 (점검 완료 · 정상 복구)</button>'
-      : '<button type="button" class="btn danger block" data-act="land-fault" data-panel="' + pi.id + '" data-c="' + ci.c + '">고장 시연 (전류 0.0A)</button>';
+      : '<button type="button" class="btn danger block" data-act="land-fault" data-panel="' + pi.id + '" data-c="' + ci.c + '">고장 시연 (전류 0.00A)</button>';
     box.innerHTML =
       '<div class="pn-diag-head">' +
-        '<div><p class="pn-diag-kicker">' + pi.id + ' ' + esc(pi.name) + ' 판넬 · MCB ' + ci.mcbNo + '</p>' +
+        '<div><p class="pn-diag-kicker">' + pi.id + ' ' + esc(pi.name) + ' 판넬 · MCB ' + ci.mcbNo + ' · CT ' + ci.mcbNo + ' (AC 입력)</p>' +
         '<h3 class="pn-diag-title" id="ldDiagTitle">' + ci.name + ' 회로</h3></div>' +
         '<span class="tag ' + tagCls + '" id="ldDiagTag"><i class="dot"></i>' + tagTxt + '</span>' +
       '</div>' +
       '<div class="metrics">' +
-        '<div class="metric big' + (ci.ok ? '' : ' bad') + '"><div class="m-label">회로 소비 전력</div>' +
-          '<div class="m-val"><span class="m-num">' + fmtW(ci.w) + '</span><span class="m-unit">W</span></div>' +
-          '<div class="m-sub">' + ci.name + ' ' + ci.count + '등 × ' + LAND_WATT[ci.c] + 'W · 정상 시 ' + fmtW(ci.baseW) + 'W</div></div>' +
-        '<div class="metric"><div class="m-label">회로 전류</div><div class="m-val">' + ci.a.toFixed(1) + ' <span class="m-unit">A</span></div><div class="m-sub">AC 220V · ' + fmtW(ci.baseW) + 'W ÷ 220V</div></div>' +
-        '<div class="metric"><div class="m-label">차단기 부하율</div><div class="m-val">' + ci.pct + ' <span class="m-unit">%</span></div><div class="m-sub">MCB ' + ci.mcbNo + ' (' + ci.mcbLabel + ') 대비</div></div>' +
+        '<div class="mgroup basic">AC 입력 — CT ' + ci.mcbNo + ' 실측 (PZEM-004T · 비접촉)</div>' +
+        '<div class="metric big' + (ci.ok ? '' : ' bad') + '"><div class="m-label">AC 입력 전류 (CT 실측)</div>' +
+          '<div class="m-val"><span class="m-num">' + ci.a.toFixed(2) + '</span><span class="m-unit">A</span></div>' +
+          '<div class="m-sub">' + ci.name + ' ' + ci.count + '등 × ' + LAND_WATT[ci.c] + 'W · AC ' + ci.acV + 'V · PZEM-004T 비접촉 클램프</div></div>' +
+        '<div class="metric"><div class="m-label">AC 입력 전압</div><div class="m-val">' + ci.acV + ' <span class="m-unit">V</span></div><div class="m-sub">PZEM-004T 실측 · 단상 220V</div></div>' +
+        '<div class="metric"><div class="m-label">AC 입력 전력</div><div class="m-val">' + fmtW(ci.w) + ' <span class="m-unit">W</span></div><div class="m-sub">' + (ci.ok ? (ci.acV + 'V × ' + ci.a.toFixed(2) + 'A × PF ' + pfTxt + ' ≈ ' + fmtW(ci.w) + 'W') : ('정상 시 ' + ci.acV + 'V × ' + ci.baseA.toFixed(2) + 'A × PF 0.90 ≈ ' + fmtW(ci.baseW) + 'W')) + '</div></div>' +
+        '<div class="metric"><div class="m-label">역률 (PF)</div><div class="m-val">' + pfTxt + '</div><div class="m-sub">PZEM-004T 실측 · 내장 드라이버 LED 부하</div></div>' +
+        '<div class="metric"><div class="m-label">누적 전력량</div><div class="m-val">' + fmtW(ci.kwh) + ' <span class="m-unit">kWh</span></div><div class="m-sub">PZEM-004T 적산 · AC 입력 기준</div></div>' +
+        '<div class="metric"><div class="m-label">차단기 부하율</div><div class="m-val">' + ci.pct + ' <span class="m-unit">%</span></div><div class="m-sub">MCB ' + ci.mcbNo + ' (' + ci.mcbLabel + ') 대비 · CT 실측 전류 기준</div></div>' +
         '<div class="metric"><div class="m-label">등 수량</div><div class="m-val">' + ci.count + ' <span class="m-unit">등</span></div><div class="m-sub">' + pi.id + ' ' + esc(pi.name) + ' · ' + ci.name + '</div></div>' +
-        '<div class="metric"><div class="m-label">차단기</div><div class="m-val">MCB ' + ci.mcbNo + '</div><div class="m-sub">' + ci.mcbLabel + ' 마그네트 · ' + ci.mcbRating + 'A</div></div>' +
+        '<div class="metric"><div class="m-label">차단기</div><div class="m-val">MCB ' + ci.mcbNo + '</div><div class="m-sub">' + ci.mcbLabel + ' 마그네틱 · ' + ci.mcbRating + 'A</div></div>' +
+        '<div class="mgroup dc">DC 출력 — 해당 없음 (AC 220V 직결 부하 · 내장 드라이버)</div>' +
+        '<div class="metric"><div class="m-label">DC 출력 션트</div><div class="m-val">미사용</div><div class="m-sub">외장 24V SMPS 회로에만 [옵션] FL-2 50A/75mV + INA226</div></div>' +
       '</div>' +
       '<p class="sheet-note">' + note + '</p>' +
       '<div class="sheet-actions">' + actHtml + '</div>';
@@ -6594,7 +6641,7 @@
     var h = document.getElementById('ldBoardTitle');
     if (h) h.textContent = pi.id + ' ' + pi.name + ' 판넬 속판';
     var sub = document.getElementById('ldBoardSub');
-    if (sub) sub.textContent = '단상 2P ELB → TB → MCB 3분기(보안등·볼라드·수목투사등) → ESP32/LoRa · ' + fmtW(pi.w) + 'W · ' + pi.a.toFixed(1) + 'A · 정상 회로 ' + pi.okN + '/3';
+    if (sub) sub.textContent = '단상 2P ELB → TB → MCB 3분기(보안등·볼라드·수목투사등) → CT 1~3 (AC 입력) → AC 220V 직결 부하(내장 드라이버) → ESP32/LoRa · 입력 합산 ' + fmtW(pi.w) + 'W · ' + pi.a.toFixed(2) + 'A · PF 0.90 · 정상 회로 ' + pi.okN + '/3';
     var tag = document.getElementById('ldBoardTag');
     if (tag) { tag.className = 'tag ' + pi.level; tag.textContent = pi.label; }
     var bg = document.getElementById('landBoardG');
@@ -6627,15 +6674,15 @@
     var pi = landPanelInfo(id);
     var ci = landCircuitInfo(lp, c);
     if (next === 'fault') {
-      addLog({ b: id + ' ' + lp.name, dev: ci.name + ' 회로', msg: '회로 전류 0.0A 감지 — ' + ci.name + ' ' + lp.count[c] + '등 단선/고장 의심 (시연)', status: '점검 필요' });
+      addLog({ b: id + ' ' + lp.name, dev: ci.name + ' 회로', msg: '회로 전류 0.00A 감지 — ' + ci.name + ' ' + lp.count[c] + '등 단선/고장 의심 (시연)', status: '점검 필요' });
     } else {
-      addLog({ b: id + ' ' + lp.name, dev: ci.name + ' 회로', msg: '현장 조치 완료 — ' + ci.name + ' ' + lp.count[c] + '등 정상 복구 (' + ci.baseA.toFixed(1) + 'A)', status: '조치 완료' });
+      addLog({ b: id + ' ' + lp.name, dev: ci.name + ' 회로', msg: '현장 조치 완료 — ' + ci.name + ' ' + lp.count[c] + '등 정상 복구 (' + ci.baseA.toFixed(2) + 'A)', status: '조치 완료' });
     }
     renderLandscapeMain();
     renderLandscapeDetail();
     renderHistory();
     toast(next === 'fault'
-      ? id + ' ' + lp.name + ' — ' + ci.name + ' 고장 시뮬레이션 (전류 0.0A)'
+      ? id + ' ' + lp.name + ' — ' + ci.name + ' 고장 시뮬레이션 (전류 0.00A)'
       : id + ' ' + lp.name + ' — ' + ci.name + ' 조치 완료 · 정상 복구 (' + pi.okN + '/3 정상)');
   }
 
